@@ -1,5 +1,6 @@
 // Cyber Deck Overlay styled with uploaded UI Banner assets (BackgroundTabsMenu, Tabs, Close, Title, Stars, Buttons)
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
+import { soundManager } from '../systems/SoundManager.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -446,6 +447,8 @@ class CyberDeckOverlay {
     this.onDept1Solved = null;
     this.onManualSave = null;
     this.onResetSave = null;
+    this.onOpenTutorial = null;
+    this.onReturnTitle = null;
   }
 
   init() {
@@ -480,7 +483,10 @@ class CyberDeckOverlay {
     this.tabsEl = this.backdrop.querySelector('.cd-tabs');
     this.bodyEl = this.backdrop.querySelector('.cd-body');
 
-    this.backdrop.querySelector('.cd-close-btn').addEventListener('click', () => this.close());
+    this.backdrop.querySelector('.cd-close-btn').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.close();
+    });
     this.backdrop.addEventListener('click', (e) => {
       if (e.target === this.backdrop) this.close();
     });
@@ -493,12 +499,14 @@ class CyberDeckOverlay {
     });
   }
 
-  open({ mode = 'menu', getState, onDept1Solved, onManualSave, onResetSave }) {
+  open({ mode = 'menu', getState, onDept1Solved, onManualSave, onResetSave, onOpenTutorial, onReturnTitle }) {
     this.init();
     this.getState = getState;
     this.onDept1Solved = onDept1Solved;
     this.onManualSave = onManualSave;
     this.onResetSave = onResetSave;
+    this.onOpenTutorial = onOpenTutorial;
+    this.onReturnTitle = onReturnTitle;
     this.showTerminalTabs = mode === 'dept1_terminal';
     this.activeTab = mode === 'dept1_terminal' ? 'logs' : 'seals';
     this.feedback = null;
@@ -543,6 +551,7 @@ class CyberDeckOverlay {
       btn.className = `cd-tab ${this.activeTab === tab.id ? 'is-active' : ''}`;
       btn.textContent = tab.label;
       btn.addEventListener('click', () => {
+        soundManager.playSfx('tap');
         this.activeTab = tab.id;
         this.confirmReset = false;
         this.render();
@@ -585,6 +594,7 @@ class CyberDeckOverlay {
       btn.className = `cd-filter-btn ${this.selectedFilter === f.id ? 'is-active' : ''}`;
       btn.textContent = f.label;
       btn.addEventListener('click', () => {
+        soundManager.playSfx('tap');
         this.selectedFilter = f.id;
         this.selectedLogIndex = 0;
         this.render();
@@ -605,6 +615,7 @@ class CyberDeckOverlay {
         <span class="cd-log-summary">${entry.summary}</span>
       `;
       row.addEventListener('click', () => {
+        soundManager.playSfx('tap');
         this.selectedLogIndex = idx;
         this.render();
       });
@@ -641,6 +652,7 @@ class CyberDeckOverlay {
         btn.className = `cd-opt-btn ${this.answers[q.id] === opt.value ? 'is-picked' : ''}`;
         btn.textContent = opt.label;
         btn.addEventListener('click', () => {
+          soundManager.playSfx('tap');
           this.answers[q.id] = opt.value;
           this.feedback = null;
           this.render();
@@ -669,6 +681,7 @@ class CyberDeckOverlay {
   handleVerify() {
     for (const q of DEPT1_DATA.questions) {
       if (!this.answers[q.id]) {
+        soundManager.playSfx('error');
         this.feedback = {
           ok: false,
           message: 'Select an answer for all 3 audit checks before submitting evidence.'
@@ -680,6 +693,7 @@ class CyberDeckOverlay {
 
     for (const q of DEPT1_DATA.questions) {
       if (this.answers[q.id] !== q.answer) {
+        soundManager.playSfx('error');
         this.feedback = {
           ok: false,
           message: `Audit mismatch on "${q.prompt}" Hint: ${q.hint}`
@@ -689,6 +703,7 @@ class CyberDeckOverlay {
       }
     }
 
+    soundManager.playSfx('seal');
     if (typeof this.onDept1Solved === 'function') {
       this.onDept1Solved();
     }
@@ -794,6 +809,37 @@ class CyberDeckOverlay {
       this.render();
     });
     this.bodyEl.appendChild(saveBtn);
+
+    const utilityRow = document.createElement('div');
+    utilityRow.style.display = 'flex';
+    utilityRow.style.gap = '8px';
+    utilityRow.style.marginBottom = '8px';
+
+    const howBtn = document.createElement('button');
+    howBtn.type = 'button';
+    howBtn.className = 'cd-filter-btn';
+    howBtn.style.flex = '1';
+    howBtn.textContent = 'HOW TO PLAY';
+    howBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.close();
+      if (typeof this.onOpenTutorial === 'function') this.onOpenTutorial();
+    });
+
+    const homeBtn = document.createElement('button');
+    homeBtn.type = 'button';
+    homeBtn.className = 'cd-filter-btn';
+    homeBtn.style.flex = '1';
+    homeBtn.textContent = 'TITLE SCREEN';
+    homeBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.close();
+      if (typeof this.onReturnTitle === 'function') this.onReturnTitle();
+    });
+
+    utilityRow.appendChild(howBtn);
+    utilityRow.appendChild(homeBtn);
+    this.bodyEl.appendChild(utilityRow);
 
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';

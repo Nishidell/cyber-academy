@@ -1,11 +1,13 @@
 import Phaser from 'phaser';
 import { DialogueBox } from '../systems/DialogueBox.js';
 import { saveManager } from '../systems/SaveManager.js';
+import { soundManager } from '../systems/SoundManager.js';
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
+import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 
 const MOVE_SPEED = 80;
 const INTERACT_REACH = 22;
@@ -76,7 +78,11 @@ export class WorldScene extends Phaser.Scene {
   create() {
     touchControls.init();
     touchControls.reset();
+    touchControls.setGameplayHudVisible(true);
     touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
+
+    // Switch Lo-Fi ambiance smoothly between sunlit outdoor campus and cozy interior rooms
+    soundManager.playBgm(this.mapKey === 'campus_quad' ? 'campus' : 'indoor');
 
     const map = this.make.tilemap({ key: this.mapKey });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -507,8 +513,8 @@ export class WorldScene extends Phaser.Scene {
     this.updateCritters(time, delta);
     if (this.isTransitioning) return;
 
-    // Pause world movement and actions cleanly while Cyber Deck overlay is open
-    if (cyberDeck.isOpen) {
+    // Pause world movement and actions cleanly while Cyber Deck or Tutorial overlay is open
+    if (cyberDeck.isOpen || tutorialOverlay.isOpen) {
       this.player.setVelocity(0, 0);
       this.nearHint.setVisible(false);
       touchControls.consumeAction();
@@ -667,9 +673,12 @@ export class WorldScene extends Phaser.Scene {
     if (!this.activeTarget) return;
 
     if (this.activeTarget.kind === 'door' && this.activeTarget.targetMap) {
+      soundManager.playSfx('door');
       this.transitionToMap(this.activeTarget.targetMap, this.activeTarget.targetSpawn);
       return;
     }
+
+    soundManager.playSfx('interact');
 
     if (this.activeTarget.kind === 'npc' && this.activeTarget.sprite) {
       const dir = directionToward(
@@ -747,6 +756,7 @@ export class WorldScene extends Phaser.Scene {
       this.registry.set('savedAt', result.data.savedAt);
       this.registry.set('saveChecksum', result.data.checksum);
       if (showToast && this.saveToast) {
+        soundManager.playSfx('save');
         this.saveToast.setVisible(true);
         if (this.saveToastTimer) this.saveToastTimer.remove(false);
         this.saveToastTimer = this.time.delayedCall(1500, () => {
@@ -793,6 +803,11 @@ export class WorldScene extends Phaser.Scene {
         this.persistSave(true);
       },
       onManualSave: () => this.persistSave(true),
+      onOpenTutorial: () => tutorialOverlay.open(),
+      onReturnTitle: () => {
+        this.persistSave(false);
+        this.scene.start('TitleScene');
+      },
       onResetSave: () => {
         const fresh = saveManager.reset();
         this.registry.set('storyFlags', fresh.progress.storyFlags);

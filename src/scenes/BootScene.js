@@ -1,6 +1,4 @@
 import Phaser from 'phaser';
-import { saveManager } from '../systems/SaveManager.js';
-import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -110,34 +108,6 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
-    const { isNew, data } = saveManager.load();
-
-    // Hydrate shared Phaser registry from offline local save
-    this.registry.set('storyFlags', data.progress.storyFlags);
-    this.registry.set('earnedSeals', data.progress.earnedSeals);
-    this.registry.set('completedPuzzles', data.progress.completedPuzzles);
-    this.registry.set('journalEntries', data.progress.journalEntries);
-    this.registry.set('unlockedGuideCards', data.reviewer.unlockedGuideCards);
-    this.registry.set('guideCards', getGuideCardsByIds(data.reviewer.unlockedGuideCards));
-    this.registry.set('drillBestTimesMs', data.reviewer.drillBestTimesMs);
-    this.registry.set('savedAt', data.savedAt);
-    this.registry.set('saveChecksum', data.checksum);
-
-    if (isNew) {
-      this.scene.start('WorldScene', {
-        mapKey: 'dorm_room',
-        spawnName: 'player_spawn'
-      });
-      return;
-    }
-
-    this.scene.start('WorldScene', {
-      mapKey: data.player.currentMap,
-      savedPosition: {
-        x: Math.round(data.player.tileX * 16),
-        y: Math.round(data.player.tileY * 16),
-        facing: data.player.facing
-      }
-    });
+    this.scene.start('TitleScene');
   }
 }

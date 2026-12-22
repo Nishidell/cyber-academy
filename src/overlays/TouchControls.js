@@ -1,6 +1,8 @@
 // Structured mobile HUD: unified GBA cross D-pad, Action (A) button, and clean top-right Cyber Deck bar
 // Uses verified coordinates from public/assets/ui_folder/button assets.png (256x256) and UI banners
 
+import { soundManager } from '../systems/SoundManager.js';
+
 const BUTTON_SHEET_URL = 'assets/ui_folder/button%20assets.png';
 const UI_BANNER_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -13,6 +15,30 @@ const RETRO_TOUCH_CSS = `
   display: flex;
   align-items: center;
   gap: 8px;
+}
+.hud-top-right.is-hidden {
+  display: none;
+}
+.sound-hud-btn {
+  min-width: 66px;
+  height: 36px;
+  padding: 2px 10px 5px;
+  background-color: transparent;
+  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumWhite.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  border: none;
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 900;
+  color: #1f2937;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sound-hud-btn.is-muted {
+  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumRed.png');
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
 }
 .deck-menu-btn {
   min-width: 82px;
@@ -182,6 +208,7 @@ class TouchControls {
     this.actionQueued = false;
     this.initialized = false;
     this.visible = false;
+    this.gameplayHudVisible = true;
     this.onMenuClick = null;
   }
 
@@ -212,8 +239,24 @@ class TouchControls {
     this.menuBtn.title = 'Open Cyber Deck (Seals, Journal, Field Guide & Save)';
     this.menuBtn.setAttribute('aria-label', 'Open Cyber Deck Menu');
     this.menuBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
       if (typeof this.onMenuClick === 'function') this.onMenuClick();
     });
+
+    this.soundBtn = document.createElement('button');
+    this.soundBtn.type = 'button';
+    this.soundBtn.className = 'sound-hud-btn';
+    this.soundBtn.title = 'Toggle Music and Sound Effects';
+    this.soundBtn.addEventListener('click', () => {
+      soundManager.toggleMute();
+    });
+
+    const syncSoundBtn = (isMuted) => {
+      this.soundBtn.textContent = isMuted ? 'MUTE' : 'SFX';
+      this.soundBtn.classList.toggle('is-muted', isMuted);
+    };
+    syncSoundBtn(soundManager.muted);
+    soundManager.onMuteChange(syncSoundBtn);
 
     this.toggleBtn = document.createElement('button');
     this.toggleBtn.type = 'button';
@@ -221,10 +264,12 @@ class TouchControls {
     this.toggleBtn.textContent = 'PAD';
     this.toggleBtn.title = 'Toggle mobile virtual controls';
     this.toggleBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
       this.visible = !this.visible;
       this.syncVisibility();
     });
 
+    this.topBar.appendChild(this.soundBtn);
     this.topBar.appendChild(this.menuBtn);
     this.topBar.appendChild(this.toggleBtn);
     document.body.appendChild(this.topBar);
@@ -254,6 +299,13 @@ class TouchControls {
 
   setMenuHandler(handler) {
     this.onMenuClick = handler;
+  }
+
+  setGameplayHudVisible(show) {
+    this.gameplayHudVisible = Boolean(show);
+    if (!this.initialized) return;
+    this.topBar.classList.toggle('is-hidden', !this.gameplayHudVisible);
+    this.syncVisibility();
   }
 
   bindDpad() {
@@ -317,7 +369,7 @@ class TouchControls {
   }
 
   syncVisibility() {
-    this.root.classList.toggle('is-visible', this.visible);
+    this.root.classList.toggle('is-visible', this.gameplayHudVisible && this.visible);
     this.toggleBtn.classList.toggle('is-on', this.visible);
   }
 

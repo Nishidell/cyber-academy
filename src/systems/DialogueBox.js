@@ -1,4 +1,5 @@
 import { SPEAKER_COLORS } from '../data/dialogues/prologue.js';
+import { soundManager } from './SoundManager.js';
 
 const CHAR_DELAY_MS = 24;
 
@@ -138,6 +139,8 @@ export class DialogueBox {
       callback: () => {
         this.visibleChars += 1;
         this.bodyText.setText(this.fullText.slice(0, this.visibleChars));
+        const ch = this.fullText[this.visibleChars - 1];
+        if (ch && ch !== ' ') soundManager.playSfx('blip');
         if (this.visibleChars >= this.fullText.length) {
           this.finishTyping();
         }
@@ -161,6 +164,7 @@ export class DialogueBox {
 
   advance() {
     if (!this.isOpen) return;
+    soundManager.playSfx('tap');
 
     if (this.isTyping) {
       this.finishTyping();

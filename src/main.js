@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import './style.css';
 import { BootScene } from './scenes/BootScene.js';
+import { TitleScene } from './scenes/TitleScene.js';
 import { WorldScene } from './scenes/WorldScene.js';
 
 const config = {
@@ -22,7 +23,7 @@ const config = {
       debug: false
     }
   },
-  scene: [BootScene, WorldScene]
+  scene: [BootScene, TitleScene, WorldScene]
 };
 
 new Phaser.Game(config);
