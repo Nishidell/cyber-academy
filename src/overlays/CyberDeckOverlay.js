@@ -742,8 +742,14 @@ class CyberDeckOverlay {
   }
 
   renderJournalTab(state) {
-    this.bodyEl.innerHTML =
-      '<div class="cd-brief">Cadet Dorm Journal: Tracks your journey from heartbreak to mastery.</div>';
+    const questHtml = state.activeQuest
+      ? `<div class="cd-card" style="border-color:#2563eb;">
+           <h4>ACTIVE QUEST: ${state.activeQuest.title}</h4>
+           <div>${state.activeQuest.detail}</div>
+         </div>`
+      : '';
+
+    this.bodyEl.innerHTML = `${questHtml}<div class="cd-brief">Cadet Dorm Journal: Tracks your journey from heartbreak to mastery.</div>`;
     const entries = state.journalEntries.length
       ? state.journalEntries
       : ['No journal entries yet. Check your Dorm Desk PC to begin!'];

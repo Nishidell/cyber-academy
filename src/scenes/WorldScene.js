@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { DialogueBox } from '../systems/DialogueBox.js';
 import { saveManager } from '../systems/SaveManager.js';
 import { soundManager } from '../systems/SoundManager.js';
+import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js';
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
@@ -120,6 +121,8 @@ export class WorldScene extends Phaser.Scene {
 
     this.setupInput();
     this.createHud();
+    this.createQuestMarker();
+    this.refreshQuestHud();
     this.dialogueBox = new DialogueBox(this, DEPTH_HUD + 10);
 
     this.handleResize = () => {
@@ -487,9 +490,21 @@ export class WorldScene extends Phaser.Scene {
       .setDepth(DEPTH_HUD - 10)
       .setVisible(false);
 
-    // Brief offline save toast badge at top-left below the location pill
+    // Compact Current Quest tracker pill right beneath the location badge
+    this.questBadge = this.add
+      .text(8, 19, '', {
+        fontFamily: 'monospace',
+        fontSize: '7px',
+        color: '#fef08a',
+        backgroundColor: '#1e293b',
+        padding: { x: 4, y: 2 }
+      })
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD);
+
+    // Brief offline save toast badge beneath the quest pill
     this.saveToast = this.add
-      .text(8, 20, 'SAVED', {
+      .text(8, 33, 'SAVED', {
         fontFamily: 'monospace',
         fontSize: '7px',
         color: '#0f172a',
@@ -503,6 +518,49 @@ export class WorldScene extends Phaser.Scene {
     this.layoutHud();
   }
 
+  createQuestMarker() {
+    // Classic bouncing yellow "!" objective indicator above the current quest target
+    this.questMarker = this.add
+      .text(0, 0, '!', {
+        fontFamily: 'monospace',
+        fontSize: '9px',
+        fontStyle: 'bold',
+        color: '#0f172a',
+        backgroundColor: '#facc15',
+        padding: { x: 3, y: 1 }
+      })
+      .setOrigin(0.5)
+      .setDepth(DEPTH_HUD - 20)
+      .setVisible(false);
+
+    this.questMarkerBaseY = 0;
+  }
+
+  refreshQuestHud() {
+    const flags = this.registry.get('storyFlags') || {};
+    const seals = this.registry.get('earnedSeals') || [];
+    const quest = getActiveQuest(flags, seals);
+
+    if (this.questBadge) {
+      this.questBadge.setText(`QUEST: ${quest.title}`);
+    }
+
+    if (!this.questMarker) return;
+    const targetName = quest.targetsByMap?.[this.mapKey];
+    const target = targetName
+      ? this.interactables.find((item) => item.name === targetName)
+      : null;
+
+    if (target) {
+      const markerY = target.kind === 'npc' ? target.y - 26 : target.y - 16;
+      this.questMarkerBaseY = Math.max(14, markerY);
+      this.questMarker.setPosition(target.x, this.questMarkerBaseY);
+      this.questMarker.setVisible(true);
+    } else {
+      this.questMarker.setVisible(false);
+    }
+  }
+
   layoutHud() {
     const centerX = Math.round(this.scale.width / 2);
     this.zoneBannerBg?.setPosition(centerX, 14);
@@ -511,6 +569,9 @@ export class WorldScene extends Phaser.Scene {
 
   update(time, delta) {
     this.updateCritters(time, delta);
+    if (this.questMarker?.visible) {
+      this.questMarker.y = this.questMarkerBaseY + Math.sin(time / 220) * 2.5;
+    }
     if (this.isTransitioning) return;
 
     // Pause world movement and actions cleanly while Cyber Deck or Tutorial overlay is open
@@ -672,6 +733,17 @@ export class WorldScene extends Phaser.Scene {
   triggerInteraction() {
     if (!this.activeTarget) return;
 
+    const flags = this.registry.get('storyFlags') || {};
+    const earnedSeals = this.registry.get('earnedSeals') || [];
+
+    // Enforce incremental story progression gates before doors or terminals
+    const blockPages = getGateBlockMessage(this.activeTarget.name, flags, earnedSeals);
+    if (blockPages) {
+      soundManager.playSfx('error');
+      this.dialogueBox.open(blockPages);
+      return;
+    }
+
     if (this.activeTarget.kind === 'door' && this.activeTarget.targetMap) {
       soundManager.playSfx('door');
       this.transitionToMap(this.activeTarget.targetMap, this.activeTarget.targetSpawn);
@@ -690,8 +762,6 @@ export class WorldScene extends Phaser.Scene {
       this.activeTarget.sprite.play(`${this.activeTarget.spriteKey}-idle-${dir}`, true);
     }
 
-    const flags = this.registry.get('storyFlags') || {};
-    const earnedSeals = this.registry.get('earnedSeals') || [];
     const dialogue = getDialogueForTarget(
       this.activeTarget.name,
       flags,
@@ -702,7 +772,7 @@ export class WorldScene extends Phaser.Scene {
     console.log(`[WorldScene] Opening dialogue for "${this.activeTarget.name}"`);
     this.dialogueBox.open(dialogue.pages, () => {
       let shouldAutoSave = Boolean(dialogue.triggerSave);
-      if (dialogue.setFlag) {
+      if (dialogue.setFlag && !flags[dialogue.setFlag]) {
         flags[dialogue.setFlag] = true;
         this.registry.set('storyFlags', flags);
         shouldAutoSave = true;
@@ -711,6 +781,7 @@ export class WorldScene extends Phaser.Scene {
         this.addJournalEntry(dialogue.journalEntry);
         shouldAutoSave = true;
       }
+      this.refreshQuestHud();
       if (shouldAutoSave) {
         this.persistSave(true);
       }
@@ -773,15 +844,20 @@ export class WorldScene extends Phaser.Scene {
     touchControls.reset();
     cyberDeck.open({
       mode,
-      getState: () => ({
-        mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
-        earnedSeals: this.registry.get('earnedSeals') || [],
-        journalEntries: this.registry.get('journalEntries') || [],
-        guideCards: this.registry.get('guideCards') || [],
-        savedAt: this.registry.get('savedAt') || null,
-        checksum: this.registry.get('saveChecksum') || '',
-        saveStatus: saveManager.lastStatus
-      }),
+      getState: () => {
+        const flags = this.registry.get('storyFlags') || {};
+        const earnedSeals = this.registry.get('earnedSeals') || [];
+        return {
+          mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
+          activeQuest: getActiveQuest(flags, earnedSeals),
+          earnedSeals,
+          journalEntries: this.registry.get('journalEntries') || [],
+          guideCards: this.registry.get('guideCards') || [],
+          savedAt: this.registry.get('savedAt') || null,
+          checksum: this.registry.get('saveChecksum') || '',
+          saveStatus: saveManager.lastStatus
+        };
+      },
       onDept1Solved: () => {
         const seals = this.registry.get('earnedSeals') || [];
         if (!seals.includes(DEPT1_DATA.sealId)) {
@@ -800,6 +876,7 @@ export class WorldScene extends Phaser.Scene {
           this.registry.set('guideCards', getGuideCardsByIds(cardIds));
         }
         this.addJournalEntry(DEPT1_DATA.journalEntry);
+        this.refreshQuestHud();
         this.persistSave(true);
       },
       onManualSave: () => this.persistSave(true),

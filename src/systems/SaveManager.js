@@ -26,6 +26,9 @@ export function createDefaultSave() {
         readRejectionText: false,
         metDeanVera: false,
         gotCyberDeck: false,
+        inspectedOsintBoard: false,
+        inspectedRosterBook: false,
+        reportedDept1Complete: false,
         sawMikaAtTower: false,
         unmaskedPhantomPacket: false
       }

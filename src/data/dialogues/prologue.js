@@ -53,16 +53,33 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_dean_vera') {
+    if (hasIdentitySeal && !flags.reportedDept1Complete) {
+      return {
+        setFlag: 'reportedDept1Complete',
+        journalEntry:
+          'Reported to Dean Vera! Chapter 1 complete. Ready for Dept 2: Campus Cafe & Linux Lab.',
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: 'Outstanding audit, Cadet! You proved the rogue admin escalation with real Windows Event Logs and earned the Identity Seal.'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'Your Analyst Field Guide Card #1 is now unlocked inside your Cyber Deck for offline review anytime.'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'Take a breather by the eco-pond. Next up in Chapter 2: Campus Cafe & Linux Lab (Shell Seal)!'
+          }
+        ]
+      };
+    }
     if (hasIdentitySeal) {
       return {
         pages: [
           {
             speaker: 'DEAN VERA',
-            text: 'Outstanding audit, Cadet! You proved the rogue admin change with real Windows Event Logs and earned the Identity Seal.'
-          },
-          {
-            speaker: 'DEAN VERA',
-            text: 'Check your Cyber Deck MENU to review Field Guide Card #1 anytime. Next up: Campus Cafe & Linux Lab!'
+            text: 'Great work on Chapter 1, Cadet! Open DECK anytime to review your Field Guide or replay Orientation Hall in Drill Mode.'
           }
         ]
       };
@@ -179,6 +196,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'osint_board') {
     return {
+      setFlag: 'inspectedOsintBoard',
       pages: [
         {
           speaker: 'SYSTEM',
@@ -187,6 +205,10 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: 'REMINDER: Default onboarding passwords expire immediately after first sign-in.'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Noted! Checking for rogue local admin accounts and weak default credentials.'
         }
       ]
     };
@@ -194,6 +216,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'checkin_desk') {
     return {
+      setFlag: 'inspectedRosterBook',
       pages: [
         {
           speaker: 'SYSTEM',
@@ -201,7 +224,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'CADET',
-          text: 'Wait a second. Who added an account called "phantom_guest" at 08:14 AM?'
+          text: 'Wait a second. Who added an account called "phantom_guest" at 08:14 AM? Let me check the Event Terminal!'
         }
       ]
     };
