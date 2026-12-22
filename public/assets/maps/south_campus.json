@@ -11687,6 +11687,115 @@
               "value": "left"
             }
           ]
+        },
+        {
+          "id": 161,
+          "rotation": 0,
+          "visible": true,
+          "name": "npc_east_patio",
+          "type": "npc",
+          "x": 368,
+          "y": 190,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "CHLOE"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_08"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "value": "sit-right"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "id": 162,
+          "rotation": 0,
+          "visible": true,
+          "name": "npc_stroll_south_1",
+          "type": "npc",
+          "x": 96,
+          "y": 158,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "LINA"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_07"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            },
+            {
+              "name": "walkSpeed",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "patrol",
+              "type": "string",
+              "value": "104,166;256,166;408,166;256,166"
+            }
+          ]
+        },
+        {
+          "id": 163,
+          "rotation": 0,
+          "visible": true,
+          "name": "npc_stroll_south_2",
+          "type": "npc",
+          "x": 180,
+          "y": 244,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "JACE"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_09"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            },
+            {
+              "name": "walkSpeed",
+              "type": "int",
+              "value": 24
+            },
+            {
+              "name": "patrol",
+              "type": "string",
+              "value": "188,252;316,252;316,366;188,366"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -11697,7 +11806,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 161,
+  "nextobjectid": 164,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

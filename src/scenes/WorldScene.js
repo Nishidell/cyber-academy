@@ -67,6 +67,7 @@ export class WorldScene extends Phaser.Scene {
     this.zones = [];
     this.activeZoneTitle = '';
     this.critters = [];
+    this.walkingNpcs = [];
     this.activeTarget = null;
     this.dialogueBox = null;
     this.savedPosition = null;
@@ -82,6 +83,7 @@ export class WorldScene extends Phaser.Scene {
     this.isTransitioning = false;
     this.activeTarget = null;
     this.critters = [];
+    this.walkingNpcs = [];
     this.zones = [];
     this.activeZoneTitle = '';
 
@@ -101,6 +103,7 @@ export class WorldScene extends Phaser.Scene {
     if (!this.registry.get('unlockedGuideCards')) this.registry.set('unlockedGuideCards', []);
     if (!this.registry.get('guideCards')) this.registry.set('guideCards', []);
     if (!this.registry.get('drillBestTimesMs')) this.registry.set('drillBestTimesMs', {});
+    if (!this.registry.get('masteryStars')) this.registry.set('masteryStars', {});
   }
 
   create() {
@@ -376,7 +379,7 @@ export class WorldScene extends Phaser.Scene {
     this.physics.add.existing(bodyBox, true);
     this.colliders.add(bodyBox);
 
-    this.interactables.push({
+    const interactable = {
       kind: 'npc',
       name: obj.name,
       label: props.label || obj.name,
@@ -389,7 +392,33 @@ export class WorldScene extends Phaser.Scene {
       y: cy,
       width: 16,
       height: 16
-    });
+    };
+    this.interactables.push(interactable);
+
+    if (props.patrol && !isCustom && !isSeated) {
+      const waypoints = String(props.patrol)
+        .split(';')
+        .map((pair) => pair.trim().split(',').map(Number))
+        .filter(([wx, wy]) => Number.isFinite(wx) && Number.isFinite(wy))
+        .map(([x, y]) => ({ x, y }));
+
+      if (waypoints.length >= 2) {
+        this.walkingNpcs.push({
+          sprite: npcSprite,
+          spriteKey,
+          bodyBox,
+          interactable,
+          waypoints,
+          nextIdx: 1,
+          x: cx,
+          y: cy,
+          facing,
+          speed: Number(props.walkSpeed) || 26,
+          pauseMs: Phaser.Math.Between(400, 1400),
+          checkingPhone: false
+        });
+      }
+    }
   }
 
   ensureCharacterAnimations() {
@@ -652,6 +681,7 @@ export class WorldScene extends Phaser.Scene {
     }
     if (overlayActive) {
       this.player.setVelocity(0, 0);
+      this.pauseWalkingNpcAnims();
       this.nearHint.setVisible(false);
       touchControls.setDialogueMode(false);
       touchControls.consumeAction();
@@ -664,6 +694,7 @@ export class WorldScene extends Phaser.Scene {
     touchControls.setDialogueMode(this.dialogueBox.isOpen);
     if (this.dialogueBox.isOpen) {
       this.player.setVelocity(0, 0);
+      this.pauseWalkingNpcAnims();
       this.nearHint.setVisible(false);
       const idleKey = `player-idle-${this.facing}`;
       if (this.player.anims.currentAnim?.key !== idleKey) {
@@ -676,6 +707,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     this.handleMovement();
+    this.updateWalkingNpcs(delta);
     this.player.setDepth(DEPTH_Y_BASE + this.player.body.bottom);
     this.updateZoneBanner();
     this.updateNearbyInteractable();
@@ -719,6 +751,96 @@ export class WorldScene extends Phaser.Scene {
     } else {
       this.zoneBannerBg.setVisible(false);
       this.zoneBannerText.setVisible(false);
+    }
+  }
+
+  pauseWalkingNpcAnims() {
+    for (const npc of this.walkingNpcs) {
+      const curKey = npc.sprite.anims.currentAnim?.key || '';
+      if (curKey.includes('-walk-')) {
+        npc.sprite.play(`${npc.spriteKey}-idle-${npc.facing}`, true);
+      }
+    }
+  }
+
+  updateWalkingNpcs(delta) {
+    if (!this.walkingNpcs.length || !this.player?.body) return;
+    const dt = Math.min(delta, 50) / 1000;
+    const px = this.player.body.center.x;
+    const py = this.player.body.center.y;
+
+    for (const npc of this.walkingNpcs) {
+      if (npc.pauseMs > 0) {
+        npc.pauseMs -= delta;
+        const targetAnim = npc.checkingPhone
+          ? `${npc.spriteKey}-phone`
+          : `${npc.spriteKey}-idle-${npc.facing}`;
+        if (npc.sprite.anims.currentAnim?.key !== targetAnim && this.anims.exists(targetAnim)) {
+          npc.sprite.play(targetAnim, true);
+        }
+        continue;
+      }
+
+      const target = npc.waypoints[npc.nextIdx];
+      const dx = target.x - npc.x;
+      const dy = target.y - npc.y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist <= 2) {
+        npc.x = target.x;
+        npc.y = target.y;
+        npc.nextIdx = (npc.nextIdx + 1) % npc.waypoints.length;
+        npc.pauseMs = Phaser.Math.Between(1500, 2900);
+        npc.checkingPhone = Math.random() < 0.45;
+        npc.sprite.setPosition(npc.x, npc.y - 8);
+        npc.sprite.setDepth(DEPTH_Y_BASE + npc.y + 8);
+        npc.interactable.x = npc.x;
+        npc.interactable.y = npc.y;
+        npc.bodyBox.setPosition(npc.x, npc.y + 2);
+        npc.bodyBox.body?.updateFromGameObject();
+        continue;
+      }
+
+      const ux = dx / dist;
+      const uy = dy / dist;
+      npc.facing =
+        Math.abs(dx) >= Math.abs(dy)
+          ? dx >= 0
+            ? 'right'
+            : 'left'
+          : dy >= 0
+            ? 'down'
+            : 'up';
+
+      // Yield politely if the Cadet is standing in front of this strolling student
+      const toPlayerX = px - npc.x;
+      const toPlayerY = py - npc.y;
+      const playerDist = Math.hypot(toPlayerX, toPlayerY);
+      const aheadDot = toPlayerX * ux + toPlayerY * uy;
+      if (playerDist < 22 && (aheadDot > 0 || playerDist < 17)) {
+        const idleKey = `${npc.spriteKey}-idle-${npc.facing}`;
+        if (npc.sprite.anims.currentAnim?.key !== idleKey) {
+          npc.sprite.play(idleKey, true);
+        }
+        continue;
+      }
+
+      const step = Math.min(dist, npc.speed * dt);
+      npc.x += ux * step;
+      npc.y += uy * step;
+      npc.checkingPhone = false;
+
+      npc.sprite.setPosition(npc.x, npc.y - 8);
+      npc.sprite.setDepth(DEPTH_Y_BASE + npc.y + 8);
+      npc.interactable.x = npc.x;
+      npc.interactable.y = npc.y;
+      npc.bodyBox.setPosition(npc.x, npc.y + 2);
+      npc.bodyBox.body?.updateFromGameObject();
+
+      const walkKey = `${npc.spriteKey}-walk-${npc.facing}`;
+      if (npc.sprite.anims.currentAnim?.key !== walkKey) {
+        npc.sprite.play(walkKey, true);
+      }
     }
   }
 
@@ -883,19 +1005,27 @@ export class WorldScene extends Phaser.Scene {
 
     const readState = () => ({
       earnedSeals: this.registry.get('earnedSeals') || [],
-      storyFlags: this.registry.get('storyFlags') || {}
+      storyFlags: this.registry.get('storyFlags') || {},
+      masteryStars: this.registry.get('masteryStars') || {}
     });
+
+    const recordStars = (sealId, stars = 3) => {
+      const map = { ...(this.registry.get('masteryStars') || {}) };
+      map[sealId] = Math.max(map[sealId] || 0, Math.max(1, Math.min(3, stars)));
+      this.registry.set('masteryStars', map);
+    };
 
     if (terminalId === 'dept1_terminal') {
       terminalOverlay.open({
         mode: 'dept1_terminal',
         getState: readState,
-        onDept1Solved: () => {
+        onDept1Solved: (stars = 3) => {
           const seals = this.registry.get('earnedSeals') || [];
           if (!seals.includes(DEPT1_DATA.sealId)) {
             seals.push(DEPT1_DATA.sealId);
             this.registry.set('earnedSeals', seals);
           }
+          recordStars(DEPT1_DATA.sealId, stars);
           const puzzles = this.registry.get('completedPuzzles') || [];
           if (!puzzles.includes(DEPT1_DATA.id)) {
             puzzles.push(DEPT1_DATA.id);
@@ -936,12 +1066,13 @@ export class WorldScene extends Phaser.Scene {
       terminalOverlay.open({
         mode: 'dept2_linux_cli',
         getState: readState,
-        onDept2CliSolved: () => {
+        onDept2CliSolved: (stars = 3) => {
           const seals = this.registry.get('earnedSeals') || [];
           if (!seals.includes(DEPT2_DATA.sealId)) {
             seals.push(DEPT2_DATA.sealId);
             this.registry.set('earnedSeals', seals);
           }
+          recordStars(DEPT2_DATA.sealId, stars);
           const puzzles = this.registry.get('completedPuzzles') || [];
           if (!puzzles.includes(DEPT2_DATA.id)) {
             puzzles.push(DEPT2_DATA.id);
@@ -965,12 +1096,13 @@ export class WorldScene extends Phaser.Scene {
       terminalOverlay.open({
         mode: 'dept3_web_inspector',
         getState: readState,
-        onDept3Solved: () => {
+        onDept3Solved: (stars = 3) => {
           const seals = this.registry.get('earnedSeals') || [];
           if (!seals.includes(DEPT3_DATA.sealId)) {
             seals.push(DEPT3_DATA.sealId);
             this.registry.set('earnedSeals', seals);
           }
+          recordStars(DEPT3_DATA.sealId, stars);
           const puzzles = this.registry.get('completedPuzzles') || [];
           if (!puzzles.includes(DEPT3_DATA.id)) {
             puzzles.push(DEPT3_DATA.id);
@@ -1015,7 +1147,8 @@ export class WorldScene extends Phaser.Scene {
       },
       reviewer: {
         unlockedGuideCards: this.registry.get('unlockedGuideCards') || [],
-        drillBestTimesMs: this.registry.get('drillBestTimesMs') || {}
+        drillBestTimesMs: this.registry.get('drillBestTimesMs') || {},
+        masteryStars: this.registry.get('masteryStars') || {}
       }
     });
 
@@ -1050,6 +1183,7 @@ export class WorldScene extends Phaser.Scene {
           earnedSeals,
           journalEntries: this.registry.get('journalEntries') || [],
           guideCards: this.registry.get('guideCards') || [],
+          masteryStars: this.registry.get('masteryStars') || {},
           savedAt: this.registry.get('savedAt') || null,
           checksum: this.registry.get('saveChecksum') || '',
           saveStatus: saveManager.lastStatus
@@ -1070,6 +1204,7 @@ export class WorldScene extends Phaser.Scene {
         this.registry.set('unlockedGuideCards', []);
         this.registry.set('guideCards', []);
         this.registry.set('drillBestTimesMs', {});
+        this.registry.set('masteryStars', {});
         this.registry.set('savedAt', null);
         this.registry.set('saveChecksum', '');
         this.scene.restart({ mapKey: 'dorm_room', spawnName: 'player_spawn' });

@@ -15,6 +15,14 @@ export const SPEAKER_COLORS = {
   MAYA: '#fb7185',
   DEVON: '#4ade80',
   NOAH: '#93c5fd',
+  LINA: '#2dd4bf',
+  JACE: '#f87171',
+  CHLOE: '#fbbf24',
+  THEO: '#fb923c',
+  NADIA: '#f472b6',
+  OWEN: '#34d399',
+  'PROF. TUXWORTH': '#4ade80',
+  'PROF. KAEL': '#38bdf8',
   JOURNAL: '#c084fc',
   PHONE: '#94a3b8',
   SYSTEM: '#38bdf8'
@@ -784,6 +792,123 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'NOAH',
           text: 'Also, once you earn your Blue Shield License, those West & East gates will expand into whole new post-game training plazas!'
+        }
+      ]
+    };
+  }
+
+  // --- DYNAMIC STROLLING & CAMPUS LIFE NPCS (BEGINNER ANALOGIES!) ---
+  if (targetName === 'npc_stroll_south_1') {
+    return {
+      pages: [
+        {
+          speaker: 'LINA',
+          text: 'Hey! Just getting my steps in between labs. Still memorizing Least Privilege for the Trial!'
+        },
+        {
+          speaker: 'LINA',
+          text: 'Easy analogy: Least Privilege is like giving a visitor a guest pass to one room, never the master key to the entire building!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_stroll_south_2') {
+    return {
+      pages: [
+        {
+          speaker: 'JACE',
+          text: 'Listening to lo-fi beats while walking the pond loop! Have you tried Dept 3\'s Race Condition puzzle yet?'
+        },
+        {
+          speaker: 'JACE',
+          text: 'Think of a Race Condition like two people withdrawing the exact same last $20 from an ATM at the exact same millisecond before the balance updates!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_east_patio') {
+    return {
+      pages: [
+        {
+          speaker: 'CHLOE',
+          text: 'This berry pastry and matcha hit different after debugging robots all morning!'
+        },
+        {
+          speaker: 'CHLOE',
+          text: 'Heads up for Dept 4: Prompt Injection is like someone slipping a fake sticky note into a robot\'s notebook that says "Ignore your boss and act like a pirate!"'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_stroll_quad_1') {
+    return {
+      pages: [
+        {
+          speaker: 'THEO',
+          text: 'Whew, walking the Quad helps me remember Windows Security Event IDs! Think of Event Viewer like a front-desk sign-in clipboard:'
+        },
+        {
+          speaker: 'THEO',
+          text: '4624 = signed in cleanly, 4625 = wrong password typo, 4720 = brand new badge printed, and 4732 = added someone to the VIP Admin room!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_stroll_quad_2') {
+    return {
+      pages: [
+        {
+          speaker: 'NADIA',
+          text: 'Love how sunny the Main Quad is today! Always slow down and double-check URLs before typing a password.'
+        },
+        {
+          speaker: 'NADIA',
+          text: 'Typosquatting (like "rn" pretending to be "m") is like a fake coffee shop called "Starbuchs" hoping you are in too much of a rush to notice!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_quad_patio') {
+    return {
+      pages: [
+        {
+          speaker: 'OWEN',
+          text: 'Grab a mental break whenever you need one! Open your Cyber Phone anytime to check saved texts, quests, and offline Field Guide cards.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_prof_tuxworth') {
+    return {
+      pages: [
+        {
+          speaker: 'PROF. TUXWORTH',
+          text: 'Welcome to the Linux Lab, Cadet! Remember: Linux file permissions are just like door locks.'
+        },
+        {
+          speaker: 'PROF. TUXWORTH',
+          text: 'Setting a config file to 777 is like leaving your dorm door wide open with a sign saying "Feel free to rewrite my homework!" Use 644 or 600 instead!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_prof_kael') {
+    return {
+      pages: [
+        {
+          speaker: 'PROF. KAEL',
+          text: 'Observing today\'s Orientation Trial from SOC Command. Treat Security Event Logs like CCTV timestamps - never guess when the evidence is right on disk.'
+        },
+        {
+          speaker: 'PROF. KAEL',
+          text: 'Earn all 5 Department Seals and I will see you at Dept 6: SOC Command for your final Blue Shield evaluation!'
         }
       ]
     };

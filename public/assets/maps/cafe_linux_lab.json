@@ -1739,6 +1739,34 @@
           "width": 16,
           "x": 176,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 10,
+          "name": "npc_prof_tuxworth",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "PROF. TUXWORTH"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_tuxworth"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 256,
+          "y": 64
         }
       ],
       "opacity": 1,
@@ -1749,7 +1777,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 10,
+  "nextobjectid": 11,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

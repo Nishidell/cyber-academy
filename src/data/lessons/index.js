@@ -1,0 +1,172 @@
+// Pre-Mission Visual Learning Briefings (analogies + micro-diagrams + optional Skip)
+// Shown in Tab "0. LEARN" before each workstation challenge for personal review & casual friends
+
+export const PRE_LESSONS = {
+  dept1_terminal: {
+    heading: 'ACADEMY BRIEFING: EVENT LOGS & LEAST PRIVILEGE',
+    slides: [
+      {
+        badge: 'CONCEPT 1 OF 3 - ANALOGY',
+        title: 'Windows Event Viewer = A Front-Desk Sign-In Clipboard',
+        analogy:
+          'Imagine a dorm security desk where every time someone swipes in, types a wrong PIN, prints a new keycard, or gets VIP room access, the guard writes a numbered code in a logbook.',
+        visual: [
+          '  4624 -> [SAFE]  Valid keycard swipe (Successful Logon)',
+          '  4625 -> [INFO]  Wrong PIN typo (1 typo is normal; 50 = brute force!)',
+          '  4720 -> [ALERT] Brand-new local user account CREATED',
+          '  4732 -> [ALERT] User ADDED to a privileged group (like Administrators!)'
+        ],
+        takeaway: 'Never guess who tampered with a PC: filter 4720 & 4732 to spot rogue accounts!'
+      },
+      {
+        badge: 'CONCEPT 2 OF 3 - ANALOGY',
+        title: 'Least Privilege = Guest Keycard vs. Master Key',
+        analogy:
+          'If a guest visits your dorm for 10 minutes, you lend them a guest pass - NOT the building master key! And you never leave the lock set to factory PIN "1234" ("Welcome2026!").',
+        visual: [
+          '  dean.vera     -> Authorized Director (Keep ACTIVE + ADMIN)',
+          '  kai / mika    -> Regular Cadets      (Keep ACTIVE, NO Admin)',
+          '  phantom_guest -> Rogue Setup Account (REVOKE Admin + DISABLE!)'
+        ],
+        takeaway: 'Fix breaches surgically: disable the rogue account & rotate default passwords without locking out real staff!'
+      },
+      {
+        badge: 'CONCEPT 3 OF 3 - MISSION CONTROLS',
+        title: 'How to Clear Orientation Hall (3 Hearts)',
+        analogy:
+          'This terminal has 2 hands-on stages. You have 3 Hearts - mistakes teach you why, and if you hit 0 Hearts you can Retry or Review this briefing anytime!',
+        visual: [
+          '  STAGE 1 (Log Triage):   Stamp legit events [APPROVE] and rogue',
+          '                          account/escalation events [QUARANTINE].',
+          '  STAGE 2 (Switchboard):  Flip physical switches to strip phantom_guest,',
+          '                          disable it, and rotate the default password!'
+        ],
+        takeaway: 'Finish with all 3 Hearts intact to earn a 3-Star Master Analyst rating!'
+      }
+    ]
+  },
+
+  dept2_cafe_kiosk: {
+    heading: 'ACADEMY BRIEFING: PHISHING & PAGE SOURCE',
+    slides: [
+      {
+        badge: 'CONCEPT 1 OF 3 - ANALOGY',
+        title: 'Typosquatting = A Fake "Starbuchs" Coffee Stand',
+        analogy:
+          'Attackers set up a lookalike coffee stand hoping a rushed student will not notice one swapped letter - like "r" + "n" squished together pretending to be an "m"!',
+        visual: [
+          '  REAL URL:  https://cafe.cyber-academy.local   (HTTPS + "academy")',
+          '  FAKE URL:  http://cyber-acaderny.local        (HTTP  + "acad-e-r-n-y"!)',
+          '  TRAP SIGN: Artificial countdown ("00:59 LEFT!") + asking for password!'
+        ],
+        takeaway: 'Slow down! Check the padlock (HTTPS) and spell out the domain letter by letter.'
+      },
+      {
+        badge: 'CONCEPT 2 OF 3 - ANALOGY',
+        title: 'View Page Source = Peeking Behind the Storefront Curtain',
+        analogy:
+          'A shiny webpage can promise free iced lattes, but right-clicking View Source shows the raw HTML wiring behind the counter - where your form ACTUALLY sends your password!',
+        visual: [
+          '  <form action="http://192.168.55.99/steal-creds">  <-- CREDENTIAL STEALER!',
+          '  <!-- DEBUG: /opt/cafe-kiosk/.secret_menu -->      <-- LEAKED PATH CLUE!'
+        ],
+        takeaway: 'Always inspect <form action="..."> destinations and leftover HTML comments (<!-- -->).'
+      },
+      {
+        badge: 'CONCEPT 3 OF 3 - MISSION CONTROLS',
+        title: 'Spot-the-Phish Magnifier (Find 3 Hidden Traps)',
+        analogy:
+          'Switch between BROWSER VIEW and HTML SOURCE and tap directly on the 3 suspicious traps! Tapping harmless page elements costs 1 Heart.',
+        visual: [
+          '  BROWSER VIEW:  Find 1 red flag (inspect the address bar closely!)',
+          '  HTML SOURCE:   Find 2 red flags (rogue form target + hidden comment)'
+        ],
+        takeaway: 'Flag all 3 traps to stop Kai and unlock the Linux Lab Terminal!'
+      }
+    ]
+  },
+
+  dept2_linux_cli: {
+    heading: 'ACADEMY BRIEFING: LINUX CLI & CHMOD LOCKS',
+    slides: [
+      {
+        badge: 'CONCEPT 1 OF 3 - ANALOGY',
+        title: 'Linux Commands = Your Detective Flashlight & Magnifier',
+        analogy:
+          'In Linux, files starting with a dot (like .secret_menu) stay hidden from plain "ls" - just like notes tucked under a desk mat until you lift it with "ls -la"!',
+        visual: [
+          '  ls -la                  -> Show ALL files (dotfiles + permissions)',
+          '  cat <filename>          -> Read the text inside a file',
+          '  grep <word> <filename>  -> Search for matching lines fast'
+        ],
+        takeaway: 'Combine command + target cleanly: never use "rm" (delete) when auditing configs!'
+      },
+      {
+        badge: 'CONCEPT 2 OF 3 - ANALOGY',
+        title: 'chmod Permissions = A 3-Dial Dorm Door Padlock',
+        analogy:
+          'Every Linux file has 3 dials: [OWNER] [GROUP] [OTHERS]. Each dial adds Read(4) + Write(2) + Execute(1). Mode 777 is leaving your dorm door wide open for ANYONE to rewrite your homework!',
+        visual: [
+          '  r = 4 (Read)   |   w = 2 (Write)   |   x = 1 (Run/Execute)',
+          '  777 = rwx rwx rwx  -> [DANGER] World-writable! Anyone can hijack it!',
+          '  644 = rw- r-- r--  -> [SAFE]   Owner edits (4+2=6), others read-only (4)',
+          '  600 = rw- --- ---  -> [SAFE]   Private: ONLY Owner can read/write (6)'
+        ],
+        takeaway: 'Config files like kiosk.conf do NOT need Execute (x) or Group/Others Write (w)!'
+      },
+      {
+        badge: 'CONCEPT 3 OF 3 - MISSION CONTROLS',
+        title: '2-Stage Linux Lab Challenge (3 Hearts)',
+        analogy:
+          'No more auto-win buttons! Build each command from shuffled token blocks (or type it yourself), then flip the live 9-bit rwx vault switches!',
+        visual: [
+          '  STAGE 1 (Command Builder): Run ls -la, cat .secret_menu, and grep redirect kiosk.conf.',
+          '  STAGE 2 (rwx Vault Lock):  Toggle the 9 Owner/Group/Others bits to dial',
+          '                             kiosk.conf down from 777 to safe 644 or 600!'
+        ],
+        takeaway: 'Watch the octal numbers recalculate live as you flip each r-w-x bit!'
+      }
+    ]
+  },
+
+  dept3_web_inspector: {
+    heading: 'ACADEMY BRIEFING: ROBOTS.TXT, IDOR & RACE CONDITIONS',
+    slides: [
+      {
+        badge: 'CONCEPT 1 OF 3 - ANALOGY',
+        title: '/robots.txt = A Sign Saying "Please Ignore That Secret Door!"',
+        analogy:
+          'Websites use /robots.txt to ask polite search engines not to index staging folders. Because anyone can read /robots.txt, listing a private route there actually HANDS attackers a treasure map!',
+        visual: [
+          '  GET /robots.txt -> Disallow: /dev-vouchers  <-- PUBLICLY VISIBLE!',
+          '  REAL FIX: Remove staging panels & require server authentication!'
+        ],
+        takeaway: 'Disallow in robots.txt is polite advice for bots - NEVER a security lock!'
+      },
+      {
+        badge: 'CONCEPT 2 OF 3 - ANALOGY',
+        title: 'IDOR = Swapping the Number on a Coat-Check Ticket',
+        analogy:
+          'Suppose your coat-check ticket is #1042. If you write #1001 on a napkin and the clerk hands you someone else\'s limited hoodie without checking your ID, that is IDOR!',
+        visual: [
+          '  GET /api/order?cadet_id=1042 -> Your own sticker voucher (OK)',
+          '  GET /api/order?cadet_id=1001 -> Alex\'s private hoodie voucher (IDOR LEAK!)',
+          '  REAL FIX: Verify the logged-in server session owns that cadet_id!'
+        ],
+        takeaway: 'Never trust a raw number in a URL parameter without a server-side ownership check.'
+      },
+      {
+        badge: 'CONCEPT 3 OF 3 - ANALOGY',
+        title: 'Race Condition = Two Friends Withdrawing the Same Last $20',
+        analogy:
+          'If 5 identical POST /api/redeem requests hit a server within 4 milliseconds, all 5 read "uses_left = 1" BEFORE the first request saves "uses_left = 0" - draining 5 hoodies from 1 voucher!',
+        visual: [
+          '  STAGE 1 (Hunt):    Tap the leaked route in /robots.txt & capture the IDOR leak.',
+          '  STAGE 2 (Defense): Configure 3 server guards (incl. Atomic Row Lock) &',
+          '                     run the live 5-packet burst test to block duplicates!'
+        ],
+        takeaway: 'Only an Atomic DB Lock / Transaction stops parallel race requests (CSS hiding fails!).'
+      }
+    ]
+  }
+};

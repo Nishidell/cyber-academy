@@ -2069,11 +2069,11 @@
         0,
         0,
         0,
+        726,
         0,
         0,
         0,
-        0,
-        0,
+        726,
         0,
         0,
         0,
@@ -2850,11 +2850,11 @@
         0,
         0,
         0,
-        726,
+        0,
         743,
         744,
         745,
-        726,
+        0,
         0,
         0,
         0,
@@ -4412,11 +4412,11 @@
         0,
         0,
         0,
+        0,
         1,
         1,
         1,
-        1,
-        1,
+        0,
         0,
         0,
         0,
@@ -8633,6 +8633,339 @@
           "id": 91,
           "rotation": 0,
           "visible": true,
+          "name": "eco_table_cafe_spread",
+          "type": "nature",
+          "point": true,
+          "x": 392,
+          "y": 239,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "table_cafe_spread"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 92,
+          "rotation": 0,
+          "visible": true,
+          "name": "eco_campus_lamp",
+          "type": "nature",
+          "point": true,
+          "x": 182,
+          "y": 202,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "campus_lamp"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "shadow",
+              "type": "string",
+              "value": "7,3,0,0"
+            }
+          ]
+        },
+        {
+          "id": 93,
+          "rotation": 0,
+          "visible": true,
+          "name": "eco_campus_lamp",
+          "type": "nature",
+          "point": true,
+          "x": 330,
+          "y": 202,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "campus_lamp"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "shadow",
+              "type": "string",
+              "value": "7,3,0,0"
+            }
+          ]
+        },
+        {
+          "id": 94,
+          "rotation": 0,
+          "visible": true,
+          "name": "eco_campus_lamp",
+          "type": "nature",
+          "point": true,
+          "x": 227,
+          "y": 330,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "campus_lamp"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "shadow",
+              "type": "string",
+              "value": "7,3,0,0"
+            }
+          ]
+        },
+        {
+          "id": 95,
+          "rotation": 0,
+          "visible": true,
+          "name": "eco_campus_lamp",
+          "type": "nature",
+          "point": true,
+          "x": 285,
+          "y": 330,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "campus_lamp"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "shadow",
+              "type": "string",
+              "value": "7,3,0,0"
+            }
+          ]
+        },
+        {
+          "id": 96,
+          "rotation": 0,
+          "visible": true,
+          "name": "eco_recycle_bin",
+          "type": "nature",
+          "point": true,
+          "x": 147,
+          "y": 138,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "recycle_bin"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 14
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "shadow",
+              "type": "string",
+              "value": "7,3,0,1"
+            }
+          ]
+        },
+        {
+          "id": 97,
+          "rotation": 0,
+          "visible": true,
+          "name": "eco_recycle_bin",
+          "type": "nature",
+          "point": true,
+          "x": 342,
+          "y": 182,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "recycle_bin"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 14
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "shadow",
+              "type": "string",
+              "value": "7,3,0,1"
+            }
+          ]
+        },
+        {
+          "id": 98,
+          "rotation": 0,
+          "visible": true,
           "name": "eco_hf_sparrow_peck_right",
           "type": "nature",
           "point": true,
@@ -8674,7 +9007,7 @@
           ]
         },
         {
-          "id": 92,
+          "id": 99,
           "rotation": 0,
           "visible": true,
           "name": "eco_hf_sparrow_peck_left",
@@ -8718,7 +9051,7 @@
           ]
         },
         {
-          "id": 93,
+          "id": 100,
           "rotation": 0,
           "visible": true,
           "name": "eco_hf_butterfly",
@@ -8767,7 +9100,7 @@
           ]
         },
         {
-          "id": 94,
+          "id": 101,
           "rotation": 0,
           "visible": true,
           "name": "eco_hf_butterfly",
@@ -8816,7 +9149,7 @@
           ]
         },
         {
-          "id": 95,
+          "id": 102,
           "rotation": 0,
           "visible": true,
           "name": "eco_hf_butterfly",
@@ -8865,7 +9198,7 @@
           ]
         },
         {
-          "id": 96,
+          "id": 103,
           "rotation": 0,
           "visible": true,
           "name": "from_dorm",
@@ -8884,7 +9217,7 @@
           ]
         },
         {
-          "id": 97,
+          "id": 104,
           "rotation": 0,
           "visible": true,
           "name": "from_dept1",
@@ -8903,7 +9236,7 @@
           ]
         },
         {
-          "id": 98,
+          "id": 105,
           "rotation": 0,
           "visible": true,
           "name": "from_dept2",
@@ -8922,7 +9255,7 @@
           ]
         },
         {
-          "id": 99,
+          "id": 106,
           "rotation": 0,
           "visible": true,
           "name": "from_south",
@@ -8941,7 +9274,7 @@
           ]
         },
         {
-          "id": 100,
+          "id": 107,
           "rotation": 0,
           "visible": true,
           "name": "player_spawn",
@@ -8960,7 +9293,7 @@
           ]
         },
         {
-          "id": 101,
+          "id": 108,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dorm",
@@ -8988,7 +9321,7 @@
           ]
         },
         {
-          "id": 102,
+          "id": 109,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept1",
@@ -9016,7 +9349,7 @@
           ]
         },
         {
-          "id": 103,
+          "id": 110,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept2",
@@ -9044,7 +9377,7 @@
           ]
         },
         {
-          "id": 104,
+          "id": 111,
           "rotation": 0,
           "visible": true,
           "name": "zone_dorm",
@@ -9062,7 +9395,7 @@
           ]
         },
         {
-          "id": 105,
+          "id": 112,
           "rotation": 0,
           "visible": true,
           "name": "zone_dept1",
@@ -9080,7 +9413,7 @@
           ]
         },
         {
-          "id": 106,
+          "id": 113,
           "rotation": 0,
           "visible": true,
           "name": "zone_dept2",
@@ -9098,7 +9431,7 @@
           ]
         },
         {
-          "id": 107,
+          "id": 114,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dorm",
@@ -9121,7 +9454,7 @@
           ]
         },
         {
-          "id": 108,
+          "id": 115,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dept1",
@@ -9144,7 +9477,7 @@
           ]
         },
         {
-          "id": 109,
+          "id": 116,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dept2",
@@ -9167,7 +9500,7 @@
           ]
         },
         {
-          "id": 110,
+          "id": 117,
           "rotation": 0,
           "visible": true,
           "name": "quad_board",
@@ -9190,7 +9523,7 @@
           ]
         },
         {
-          "id": 111,
+          "id": 118,
           "rotation": 0,
           "visible": true,
           "name": "south_gate",
@@ -9218,7 +9551,7 @@
           ]
         },
         {
-          "id": 112,
+          "id": 119,
           "rotation": 0,
           "visible": true,
           "name": "npc_dean_vera",
@@ -9251,7 +9584,7 @@
           ]
         },
         {
-          "id": 113,
+          "id": 120,
           "rotation": 0,
           "visible": true,
           "name": "npc_kai",
@@ -9284,7 +9617,7 @@
           ]
         },
         {
-          "id": 114,
+          "id": 121,
           "rotation": 0,
           "visible": true,
           "name": "npc_mika",
@@ -9315,6 +9648,115 @@
               "value": "MIKA: The duck in the eco-pond is so peaceful today. Good luck on the trial!"
             }
           ]
+        },
+        {
+          "id": 122,
+          "rotation": 0,
+          "visible": true,
+          "name": "npc_quad_patio",
+          "type": "npc",
+          "x": 352,
+          "y": 238,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "OWEN"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_11"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "value": "sit-right"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "id": 123,
+          "rotation": 0,
+          "visible": true,
+          "name": "npc_stroll_quad_1",
+          "type": "npc",
+          "x": 80,
+          "y": 158,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "THEO"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_10"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            },
+            {
+              "name": "walkSpeed",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "patrol",
+              "type": "string",
+              "value": "88,166;256,166;424,166;256,166"
+            }
+          ]
+        },
+        {
+          "id": 124,
+          "rotation": 0,
+          "visible": true,
+          "name": "npc_stroll_quad_2",
+          "type": "npc",
+          "x": 200,
+          "y": 216,
+          "width": 16,
+          "height": 16,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "NADIA"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_12"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            },
+            {
+              "name": "walkSpeed",
+              "type": "int",
+              "value": 22
+            },
+            {
+              "name": "patrol",
+              "type": "string",
+              "value": "208,224;304,224;304,274;208,274"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -9325,7 +9767,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 115,
+  "nextobjectid": 125,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

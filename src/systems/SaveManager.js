@@ -48,7 +48,8 @@ export function createDefaultSave() {
     },
     reviewer: {
       unlockedGuideCards: [],
-      drillBestTimesMs: {}
+      drillBestTimesMs: {},
+      masteryStars: {}
     },
     checksum: ''
   };
@@ -121,6 +122,10 @@ function normalizeSave(raw) {
       drillBestTimesMs:
         raw.reviewer?.drillBestTimesMs && typeof raw.reviewer.drillBestTimesMs === 'object'
           ? { ...raw.reviewer.drillBestTimesMs }
+          : {},
+      masteryStars:
+        raw.reviewer?.masteryStars && typeof raw.reviewer.masteryStars === 'object'
+          ? { ...raw.reviewer.masteryStars }
           : {}
     },
     checksum: typeof raw.checksum === 'string' ? raw.checksum : ''

@@ -275,6 +275,11 @@ const PHONE_CSS = `
 .ph-seal-card.is-earned .ph-seal-status {
   color: #4ade80;
 }
+.ph-seal-stars {
+  color: #facc15;
+  letter-spacing: 1px;
+  margin-left: 5px;
+}
 .ph-save-row {
   display: flex;
   justify-content: space-between;
@@ -599,6 +604,7 @@ class CyberDeckOverlay {
   }
 
   renderSeals(state) {
+    const masteryStars = state.masteryStars || {};
     this.contentEl.innerHTML = `
       <div class="ph-app-header">DEPARTMENT SEALS (${state.earnedSeals.length} / 6)</div>
       <div class="ph-seal-grid"></div>
@@ -606,6 +612,8 @@ class CyberDeckOverlay {
     const grid = this.contentEl.querySelector('.ph-seal-grid');
     for (const seal of ALL_SEALS) {
       const earned = state.earnedSeals.includes(seal.id);
+      const stars = earned ? Math.max(1, Math.min(3, masteryStars[seal.id] || 3)) : 0;
+      const starStr = earned ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
       const card = document.createElement('div');
       card.className = `ph-seal-card ${earned ? 'is-earned' : ''}`;
       card.innerHTML = `
@@ -613,7 +621,9 @@ class CyberDeckOverlay {
         <div>
           <div class="ph-seal-name">${seal.name}</div>
           <div class="ph-seal-dept">${seal.dept}</div>
-          <div class="ph-seal-status">${earned ? 'EARNED' : 'LOCKED'}</div>
+          <div class="ph-seal-status">${earned ? 'EARNED' : 'LOCKED'}${
+            earned ? `<span class="ph-seal-stars">${starStr}</span>` : ''
+          }</div>
         </div>
       `;
       grid.appendChild(card);
