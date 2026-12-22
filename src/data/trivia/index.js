@@ -9,7 +9,7 @@ export const TRIVIA_BANK = [
     q: 'Which Windows Security Event ID proves a brand-new local user account was created?',
     options: ['Event ID 4624', 'Event ID 4720', 'Event ID 4625'],
     answer: 1,
-    why: '4720 = New local user account created! (4624 is Successful Logon, 4625 is Failed Logon.)'
+    why: '4720 = New local user account created! (4624 is Successful Login, 4625 is Failed Login.)'
   },
   {
     chapter: 1,
@@ -33,7 +33,7 @@ export const TRIVIA_BANK = [
       'A new Administrator account was created'
     ],
     answer: 1,
-    why: 'One isolated 4625 (failed logon) is everyday human error; hundreds of rapid 4625s signal a brute-force attack.'
+    why: 'One isolated 4625 (failed login) is everyday human error; hundreds of rapid 4625s signal a brute-force attack.'
   },
   {
     chapter: 1,

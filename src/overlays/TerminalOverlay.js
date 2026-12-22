@@ -279,6 +279,25 @@ const TERMINAL_CSS = `
   background: #38bdf8;
 }
 /* Shared Minigame UI */
+.mg-howto {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid #38bdf8;
+  border-left: 4px solid #facc15;
+  border-radius: 5px;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+.mg-howto-goal {
+  color: #fde047;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+.mg-howto-steps {
+  color: #cbd5e1;
+}
 .mg-stage-bar {
   display: flex;
   justify-content: space-between;

@@ -56,6 +56,10 @@ export class Dept3WebMinigame {
         <span>STAGE 1 / 2: ROUTE DISCOVERY &amp; IDOR CAPTURE</span>
         <span>${this.foundDevRoute ? 'STAGING FOUND!' : 'ENUMERATE /robots.txt'}</span>
       </div>
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Uncover the leaked staging route in /robots.txt, then capture another student's private order (IDOR).</div>
+        <div class="mg-howto-steps">HOW TO PLAY: (1) Tap <strong>GET /robots.txt</strong> below, then tap the highlighted <strong>Disallow: /dev-vouchers</strong> line to unlock it. (2) Inside /dev-vouchers, switch <strong>cadet_id</strong> away from your own (1042) to <strong>1001</strong> or <strong>1002</strong> and tap <strong>CAPTURE IDOR EVIDENCE</strong>.</div>
+      </div>
       <div class="term-filters js-routes"></div>
       <div class="mg-route-pane"></div>
     `;
@@ -226,6 +230,10 @@ export class Dept3WebMinigame {
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: RACE-CONDITION PACKET DEFENSE</span>
         <span>5 SIMULTANEOUS POST /api/redeem HITS</span>
+      </div>
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Configure all 3 Server Guards so 5 simultaneous voucher packets only dispense 1 hoodie!</div>
+        <div class="mg-howto-steps">HOW TO PLAY: (1) Tap each of the <strong>3 red Server Guard cards</strong> below to cycle them until all 3 turn <strong>GREEN</strong> (Blocked staging, Verify session owner, Atomic DB Row Lock). (2) Tap <strong>LAUNCH 5-PACKET STRESS TEST</strong> to verify your defense!</div>
       </div>
       <div class="mg-guards-grid">
         <button type="button" class="mg-guard-btn ${

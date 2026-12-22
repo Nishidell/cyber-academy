@@ -11,7 +11,7 @@ export const DEPT1_DATA = {
     { id: 'ALL', label: 'ALL' },
     { id: '4720', label: '4720 Created' },
     { id: '4732', label: '4732 Group+' },
-    { id: '4624', label: '4624 Logon' },
+    { id: '4624', label: '4624 Login' },
     { id: '4625', label: '4625 Failed' }
   ],
   logs: [
@@ -19,25 +19,25 @@ export const DEPT1_DATA = {
       time: '08:02:11',
       eventId: '4624',
       account: 'dean.vera',
-      summary: 'Successful interactive logon (Logon Type 2)',
+      summary: 'Successful interactive login (Type 2)',
       details:
-        'Event 4624 (Successful Logon): Authorized Academy Director signed in at Reception Console.'
+        'Event 4624 (Successful Login): Authorized Academy Director signed in at Reception Console.'
     },
     {
       time: '08:09:44',
       eventId: '4625',
       account: 'kai.chen',
-      summary: 'Failed logon - invalid password (1 attempt)',
+      summary: 'Failed login - invalid password (1 attempt)',
       details:
-        'Event 4625 (Failed Logon): Single password typo by student Kai Chen. Succeeded 12 seconds later.'
+        'Event 4625 (Failed Login): Single password typo by student Kai Chen. Succeeded 12 seconds later.'
     },
     {
       time: '08:11:03',
       eventId: '4624',
       account: 'mika.sato',
-      summary: 'Successful interactive logon (Logon Type 2)',
+      summary: 'Successful interactive login (Type 2)',
       details:
-        'Event 4624 (Successful Logon): Normal student badge sign-in at Cadet Kiosk #02.'
+        'Event 4624 (Successful Login): Normal student badge sign-in at Cadet Kiosk #02.'
     },
     {
       time: '08:14:19',
@@ -59,9 +59,9 @@ export const DEPT1_DATA = {
       time: '08:15:05',
       eventId: '4624',
       account: 'phantom_guest',
-      summary: 'Network logon (Logon Type 3) -> Welcome screen locked',
+      summary: 'Remote network login (Type 3) -> Welcome screen locked',
       details:
-        'Event 4624 (Successful Logon): Rogue admin account signed in remotely and pinned a Phantom Packet prank screen.'
+        'Event 4624 (Successful Login): Rogue admin account signed in remotely and pinned a Phantom Packet prank screen.'
     }
   ],
   questions: [
@@ -85,7 +85,7 @@ export const DEPT1_DATA = {
         { value: '4720', label: 'Event ID 4720' }
       ],
       answer: '4720',
-      hint: 'Tap the log filters: 4624 is Logon, 4625 is Failed Logon, and 4720 is Account Created.'
+      hint: 'Tap the log filters: 4624 is Login, 4625 is Failed Login, and 4720 is Account Created.'
     },
     {
       id: 'q_fix',
@@ -114,7 +114,7 @@ export const DEPT1_DATA = {
     bullets: [
       'Event ID 4720: A new local user account was created.',
       'Event ID 4732: A user was added to a local security group (like Administrators).',
-      'Event ID 4624 / 4625: Successful logon (4624) vs. failed logon attempt (4625).',
+      'Event ID 4624 / 4625: Successful login (4624) vs. failed login attempt (4625).',
       'Least Privilege: Give accounts only the minimum permissions needed, never standing Admin rights.',
       'OSINT & Credential Hygiene: Rotate or disable default onboarding passwords immediately.'
     ]

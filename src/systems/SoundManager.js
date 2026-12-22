@@ -1,19 +1,123 @@
 // Lightweight 100% offline Web Audio API SoundManager:
-// Generates warm chill campus Lo-Fi background music and crisp retro interaction SFX
+// Generates selectable upbeat campus tracks & chill Lo-Fi BGM + crisp retro SFX + interaction-only haptics
 // Zero external MP3 bloat (ideal for 4GB RAM dev and lightweight Android APKs)
 
 const MUTE_STORAGE_KEY = 'cyber_academy_muted_v1';
+const TRACK_STORAGE_KEY = 'cyber_academy_bgm_track_v1';
+const BGM_PAUSED_KEY = 'cyber_academy_bgm_paused_v1';
+const HAPTICS_STORAGE_KEY = 'cyber_academy_haptics_v1';
 
 // MIDI note -> frequency helper
 function midiToFreq(midi) {
   return 440 * Math.pow(2, (midi - 69) / 12);
 }
 
-// Chill Lo-Fi chord progressions (MIDI note arrays)
-const TRACKS = {
-  // Bright sunlit eco-campus Lo-Fi (Cmaj9 -> Am9 -> Fmaj7 -> G6)
-  campus: {
-    stepMs: 420,
+// 5 Selectable Offline Campus Radio Tracks (Upbeat Campus Groove is the lively default!)
+export const BGM_TRACKS = [
+  {
+    id: 'upbeat',
+    name: 'Campus Groove',
+    vibe: 'UPBEAT',
+    bpm: '136 BPM',
+    desc: 'Bright sunny campus adventure beat (Default)',
+    stepMs: 220,
+    filterHz: 2700,
+    chordWave: 'triangle',
+    melodyWave: 'square',
+    melodyGain: 0.055,
+    hihat: true,
+    // Cmaj7 -> G6 -> Am7 -> Fmaj7 (lively upbeat pop-RPG progression)
+    chords: [
+      [60, 64, 67, 71],
+      [62, 67, 71, 74],
+      [60, 64, 69, 72],
+      [60, 65, 69, 72]
+    ],
+    bass: [48, 43, 45, 41],
+    bassPattern: [1, 0, 1, 0],
+    melody: [76, 79, null, 76, 74, 79, null, 74, 72, 76, 79, 81, 79, 76, 74, null]
+  },
+  {
+    id: 'thrill',
+    name: 'Cyber Sprint',
+    vibe: 'THRILL',
+    bpm: '166 BPM',
+    desc: 'Energetic synth-arcade mission rush',
+    stepMs: 180,
+    filterHz: 3500,
+    chordWave: 'sawtooth',
+    melodyWave: 'square',
+    melodyGain: 0.06,
+    hihat: true,
+    // Energetic hero-mode synthwave (C5 -> G -> Bb -> F / C)
+    chords: [
+      [60, 64, 67],
+      [62, 67, 71],
+      [62, 65, 69],
+      [60, 64, 67]
+    ],
+    bass: [48, 43, 45, 43],
+    bassPattern: [1, 1, 1, 1],
+    melody: [72, 76, 79, 84, 83, 79, 74, 79, 81, 79, 76, 74, 76, 79, 84, null]
+  },
+  {
+    id: 'arcade',
+    name: 'Arcade Pulse',
+    vibe: 'ARCADE',
+    bpm: '150 BPM',
+    desc: 'Bouncy retro handheld town jam',
+    stepMs: 200,
+    filterHz: 3100,
+    chordWave: 'triangle',
+    melodyWave: 'triangle',
+    melodyGain: 0.085,
+    hihat: true,
+    // Fmaj -> Cmaj -> Gmaj -> Cmaj cheerful retro melody
+    chords: [
+      [65, 69, 72],
+      [64, 67, 72],
+      [62, 67, 71],
+      [64, 67, 72]
+    ],
+    bass: [41, 48, 43, 48],
+    bassPattern: [1, 0, 1, 1],
+    melody: [77, null, 81, 79, 76, null, 79, 76, 74, 76, 79, 83, 84, null, 79, null]
+  },
+  {
+    id: 'lofi_sun',
+    name: 'Sunny Lo-Fi',
+    vibe: 'LO-FI',
+    bpm: '112 BPM',
+    desc: 'Warm upbeat study beats with head-nod groove',
+    stepMs: 268,
+    filterHz: 1850,
+    chordWave: 'triangle',
+    melodyWave: 'sine',
+    melodyGain: 0.075,
+    hihat: true,
+    // Bright Gmaj9 -> Em9 -> Cmaj9 -> D6
+    chords: [
+      [59, 62, 66, 69],
+      [59, 62, 64, 67],
+      [60, 64, 67, 71],
+      [62, 66, 69, 71]
+    ],
+    bass: [43, 40, 48, 50],
+    bassPattern: [1, 0, 1, 0],
+    melody: [74, null, 78, 79, 76, null, 74, null, 76, 79, 81, null, 78, 74, 71, null]
+  },
+  {
+    id: 'chill',
+    name: 'Midnight Study',
+    vibe: 'CHILL',
+    bpm: '82 BPM',
+    desc: 'Calm mellow Lo-Fi for relaxed reading',
+    stepMs: 365,
+    filterHz: 1250,
+    chordWave: 'triangle',
+    melodyWave: 'sine',
+    melodyGain: 0.07,
+    hihat: false,
     chords: [
       [60, 64, 67, 71, 74],
       [57, 60, 64, 67, 71],
@@ -21,21 +125,12 @@ const TRACKS = {
       [55, 59, 62, 64, 67]
     ],
     bass: [48, 45, 41, 43],
+    bassPattern: [1, 0, 0, 0],
     melody: [76, null, 74, 71, 72, null, 69, null, 72, null, 74, 76, 74, null, 71, null]
-  },
-  // Cozy warm Dorm & Interior study Lo-Fi (Dm9 -> G13 -> Cmaj9 -> A7sus4)
-  indoor: {
-    stepMs: 470,
-    chords: [
-      [62, 65, 69, 72, 76],
-      [55, 59, 62, 65, 69],
-      [60, 64, 67, 71, 74],
-      [57, 62, 64, 67, 71]
-    ],
-    bass: [50, 43, 48, 45],
-    melody: [72, null, 69, null, 71, 74, null, 72, 76, null, 74, 71, 69, null, 67, null]
   }
-};
+];
+
+const TRACK_MAP = Object.fromEntries(BGM_TRACKS.map((t) => [t.id, t]));
 
 class SoundManager {
   constructor() {
@@ -44,7 +139,10 @@ class SoundManager {
     this.bgmGain = null;
     this.sfxGain = null;
     this.muted = false;
-    this.currentTrack = null;
+    this.bgmPaused = false;
+    this.hapticsEnabled = true;
+    this.selectedTrackId = 'upbeat';
+    this.bgmActive = false;
     this.stepIndex = 0;
     this.bgmTimer = null;
     this.lastBlipAt = 0;
@@ -52,6 +150,13 @@ class SoundManager {
 
     try {
       this.muted = window.localStorage.getItem(MUTE_STORAGE_KEY) === '1';
+      this.bgmPaused = window.localStorage.getItem(BGM_PAUSED_KEY) === '1';
+      const savedTrack = window.localStorage.getItem(TRACK_STORAGE_KEY);
+      if (savedTrack && TRACK_MAP[savedTrack]) {
+        this.selectedTrackId = savedTrack;
+      }
+      const savedHap = window.localStorage.getItem(HAPTICS_STORAGE_KEY);
+      if (savedHap === '0') this.hapticsEnabled = false;
     } catch {
       this.muted = false;
     }
@@ -62,7 +167,7 @@ class SoundManager {
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
-      if (this.currentTrack && !this.bgmTimer && !this.muted) {
+      if (this.bgmActive && !this.bgmTimer && !this.muted && !this.bgmPaused) {
         this.startLoop();
       }
     };
@@ -80,11 +185,11 @@ class SoundManager {
     this.masterGain.gain.value = this.muted ? 0 : 0.85;
     this.masterGain.connect(this.ctx.destination);
 
-    // Warm low-pass filter on the Lo-Fi BGM bus for cozy study ambiance
+    // Dynamic low-pass filter adjusted per selected radio track
     this.bgmFilter = this.ctx.createBiquadFilter();
     this.bgmFilter.type = 'lowpass';
-    this.bgmFilter.frequency.value = 1150;
-    this.bgmFilter.Q.value = 0.7;
+    this.bgmFilter.frequency.value = TRACK_MAP[this.selectedTrackId]?.filterHz || 2700;
+    this.bgmFilter.Q.value = 0.65;
 
     this.bgmGain = this.ctx.createGain();
     this.bgmGain.gain.value = 0.24;
@@ -103,6 +208,116 @@ class SoundManager {
     return () => this.listeners.delete(fn);
   }
 
+  getTracks() {
+    return BGM_TRACKS;
+  }
+
+  getSelectedTrack() {
+    return TRACK_MAP[this.selectedTrackId] || BGM_TRACKS[0];
+  }
+
+  getTrackIndex() {
+    const idx = BGM_TRACKS.findIndex((t) => t.id === this.selectedTrackId);
+    return idx >= 0 ? idx : 0;
+  }
+
+  isBgmPlaying() {
+    return !this.muted && !this.bgmPaused;
+  }
+
+  setBgmPaused(paused) {
+    this.bgmPaused = Boolean(paused);
+    try {
+      window.localStorage.setItem(BGM_PAUSED_KEY, this.bgmPaused ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (this.bgmPaused) {
+      this.stopLoopOnly();
+    } else {
+      if (this.muted) {
+        this.muted = false;
+        try {
+          window.localStorage.setItem(MUTE_STORAGE_KEY, '0');
+        } catch {
+          // Ignore
+        }
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(0.85, this.ctx.currentTime, 0.03);
+        }
+        for (const fn of this.listeners) fn(this.muted);
+      }
+      this.bgmActive = true;
+      this.ensureContext();
+      if (this.ctx?.state === 'suspended') this.ctx.resume().catch(() => {});
+      this.startLoop();
+    }
+    return this.isBgmPlaying();
+  }
+
+  toggleBgmPaused() {
+    return this.setBgmPaused(this.isBgmPlaying());
+  }
+
+  stepTrack(delta) {
+    const nextIdx = (this.getTrackIndex() + delta + BGM_TRACKS.length) % BGM_TRACKS.length;
+    const next = BGM_TRACKS[nextIdx];
+    this.selectTrack(next.id, true);
+    return next;
+  }
+
+  selectTrack(trackId, autoPlay = false) {
+    if (!TRACK_MAP[trackId]) return;
+    this.selectedTrackId = trackId;
+    try {
+      window.localStorage.setItem(TRACK_STORAGE_KEY, trackId);
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (this.bgmFilter && this.ctx) {
+      this.bgmFilter.frequency.setTargetAtTime(
+        TRACK_MAP[trackId].filterHz,
+        this.ctx.currentTime,
+        0.04
+      );
+    }
+
+    this.stepIndex = 0;
+    if (autoPlay) {
+      this.setBgmPaused(false);
+    } else if (!this.muted && !this.bgmPaused && this.bgmActive) {
+      this.ensureContext();
+      if (this.ctx?.state === 'suspended') this.ctx.resume().catch(() => {});
+      this.startLoop();
+    }
+  }
+
+  toggleHaptics() {
+    this.hapticsEnabled = !this.hapticsEnabled;
+    try {
+      window.localStorage.setItem(HAPTICS_STORAGE_KEY, this.hapticsEnabled ? '1' : '0');
+    } catch {
+      // Ignore storage errors
+    }
+    if (this.hapticsEnabled) {
+      this.vibrate(18);
+    }
+    return this.hapticsEnabled;
+  }
+
+  vibrate(pattern = 16) {
+    if (!this.hapticsEnabled) return;
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(pattern);
+      }
+    } catch {
+      // Ignore unsupported devices
+    }
+  }
+
   toggleMute() {
     this.muted = !this.muted;
     try {
@@ -118,7 +333,7 @@ class SoundManager {
     if (!this.muted) {
       this.ensureContext();
       if (this.ctx?.state === 'suspended') this.ctx.resume().catch(() => {});
-      if (this.currentTrack && !this.bgmTimer) this.startLoop();
+      if (this.bgmActive && !this.bgmPaused && !this.bgmTimer) this.startLoop();
       this.playSfx('tap');
     } else {
       this.stopLoopOnly();
@@ -128,23 +343,19 @@ class SoundManager {
     return this.muted;
   }
 
-  playBgm(trackName = 'campus') {
-    const resolved = TRACKS[trackName] ? trackName : 'campus';
-    if (this.currentTrack === resolved && this.bgmTimer) return;
-
-    this.currentTrack = resolved;
-    this.stepIndex = 0;
-    this.stopLoopOnly();
-
-    if (this.muted) return;
+  // Starts the user's chosen Cyber Phone Radio track cleanly across scenes
+  playBgm() {
+    this.bgmActive = true;
+    if (this.muted || this.bgmPaused) return;
     if (!this.ensureContext()) return;
+    if (this.bgmTimer) return;
     if (this.ctx.state === 'running') {
       this.startLoop();
     }
   }
 
   stopBgm() {
-    this.currentTrack = null;
+    this.bgmActive = false;
     this.stopLoopOnly();
   }
 
@@ -157,43 +368,71 @@ class SoundManager {
 
   startLoop() {
     this.stopLoopOnly();
-    const track = TRACKS[this.currentTrack];
-    if (!track || this.muted || !this.ctx) return;
+    const track = this.getSelectedTrack();
+    if (!track || this.muted || this.bgmPaused || !this.ctx) return;
+
+    if (this.bgmFilter) {
+      this.bgmFilter.frequency.setValueAtTime(track.filterHz, this.ctx.currentTime);
+    }
 
     this.playBgmStep();
     this.bgmTimer = window.setInterval(() => this.playBgmStep(), track.stepMs);
   }
 
   playBgmStep() {
-    if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
-    const track = TRACKS[this.currentTrack];
+    if (this.muted || this.bgmPaused || !this.ctx || this.ctx.state !== 'running') return;
+    const track = this.getSelectedTrack();
     if (!track) return;
 
     const now = this.ctx.currentTime;
     const step = this.stepIndex % 16;
     const bar = Math.floor(step / 4);
     const beatInBar = step % 4;
-    const durSec = (track.stepMs / 1000) * 3.7;
+    const stepSec = track.stepMs / 1000;
+    const chordDur = stepSec * 3.5;
 
-    // Play warm Rhodes electric-piano chord on beat 0 of every bar
-    if (beatInBar === 0) {
+    // Warm chord stab on beat 0 of every bar (plus upbeat bounce stab on beat 2 for upbeat/arcade!)
+    if (beatInBar === 0 || ((track.id === 'upbeat' || track.id === 'arcade') && beatInBar === 2)) {
       const chord = track.chords[bar];
+      const dur = beatInBar === 0 ? chordDur : stepSec * 1.4;
+      const gainVal = track.chordWave === 'sawtooth' ? 0.036 : 0.068;
       chord.forEach((midi, idx) => {
-        this.playSoftNote(midiToFreq(midi), now + idx * 0.022, durSec, 0.085, 'triangle');
+        this.playSoftNote(midiToFreq(midi), now + idx * 0.012, dur, gainVal, track.chordWave);
       });
-      // Soft bass root
-      this.playSoftNote(midiToFreq(track.bass[bar]), now, durSec * 0.9, 0.16, 'sine');
     }
 
-    // Gentle off-beat lo-fi pulse kick/hat feel
-    if (beatInBar === 0 || beatInBar === 2) {
-      this.playLoFiPulse(now, beatInBar === 0 ? 110 : 165, 0.07);
+    // Punchy rhythmic bassline
+    if (track.bassPattern[beatInBar]) {
+      const octaveBoost = beatInBar === 2 && track.id !== 'chill' ? 12 : 0;
+      this.playSoftNote(
+        midiToFreq(track.bass[bar] + octaveBoost),
+        now,
+        stepSec * 1.65,
+        0.145,
+        'sine'
+      );
     }
 
-    // Delicate Rhodes melody bell notes
+    // Crisp kick on beat 0 & snare/clap pulse on beat 2
+    if (beatInBar === 0) {
+      this.playLoFiPulse(now, 130, 0.095);
+    } else if (beatInBar === 2) {
+      this.playLoFiPulse(now, 220, 0.068);
+      if (track.hihat) this.playHatTick(now, 0.036);
+    } else if (track.hihat) {
+      this.playHatTick(now, 0.022);
+    }
+
+    // Lead melody line
     const melMidi = track.melody[step];
     if (melMidi) {
-      this.playSoftNote(midiToFreq(melMidi), now, 0.45, 0.075, 'sine');
+      this.playSoftNote(
+        midiToFreq(melMidi),
+        now,
+        Math.min(0.36, stepSec * 1.45),
+        track.melodyGain,
+        track.melodyWave
+      );
     }
 
     this.stepIndex = (this.stepIndex + 1) % 16;
@@ -206,13 +445,13 @@ class SoundManager {
     osc.frequency.setValueAtTime(freq, startTime);
 
     gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.045);
+    gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.022);
     gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
     osc.connect(gain);
     gain.connect(this.bgmFilter);
     osc.start(startTime);
-    osc.stop(startTime + duration + 0.04);
+    osc.stop(startTime + duration + 0.03);
   }
 
   playLoFiPulse(startTime, startFreq, peakGain) {
@@ -220,18 +459,40 @@ class SoundManager {
     const gain = this.ctx.createGain();
     osc.type = 'sine';
     osc.frequency.setValueAtTime(startFreq, startTime);
-    osc.frequency.exponentialRampToValueAtTime(42, startTime + 0.08);
+    osc.frequency.exponentialRampToValueAtTime(44, startTime + 0.075);
 
     gain.gain.setValueAtTime(peakGain, startTime);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.09);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.085);
 
     osc.connect(gain);
     gain.connect(this.bgmFilter);
     osc.start(startTime);
-    osc.stop(startTime + 0.1);
+    osc.stop(startTime + 0.095);
+  }
+
+  playHatTick(startTime, peakGain) {
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(4200, startTime);
+    osc.frequency.exponentialRampToValueAtTime(1800, startTime + 0.028);
+
+    gain.gain.setValueAtTime(peakGain, startTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.03);
+
+    osc.connect(gain);
+    gain.connect(this.bgmFilter);
+    osc.start(startTime);
+    osc.stop(startTime + 0.035);
   }
 
   playSfx(name) {
+    // Crisp interaction-only vibration (NEVER on walk/D-pad, obeys Settings toggle!)
+    if (name === 'interact') this.vibrate(16);
+    else if (name === 'door') this.vibrate(14);
+    else if (name === 'seal') this.vibrate([22, 40, 30]);
+    else if (name === 'error') this.vibrate([20, 30, 20]);
+
     if (this.muted) return;
     if (!this.ensureContext()) return;
     if (this.ctx.state === 'suspended') {

@@ -1,7 +1,8 @@
 // Android-Style Cadet Smartphone OS ("Cyber Phone")
-// Home Screen + Instagram-style Messenger (pixel portraits & DM threads) + Pokemon 3x2 Top-Down Pixel World Map
-// + Seals/Mastery Stars + Notes + Field Guide + Settings (Audio & Offline Save)
+// Home Screen + Instagram-style Messenger + Full-Screen Pokemon 3x2 World Map
+// + Campus Music Radio + Seals/Mastery Stars + Notes + Field Guide + Settings (Controller, Haptics & Save)
 import { soundManager } from '../systems/SoundManager.js';
+import { touchControls } from './TouchControls.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -327,10 +328,299 @@ const PHONE_CSS = `
 }
 .ph-app-icon.is-seals { background: linear-gradient(145deg, #f59e0b, #b45309); }
 .ph-app-icon.is-msgs  { background: linear-gradient(145deg, #22c55e, #15803d); }
+.ph-app-icon.is-music { background: linear-gradient(145deg, #ec4899, #7c3aed); }
 .ph-app-icon.is-notes { background: linear-gradient(145deg, #eab308, #a16207); }
 .ph-app-icon.is-guide { background: linear-gradient(145deg, #0ea5e9, #0369a1); }
 .ph-app-icon.is-map   { background: linear-gradient(145deg, #10b981, #047857); }
 .ph-app-icon.is-set   { background: linear-gradient(145deg, #64748b, #334155); }
+/* Spotify-Style Campus Music Player UI */
+@keyframes spEqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 15px; }
+}
+@keyframes spBarPulse {
+  0% { width: 18%; }
+  50% { width: 84%; }
+  100% { width: 18%; }
+}
+.ph-content.is-music-mode {
+  padding: 7px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.ph-sp-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+.ph-sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.ph-sp-art-box {
+  position: relative;
+  width: 100%;
+  flex: 1 1 0;
+  min-height: 76px;
+  max-height: 146px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #2e4369;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  background: #081225;
+}
+.ph-sp-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.ph-sp-eq {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+  padding: 2px 5px;
+  background: rgba(6, 11, 23, 0.78);
+  border: 1px solid rgba(74, 222, 128, 0.45);
+  border-radius: 5px;
+}
+.ph-sp-eq span {
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: #4ade80;
+}
+.ph-sp-eq.is-playing span:nth-child(1) { animation: spEqBounce 0.62s ease-in-out infinite; }
+.ph-sp-eq.is-playing span:nth-child(2) { animation: spEqBounce 0.48s ease-in-out 0.14s infinite; }
+.ph-sp-eq.is-playing span:nth-child(3) { animation: spEqBounce 0.56s ease-in-out 0.25s infinite; }
+.ph-sp-eq.is-playing span:nth-child(4) { animation: spEqBounce 0.44s ease-in-out 0.08s infinite; }
+.ph-sp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.ph-sp-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ph-sp-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ph-sp-vibe {
+  flex-shrink: 0;
+  font-size: 8px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid #4ade80;
+  color: #86efac;
+}
+.ph-sp-desc {
+  font-size: 9px;
+  color: #94a3b8;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ph-sp-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.ph-sp-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: #1e293b;
+  overflow: hidden;
+}
+.ph-sp-bar-fill {
+  height: 100%;
+  width: 35%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+.ph-sp-bar-fill.is-playing {
+  animation: spBarPulse 6s ease-in-out infinite;
+}
+.ph-sp-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  color: #64748b;
+  font-weight: 800;
+}
+.ph-sp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 2px 0;
+  flex-shrink: 0;
+}
+.ph-sp-skip {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #13223b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph-sp-skip:hover,
+.ph-sp-skip:active {
+  border-color: #38bdf8;
+  color: #ffffff;
+  background: #1e3357;
+}
+.ph-sp-play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #86efac;
+  color: #052e16;
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 14px rgba(34, 197, 94, 0.35);
+}
+.ph-sp-play.is-paused {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.4);
+}
+.ph-sp-play:active {
+  transform: scale(0.94);
+}
+.ph-sp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid #1e293b;
+  flex-shrink: 0;
+}
+.ph-sp-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ph-sp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #334155;
+  cursor: pointer;
+}
+.ph-sp-dot.is-active {
+  width: 18px;
+  border-radius: 99px;
+  background: #4ade80;
+}
+.ph-sp-sfx {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #93c5fd;
+  background: #0f1b33;
+  border: 1px solid #2b426a;
+  border-radius: 99px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.ph-sp-sfx.is-off {
+  color: #94a3b8;
+  border-color: #334155;
+}
+/* Controller Sliders in Settings */
+.ph-slider-card {
+  background: #162238;
+  border: 1px solid #2c3e5e;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
+}
+.ph-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin-bottom: 6px;
+}
+.ph-slider-row {
+  margin-bottom: 7px;
+}
+.ph-slider-row:last-child {
+  margin-bottom: 0;
+}
+.ph-slider-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: #cbd5e1;
+  margin-bottom: 3px;
+}
+.ph-slider-lbl strong { color: #38bdf8; }
+.ph-range {
+  width: 100%;
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+.ph-mini-reset {
+  font-family: monospace;
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #93c5fd;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+}
 .ph-icon-badge {
   position: absolute;
   top: -5px;
@@ -834,6 +1124,7 @@ function renderAvatarHtml(contact) {
 const APP_TITLES = {
   seals: 'SEALS & QUEST',
   messages: 'MESSENGER',
+  music: 'CAMPUS RADIO',
   journal: 'CADET NOTES',
   guide: 'FIELD GUIDE',
   map: 'WORLD MAP',
@@ -844,6 +1135,8 @@ class CyberDeckOverlay {
   constructor() {
     this.isOpen = false;
     this.initialized = false;
+    this.openedAt = 0;
+    this.backdropDown = false;
     this.activeApp = 'home';
     this.activeThreadId = null;
     this.selectedSectorId = 2;
@@ -940,8 +1233,18 @@ class CyberDeckOverlay {
       this.close();
     });
 
+    this.backdrop.addEventListener('pointerdown', (e) => {
+      this.backdropDown = e.target === this.backdrop;
+    });
     this.backdrop.addEventListener('click', (e) => {
-      if (e.target === this.backdrop) this.close();
+      if (
+        this.backdropDown &&
+        e.target === this.backdrop &&
+        performance.now() - this.openedAt > 380
+      ) {
+        this.close();
+      }
+      this.backdropDown = false;
     });
 
     window.addEventListener('keydown', (e) => {
@@ -977,6 +1280,8 @@ class CyberDeckOverlay {
     const curSector = WORLD_SECTORS.find((s) => s.maps.includes(st.currentMap));
     this.selectedSectorId = curSector ? curSector.id : 2;
 
+    this.openedAt = performance.now();
+    this.backdropDown = false;
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
     this.render();
@@ -1022,10 +1327,12 @@ class CyberDeckOverlay {
     }
 
     this.contentEl.classList.toggle('is-map-mode', this.activeApp === 'map');
+    this.contentEl.classList.toggle('is-music-mode', this.activeApp === 'music');
 
     if (isHome) this.renderHome(state, threads);
     else if (this.activeApp === 'seals') this.renderSeals(state);
     else if (this.activeApp === 'messages') this.renderMessages(threads);
+    else if (this.activeApp === 'music') this.renderMusic();
     else if (this.activeApp === 'journal') this.renderJournal(state);
     else if (this.activeApp === 'guide') this.renderGuide(state);
     else if (this.activeApp === 'map') this.renderPokemonMap(state);
@@ -1056,6 +1363,14 @@ class CyberDeckOverlay {
     const apps = [
       { id: 'seals', name: 'Seals', icon: '★', cls: 'is-seals', badge: `${sealsCount}/6` },
       { id: 'messages', name: 'Messenger', icon: '✉', cls: 'is-msgs', badge: threads.length ? `${threads.length}` : '' },
+      { id: 'map', name: 'World Map', icon: '⌖', cls: 'is-map', badge: '' },
+      {
+        id: 'music',
+        name: 'Music',
+        icon: '♪',
+        cls: 'is-music',
+        badge: soundManager.isBgmPlaying() ? '' : '||'
+      },
       { id: 'journal', name: 'Notes', icon: '✎', cls: 'is-notes', badge: '' },
       {
         id: 'guide',
@@ -1064,8 +1379,7 @@ class CyberDeckOverlay {
         cls: 'is-guide',
         badge: state.guideCards.length ? `${state.guideCards.length}` : ''
       },
-      { id: 'map', name: 'World Map', icon: '⌖', cls: 'is-map', badge: '' },
-      { id: 'settings', name: 'Settings', icon: '⚙', cls: 'is-set', badge: soundManager.muted ? 'M' : '' }
+      { id: 'settings', name: 'Settings', icon: '⚙', cls: 'is-set', badge: '' }
     ];
 
     const grid = this.contentEl.querySelector('.ph-app-grid');
@@ -1555,20 +1869,299 @@ class CyberDeckOverlay {
     }
   }
 
+  renderMusic() {
+    const activeTrack = soundManager.getSelectedTrack();
+    const tracks = soundManager.getTracks();
+    const idx = soundManager.getTrackIndex();
+    const playing = soundManager.isBgmPlaying();
+
+    const dotsHtml = tracks
+      .map(
+        (t) =>
+          `<button type="button" class="ph-sp-dot ${t.id === activeTrack.id ? 'is-active' : ''}" data-tid="${
+            t.id
+          }" aria-label="${t.name}"></button>`
+      )
+      .join('');
+
+    this.contentEl.innerHTML = `
+      <div class="ph-sp-wrap">
+        <div class="ph-sp-head">
+          <span>PLAYING FROM CAMPUS RADIO</span>
+          <span>${idx + 1} / ${tracks.length}</span>
+        </div>
+        <div class="ph-sp-art-box">
+          <canvas class="ph-sp-canvas js-sp-art" width="160" height="120"></canvas>
+          <div class="ph-sp-eq ${playing ? 'is-playing' : ''}" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="ph-sp-info">
+          <div class="ph-sp-title-row">
+            <span class="ph-sp-title">${activeTrack.name}</span>
+            <span class="ph-sp-vibe">${activeTrack.vibe}</span>
+          </div>
+          <div class="ph-sp-desc">${activeTrack.desc}</div>
+        </div>
+        <div class="ph-sp-bar-wrap">
+          <div class="ph-sp-bar">
+            <div class="ph-sp-bar-fill ${playing ? 'is-playing' : ''}"></div>
+          </div>
+          <div class="ph-sp-bar-meta">
+            <span>${playing ? 'LIVE LOOP' : 'PAUSED'}</span>
+            <span>${activeTrack.bpm}</span>
+          </div>
+        </div>
+        <div class="ph-sp-controls">
+          <button type="button" class="ph-sp-skip js-sp-prev" aria-label="Previous track">&lt;</button>
+          <button type="button" class="ph-sp-play ${playing ? '' : 'is-paused'} js-sp-play" aria-label="${
+            playing ? 'Pause music' : 'Play music'
+          }">${playing ? '||' : '▶'}</button>
+          <button type="button" class="ph-sp-skip js-sp-next" aria-label="Next track">&gt;</button>
+        </div>
+        <div class="ph-sp-footer">
+          <div class="ph-sp-dots js-sp-dots">${dotsHtml}</div>
+          <button type="button" class="ph-sp-sfx ${soundManager.muted ? 'is-off' : ''} js-sp-sfx">
+            SFX: ${soundManager.muted ? 'OFF' : 'ON'}
+          </button>
+        </div>
+      </div>
+    `;
+
+    this.drawAlbumArt(this.contentEl.querySelector('.js-sp-art'), activeTrack.id);
+
+    this.contentEl.querySelector('.js-sp-prev').addEventListener('click', () => {
+      soundManager.stepTrack(-1);
+      soundManager.playSfx('tap');
+      this.render();
+    });
+
+    this.contentEl.querySelector('.js-sp-next').addEventListener('click', () => {
+      soundManager.stepTrack(1);
+      soundManager.playSfx('tap');
+      this.render();
+    });
+
+    this.contentEl.querySelector('.js-sp-play').addEventListener('click', () => {
+      soundManager.toggleBgmPaused();
+      soundManager.playSfx('tap');
+      this.render();
+    });
+
+    this.contentEl.querySelector('.js-sp-sfx').addEventListener('click', () => {
+      soundManager.toggleMute();
+      this.render();
+    });
+
+    this.contentEl.querySelectorAll('.ph-sp-dot').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        soundManager.selectTrack(dot.dataset.tid, true);
+        soundManager.playSfx('tap');
+        this.render();
+      });
+    });
+  }
+
+  drawAlbumArt(canvas, trackId) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const W = canvas.width; // 160
+    const H = canvas.height; // 120
+
+    if (trackId === 'upbeat') {
+      // Sunlit Campus Groove cover banner
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(0, 0, W, 52);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, 32, W, 30);
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillRect(0, 56, W, 16);
+      // Glowing pixel sun
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(114, 14, 24, 24);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(118, 18, 16, 16);
+      // Pixel clouds
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(18, 18, 28, 8);
+      ctx.fillRect(24, 12, 16, 6);
+      ctx.fillRect(62, 26, 22, 6);
+      // Lush green campus hill & silhouette
+      ctx.fillStyle = '#15803d';
+      ctx.fillRect(0, 72, W, 48);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(0, 80, W, 40);
+      // Mini Academy tower + red roof + cobblestone walk
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(66, 86, 28, 34);
+      ctx.fillStyle = '#9a3412';
+      ctx.fillRect(54, 46, 52, 12);
+      ctx.fillStyle = '#ea580c';
+      ctx.fillRect(58, 42, 44, 6);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(58, 58, 44, 28);
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(64, 64, 8, 8);
+      ctx.fillRect(88, 64, 8, 8);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(76, 68, 8, 18);
+      // Trees & floating pixel music notes
+      ctx.fillStyle = '#14532d';
+      ctx.fillRect(18, 54, 20, 20);
+      ctx.fillRect(122, 56, 20, 18);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(26, 74, 4, 10);
+      ctx.fillRect(130, 74, 4, 10);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(40, 34, 4, 12);
+      ctx.fillRect(36, 42, 8, 5);
+      ctx.fillRect(40, 34, 10, 3);
+    } else if (trackId === 'thrill') {
+      // Cyber Sprint synthwave neon grid banner
+      ctx.fillStyle = '#0f0728';
+      ctx.fillRect(0, 0, W, 68);
+      ctx.fillStyle = '#31105c';
+      ctx.fillRect(0, 36, W, 32);
+      // Striped neon synthwave sun
+      for (let i = 0; i < 6; i += 1) {
+        ctx.fillStyle = i < 2 ? '#fde047' : i < 4 ? '#fb7185' : '#e879f9';
+        ctx.fillRect(56, 16 + i * 7, 48, 5);
+      }
+      // Horizon cyber grid
+      ctx.fillStyle = '#12082e';
+      ctx.fillRect(0, 68, W, 52);
+      ctx.fillStyle = '#ec4899';
+      ctx.fillRect(0, 68, W, 2);
+      ctx.fillStyle = '#38bdf8';
+      for (let y = 78; y < H; y += 10) ctx.fillRect(0, y, W, 1);
+      for (let x = 10; x < W; x += 22) ctx.fillRect(x, 70, 2, 50);
+      // Speed streaks
+      ctx.fillStyle = '#22d3ee';
+      ctx.fillRect(12, 24, 24, 3);
+      ctx.fillRect(124, 34, 24, 3);
+      ctx.fillRect(18, 48, 18, 2);
+    } else if (trackId === 'arcade') {
+      // Arcade Pulse retro cabinet & stars banner
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#312e81';
+      ctx.fillRect(12, 12, W - 24, H - 24);
+      // Pixel equalizer spectrum bars
+      const cols = ['#f43f5e', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#a855f7'];
+      const heights = [42, 66, 54, 78, 60, 48];
+      cols.forEach((c, i) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(22 + i * 20, H - 20 - heights[i], 14, heights[i]);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(22 + i * 20, H - 24 - heights[i], 14, 3);
+      });
+      // Pixel stars
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(24, 22, 4, 4);
+      ctx.fillRect(130, 20, 4, 4);
+      ctx.fillRect(78, 16, 4, 4);
+    } else if (trackId === 'lofi_sun') {
+      // Sunny Lo-Fi golden dorm desk + steaming mug banner
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(0, 0, W, H);
+      // Warm sunset window
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(22, 12, 116, 58);
+      ctx.fillStyle = '#fcd34d';
+      ctx.fillRect(26, 16, 108, 32);
+      ctx.fillStyle = '#fb7185';
+      ctx.fillRect(26, 48, 108, 18);
+      // Window cross frame
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(78, 12, 4, 58);
+      ctx.fillRect(22, 40, 116, 4);
+      // Desk + steaming coffee mug + laptop
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(0, 76, W, 44);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(0, 76, W, 6);
+      // Laptop
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(28, 56, 38, 24);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(32, 60, 30, 16);
+      // Steaming mug
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(98, 66, 16, 16);
+      ctx.fillRect(114, 69, 4, 9);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(102, 54, 2, 8);
+      ctx.fillRect(108, 50, 2, 10);
+    } else {
+      // Midnight Study starry night + moon + desk lamp banner
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 66, W, 54);
+      // Crescent moon
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(116, 16, 20, 20);
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(122, 14, 16, 16);
+      // Twinkling stars
+      ctx.fillStyle = '#bae6fd';
+      [
+        [18, 18],
+        [44, 30],
+        [72, 14],
+        [92, 34],
+        [30, 50],
+        [142, 48]
+      ].forEach(([sx, sy]) => ctx.fillRect(sx, sy, 3, 3));
+      // Glowing cyan terminal desk glow
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(46, 56, 48, 30);
+      ctx.fillStyle = '#0ea5e9';
+      ctx.fillRect(50, 60, 40, 22);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(54, 65, 20, 3);
+      ctx.fillRect(54, 71, 28, 3);
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(40, 86, 60, 6);
+    }
+  }
+
   renderSettings(state) {
     const formattedTime = state.savedAt
       ? new Date(state.savedAt).toLocaleString()
       : 'Not saved yet';
+    const padCfg = touchControls.getSettings();
 
     this.contentEl.innerHTML = `
       <div class="ph-setting-row">
         <div>
-          <div style="font-weight:900;font-size:10.5px;">Audio &amp; Lo-Fi BGM</div>
-          <div style="font-size:9px;color:#94a3b8;">Music + UI/terminal sound effects</div>
+          <div style="font-weight:900;font-size:10.5px;">Vibration (Interact)</div>
+          <div style="font-size:9px;color:#94a3b8;">Only pulses on talk/use (never walking)</div>
         </div>
-        <button type="button" class="ph-switch ${soundManager.muted ? 'is-off' : ''} js-audio-toggle">
-          ${soundManager.muted ? 'OFF' : 'ON'}
+        <button type="button" class="ph-switch ${soundManager.hapticsEnabled ? '' : 'is-off'} js-hap-toggle">
+          ${soundManager.hapticsEnabled ? 'ON' : 'OFF'}
         </button>
+      </div>
+      <div class="ph-slider-card">
+        <div class="ph-slider-head">
+          <span>ARROW CONTROLLER</span>
+          <button type="button" class="ph-mini-reset js-pad-reset">RESET</button>
+        </div>
+        <div class="ph-slider-row">
+          <div class="ph-slider-lbl">
+            <span>Controller Size</span>
+            <strong class="js-sz-val">${padCfg.sizePct}%</strong>
+          </div>
+          <input type="range" class="ph-range js-sz-range" min="70" max="145" step="5" value="${padCfg.sizePct}" />
+        </div>
+        <div class="ph-slider-row">
+          <div class="ph-slider-lbl">
+            <span>Controller Opacity</span>
+            <strong class="js-op-val">${padCfg.opacityPct}%</strong>
+          </div>
+          <input type="range" class="ph-range js-op-range" min="20" max="100" step="5" value="${padCfg.opacityPct}" />
+        </div>
       </div>
       <div class="ph-card">
         <div class="ph-save-row"><span>Location:</span><strong>${state.mapTitle || 'CADET DORM'}</strong></div>
@@ -1579,8 +2172,27 @@ class CyberDeckOverlay {
       </div>
     `;
 
-    this.contentEl.querySelector('.js-audio-toggle').addEventListener('click', () => {
-      soundManager.toggleMute();
+    this.contentEl.querySelector('.js-hap-toggle').addEventListener('click', () => {
+      soundManager.toggleHaptics();
+      soundManager.playSfx('tap');
+      this.render();
+    });
+
+    const szVal = this.contentEl.querySelector('.js-sz-val');
+    const opVal = this.contentEl.querySelector('.js-op-val');
+    this.contentEl.querySelector('.js-sz-range').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      touchControls.setSize(val);
+      szVal.textContent = `${val}%`;
+    });
+    this.contentEl.querySelector('.js-op-range').addEventListener('input', (e) => {
+      const val = Number(e.target.value);
+      touchControls.setOpacity(val);
+      opVal.textContent = `${val}%`;
+    });
+    this.contentEl.querySelector('.js-pad-reset').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      touchControls.resetSettings();
       this.render();
     });
 

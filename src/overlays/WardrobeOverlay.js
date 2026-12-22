@@ -245,8 +245,18 @@ class WardrobeOverlay {
       soundManager.playSfx('tap');
       this.close();
     });
+    this.backdrop.addEventListener('pointerdown', (e) => {
+      this.backdropDown = e.target === this.backdrop;
+    });
     this.backdrop.addEventListener('click', (e) => {
-      if (e.target === this.backdrop) this.close();
+      if (
+        this.backdropDown &&
+        e.target === this.backdrop &&
+        performance.now() - this.openedAt > 380
+      ) {
+        this.close();
+      }
+      this.backdropDown = false;
     });
 
     this.backdrop.querySelector('.js-turn').addEventListener('click', () => {
@@ -301,6 +311,8 @@ class WardrobeOverlay {
       accColor: '#38bdf8',
       ...(currentAppearance || {})
     };
+    this.openedAt = performance.now();
+    this.backdropDown = false;
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
     this.render();

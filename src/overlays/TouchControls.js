@@ -1,12 +1,23 @@
-// Structured mobile HUD: unified GBA cross D-pad, Action (A) button, and clean top-right Cyber Deck bar
-// Uses verified coordinates from public/assets/ui_folder/button assets.png (256x256) and UI banners
+// Structured mobile HUD: unified GBA cross D-pad, Action (A) button, and top-right Cyber Phone bar
+// Includes adjustable D-pad opacity & size settings + full Android long-press vibration suppression
 
 import { soundManager } from '../systems/SoundManager.js';
 
 const BUTTON_SHEET_URL = 'assets/ui_folder/button%20assets.png';
 const UI_BANNER_BASE = 'assets/ui_folder/UI%20banners';
+const DPAD_OPACITY_KEY = 'cyber_academy_dpad_opacity_v1';
+const DPAD_SIZE_KEY = 'cyber_academy_dpad_size_v1';
 
 const RETRO_TOUCH_CSS = `
+.hud-top-right,
+.hud-top-right *,
+.touch-controls,
+.touch-controls * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
 .hud-top-right {
   position: fixed;
   top: max(10px, env(safe-area-inset-top));
@@ -79,11 +90,13 @@ const RETRO_TOUCH_CSS = `
     max(18px, env(safe-area-inset-bottom))
     max(22px, env(safe-area-inset-left));
   z-index: 50;
+  --dpad-opacity: 0.55;
+  --dpad-scale: 1;
 }
 .touch-controls.is-visible {
   display: flex;
 }
-/* Unified GBA 48x48 cross D-pad sprite (x:128, y:128) scaled cleanly to 114x114 with low idle opacity */
+/* Unified GBA 48x48 cross D-pad sprite (x:128, y:128) with customizable opacity & size */
 .dpad {
   pointer-events: auto;
   width: 114px;
@@ -97,13 +110,15 @@ const RETRO_TOUCH_CSS = `
   background-repeat: no-repeat;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  opacity: 0.5;
+  opacity: var(--dpad-opacity, 0.55);
+  transform: scale(var(--dpad-scale, 1));
+  transform-origin: bottom left;
   filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.5));
   transition: opacity 0.14s ease;
   touch-action: none;
 }
 .dpad.is-engaging {
-  opacity: 0.94;
+  opacity: min(1, calc(var(--dpad-opacity, 0.55) + 0.34));
 }
 .touch-controls.is-dialogue-open .dpad {
   opacity: 0;
@@ -150,6 +165,8 @@ const RETRO_TOUCH_CSS = `
   align-items: center;
   gap: 5px;
   margin-bottom: 10px;
+  transform: scale(var(--dpad-scale, 1));
+  transform-origin: bottom right;
 }
 .action-btn {
   width: 56px;
@@ -164,7 +181,7 @@ const RETRO_TOUCH_CSS = `
   image-rendering: crisp-edges;
   cursor: pointer;
   touch-action: none;
-  opacity: 0.72;
+  opacity: min(1, calc(var(--dpad-opacity, 0.55) + 0.16));
   filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.55));
   transition: opacity 0.12s ease;
 }
@@ -185,6 +202,10 @@ const RETRO_TOUCH_CSS = `
 }
 `;
 
+function clamp(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+
 class TouchControls {
   constructor() {
     this.state = {
@@ -199,6 +220,21 @@ class TouchControls {
     this.gameplayHudVisible = true;
     this.dialogueMode = false;
     this.onMenuClick = null;
+
+    this.dpadOpacityPct = 55;
+    this.dpadSizePct = 100;
+    try {
+      const savedOp = Number(window.localStorage.getItem(DPAD_OPACITY_KEY));
+      if (Number.isFinite(savedOp) && savedOp >= 20 && savedOp <= 100) {
+        this.dpadOpacityPct = Math.round(savedOp);
+      }
+      const savedSz = Number(window.localStorage.getItem(DPAD_SIZE_KEY));
+      if (Number.isFinite(savedSz) && savedSz >= 70 && savedSz <= 145) {
+        this.dpadSizePct = Math.round(savedSz);
+      }
+    } catch {
+      // Ignore localStorage failures
+    }
   }
 
   init() {
@@ -217,7 +253,7 @@ class TouchControls {
       window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
     this.visible = Boolean(isTouchDevice);
 
-    // Structured top-right HUD bar (clean DECK button; PAD toggle shown on desktop only)
+    // Structured top-right HUD bar
     this.topBar = document.createElement('div');
     this.topBar.className = 'hud-top-right';
 
@@ -225,7 +261,7 @@ class TouchControls {
     this.menuBtn.type = 'button';
     this.menuBtn.className = 'deck-menu-btn';
     this.menuBtn.textContent = 'PHONE';
-    this.menuBtn.title = 'Open Cadet Phone (Apps, Map, Guide, Audio & Save)';
+    this.menuBtn.title = 'Open Cadet Phone (Apps, Map, Music, Guide & Settings)';
     this.menuBtn.setAttribute('aria-label', 'Open Cadet Phone');
     this.menuBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');
@@ -247,28 +283,70 @@ class TouchControls {
     this.topBar.appendChild(this.toggleBtn);
     document.body.appendChild(this.topBar);
 
-    // Unified cross D-pad + Action (A) pad
+    // Unified cross D-pad + Action (A) pad using non-selectable div controls to stop Android long-press buzz
     this.root = document.createElement('div');
     this.root.className = 'touch-controls';
     this.root.innerHTML = `
       <div class="dpad" aria-label="Directional Pad">
-        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Up"></button>
-        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Left"></button>
+        <div role="button" tabindex="-1" class="dpad-btn dpad-up" data-dir="up" aria-label="Up"></div>
+        <div role="button" tabindex="-1" class="dpad-btn dpad-left" data-dir="left" aria-label="Left"></div>
         <div class="dpad-center"></div>
-        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Right"></button>
-        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Down"></button>
+        <div role="button" tabindex="-1" class="dpad-btn dpad-right" data-dir="right" aria-label="Right"></div>
+        <div role="button" tabindex="-1" class="dpad-btn dpad-down" data-dir="down" aria-label="Down"></div>
       </div>
       <div class="action-pad">
-        <button type="button" class="action-btn" aria-label="Interact"></button>
+        <div role="button" tabindex="-1" class="action-btn" aria-label="Interact"></div>
         <span class="action-hint">TALK / USE</span>
       </div>
     `;
     document.body.appendChild(this.root);
 
+    // Block Android native long-press context menu & vibration across the entire control layer
+    this.root.addEventListener('contextmenu', (e) => e.preventDefault());
+
     this.actionHintEl = this.root.querySelector('.action-hint');
+    this.applyControlStyle();
     this.bindDpad();
     this.bindAction();
     this.syncVisibility();
+  }
+
+  getSettings() {
+    return {
+      opacityPct: this.dpadOpacityPct,
+      sizePct: this.dpadSizePct
+    };
+  }
+
+  setOpacity(pct) {
+    this.dpadOpacityPct = Math.round(clamp(Number(pct) || 55, 20, 100));
+    try {
+      window.localStorage.setItem(DPAD_OPACITY_KEY, String(this.dpadOpacityPct));
+    } catch {
+      // Ignore storage failures
+    }
+    this.applyControlStyle();
+  }
+
+  setSize(pct) {
+    this.dpadSizePct = Math.round(clamp(Number(pct) || 100, 70, 145));
+    try {
+      window.localStorage.setItem(DPAD_SIZE_KEY, String(this.dpadSizePct));
+    } catch {
+      // Ignore storage failures
+    }
+    this.applyControlStyle();
+  }
+
+  resetSettings() {
+    this.setOpacity(55);
+    this.setSize(100);
+  }
+
+  applyControlStyle() {
+    if (!this.root) return;
+    this.root.style.setProperty('--dpad-opacity', String((this.dpadOpacityPct / 100).toFixed(2)));
+    this.root.style.setProperty('--dpad-scale', String((this.dpadSizePct / 100).toFixed(2)));
   }
 
   setMenuHandler(handler) {
@@ -302,6 +380,10 @@ class TouchControls {
   bindDpad() {
     const dpad = this.root.querySelector('.dpad');
     const buttons = Array.from(dpad.querySelectorAll('.dpad-btn'));
+
+    // Prevent Android WebView touchstart long-press haptic buzz when holding walk directions
+    dpad.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    dpad.addEventListener('contextmenu', (e) => e.preventDefault());
 
     const setActiveDir = (dir) => {
       this.state.up = dir === 'up';
@@ -347,6 +429,9 @@ class TouchControls {
 
   bindAction() {
     const actionBtn = this.root.querySelector('.action-btn');
+
+    actionBtn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    actionBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
     actionBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();

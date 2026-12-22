@@ -87,6 +87,10 @@ export class Dept2KioskMinigame {
       <div class="mg-progress-track">
         <div class="mg-progress-fill" style="width:${Math.round((this.caught.size / 3) * 100)}%"></div>
       </div>
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Spot and tap 3 hidden phishing traps (1 in Browser View, 2 in HTML Source).</div>
+        <div class="mg-howto-steps">HOW TO PLAY: Tap directly on suspicious lines below (the lookalike URL, the credential-stealing form tag, and the leaked hidden comment). Switch tabs below to inspect both views and avoid tapping normal text!</div>
+      </div>
       <div class="mg-subtabs">
         <button type="button" class="term-chip ${this.view === 'browser' ? 'is-active' : ''} js-vb">
           BROWSER VIEW (${browserLeft} trap left)

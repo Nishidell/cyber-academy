@@ -225,6 +225,8 @@ class BitBotTriviaOverlay {
   constructor() {
     this.isOpen = false;
     this.initialized = false;
+    this.openedAt = 0;
+    this.backdropDown = false;
     this.phase = 'lobby'; // 'lobby' | 'quiz' | 'done'
     this.topic = 'ALL';
     this.deck = [];
@@ -267,8 +269,18 @@ class BitBotTriviaOverlay {
       soundManager.playSfx('tap');
       this.close();
     });
+    this.backdrop.addEventListener('pointerdown', (e) => {
+      this.backdropDown = e.target === this.backdrop;
+    });
     this.backdrop.addEventListener('click', (e) => {
-      if (e.target === this.backdrop) this.close();
+      if (
+        this.backdropDown &&
+        e.target === this.backdrop &&
+        performance.now() - this.openedAt > 380
+      ) {
+        this.close();
+      }
+      this.backdropDown = false;
     });
 
     window.addEventListener('keydown', (e) => {
@@ -284,6 +296,8 @@ class BitBotTriviaOverlay {
     this.getState = getState;
     this.onRecordResult = onRecordResult;
     this.phase = 'lobby';
+    this.openedAt = performance.now();
+    this.backdropDown = false;
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
     this.render();

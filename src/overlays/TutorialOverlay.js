@@ -17,9 +17,9 @@ const TUTORIAL_STEPS = [
     badge: 'STEP 2 OF 3',
     heading: 'INVESTIGATE & PROVE WITH EVIDENCE',
     bullets: [
-      'No turn-based battles here: Cyber Academy is a real cybersecurity investigation RPG!',
+      'Explore each campus wing to investigate real cybersecurity incidents and protect Academy systems.',
       'Talk to Dean Vera, Kai, and classmates, and inspect bulletin boards and rosters for clues.',
-      'Open department terminals to filter real logs and submit verified evidence to earn Department Seals.'
+      'Open department terminals to review quick briefings, play hands-on security challenges, and earn Department Seals.'
     ]
   },
   {

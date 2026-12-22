@@ -6,7 +6,7 @@ const TRIAGE_EVENTS = [
     time: '08:02:11',
     eventId: '4624',
     account: 'dean.vera',
-    summary: 'Successful interactive logon (Logon Type 2)',
+    summary: 'Successful interactive login (Type 2)',
     details: 'Authorized Academy Director signed in at Reception Console.',
     isThreat: false,
     wrongHint: 'Event 4624 for Dean Vera at Reception is normal authorized activity! Stamp APPROVE.'
@@ -15,7 +15,7 @@ const TRIAGE_EVENTS = [
     time: '08:09:44',
     eventId: '4625',
     account: 'kai.chen',
-    summary: 'Failed logon - invalid password (1 attempt)',
+    summary: 'Failed login - invalid password (1 attempt)',
     details: 'Single password typo by student Kai Chen. Succeeded 12 seconds later.',
     isThreat: false,
     wrongHint: 'One single password typo (4625) by a real student is harmless noise, not a breach! Stamp APPROVE.'
@@ -33,7 +33,7 @@ const TRIAGE_EVENTS = [
     time: '08:11:03',
     eventId: '4624',
     account: 'mika.sato',
-    summary: 'Successful interactive logon (Logon Type 2)',
+    summary: 'Successful interactive login (Type 2)',
     details: 'Normal student badge sign-in at Cadet Kiosk #02.',
     isThreat: false,
     wrongHint: 'Event 4624 is a normal student sign-in by Mika at Cadet Kiosk #02. Stamp APPROVE.'
@@ -51,7 +51,7 @@ const TRIAGE_EVENTS = [
     time: '08:15:05',
     eventId: '4624',
     account: 'phantom_guest',
-    summary: 'Remote Network Logon (Type 3) -> Welcome screen locked',
+    summary: 'Remote Network Login (Type 3) -> Welcome screen locked',
     details: 'Rogue admin account signed in remotely and pinned a Phantom Packet prank lock screen.',
     isThreat: true,
     wrongHint: 'That is the rogue admin account logging in remotely to hijack the screen! Stamp QUARANTINE.'
@@ -100,6 +100,10 @@ export class Dept1Minigame {
         <span>EVENT ${this.eventIdx + 1} / ${TRIAGE_EVENTS.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${progressPct}%"></div></div>
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Sort all 6 security logs (Approve safe logins, Quarantine threats).</div>
+        <div class="mg-howto-steps">HOW TO PLAY: Read the Event ID and Account below. Tap <strong>APPROVE (SAFE)</strong> for normal staff/student logins (4624 / single 4625 typo), or tap <strong>QUARANTINE (THREAT)</strong> for rogue account creation (4720), Admin escalation (4732), or phantom_guest logins.</div>
+      </div>
       <div class="mg-ticket">
         <div class="mg-ticket-head">
           <span class="mg-code ${isAlertCode ? 'is-alert' : ''}">EVENT ID ${ev.eventId}</span>
@@ -151,8 +155,9 @@ export class Dept1Minigame {
         <span>STAGE 2 / 2: ACCOUNT PERMISSION SWITCHBOARD</span>
         <span>LEAST PRIVILEGE FIX</span>
       </div>
-      <div class="term-banner">
-        Flip switches to strip rogue Admin access, disable the rogue account, and rotate the weak default password - WITHOUT locking out legitimate staff or cadets!
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Disable the rogue account and rotate the weak default password without locking out real users.</div>
+        <div class="mg-howto-steps">HOW TO PLAY: (1) Flip <strong>phantom_guest</strong> ACTIVE and ADMIN to <strong>OFF</strong>. (2) Keep dean.vera, kai.chen, and mika.sato as they are. (3) Tap <strong>WEAK DEFAULT!</strong> to rotate it to SAFE, then tap <strong>APPLY SWITCHBOARD</strong>.</div>
       </div>
       <div class="mg-sw-list"></div>
       <div class="mg-sw-global"></div>

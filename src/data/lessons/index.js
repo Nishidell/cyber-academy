@@ -11,7 +11,7 @@ export const PRE_LESSONS = {
         analogy:
           'Imagine a dorm security desk where every time someone swipes in, types a wrong PIN, prints a new keycard, or gets VIP room access, the guard writes a numbered code in a logbook.',
         visual: [
-          '  4624 -> [SAFE]  Valid keycard swipe (Successful Logon)',
+          '  4624 -> [SAFE]  Valid keycard swipe (Successful Login)',
           '  4625 -> [INFO]  Wrong PIN typo (1 typo is normal; 50 = brute force!)',
           '  4720 -> [ALERT] Brand-new local user account CREATED',
           '  4732 -> [ALERT] User ADDED to a privileged group (like Administrators!)'
@@ -118,7 +118,7 @@ export const PRE_LESSONS = {
         badge: 'CONCEPT 3 OF 3 - MISSION CONTROLS',
         title: '2-Stage Linux Lab Challenge (3 Hearts)',
         analogy:
-          'No more auto-win buttons! Build each command from shuffled token blocks (or type it yourself), then flip the live 9-bit rwx vault switches!',
+          'Build each Linux command from the token tray (or type it directly), then flip the live 9-bit rwx vault switches to lock down the config file.',
         visual: [
           '  STAGE 1 (Command Builder): Run ls -la, cat .secret_menu, and grep redirect kiosk.conf.',
           '  STAGE 2 (rwx Vault Lock):  Toggle the 9 Owner/Group/Others bits to dial',

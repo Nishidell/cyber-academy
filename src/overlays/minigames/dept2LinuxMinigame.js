@@ -79,6 +79,10 @@ export class Dept2LinuxMinigame {
         <span>STAGE 1 / 2: LINUX COMMAND BUILDER</span>
         <span>${(p.listedAll ? 1 : 0) + (p.readSecret ? 1 : 0) + (p.greppedRedirect ? 1 : 0)} / 3 CLUES</span>
       </div>
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Run 3 safe Linux investigation commands to uncover the kiosk hijack clue.</div>
+        <div class="mg-howto-steps">HOW TO PLAY: Tap words from the green token tray below to build a command (or type it), then tap <strong>RUN</strong>! Run in order: <strong>ls -la</strong>, then <strong>cat .secret_menu</strong>, then <strong>grep redirect kiosk.conf</strong>. Never run red <strong>rm</strong>!</div>
+      </div>
       <div class="cli-goals">
         <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} Reveal dotfiles &amp; perms</div>
         <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} Read .secret_menu</div>
@@ -280,6 +284,10 @@ export class Dept2LinuxMinigame {
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: 9-BIT rwx PERMISSION VAULT</span>
         <span>TARGET: SAFE CONFIG (644 OR 600)</span>
+      </div>
+      <div class="mg-howto">
+        <div class="mg-howto-goal">GOAL: Lock kiosk.conf permissions down from unsafe 777 to safe 644 (or 600).</div>
+        <div class="mg-howto-steps">HOW TO PLAY: Tap the <strong>R / W / X</strong> buttons to toggle each permission ON or OFF. Keep OWNER at <strong>R+W (6)</strong>, turn <strong>OFF</strong> Write (W) on Group &amp; Others, and turn <strong>OFF</strong> all Execute (X) buttons, then tap <strong>APPLY chmod</strong>!</div>
       </div>
       <div class="mg-vault-readout ${isSafe ? 'is-safe' : 'is-danger'}">
         <div class="mg-vault-cmd">chmod <strong>${octal}</strong> kiosk.conf</div>
