@@ -24,11 +24,11 @@ const TUTORIAL_STEPS = [
   },
   {
     badge: 'STEP 3 OF 3',
-    heading: 'CYBER DECK & OFFLINE STUDY',
+    heading: 'CADET PHONE & OFFLINE STUDY',
     bullets: [
-      'Tap DECK at the top-right anytime to check your 6 Department Seals and Dorm Journal.',
+      'Tap PHONE at the top-right anytime to check your 6 Department Seals, Messages, and Dorm Journal.',
       'Every cleared wing unlocks an Analyst Field Guide card for quick offline active-recall review.',
-      'Your progress auto-saves offline with an integrity checksum, or save manually in DECK -> SAVE.'
+      'Your progress auto-saves offline with an integrity checksum, or save manually in PHONE -> SAVE.'
     ]
   }
 ];

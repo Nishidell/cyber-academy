@@ -1,4 +1,4 @@
-// Structured dialogue scripts for Prologue, Cadet Dorm, Campus Quad, and Orientation Hall
+// Structured dialogue scripts for Prologue, Cadet Dorm, Campus Quad, Orientation Hall, and Cafe & Linux Lab
 
 export const SPEAKER_COLORS = {
   CADET: '#38bdf8',
@@ -13,6 +13,7 @@ export const SPEAKER_COLORS = {
 
 export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
+  const hasShellSeal = earnedSeals.includes('shell_seal');
 
   if (targetName === 'desk_pc') {
     if (!flags.readRejectionText) {
@@ -53,11 +54,44 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_dean_vera') {
+    if (hasShellSeal && !flags.reportedDept2Complete) {
+      return {
+        setFlag: 'reportedDept2Complete',
+        journalEntry:
+          'Reported Shell Seal to Dean Vera! Chapter 2 complete. Ready for Dept 3: Arcade & Merch Wing.',
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: 'Brilliant save, Cadet! You caught a typosquatted phishing URL, inspected HTML source, and hardened 777 Linux permissions!'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'That makes 2 Seals down: Identity Seal and Shell Seal! Field Guide Card #2 is now saved in your Cyber Phone.'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'Whoever "The Phantom Packet" is, they are stress-testing our sloppiest campus configs. Next up: Dept 3 (Arcade & Merch Wing)!'
+          }
+        ]
+      };
+    }
+
+    if (hasShellSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: '2 of 6 Seals earned! Open PHONE anytime to study Field Guide Cards #1-2 or replay Orientation & Linux Lab in Drill Mode.'
+          }
+        ]
+      };
+    }
+
     if (hasIdentitySeal && !flags.reportedDept1Complete) {
       return {
         setFlag: 'reportedDept1Complete',
         journalEntry:
-          'Reported to Dean Vera! Chapter 1 complete. Ready for Dept 2: Campus Cafe & Linux Lab.',
+          'Reported to Dean Vera! Chapter 1 complete. Cleared to enter Dept 2: Campus Cafe & Linux Lab.',
         pages: [
           {
             speaker: 'DEAN VERA',
@@ -65,25 +99,31 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'DEAN VERA',
-            text: 'Your Analyst Field Guide Card #1 is now unlocked inside your Cyber Deck for offline review anytime.'
+            text: 'Your Analyst Field Guide Card #1 is now unlocked inside your Cyber Phone for offline review anytime.'
           },
           {
             speaker: 'DEAN VERA',
-            text: 'Take a breather by the eco-pond. Next up in Chapter 2: Campus Cafe & Linux Lab (Shell Seal)!'
+            text: 'Oh, and Kai just sprinted into Dept 2: Cafe & Linux Lab shouting about "free iced lattes". Better go check on him!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Free coffee plus Kai? That definitely sounds like a trap. Heading to the East Wing now!'
           }
         ]
       };
     }
+
     if (hasIdentitySeal) {
       return {
         pages: [
           {
             speaker: 'DEAN VERA',
-            text: 'Great work on Chapter 1, Cadet! Open DECK anytime to review your Field Guide or replay Orientation Hall in Drill Mode.'
+            text: 'Dept 2: Campus Cafe & Linux Lab is open on the east side of the Quad. Go check what Kai found at the coffee kiosk!'
           }
         ]
       };
     }
+
     if (!flags.metDeanVera) {
       return {
         setFlag: 'metDeanVera',
@@ -107,6 +147,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         ]
       };
     }
+
     return {
       pages: [
         {
@@ -123,7 +164,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'KAI',
-            text: 'Wait, you ALREADY earned the Identity Seal?! Event ID 4720 AND 4732?! Okay, fine... next wing is mine!'
+            text: 'Wait, you ALREADY earned the Identity Seal?! Okay fine, I am grabbing a free iced coffee at Dept 2!'
           }
         ]
       };
@@ -143,6 +184,24 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_mika') {
+    if (hasShellSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'MIKA',
+            text: 'Whoa, Kai told me you saved him from a fake coffee site and fixed the Linux kiosk! You are moving fast.'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Just following the evidence! Turns out someone left kiosk.conf set to 777.'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'Classic campus IT oversight... haha. Good luck on the rest of the Trial!'
+          }
+        ]
+      };
+    }
     if (flags.readRejectionText) {
       return {
         pages: [
@@ -167,6 +226,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  // --- DEPT 1: ORIENTATION HALL INTERACTABLES ---
   if (targetName === 'admin_terminal') {
     if (hasIdentitySeal) {
       return {
@@ -188,7 +248,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'CADET',
-          text: 'Launching Cyber Deck Event Viewer to audit the Windows Security logs...'
+          text: 'Launching AcademyOS Event Viewer to audit the Windows Security logs...'
         }
       ]
     };
@@ -225,6 +285,167 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'CADET',
           text: 'Wait a second. Who added an account called "phantom_guest" at 08:14 AM? Let me check the Event Terminal!'
+        }
+      ]
+    };
+  }
+
+  // --- DEPT 2: CAMPUS CAFE & LINUX LAB INTERACTABLES ---
+  if (targetName === 'npc_kai_cafe') {
+    if (hasShellSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'KAI',
+            text: 'Two Seals already?! Okay, I owe you an actual iced latte from the REAL cafe counter once my heart rate slows down.'
+          },
+          {
+            speaker: 'KAI',
+            text: 'Go show Dean Vera your Shell Seal out in the Quad!'
+          }
+        ]
+      };
+    }
+
+    if (flags.inspectedCafePhishing) {
+      return {
+        pages: [
+          {
+            speaker: 'KAI',
+            text: 'WHOA!! "cyber-acaderny" with an R-N instead of an M?! And a hidden HTML path to /opt/cafe-kiosk?!'
+          },
+          {
+            speaker: 'KAI',
+            text: 'You literally saved my Academy login! Jump onto the green Linux Lab Terminal on the right to fix it!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.talkedKaiCafe) {
+      return {
+        setFlag: 'talkedKaiCafe',
+        pages: [
+          {
+            speaker: 'KAI',
+            text: 'Jackpot!! Look at this Cafe Kiosk screen: FREE ICED LATTE for the first 5 cadets! Only 59 seconds left!'
+          },
+          {
+            speaker: 'KAI',
+            text: 'It just needs my Academy username and password to claim it. Typing it in right now...'
+          },
+          {
+            speaker: 'CADET',
+            text: 'WAIT, KAI! STOP TYPING! Why would a campus coffee kiosk ask for your Academy password under a countdown timer?'
+          },
+          {
+            speaker: 'KAI',
+            text: 'Huh? Look at the address bar, it says cyber-academy... wait, does it? Check the Cafe Kiosk PC for me!'
+          }
+        ]
+      };
+    }
+
+    return {
+      pages: [
+        {
+          speaker: 'KAI',
+          text: 'Hands off the keyboard, promise! Go inspect the Cafe Kiosk PC right next to me and check the Page Source!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_kiosk_pc') {
+    if (hasShellSeal) {
+      return {
+        openTerminal: 'dept2_cafe_kiosk',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'CAFE KIOSK SECURED: Redirect removed and official HTTPS portal restored. Opening browser audit archive...'
+          }
+        ]
+      };
+    }
+    if (flags.inspectedCafePhishing) {
+      return {
+        openTerminal: 'dept2_cafe_kiosk',
+        pages: [
+          {
+            speaker: 'CADET',
+            text: 'Re-checking the fake coffee portal and HTML Page Source (/opt/cafe-kiosk/.secret_menu)...'
+          }
+        ]
+      };
+    }
+    return {
+      openTerminal: 'dept2_cafe_kiosk',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'CAFE KIOSK MONITOR: Suspicious free-coffee login page open in AcademyBrowser.'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Let me inspect the address bar and View Page Source before anyone enters a password!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'linux_lab_terminal') {
+    if (hasShellSeal) {
+      return {
+        openTerminal: 'dept2_linux_cli',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'TUXOS SHELL ONLINE: /opt/cafe-kiosk permissions hardened. Opening Linux Lab terminal in sandbox mode...'
+          }
+        ]
+      };
+    }
+    return {
+      openTerminal: 'dept2_linux_cli',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'CONNECTING TO TUXOS SHELL: /opt/cafe-kiosk mounted on local workstation.'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Time to run ls -la, cat .secret_menu, grep, and chmod to clean up this kiosk!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_menu_board') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'CAFE CHALKBOARD MENU: Espresso Byte (2 Cr), Matcha Packet Latte (3 Cr), Cold Brew Firewall (3 Cr).'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'SECURITY NOTICE: Our real portal is https://cafe.cyber-academy.local. Staff NEVER ask for your Academy password!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'tux_poster') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'TUX LINUX CHEAT SHEET: "ls -la" reveals hidden dotfiles & permissions. "cat <file>" reads text files.'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'TUX LINUX CHEAT SHEET: "grep <word> <file>" searches lines. "chmod 644 <file>" locks down unsafe 777 configs!'
         }
       ]
     };

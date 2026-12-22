@@ -8906,6 +8906,25 @@
           "id": 98,
           "rotation": 0,
           "visible": true,
+          "name": "from_dept2",
+          "type": "spawn",
+          "point": true,
+          "x": 416,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 99,
+          "rotation": 0,
+          "visible": true,
           "name": "player_spawn",
           "type": "spawn",
           "point": true,
@@ -8922,7 +8941,7 @@
           ]
         },
         {
-          "id": 99,
+          "id": 100,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dorm",
@@ -8950,7 +8969,7 @@
           ]
         },
         {
-          "id": 100,
+          "id": 101,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept1",
@@ -8978,11 +8997,11 @@
           ]
         },
         {
-          "id": 101,
+          "id": 102,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept2",
-          "type": "interactable",
+          "type": "door",
           "x": 400,
           "y": 96,
           "width": 32,
@@ -8994,14 +9013,19 @@
               "value": "CAFE & LAB"
             },
             {
-              "name": "promptText",
+              "name": "targetMap",
               "type": "string",
-              "value": "[CAFE & LINUX LAB] Dept 2: Shell Seal wing (earn Identity Seal first)."
+              "value": "cafe_linux_lab"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_quad"
             }
           ]
         },
         {
-          "id": 102,
+          "id": 103,
           "rotation": 0,
           "visible": true,
           "name": "zone_dorm",
@@ -9019,7 +9043,7 @@
           ]
         },
         {
-          "id": 103,
+          "id": 104,
           "rotation": 0,
           "visible": true,
           "name": "zone_dept1",
@@ -9037,7 +9061,7 @@
           ]
         },
         {
-          "id": 104,
+          "id": 105,
           "rotation": 0,
           "visible": true,
           "name": "zone_dept2",
@@ -9055,7 +9079,7 @@
           ]
         },
         {
-          "id": 105,
+          "id": 106,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dorm",
@@ -9078,7 +9102,7 @@
           ]
         },
         {
-          "id": 106,
+          "id": 107,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dept1",
@@ -9101,7 +9125,7 @@
           ]
         },
         {
-          "id": 107,
+          "id": 108,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dept2",
@@ -9124,7 +9148,7 @@
           ]
         },
         {
-          "id": 108,
+          "id": 109,
           "rotation": 0,
           "visible": true,
           "name": "quad_board",
@@ -9147,7 +9171,7 @@
           ]
         },
         {
-          "id": 109,
+          "id": 110,
           "rotation": 0,
           "visible": true,
           "name": "south_gate",
@@ -9170,7 +9194,7 @@
           ]
         },
         {
-          "id": 110,
+          "id": 111,
           "rotation": 0,
           "visible": true,
           "name": "npc_dean_vera",
@@ -9203,7 +9227,7 @@
           ]
         },
         {
-          "id": 111,
+          "id": 112,
           "rotation": 0,
           "visible": true,
           "name": "npc_kai",
@@ -9236,7 +9260,7 @@
           ]
         },
         {
-          "id": 112,
+          "id": 113,
           "rotation": 0,
           "visible": true,
           "name": "npc_mika",
@@ -9277,7 +9301,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 113,
+  "nextobjectid": 114,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

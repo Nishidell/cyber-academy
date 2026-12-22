@@ -5,9 +5,11 @@ import { soundManager } from '../systems/SoundManager.js';
 import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js';
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
+import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
+import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 
 const MOVE_SPEED = 80;
@@ -16,7 +18,8 @@ const INTERACT_REACH = 22;
 const MAP_TITLES = {
   dorm_room: 'CADET DORM',
   campus_quad: 'CAMPUS QUAD',
-  orientation_hall: 'DEPT 1: ORIENTATION HALL'
+  orientation_hall: 'DEPT 1: ORIENTATION HALL',
+  cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB'
 };
 
 const CHARACTER_KEYS = ['player', 'npc_adam', 'npc_amelia', 'npc_bob'];
@@ -139,6 +142,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off('resize', this.handleResize);
+      touchControls.setDialogueMode(false);
       this.dialogueBox?.destroy();
     });
   }
@@ -316,6 +320,12 @@ export class WorldScene extends Phaser.Scene {
   }
 
   spawnNpc(obj, props) {
+    const flags = this.registry.get('storyFlags') || {};
+    // Once Chapter 1 is logged with Dean Vera, Kai moves inside Dept 2: Cafe & Linux Lab
+    if (this.mapKey === 'campus_quad' && obj.name === 'npc_kai' && flags.reportedDept1Complete) {
+      return;
+    }
+
     const spriteKey = props.sprite || 'npc_bob';
     const facing = props.facing || 'down';
     const cx = obj.x + (obj.width || 16) / 2;
@@ -431,18 +441,25 @@ export class WorldScene extends Phaser.Scene {
   }
 
   setupInput() {
+    this.input.keyboard.disableGlobalCapture();
     this.cursors = this.input.keyboard.createCursorKeys();
-    this.wasd = this.input.keyboard.addKeys({
-      up: Phaser.Input.Keyboard.KeyCodes.W,
-      down: Phaser.Input.Keyboard.KeyCodes.S,
-      left: Phaser.Input.Keyboard.KeyCodes.A,
-      right: Phaser.Input.Keyboard.KeyCodes.D
-    });
-    this.interactKeys = this.input.keyboard.addKeys({
-      e: Phaser.Input.Keyboard.KeyCodes.E,
-      space: Phaser.Input.Keyboard.KeyCodes.SPACE,
-      enter: Phaser.Input.Keyboard.KeyCodes.ENTER
-    });
+    this.wasd = this.input.keyboard.addKeys(
+      {
+        up: Phaser.Input.Keyboard.KeyCodes.W,
+        down: Phaser.Input.Keyboard.KeyCodes.S,
+        left: Phaser.Input.Keyboard.KeyCodes.A,
+        right: Phaser.Input.Keyboard.KeyCodes.D
+      },
+      false
+    );
+    this.interactKeys = this.input.keyboard.addKeys(
+      {
+        e: Phaser.Input.Keyboard.KeyCodes.E,
+        space: Phaser.Input.Keyboard.KeyCodes.SPACE,
+        enter: Phaser.Input.Keyboard.KeyCodes.ENTER
+      },
+      false
+    );
   }
 
   createHud() {
@@ -478,16 +495,19 @@ export class WorldScene extends Phaser.Scene {
       .setDepth(DEPTH_HUD + 3)
       .setVisible(false);
 
+    // Bottom-center interaction prompt (plain outlined text, opposite the top-center zone banner)
     this.nearHint = this.add
-      .text(0, 0, '[E] INTERACT', {
+      .text(centerX, Math.round(this.scale.height - 14), '[E] INTERACT', {
         fontFamily: 'monospace',
-        fontSize: '7px',
-        color: '#0f172a',
-        backgroundColor: '#facc15',
-        padding: { x: 3, y: 1 }
+        fontSize: '8px',
+        fontStyle: 'bold',
+        color: '#ffffff',
+        stroke: '#0f172a',
+        strokeThickness: 2
       })
       .setOrigin(0.5)
-      .setDepth(DEPTH_HUD - 10)
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD + 3)
       .setVisible(false);
 
     // Compact Current Quest tracker pill right beneath the location badge
@@ -519,17 +539,24 @@ export class WorldScene extends Phaser.Scene {
   }
 
   createQuestMarker() {
-    // Classic bouncing yellow "!" objective indicator above the current quest target
-    this.questMarker = this.add
+    // Rounded green objective badge with crisp white "!" bouncing over the active quest target
+    const bg = this.add.graphics();
+    bg.fillStyle(0x16a34a, 1);
+    bg.fillRoundedRect(-6, -7, 12, 14, 4);
+    bg.lineStyle(1, 0x86efac, 0.95);
+    bg.strokeRoundedRect(-6, -7, 12, 14, 4);
+
+    const bang = this.add
       .text(0, 0, '!', {
         fontFamily: 'monospace',
         fontSize: '9px',
         fontStyle: 'bold',
-        color: '#0f172a',
-        backgroundColor: '#facc15',
-        padding: { x: 3, y: 1 }
+        color: '#ffffff'
       })
-      .setOrigin(0.5)
+      .setOrigin(0.5);
+
+    this.questMarker = this.add
+      .container(0, 0, [bg, bang])
       .setDepth(DEPTH_HUD - 20)
       .setVisible(false);
 
@@ -565,6 +592,7 @@ export class WorldScene extends Phaser.Scene {
     const centerX = Math.round(this.scale.width / 2);
     this.zoneBannerBg?.setPosition(centerX, 14);
     this.zoneBannerText?.setPosition(centerX, 14);
+    this.nearHint?.setPosition(centerX, Math.round(this.scale.height - 14));
   }
 
   update(time, delta) {
@@ -574,17 +602,23 @@ export class WorldScene extends Phaser.Scene {
     }
     if (this.isTransitioning) return;
 
-    // Pause world movement and actions cleanly while Cyber Deck or Tutorial overlay is open
-    if (cyberDeck.isOpen || tutorialOverlay.isOpen) {
+    // Pause world movement and actions cleanly while Phone, Monitor Terminal, or Tutorial is open
+    const overlayActive = cyberDeck.isOpen || terminalOverlay.isOpen || tutorialOverlay.isOpen;
+    if (this.input.keyboard) {
+      this.input.keyboard.enabled = !overlayActive;
+    }
+    if (overlayActive) {
       this.player.setVelocity(0, 0);
       this.nearHint.setVisible(false);
+      touchControls.setDialogueMode(false);
       touchControls.consumeAction();
       return;
     }
 
     const actionPressed = this.isActionJustPressed();
 
-    // Lock movement while retro dialogue box is open
+    // Auto-hide D-pad and lock movement while retro dialogue box is open
+    touchControls.setDialogueMode(this.dialogueBox.isOpen);
     if (this.dialogueBox.isOpen) {
       this.player.setVelocity(0, 0);
       this.nearHint.setVisible(false);
@@ -720,10 +754,6 @@ export class WorldScene extends Phaser.Scene {
     if (closest) {
       const prefix = closest.kind === 'door' ? '[E] GO:' : '[E]';
       this.nearHint.setText(`${prefix} ${closest.label}`);
-      this.nearHint.setPosition(
-        Phaser.Math.Clamp(this.player.x, 42, this.physics.world.bounds.width - 42),
-        Math.max(16, this.player.y - 20)
-      );
       this.nearHint.setVisible(true);
     } else {
       this.nearHint.setVisible(false);
@@ -786,7 +816,7 @@ export class WorldScene extends Phaser.Scene {
         this.persistSave(true);
       }
       if (dialogue.openTerminal) {
-        this.openCyberDeck(dialogue.openTerminal);
+        this.openTerminal(dialogue.openTerminal);
       }
     });
   }
@@ -799,6 +829,90 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  openTerminal(terminalId) {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+
+    const readState = () => ({
+      earnedSeals: this.registry.get('earnedSeals') || [],
+      storyFlags: this.registry.get('storyFlags') || {}
+    });
+
+    if (terminalId === 'dept1_terminal') {
+      terminalOverlay.open({
+        mode: 'dept1_terminal',
+        getState: readState,
+        onDept1Solved: () => {
+          const seals = this.registry.get('earnedSeals') || [];
+          if (!seals.includes(DEPT1_DATA.sealId)) {
+            seals.push(DEPT1_DATA.sealId);
+            this.registry.set('earnedSeals', seals);
+          }
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(DEPT1_DATA.id)) {
+            puzzles.push(DEPT1_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(DEPT1_DATA.guideCard.id)) {
+            cardIds.push(DEPT1_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(DEPT1_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+      return;
+    }
+
+    if (terminalId === 'dept2_cafe_kiosk') {
+      terminalOverlay.open({
+        mode: 'dept2_cafe_kiosk',
+        getState: readState,
+        onDept2KioskVerified: () => {
+          const flags = this.registry.get('storyFlags') || {};
+          if (!flags.inspectedCafePhishing) {
+            flags.inspectedCafePhishing = true;
+            this.registry.set('storyFlags', flags);
+          }
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+      return;
+    }
+
+    if (terminalId === 'dept2_linux_cli') {
+      terminalOverlay.open({
+        mode: 'dept2_linux_cli',
+        getState: readState,
+        onDept2CliSolved: () => {
+          const seals = this.registry.get('earnedSeals') || [];
+          if (!seals.includes(DEPT2_DATA.sealId)) {
+            seals.push(DEPT2_DATA.sealId);
+            this.registry.set('earnedSeals', seals);
+          }
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(DEPT2_DATA.id)) {
+            puzzles.push(DEPT2_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(DEPT2_DATA.guideCard.id)) {
+            cardIds.push(DEPT2_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(DEPT2_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+    }
+  }
+
   persistSave(showToast = false, overridePlayer = null) {
     const playerPayload = overridePlayer || {
       name: 'Cadet',
@@ -808,14 +922,15 @@ export class WorldScene extends Phaser.Scene {
       facing: this.facing
     };
 
+    const currentFlags = this.registry.get('storyFlags') || {};
     const result = saveManager.save({
       player: playerPayload,
       progress: {
-        storyChapter: 1,
+        storyChapter: currentFlags.reportedDept1Complete ? 2 : 1,
         earnedSeals: this.registry.get('earnedSeals') || [],
         completedPuzzles: this.registry.get('completedPuzzles') || [],
         journalEntries: this.registry.get('journalEntries') || [],
-        storyFlags: this.registry.get('storyFlags') || {}
+        storyFlags: currentFlags
       },
       reviewer: {
         unlockedGuideCards: this.registry.get('unlockedGuideCards') || [],
@@ -839,17 +954,18 @@ export class WorldScene extends Phaser.Scene {
     return result.ok;
   }
 
-  openCyberDeck(mode) {
-    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+  openCyberDeck() {
+    if (this.isTransitioning || this.dialogueBox?.isOpen || terminalOverlay.isOpen) return;
     touchControls.reset();
     cyberDeck.open({
-      mode,
+      initialTab: 'seals',
       getState: () => {
         const flags = this.registry.get('storyFlags') || {};
         const earnedSeals = this.registry.get('earnedSeals') || [];
         return {
           mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
           activeQuest: getActiveQuest(flags, earnedSeals),
+          storyFlags: flags,
           earnedSeals,
           journalEntries: this.registry.get('journalEntries') || [],
           guideCards: this.registry.get('guideCards') || [],
@@ -857,27 +973,6 @@ export class WorldScene extends Phaser.Scene {
           checksum: this.registry.get('saveChecksum') || '',
           saveStatus: saveManager.lastStatus
         };
-      },
-      onDept1Solved: () => {
-        const seals = this.registry.get('earnedSeals') || [];
-        if (!seals.includes(DEPT1_DATA.sealId)) {
-          seals.push(DEPT1_DATA.sealId);
-          this.registry.set('earnedSeals', seals);
-        }
-        const puzzles = this.registry.get('completedPuzzles') || [];
-        if (!puzzles.includes(DEPT1_DATA.id)) {
-          puzzles.push(DEPT1_DATA.id);
-          this.registry.set('completedPuzzles', puzzles);
-        }
-        const cardIds = this.registry.get('unlockedGuideCards') || [];
-        if (!cardIds.includes(DEPT1_DATA.guideCard.id)) {
-          cardIds.push(DEPT1_DATA.guideCard.id);
-          this.registry.set('unlockedGuideCards', cardIds);
-          this.registry.set('guideCards', getGuideCardsByIds(cardIds));
-        }
-        this.addJournalEntry(DEPT1_DATA.journalEntry);
-        this.refreshQuestHud();
-        this.persistSave(true);
       },
       onManualSave: () => this.persistSave(true),
       onOpenTutorial: () => tutorialOverlay.open(),

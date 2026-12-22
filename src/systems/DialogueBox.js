@@ -20,7 +20,13 @@ export class DialogueBox {
       .setStrokeStyle(2, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(baseDepth)
+      .setInteractive({ useHandCursor: true })
       .setVisible(false);
+
+    // Let mobile players tap directly on the dialogue panel to advance text
+    this.panel.on('pointerdown', () => {
+      if (this.isOpen) this.advance();
+    });
 
     this.speakerBg = scene.add
       .rectangle(0, 0, 76, 12, 0x1e293b, 1)

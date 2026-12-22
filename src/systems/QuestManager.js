@@ -1,9 +1,11 @@
-// Incremental Story Quest Manager for Chapter 1 (Prologue + Dept 1: Orientation Hall)
+// Incremental Story Quest Manager for Chapters 1 & 2
 // Keeps progression linear and guided so players follow the story step by step
 
 export function getActiveQuest(flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
+  const hasShellSeal = earnedSeals.includes('shell_seal');
 
+  // --- PROLOGUE & CHAPTER 1: DEPT 1 (ORIENTATION HALL) ---
   if (!flags.readRejectionText) {
     return {
       id: 'q1_check_phone',
@@ -12,7 +14,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       targetsByMap: {
         dorm_room: 'desk_pc',
         campus_quad: 'door_to_dorm',
-        orientation_hall: 'door_to_quad'
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad'
       }
     };
   }
@@ -25,7 +28,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       targetsByMap: {
         dorm_room: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
-        orientation_hall: 'door_to_quad'
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad'
       }
     };
   }
@@ -43,7 +47,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       targetsByMap: {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept1',
-        orientation_hall: nextClue
+        orientation_hall: nextClue,
+        cafe_linux_lab: 'door_to_quad'
       }
     };
   }
@@ -57,7 +62,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       targetsByMap: {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept1',
-        orientation_hall: 'admin_terminal'
+        orientation_hall: 'admin_terminal',
+        cafe_linux_lab: 'door_to_quad'
       }
     };
   }
@@ -70,16 +76,77 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       targetsByMap: {
         dorm_room: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
-        orientation_hall: 'door_to_quad'
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad'
+      }
+    };
+  }
+
+  // --- CHAPTER 2: DEPT 2 (CAMPUS CAFE & LINUX LAB) ---
+  if (!flags.talkedKaiCafe && !hasShellSeal) {
+    return {
+      id: 'q6_enter_dept2',
+      title: 'Check on Kai in Dept 2',
+      detail:
+        'Dean Vera cleared you for Chapter 2! Enter Dept 2: Cafe & Linux Lab (East Wing) and talk to Kai.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'door_to_dept2',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'npc_kai_cafe'
+      }
+    };
+  }
+
+  if (!flags.inspectedCafePhishing && !hasShellSeal) {
+    return {
+      id: 'q7_inspect_kiosk',
+      title: 'Inspect Fake Cafe Kiosk',
+      detail:
+        'Check the Cafe Kiosk PC browser URL and HTML Page Source to expose the phishing trap and find the Linux path.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'door_to_dept2',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'cafe_kiosk_pc'
+      }
+    };
+  }
+
+  if (!hasShellSeal) {
+    return {
+      id: 'q8_linux_cli',
+      title: 'Fix Kiosk in Linux CLI',
+      detail:
+        'Use the green Linux Lab Terminal (ls -la, cat, grep, chmod) to secure /opt/cafe-kiosk and earn the Shell Seal.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'door_to_dept2',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'linux_lab_terminal'
+      }
+    };
+  }
+
+  if (!flags.reportedDept2Complete) {
+    return {
+      id: 'q9_report_dean_ch2',
+      title: 'Report Shell Seal to Dean',
+      detail: 'Return to the Campus Quad and report your Chapter 2 Linux audit to Dean Vera!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'npc_dean_vera',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad'
       }
     };
   }
 
   return {
-    id: 'q6_ch1_complete',
-    title: 'Ch 1 Clear! Ready for Dept 2',
+    id: 'q10_ch2_complete',
+    title: 'Ch 2 Clear! Ready for Dept 3',
     detail:
-      'Chapter 1 complete! Explore campus, review Field Guide Card #1 in DECK, or re-drill Orientation Hall.',
+      'Chapters 1 & 2 complete! Review Field Guide Cards #1-2 in your Phone or replay labs in Drill Mode.',
     targetsByMap: {}
   };
 }
@@ -87,6 +154,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
 // Gentle story gates prevent skipping ahead before completing the current step
 export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
+  const hasShellSeal = earnedSeals.includes('shell_seal');
 
   if (targetName === 'door_to_quad' && !flags.readRejectionText) {
     return [
@@ -116,6 +184,43 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
       {
         speaker: 'CADET',
         text: `Hold on! Dean Vera said prove everything with evidence. Let me inspect the ${missing} first to gather OSINT clues.`
+      }
+    ];
+  }
+
+  if (targetName === 'door_to_dept2') {
+    if (!hasIdentitySeal) {
+      return [
+        {
+          speaker: 'SYSTEM',
+          text: 'CAFE & LINUX LAB: Earn the Identity Seal inside Dept 1: Orientation Hall first!'
+        }
+      ];
+    }
+    if (!flags.reportedDept1Complete) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Dean Vera is waiting in the central courtyard! Better report my Identity Seal before heading into Dept 2.'
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'cafe_kiosk_pc' && !flags.talkedKaiCafe && !hasShellSeal) {
+    return [
+      {
+        speaker: 'CADET',
+        text: 'Whoa, Kai is standing right beside that kiosk about to type his password! I should stop and talk to Kai first.'
+      }
+    ];
+  }
+
+  if (targetName === 'linux_lab_terminal' && !flags.inspectedCafePhishing && !hasShellSeal) {
+    return [
+      {
+        speaker: 'CADET',
+        text: 'I should inspect the suspicious Cafe Kiosk browser and its HTML Page Source first so I know which Linux path to audit!'
       }
     ];
   }
