@@ -4,6 +4,7 @@ import { soundManager } from '../systems/SoundManager.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
+import { prologueOverlay } from '../overlays/PrologueOverlay.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -217,7 +218,7 @@ export class TitleScene extends Phaser.Scene {
         <div class="title-subtitle">THE BADGE TRIAL - OFFLINE SECURITY RPG</div>
         ${
           this.hasSave
-            ? `<div class="title-save-info">SAVED: ${locLabel} | ${sealsCount} / 6 SEALS EARNED</div>
+            ? `<div class="title-save-info">${(data.player.name || 'CADET').toUpperCase()} | ${locLabel} | ${sealsCount} / 6 SEALS</div>
                <button type="button" class="title-btn-lg is-green js-continue">CONTINUE</button>
                <button type="button" class="title-btn-lg is-blue js-new">NEW GAME</button>`
             : `<button type="button" class="title-btn-lg is-green js-new">START TRIAL</button>`
@@ -264,15 +265,22 @@ export class TitleScene extends Phaser.Scene {
         return;
       }
       const fresh = saveManager.reset();
-      this.hydrateRegistry(fresh);
       this.removeOverlayUi();
-      // Show quick 3-step tutorial for brand new cadets, then start in the Dorm!
-      tutorialOverlay.open(() => {
-        soundManager.playSfx('door');
-        this.scene.start('WorldScene', {
-          mapKey: 'dorm_room',
-          spawnName: 'player_spawn'
-        });
+      // Launch skippable Pokemon-style Cadet Registration + Childhood-Friend Prologue!
+      prologueOverlay.open({
+        scene: this,
+        onComplete: ({ name, gender, appearance }) => {
+          fresh.player.name = name;
+          fresh.player.gender = gender;
+          fresh.player.appearance = appearance;
+          const saved = saveManager.save(fresh);
+          this.hydrateRegistry(saved.ok ? saved.data : fresh);
+          soundManager.playSfx('door');
+          this.scene.start('WorldScene', {
+            mapKey: 'dorm_room',
+            spawnName: 'player_spawn'
+          });
+        }
       });
     });
   }
@@ -288,6 +296,8 @@ export class TitleScene extends Phaser.Scene {
     this.registry.set('masteryStars', data.reviewer.masteryStars || {});
     this.registry.set('triviaBestScore', data.reviewer.triviaBestScore || 0);
     this.registry.set('triviaBestStreak', data.reviewer.triviaBestStreak || 0);
+    this.registry.set('playerName', data.player.name || 'Cadet');
+    this.registry.set('playerGender', data.player.gender === 'female' ? 'female' : 'male');
     this.registry.set('playerAppearance', data.player.appearance);
     this.registry.set('savedAt', data.savedAt);
     this.registry.set('saveChecksum', data.checksum);

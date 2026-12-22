@@ -3,6 +3,7 @@
 // + Campus Music Radio + Seals/Mastery Stars + Notes + Field Guide + Settings (Controller, Haptics & Save)
 import { soundManager } from '../systems/SoundManager.js';
 import { touchControls } from './TouchControls.js';
+import { getCrushProfile, normalizePlayerName } from '../systems/PlayerProfile.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -997,20 +998,46 @@ const PHONE_CSS = `
 function buildThreads(state) {
   const flags = state.storyFlags || {};
   const seals = state.earnedSeals || [];
-  const rawByContact = { mika: [], kai: [], dean: [], leo: [], system: [] };
+  const playerName = normalizePlayerName(state.playerName);
+  const crush = getCrushProfile(state.playerGender);
+  const crushContact = {
+    id: 'crush',
+    name: crush.name,
+    handle: crush.handle,
+    accent: crush.accent,
+    spriteUrl: crush.spriteUrl
+  };
+
+  const contactLookup = {
+    crush: crushContact,
+    kai: CONTACTS.kai,
+    dean: CONTACTS.dean,
+    leo: CONTACTS.leo,
+    system: CONTACTS.system
+  };
+
+  const rawByContact = { crush: [], kai: [], dean: [], leo: [], system: [] };
+
+  // Night-before childhood friend / upperclassman message is always in Messenger history from Day 1!
+  rawByContact.crush.push({
+    from: 'me',
+    time: '22:48',
+    order: 5,
+    text: `Hey ${crush.name}! I finally made it to Cyber Academy too! Want to grab iced coffee after Orientation tomorrow? Just the two of us?`
+  });
 
   if (flags.readRejectionText) {
-    rawByContact.mika.push({
+    rawByContact.crush.push({
       from: 'them',
       time: '08:01',
       order: 10,
-      text: "Hey! You're really nice, I just want to focus on myself right now. Good luck with the Badge Trial though!"
+      text: `Hey ${playerName}! You're really nice and I'm so proud you made it in, I just want to focus on myself right now. Good luck with the Badge Trial though!`
     });
-    rawByContact.mika.push({
+    rawByContact.crush.push({
       from: 'me',
       time: '08:02',
       order: 11,
-      text: 'Thanks Mika, good luck to you too! Locking in for the Badge Trial.'
+      text: `Thanks ${crush.name}, good luck to you too! Locking in for the Badge Trial.`
     });
   }
 
@@ -1072,11 +1099,11 @@ function buildThreads(state) {
   }
 
   if (flags.reportedDept2Complete) {
-    rawByContact.mika.push({
+    rawByContact.crush.push({
       from: 'them',
       time: '08:42',
       order: 70,
-      text: 'Heard you saved Kai from that fake coffee site and fixed the Linux kiosk! Pretty impressive. Catch you around campus!'
+      text: `Heard you saved Kai from that fake coffee site and fixed the Linux kiosk, ${playerName}! Pretty impressive. Catch you around campus!`
     });
     rawByContact.dean.push({
       from: 'them',
@@ -1107,7 +1134,7 @@ function buildThreads(state) {
   return Object.entries(rawByContact)
     .filter(([, msgs]) => msgs.length > 0)
     .map(([contactId, msgs]) => ({
-      contact: CONTACTS[contactId],
+      contact: contactLookup[contactId],
       messages: msgs,
       latest: msgs[msgs.length - 1]
     }))
@@ -1317,9 +1344,9 @@ class CyberDeckOverlay {
     this.topBarEl.style.display = isHome ? 'none' : 'flex';
     if (!isHome) {
       if (this.activeApp === 'messages' && this.activeThreadId) {
-        const contact = CONTACTS[this.activeThreadId];
+        const activeThread = threads.find((t) => t.contact.id === this.activeThreadId);
         this.topBackEl.textContent = '<- CHATS';
-        this.topTitleEl.textContent = contact ? contact.name.toUpperCase() : 'CHAT';
+        this.topTitleEl.textContent = activeThread ? activeThread.contact.name.toUpperCase() : 'CHAT';
       } else {
         this.topBackEl.textContent = '<- HOME';
         this.topTitleEl.textContent = APP_TITLES[this.activeApp] || 'CYBER PHONE';
@@ -2164,6 +2191,7 @@ class CyberDeckOverlay {
         </div>
       </div>
       <div class="ph-card">
+        <div class="ph-save-row"><span>Cadet:</span><strong>${normalizePlayerName(state.playerName)}</strong></div>
         <div class="ph-save-row"><span>Location:</span><strong>${state.mapTitle || 'CADET DORM'}</strong></div>
         <div class="ph-save-row"><span>Seals:</span><strong>${state.earnedSeals.length} / 6</strong></div>
         <div class="ph-save-row"><span>BitBot Best:</span><strong>${state.triviaBestScore || 0} / 5 (Streak ${state.triviaBestStreak || 0})</strong></div>

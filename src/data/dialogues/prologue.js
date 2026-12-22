@@ -4,6 +4,8 @@ export const SPEAKER_COLORS = {
   CADET: '#38bdf8',
   'MIKA [TEXT]': '#f472b6',
   MIKA: '#f472b6',
+  'REN [TEXT]': '#38bdf8',
+  REN: '#38bdf8',
   'DEAN VERA': '#facc15',
   KAI: '#4ade80',
   'MENTOR LEO': '#fb923c',
@@ -42,7 +44,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           { speaker: 'PHONE', text: 'Bzzzt... 1 unread message on your dorm desk.' },
           {
             speaker: 'MIKA [TEXT]',
-            text: "Hey! You're really nice, I just want to focus on myself right now. Good luck with the Badge Trial though!"
+            text: "Hey {PLAYER}! You're really nice and I'm so proud you made it in, I just want to focus on myself right now. Good luck with the Badge Trial though!"
           },
           { speaker: 'CADET', text: '...' },
           {

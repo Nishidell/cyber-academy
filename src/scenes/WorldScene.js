@@ -15,6 +15,11 @@ import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
 import { applyPlayerAppearance } from '../systems/PlayerSpriteFactory.js';
+import {
+  getCrushProfile,
+  personalizeDialoguePages,
+  personalizeText
+} from '../systems/PlayerProfile.js';
 
 const MOVE_SPEED = 80;
 const INTERACT_REACH = 22;
@@ -109,6 +114,8 @@ export class WorldScene extends Phaser.Scene {
     if (!this.registry.get('masteryStars')) this.registry.set('masteryStars', {});
     if (!this.registry.get('triviaBestScore')) this.registry.set('triviaBestScore', 0);
     if (!this.registry.get('triviaBestStreak')) this.registry.set('triviaBestStreak', 0);
+    if (!this.registry.get('playerName')) this.registry.set('playerName', 'Cadet');
+    if (!this.registry.get('playerGender')) this.registry.set('playerGender', 'male');
     if (!this.registry.get('playerAppearance')) {
       this.registry.set('playerAppearance', {
         base: 'player',
@@ -370,7 +377,11 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
 
-    const spriteKey = props.sprite || 'npc_bob';
+    // Dynamically swap childhood-friend NPC (Mika for Male Cadet, Ren for Female Cadet)
+    const isCrushNpc = obj.name === 'npc_mika';
+    const crush = isCrushNpc ? getCrushProfile(this.registry.get('playerGender')) : null;
+    const spriteKey = isCrushNpc ? crush.spriteKey : props.sprite || 'npc_bob';
+    const npcLabel = isCrushNpc ? crush.name : props.label || obj.name;
     const facing = props.facing || 'down';
     const cx = obj.x + (obj.width || 16) / 2;
     const cy = obj.y + (obj.height || 16) / 2;
@@ -398,8 +409,8 @@ export class WorldScene extends Phaser.Scene {
     const interactable = {
       kind: 'npc',
       name: obj.name,
-      label: props.label || obj.name,
-      promptText: props.promptText || `${props.label || obj.name}: Hello, Cadet!`,
+      label: npcLabel,
+      promptText: props.promptText || `${npcLabel}: Hello, Cadet!`,
       sprite: npcSprite,
       spriteKey,
       customAnim: props.customAnim || null,
@@ -1019,12 +1030,14 @@ export class WorldScene extends Phaser.Scene {
 
     const flags = this.registry.get('storyFlags') || {};
     const earnedSeals = this.registry.get('earnedSeals') || [];
+    const playerName = this.registry.get('playerName') || 'Cadet';
+    const playerGender = this.registry.get('playerGender') || 'male';
 
     // Enforce incremental story progression gates before doors or terminals
     const blockPages = getGateBlockMessage(this.activeTarget.name, flags, earnedSeals);
     if (blockPages) {
       soundManager.playSfx('error');
-      this.dialogueBox.open(blockPages);
+      this.dialogueBox.open(personalizeDialoguePages(blockPages, playerName, playerGender));
       return;
     }
 
@@ -1059,7 +1072,8 @@ export class WorldScene extends Phaser.Scene {
     );
 
     console.log(`[WorldScene] Opening dialogue for "${this.activeTarget.name}"`);
-    this.dialogueBox.open(dialogue.pages, () => {
+    const personalizedPages = personalizeDialoguePages(dialogue.pages, playerName, playerGender);
+    this.dialogueBox.open(personalizedPages, () => {
       let shouldAutoSave = Boolean(dialogue.triggerSave);
       if (dialogue.setFlag && !flags[dialogue.setFlag]) {
         flags[dialogue.setFlag] = true;
@@ -1067,7 +1081,7 @@ export class WorldScene extends Phaser.Scene {
         shouldAutoSave = true;
       }
       if (dialogue.journalEntry) {
-        this.addJournalEntry(dialogue.journalEntry);
+        this.addJournalEntry(personalizeText(dialogue.journalEntry, playerName, playerGender));
         shouldAutoSave = true;
       }
       this.refreshQuestHud();
@@ -1132,6 +1146,8 @@ export class WorldScene extends Phaser.Scene {
     touchControls.reset();
 
     const readState = () => ({
+      playerName: this.registry.get('playerName') || 'Cadet',
+      playerGender: this.registry.get('playerGender') || 'male',
       earnedSeals: this.registry.get('earnedSeals') || [],
       storyFlags: this.registry.get('storyFlags') || {},
       masteryStars: this.registry.get('masteryStars') || {}
@@ -1252,7 +1268,8 @@ export class WorldScene extends Phaser.Scene {
 
   persistSave(showToast = false, overridePlayer = null) {
     const playerPayload = overridePlayer || {
-      name: 'Cadet',
+      name: this.registry.get('playerName') || 'Cadet',
+      gender: this.registry.get('playerGender') || 'male',
       currentMap: this.mapKey,
       tileX: Number((this.player.x / 16).toFixed(2)),
       tileY: Number((this.player.y / 16).toFixed(2)),
@@ -1264,6 +1281,8 @@ export class WorldScene extends Phaser.Scene {
     const result = saveManager.save({
       player: {
         ...playerPayload,
+        name: playerPayload.name || this.registry.get('playerName') || 'Cadet',
+        gender: playerPayload.gender || this.registry.get('playerGender') || 'male',
         appearance: playerPayload.appearance || this.registry.get('playerAppearance')
       },
       progress: {
@@ -1319,6 +1338,8 @@ export class WorldScene extends Phaser.Scene {
         const flags = this.registry.get('storyFlags') || {};
         const earnedSeals = this.registry.get('earnedSeals') || [];
         return {
+          playerName: this.registry.get('playerName') || 'Cadet',
+          playerGender: this.registry.get('playerGender') || 'male',
           currentMap: this.mapKey,
           mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
           activeQuest: getActiveQuest(flags, earnedSeals),
@@ -1344,22 +1365,8 @@ export class WorldScene extends Phaser.Scene {
         this.scene.start('TitleScene');
       },
       onResetSave: () => {
-        const fresh = saveManager.reset();
-        this.registry.set('storyFlags', fresh.progress.storyFlags);
-        this.registry.set('earnedSeals', []);
-        this.registry.set('completedPuzzles', []);
-        this.registry.set('journalEntries', []);
-        this.registry.set('unlockedGuideCards', []);
-        this.registry.set('guideCards', []);
-        this.registry.set('drillBestTimesMs', {});
-        this.registry.set('masteryStars', {});
-        this.registry.set('triviaBestScore', 0);
-        this.registry.set('triviaBestStreak', 0);
-        this.registry.set('playerAppearance', fresh.player.appearance);
-        applyPlayerAppearance(this, fresh.player.appearance, this.player, 'down');
-        this.registry.set('savedAt', null);
-        this.registry.set('saveChecksum', '');
-        this.scene.restart({ mapKey: 'dorm_room', spawnName: 'player_spawn' });
+        saveManager.reset();
+        this.scene.start('TitleScene');
       }
     });
   }

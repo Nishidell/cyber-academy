@@ -19,10 +19,11 @@ export function createDefaultSave() {
     savedAt: null,
     player: {
       name: 'Cadet',
+      gender: 'male',
       currentMap: 'dorm_room',
-      tileX: 9.5,
-      tileY: 6,
-      facing: 'down',
+      tileX: 5.5,
+      tileY: 3.94,
+      facing: 'right',
       appearance: {
         base: 'player',
         skin: 'default',
@@ -104,6 +105,7 @@ function normalizeSave(raw) {
     savedAt: typeof raw.savedAt === 'string' ? raw.savedAt : null,
     player: {
       name: typeof raw.player?.name === 'string' ? raw.player.name : base.player.name,
+      gender: raw.player?.gender === 'female' ? 'female' : 'male',
       currentMap: mapName,
       tileX: Number.isFinite(raw.player?.tileX) ? raw.player.tileX : base.player.tileX,
       tileY: Number.isFinite(raw.player?.tileY) ? raw.player.tileY : base.player.tileY,

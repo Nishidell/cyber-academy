@@ -5,6 +5,7 @@ import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
+import { personalizeText } from '../systems/PlayerProfile.js';
 import { Dept1Minigame } from './minigames/dept1Minigame.js';
 import { Dept2KioskMinigame } from './minigames/dept2KioskMinigame.js';
 import { Dept2LinuxMinigame } from './minigames/dept2LinuxMinigame.js';
@@ -1177,6 +1178,7 @@ class TerminalOverlay {
   makeHost() {
     return {
       bodyEl: this.bodyEl,
+      getState: () => (this.getState ? this.getState() : {}),
       getHearts: () => this.hearts,
       setNotice: (text, ok = false) => {
         this.notice = text ? { text, ok } : null;
@@ -1321,6 +1323,10 @@ class TerminalOverlay {
       .map((_, i) => `<span class="les-dot ${i === this.lessonSlide ? 'is-active' : ''}"></span>`)
       .join('');
 
+    const st = this.getState ? this.getState() : {};
+    const pName = st.playerName || 'Cadet';
+    const pGender = st.playerGender || 'male';
+
     this.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>${lesson.heading}</span>
@@ -1329,9 +1335,9 @@ class TerminalOverlay {
       <div class="les-card">
         <div class="les-badge">${slide.badge}</div>
         <div class="les-title">${slide.title}</div>
-        <div class="les-analogy">${slide.analogy}</div>
+        <div class="les-analogy">${personalizeText(slide.analogy, pName, pGender)}</div>
         <div class="les-visual"></div>
-        <div class="les-takeaway">KEY TAKEAWAY: ${slide.takeaway}</div>
+        <div class="les-takeaway">KEY TAKEAWAY: ${personalizeText(slide.takeaway, pName, pGender)}</div>
       </div>
       <div class="les-nav">
         <button type="button" class="mg-mini-btn js-prev" ${isFirst ? 'disabled' : ''}>&lt;- BACK</button>
@@ -1342,7 +1348,11 @@ class TerminalOverlay {
       </div>
     `;
 
-    this.bodyEl.querySelector('.les-visual').textContent = slide.visual.join('\n');
+    this.bodyEl.querySelector('.les-visual').textContent = personalizeText(
+      slide.visual.join('\n'),
+      pName,
+      pGender
+    );
 
     this.bodyEl.querySelector('.js-prev').addEventListener('click', () => {
       if (isFirst) return;

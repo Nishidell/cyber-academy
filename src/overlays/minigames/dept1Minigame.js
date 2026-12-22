@@ -1,69 +1,72 @@
 // Dept 1 Minigame: Stage 1 (Papers, Please Security Log Triage) + Stage 2 (Among Us Account Switchboard)
 import { soundManager } from '../../systems/SoundManager.js';
+import { getCrushProfile } from '../../systems/PlayerProfile.js';
 
-const TRIAGE_EVENTS = [
-  {
-    time: '08:02:11',
-    eventId: '4624',
-    account: 'dean.vera',
-    summary: 'Successful interactive login (Type 2)',
-    details: 'Authorized Academy Director signed in at Reception Console.',
-    isThreat: false,
-    wrongHint: 'Event 4624 for Dean Vera at Reception is normal authorized activity! Stamp APPROVE.'
-  },
-  {
-    time: '08:09:44',
-    eventId: '4625',
-    account: 'kai.chen',
-    summary: 'Failed login - invalid password (1 attempt)',
-    details: 'Single password typo by student Kai Chen. Succeeded 12 seconds later.',
-    isThreat: false,
-    wrongHint: 'One single password typo (4625) by a real student is harmless noise, not a breach! Stamp APPROVE.'
-  },
-  {
-    time: '08:14:19',
-    eventId: '4720',
-    account: 'phantom_guest',
-    summary: 'New local user account created by kiosk_setup',
-    details: 'Created using weak default onboarding password "Welcome2026!" left active from setup.',
-    isThreat: true,
-    wrongHint: 'Event 4720 created an unauthorized account with a weak default password! Always QUARANTINE rogue creations.'
-  },
-  {
-    time: '08:11:03',
-    eventId: '4624',
-    account: 'mika.sato',
-    summary: 'Successful interactive login (Type 2)',
-    details: 'Normal student badge sign-in at Cadet Kiosk #02.',
-    isThreat: false,
-    wrongHint: 'Event 4624 is a normal student sign-in by Mika at Cadet Kiosk #02. Stamp APPROVE.'
-  },
-  {
-    time: '08:14:22',
-    eventId: '4732',
-    account: 'phantom_guest',
-    summary: 'Member added to local security group: Administrators',
-    details: 'Temporary account "phantom_guest" was granted full local Administrators privilege!',
-    isThreat: true,
-    wrongHint: 'Event 4732 escalated a rogue guest account to Administrators! Huge Least Privilege violation - QUARANTINE it!'
-  },
-  {
-    time: '08:15:05',
-    eventId: '4624',
-    account: 'phantom_guest',
-    summary: 'Remote Network Login (Type 3) -> Welcome screen locked',
-    details: 'Rogue admin account signed in remotely and pinned a Phantom Packet prank lock screen.',
-    isThreat: true,
-    wrongHint: 'That is the rogue admin account logging in remotely to hijack the screen! Stamp QUARANTINE.'
-  }
-];
+function makeTriageEvents(crush) {
+  return [
+    {
+      time: '08:02:11',
+      eventId: '4624',
+      account: 'dean.vera',
+      summary: 'Successful interactive login (Type 2)',
+      details: 'Authorized Academy Director signed in at Reception Console.',
+      isThreat: false,
+      wrongHint: 'Event 4624 for Dean Vera at Reception is normal authorized activity! Stamp APPROVE.'
+    },
+    {
+      time: '08:09:44',
+      eventId: '4625',
+      account: 'kai.chen',
+      summary: 'Failed login - invalid password (1 attempt)',
+      details: 'Single password typo by student Kai Chen. Succeeded 12 seconds later.',
+      isThreat: false,
+      wrongHint: 'One single password typo (4625) by a real student is harmless noise, not a breach! Stamp APPROVE.'
+    },
+    {
+      time: '08:14:19',
+      eventId: '4720',
+      account: 'phantom_guest',
+      summary: 'New local user account created by kiosk_setup',
+      details: 'Created using weak default onboarding password "Welcome2026!" left active from setup.',
+      isThreat: true,
+      wrongHint: 'Event 4720 created an unauthorized account with a weak default password! Always QUARANTINE rogue creations.'
+    },
+    {
+      time: '08:11:03',
+      eventId: '4624',
+      account: crush.account,
+      summary: 'Successful interactive login (Type 2)',
+      details: `Normal student badge sign-in by ${crush.name} at Cadet Kiosk #02.`,
+      isThreat: false,
+      wrongHint: `Event 4624 is a normal student sign-in by ${crush.name} at Cadet Kiosk #02. Stamp APPROVE.`
+    },
+    {
+      time: '08:14:22',
+      eventId: '4732',
+      account: 'phantom_guest',
+      summary: 'Member added to local security group: Administrators',
+      details: 'Temporary account "phantom_guest" was granted full local Administrators privilege!',
+      isThreat: true,
+      wrongHint: 'Event 4732 escalated a rogue guest account to Administrators! Huge Least Privilege violation - QUARANTINE it!'
+    },
+    {
+      time: '08:15:05',
+      eventId: '4624',
+      account: 'phantom_guest',
+      summary: 'Remote Network Login (Type 3) -> Welcome screen locked',
+      details: 'Rogue admin account signed in remotely and pinned a Phantom Packet prank lock screen.',
+      isThreat: true,
+      wrongHint: 'That is the rogue admin account logging in remotely to hijack the screen! Stamp QUARANTINE.'
+    }
+  ];
+}
 
-function makeInitialSwitches() {
+function makeInitialSwitches(crush) {
   return {
     accounts: [
       { id: 'dean.vera', role: 'Academy Director', active: true, admin: true, wantActive: true, wantAdmin: true },
       { id: 'kai.chen', role: 'Cadet Student', active: true, admin: false, wantActive: true, wantAdmin: false },
-      { id: 'mika.sato', role: 'Cadet Student', active: true, admin: false, wantActive: true, wantAdmin: false },
+      { id: crush.account, role: 'Cadet Student', active: true, admin: false, wantActive: true, wantAdmin: false },
       { id: 'phantom_guest', role: 'Unknown Setup Acct', active: true, admin: true, wantActive: false, wantAdmin: false }
     ],
     defaultPwdRotated: false
@@ -78,10 +81,23 @@ export class Dept1Minigame {
   reset() {
     this.stage = 'triage'; // 'triage' -> 'switchboard'
     this.eventIdx = 0;
-    this.sw = makeInitialSwitches();
+    this.crush = null;
+    this.events = null;
+    this.sw = null;
+  }
+
+  ensureSynced(host) {
+    const gender = host.getState?.()?.playerGender || 'male';
+    const nextCrush = getCrushProfile(gender);
+    if (!this.crush || this.crush.id !== nextCrush.id || !this.events || !this.sw) {
+      this.crush = nextCrush;
+      this.events = makeTriageEvents(nextCrush);
+      this.sw = makeInitialSwitches(nextCrush);
+    }
   }
 
   render(host) {
+    this.ensureSynced(host);
     if (this.stage === 'triage') {
       this.renderTriage(host);
     } else {
@@ -90,14 +106,14 @@ export class Dept1Minigame {
   }
 
   renderTriage(host) {
-    const ev = TRIAGE_EVENTS[this.eventIdx];
-    const progressPct = Math.round((this.eventIdx / TRIAGE_EVENTS.length) * 100);
+    const ev = this.events[this.eventIdx];
+    const progressPct = Math.round((this.eventIdx / this.events.length) * 100);
     const isAlertCode = ev.eventId === '4720' || ev.eventId === '4732';
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 1 / 2: LIVE SECURITY LOG TRIAGE</span>
-        <span>EVENT ${this.eventIdx + 1} / ${TRIAGE_EVENTS.length}</span>
+        <span>EVENT ${this.eventIdx + 1} / ${this.events.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${progressPct}%"></div></div>
       <div class="mg-howto">
@@ -125,7 +141,7 @@ export class Dept1Minigame {
       if (playerSaysThreat === ev.isThreat) {
         soundManager.playSfx('interact');
         this.eventIdx += 1;
-        if (this.eventIdx >= TRIAGE_EVENTS.length) {
+        if (this.eventIdx >= this.events.length) {
           this.stage = 'switchboard';
           host.setNotice(
             'Stage 1 Clear! All 6 logs triaged. Now neutralize the rogue account on the Account Switchboard!',
@@ -157,7 +173,7 @@ export class Dept1Minigame {
       </div>
       <div class="mg-howto">
         <div class="mg-howto-goal">GOAL: Disable the rogue account and rotate the weak default password without locking out real users.</div>
-        <div class="mg-howto-steps">HOW TO PLAY: (1) Flip <strong>phantom_guest</strong> ACTIVE and ADMIN to <strong>OFF</strong>. (2) Keep dean.vera, kai.chen, and mika.sato as they are. (3) Tap <strong>WEAK DEFAULT!</strong> to rotate it to SAFE, then tap <strong>APPLY SWITCHBOARD</strong>.</div>
+        <div class="mg-howto-steps">HOW TO PLAY: (1) Flip <strong>phantom_guest</strong> ACTIVE and ADMIN to <strong>OFF</strong>. (2) Keep dean.vera, kai.chen, and ${this.crush.account} as they are. (3) Tap <strong>WEAK DEFAULT!</strong> to rotate it to SAFE, then tap <strong>APPLY SWITCHBOARD</strong>.</div>
       </div>
       <div class="mg-sw-list"></div>
       <div class="mg-sw-global"></div>

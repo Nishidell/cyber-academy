@@ -1535,15 +1535,15 @@
             {
               "name": "facing",
               "type": "string",
-              "value": "down"
+              "value": "right"
             }
           ],
           "rotation": 0,
           "type": "spawn",
           "visible": true,
           "width": 0,
-          "x": 152,
-          "y": 96
+          "x": 88,
+          "y": 63
         },
         {
           "height": 0,

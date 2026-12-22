@@ -132,6 +132,44 @@ export const BGM_TRACKS = [
 
 const TRACK_MAP = Object.fromEntries(BGM_TRACKS.map((t) => [t.id, t]));
 
+// Exclusive Warm Romantic Jazz loop played ONLY during the Opening Prologue
+// Classic Fmaj9 -> Em7 -> Dm9 -> G13 -> Cmaj9 -> A7 -> Dm9 -> G13 turnaround with swung walking bass
+const PROLOGUE_JAZZ = {
+  filterHz: 1550,
+  chords: [
+    [53, 57, 60, 64, 67], // Fmaj9
+    [52, 55, 59, 62, 67], // Em7
+    [50, 53, 57, 60, 64], // Dm9
+    [55, 59, 62, 65, 69], // G13
+    [48, 52, 55, 59, 62], // Cmaj9
+    [57, 61, 64, 67, 71], // A7(9)
+    [50, 53, 57, 60, 64], // Dm9
+    [55, 59, 62, 65, 69]  // G13
+  ],
+  // 2 walking bass notes per bar (beats 0 & 2)
+  walkingBass: [
+    [41, 45], // F -> A
+    [40, 43], // E -> G
+    [38, 41], // D -> F
+    [43, 47], // G -> B
+    [48, 43], // C -> G
+    [45, 49], // A -> C#
+    [38, 45], // D -> A
+    [43, 41]  // G -> F (smooth turnaround back to Fmaj9!)
+  ],
+  // 32-step tender lyrical jazz melody (4 steps per bar x 8 bars)
+  melody: [
+    72, null, 76, 74,
+    71, null, 74, null,
+    69, null, 72, 74,
+    76, null, 74, 71,
+    72, null, 76, 79,
+    76, null, 73, null,
+    74, null, 72, 69,
+    71, null, 74, null
+  ]
+};
+
 class SoundManager {
   constructor() {
     this.ctx = null;
@@ -143,6 +181,9 @@ class SoundManager {
     this.hapticsEnabled = true;
     this.selectedTrackId = 'upbeat';
     this.bgmActive = false;
+    this.prologueJazzActive = false;
+    this.jazzStepIndex = 0;
+    this.jazzTimer = null;
     this.stepIndex = 0;
     this.bgmTimer = null;
     this.lastBlipAt = 0;
@@ -167,7 +208,9 @@ class SoundManager {
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
       }
-      if (this.bgmActive && !this.bgmTimer && !this.muted && !this.bgmPaused) {
+      if (this.prologueJazzActive) {
+        if (!this.jazzTimer && !this.muted) this.startJazzLoop();
+      } else if (this.bgmActive && !this.bgmTimer && !this.muted && !this.bgmPaused) {
         this.startLoop();
       }
     };
@@ -333,19 +376,109 @@ class SoundManager {
     if (!this.muted) {
       this.ensureContext();
       if (this.ctx?.state === 'suspended') this.ctx.resume().catch(() => {});
-      if (this.bgmActive && !this.bgmPaused && !this.bgmTimer) this.startLoop();
+      if (this.prologueJazzActive && !this.jazzTimer) this.startJazzLoop();
+      else if (this.bgmActive && !this.bgmPaused && !this.bgmTimer) this.startLoop();
       this.playSfx('tap');
     } else {
       this.stopLoopOnly();
+      this.stopJazzOnly();
     }
 
     for (const fn of this.listeners) fn(this.muted);
     return this.muted;
   }
 
+  // Exclusive romantic swing jazz BGM for the Opening Prologue cutscene
+  playPrologueJazz() {
+    this.prologueJazzActive = true;
+    this.jazzStepIndex = 0;
+    this.stopLoopOnly();
+    this.stopJazzOnly();
+    if (this.muted) return;
+    if (!this.ensureContext()) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    this.startJazzLoop();
+  }
+
+  stopPrologueJazz() {
+    this.prologueJazzActive = false;
+    this.stopJazzOnly();
+    // Smoothly return to the user's normal Campus Radio BGM
+    if (this.bgmActive && !this.muted && !this.bgmPaused) {
+      this.startLoop();
+    }
+  }
+
+  stopJazzOnly() {
+    if (this.jazzTimer) {
+      window.clearTimeout(this.jazzTimer);
+      this.jazzTimer = null;
+    }
+  }
+
+  startJazzLoop() {
+    this.stopJazzOnly();
+    if (!this.prologueJazzActive || this.muted || !this.ctx) return;
+    if (this.bgmFilter) {
+      this.bgmFilter.frequency.setTargetAtTime(PROLOGUE_JAZZ.filterHz, this.ctx.currentTime, 0.06);
+    }
+    const tick = () => {
+      if (!this.prologueJazzActive || this.muted) return;
+      const isSwungOffbeat = this.jazzStepIndex % 2 === 1;
+      this.playJazzStep();
+      // Authentic gentle jazz swing timing: long downbeat (315ms), nimble swung offbeat (225ms)
+      const nextDelay = isSwungOffbeat ? 225 : 315;
+      this.jazzTimer = window.setTimeout(tick, nextDelay);
+    };
+    tick();
+  }
+
+  playJazzStep() {
+    if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+    const step = this.jazzStepIndex % 32;
+    const bar = Math.floor(step / 4);
+    const beatInBar = step % 4;
+    const now = this.ctx.currentTime;
+
+    // Lush rolled Rhodes jazz chord on beat 0 + delicate syncopated comp stab on swung beat 3
+    if (beatInBar === 0) {
+      const chord = PROLOGUE_JAZZ.chords[bar];
+      chord.forEach((midi, i) => {
+        this.playSoftNote(midiToFreq(midi), now + i * 0.028, 1.05, 0.068, 'triangle');
+      });
+    } else if (beatInBar === 3 && bar % 2 === 0) {
+      const chord = PROLOGUE_JAZZ.chords[bar].slice(1, 4);
+      chord.forEach((midi, i) => {
+        this.playSoftNote(midiToFreq(midi), now + i * 0.015, 0.28, 0.04, 'triangle');
+      });
+    }
+
+    // Warm walking upright jazz bass on beats 0 & 2
+    if (beatInBar === 0 || beatInBar === 2) {
+      const bassNote = PROLOGUE_JAZZ.walkingBass[bar][beatInBar === 0 ? 0 : 1];
+      this.playSoftNote(midiToFreq(bassNote), now, 0.56, 0.165, 'sine');
+    }
+
+    // Soft brushed jazz ride-cymbal shimmer (classic "spang-a-lang" jazz feel)
+    if (beatInBar === 0 || beatInBar === 2) {
+      this.playHatTick(now, 0.02);
+    } else if (beatInBar === 3) {
+      this.playHatTick(now, 0.015);
+    }
+
+    // Tender romantic Rhodes/flute lead melody
+    const melMidi = PROLOGUE_JAZZ.melody[step];
+    if (melMidi) {
+      this.playSoftNote(midiToFreq(melMidi), now, 0.52, 0.072, 'sine');
+    }
+
+    this.jazzStepIndex = (this.jazzStepIndex + 1) % 32;
+  }
+
   // Starts the user's chosen Cyber Phone Radio track cleanly across scenes
   playBgm() {
     this.bgmActive = true;
+    if (this.prologueJazzActive) return;
     if (this.muted || this.bgmPaused) return;
     if (!this.ensureContext()) return;
     if (this.bgmTimer) return;
@@ -369,7 +502,7 @@ class SoundManager {
   startLoop() {
     this.stopLoopOnly();
     const track = this.getSelectedTrack();
-    if (!track || this.muted || this.bgmPaused || !this.ctx) return;
+    if (!track || this.prologueJazzActive || this.muted || this.bgmPaused || !this.ctx) return;
 
     if (this.bgmFilter) {
       this.bgmFilter.frequency.setValueAtTime(track.filterHz, this.ctx.currentTime);
