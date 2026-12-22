@@ -14,17 +14,15 @@ export class DialogueBox {
     this.typeTimer = null;
     this.onComplete = null;
 
-    // Main retro dialogue panel pinned to bottom of the 320x192 viewport
     this.panel = scene.add
-      .rectangle(160, 166, 304, 42, 0x0f172a, 0.96)
+      .rectangle(0, 0, 304, 42, 0x0f172a, 0.96)
       .setStrokeStyle(2, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(baseDepth)
       .setVisible(false);
 
-    // Speaker tag pill perched cleanly on the top-left border of the dialogue box
     this.speakerBg = scene.add
-      .rectangle(16, 143, 76, 12, 0x1e293b, 1)
+      .rectangle(0, 0, 76, 12, 0x1e293b, 1)
       .setOrigin(0, 0.5)
       .setStrokeStyle(1, 0x38bdf8)
       .setScrollFactor(0)
@@ -32,7 +30,7 @@ export class DialogueBox {
       .setVisible(false);
 
     this.speakerText = scene.add
-      .text(20, 143, '', {
+      .text(0, 0, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
         color: '#38bdf8'
@@ -42,9 +40,8 @@ export class DialogueBox {
       .setDepth(baseDepth + 2)
       .setVisible(false);
 
-    // Body text with crisp monospace wrapping
     this.bodyText = scene.add
-      .text(16, 152, '', {
+      .text(0, 0, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
         color: '#f8fafc',
@@ -55,9 +52,8 @@ export class DialogueBox {
       .setDepth(baseDepth + 2)
       .setVisible(false);
 
-    // Blinking retro continue arrow at bottom-right
     this.nextIndicator = scene.add
-      .text(302, 180, 'v', {
+      .text(0, 0, 'v', {
         fontFamily: 'monospace',
         fontSize: '7px',
         color: '#facc15'
@@ -75,11 +71,32 @@ export class DialogueBox {
       repeat: -1,
       paused: true
     });
+
+    this.layout();
+  }
+
+  // Dynamically centers the dialogue box for any responsive Phaser.Scale.EXPAND viewport width
+  layout() {
+    const vw = this.scene.scale.width;
+    const vh = this.scene.scale.height;
+    const boxW = Math.min(308, vw - 16);
+    const boxH = 42;
+    const cx = Math.round(vw / 2);
+    const cy = Math.round(vh - 26);
+    const left = Math.round(cx - boxW / 2);
+
+    this.panel.setPosition(cx, cy).setSize(boxW, boxH);
+    this.speakerBg.setPosition(left + 8, cy - boxH / 2 - 2);
+    this.speakerText.setPosition(left + 12, cy - boxH / 2 - 2);
+    this.bodyText.setPosition(left + 8, cy - boxH / 2 + 7);
+    this.bodyText.setWordWrapWidth(boxW - 22);
+    this.nextIndicator.setPosition(left + boxW - 10, cy + boxH / 2 - 7);
   }
 
   open(pages, onComplete = null) {
     if (!Array.isArray(pages) || pages.length === 0) return;
 
+    this.layout();
     this.pages = pages;
     this.pageIndex = 0;
     this.onComplete = onComplete;
@@ -145,7 +162,6 @@ export class DialogueBox {
   advance() {
     if (!this.isOpen) return;
 
-    // First tap finishes typing instantly; second tap moves to next page or closes
     if (this.isTyping) {
       this.finishTyping();
       return;

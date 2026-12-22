@@ -106,8 +106,9 @@ export class WorldScene extends Phaser.Scene {
     this.createPlayer(map);
     this.physics.add.collider(this.player, this.colliders);
 
-    // Smooth camera follow clamped to map bounds
-    this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+    // Smooth camera follow with smart centering for compact rooms and edge-to-edge fullscreen outdoors
+    this.currentMap = map;
+    this.updateCameraLayout();
     this.cameras.main.startFollow(this.player, true, 0.18, 0.18);
     this.cameras.main.fadeIn(180, 20, 24, 36);
 
@@ -115,14 +116,35 @@ export class WorldScene extends Phaser.Scene {
     this.createHud();
     this.dialogueBox = new DialogueBox(this, DEPTH_HUD + 10);
 
+    this.handleResize = () => {
+      this.updateCameraLayout();
+      this.layoutHud();
+      this.dialogueBox?.layout();
+    };
+    this.scale.on('resize', this.handleResize);
+
     // Auto-save exact spawn coordinates when arriving at a new map through a door
     if (this.cameFromDoor) {
       this.persistSave(false);
     }
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.scale.off('resize', this.handleResize);
       this.dialogueBox?.destroy();
     });
+  }
+
+  updateCameraLayout() {
+    if (!this.currentMap) return;
+    const vw = this.scale.width;
+    const vh = this.scale.height;
+    const mapW = this.currentMap.widthInPixels;
+    const mapH = this.currentMap.heightInPixels;
+
+    // If the viewport is wider than a cozy interior room, center the room symmetrically
+    const padX = vw > mapW ? (vw - mapW) / 2 : 0;
+    const padY = vh > mapH ? (vh - mapH) / 2 : 0;
+    this.cameras.main.setBounds(-padX, -padY, mapW + padX * 2, mapH + padY * 2);
   }
 
   createLayerIfPresent(map, layerName, tilesets, depth) {
@@ -428,15 +450,16 @@ export class WorldScene extends Phaser.Scene {
       .setDepth(DEPTH_HUD);
 
     // Top-center building banner shown automatically when walking near a building sign
+    const centerX = Math.round(this.scale.width / 2);
     this.zoneBannerBg = this.add
-      .rectangle(160, 14, 180, 16, 0x0f172a, 0.92)
+      .rectangle(centerX, 14, 180, 16, 0x0f172a, 0.92)
       .setStrokeStyle(1, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD + 2)
       .setVisible(false);
 
     this.zoneBannerText = this.add
-      .text(160, 14, '', {
+      .text(centerX, 14, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
         color: '#f8fafc'
@@ -470,6 +493,14 @@ export class WorldScene extends Phaser.Scene {
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD + 1)
       .setVisible(false);
+
+    this.layoutHud();
+  }
+
+  layoutHud() {
+    const centerX = Math.round(this.scale.width / 2);
+    this.zoneBannerBg?.setPosition(centerX, 14);
+    this.zoneBannerText?.setPosition(centerX, 14);
   }
 
   update(time, delta) {

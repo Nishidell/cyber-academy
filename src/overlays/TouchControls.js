@@ -1,5 +1,5 @@
-// Retro pixel-art mobile virtual D-pad, Action (A) button, and Cyber Deck MENU button
-// Uses verified 16x16 pixel coordinates from public/assets/ui_folder/button assets.png (256x256)
+// Structured mobile HUD: unified GBA cross D-pad, Action (A) button, and clean top-right Cyber Deck bar
+// Uses verified coordinates from public/assets/ui_folder/button assets.png (256x256) and UI banners
 
 const BUTTON_SHEET_URL = 'assets/ui_folder/button%20assets.png';
 const UI_BANNER_BASE = 'assets/ui_folder/UI%20banners';
@@ -7,37 +7,38 @@ const UI_BANNER_BASE = 'assets/ui_folder/UI%20banners';
 const RETRO_TOUCH_CSS = `
 .hud-top-right {
   position: fixed;
-  top: 10px;
-  right: 12px;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
   z-index: 60;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 .deck-menu-btn {
-  min-width: 78px;
-  height: 34px;
-  padding: 2px 12px 5px;
+  min-width: 82px;
+  height: 36px;
+  padding: 2px 14px 5px;
   background-color: transparent;
   background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumBlue.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
   border: none;
   font-family: monospace;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: 0.8px;
   color: #ffffff;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
   cursor: pointer;
+  flex-shrink: 0;
 }
 .deck-menu-btn:active {
   background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumBlueActive.png');
   transform: translateY(2px);
 }
 .touch-toggle-btn {
-  min-width: 60px;
-  height: 34px;
+  min-width: 62px;
+  height: 36px;
   padding: 2px 10px 5px;
   background-color: transparent;
   background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumWhite.png');
@@ -50,11 +51,15 @@ const RETRO_TOUCH_CSS = `
   letter-spacing: 0.8px;
   color: #1f2937;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .touch-toggle-btn.is-on {
   background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumGreen.png');
   color: #ffffff;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+.touch-toggle-btn.is-hidden-mobile {
+  display: none;
 }
 .touch-controls {
   position: fixed;
@@ -63,49 +68,54 @@ const RETRO_TOUCH_CSS = `
   display: none;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 16px 20px;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(22px, env(safe-area-inset-right))
+    max(18px, env(safe-area-inset-bottom))
+    max(22px, env(safe-area-inset-left));
   z-index: 50;
 }
 .touch-controls.is-visible {
   display: flex;
 }
+/* Unified GBA 48x48 cross D-pad sprite (x:128, y:128) scaled 3x to 144x144 */
 .dpad {
   pointer-events: auto;
+  width: 144px;
+  height: 144px;
   display: grid;
   grid-template-columns: repeat(3, 48px);
   grid-template-rows: repeat(3, 48px);
-  gap: 0;
+  background-image: url('${BUTTON_SHEET_URL}');
+  background-size: 768px 768px;
+  background-position: -384px -384px;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0.88;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
   touch-action: none;
 }
 .dpad-btn {
   width: 48px;
   height: 48px;
-  background-color: transparent;
-  background-image: url('${BUTTON_SHEET_URL}');
-  background-size: 768px 768px;
-  background-repeat: no-repeat;
+  background: transparent;
   border: none;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  border-radius: 6px;
   cursor: pointer;
   touch-action: none;
-  opacity: 0.92;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55));
 }
 .dpad-btn.is-active {
-  opacity: 1;
-  filter: brightness(1.22) drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
-  transform: scale(0.95);
+  background: rgba(56, 189, 248, 0.38);
+  box-shadow: inset 0 0 0 2px rgba(224, 242, 254, 0.85);
 }
 .dpad-up {
   grid-column: 2;
   grid-row: 1;
-  background-position: -48px 0px;
 }
 .dpad-left {
   grid-column: 1;
   grid-row: 2;
-  background-position: 0px -48px;
 }
 .dpad-center {
   grid-column: 2;
@@ -115,12 +125,10 @@ const RETRO_TOUCH_CSS = `
 .dpad-right {
   grid-column: 3;
   grid-row: 2;
-  background-position: -96px -48px;
 }
 .dpad-down {
   grid-column: 2;
   grid-row: 3;
-  background-position: -48px -96px;
 }
 .action-pad {
   pointer-events: auto;
@@ -128,7 +136,7 @@ const RETRO_TOUCH_CSS = `
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .action-btn {
   width: 64px;
@@ -143,12 +151,12 @@ const RETRO_TOUCH_CSS = `
   image-rendering: crisp-edges;
   cursor: pointer;
   touch-action: none;
-  opacity: 0.95;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
 }
 .action-btn.is-active {
   opacity: 1;
-  filter: brightness(1.25) drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
+  filter: brightness(1.22) drop-shadow(0 0 10px rgba(250, 204, 21, 0.9));
   transform: scale(0.93);
 }
 .action-hint {
@@ -158,7 +166,8 @@ const RETRO_TOUCH_CSS = `
   color: #e2e8f0;
   background: rgba(15, 23, 42, 0.82);
   border: 1px solid #475569;
-  padding: 2px 6px;
+  padding: 2px 7px;
+  border-radius: 3px;
 }
 `;
 
@@ -188,11 +197,11 @@ class TouchControls {
     }
     styleEl.textContent = RETRO_TOUCH_CSS;
 
-    const isCoarsePointer =
+    const isTouchDevice =
       window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
-    this.visible = Boolean(isCoarsePointer);
+    this.visible = Boolean(isTouchDevice);
 
-    // Top-right HUD bar: Pixel MENU (Cyber Deck) button + PAD toggle
+    // Structured top-right HUD bar (clean DECK button; PAD toggle shown on desktop only)
     this.topBar = document.createElement('div');
     this.topBar.className = 'hud-top-right';
 
@@ -200,7 +209,7 @@ class TouchControls {
     this.menuBtn.type = 'button';
     this.menuBtn.className = 'deck-menu-btn';
     this.menuBtn.textContent = 'DECK';
-    this.menuBtn.title = 'Open Cyber Deck (Seals, Journal & Field Guide)';
+    this.menuBtn.title = 'Open Cyber Deck (Seals, Journal, Field Guide & Save)';
     this.menuBtn.setAttribute('aria-label', 'Open Cyber Deck Menu');
     this.menuBtn.addEventListener('click', () => {
       if (typeof this.onMenuClick === 'function') this.onMenuClick();
@@ -208,7 +217,7 @@ class TouchControls {
 
     this.toggleBtn = document.createElement('button');
     this.toggleBtn.type = 'button';
-    this.toggleBtn.className = 'touch-toggle-btn';
+    this.toggleBtn.className = `touch-toggle-btn ${isTouchDevice ? 'is-hidden-mobile' : ''}`;
     this.toggleBtn.textContent = 'PAD';
     this.toggleBtn.title = 'Toggle mobile virtual controls';
     this.toggleBtn.addEventListener('click', () => {
@@ -220,7 +229,7 @@ class TouchControls {
     this.topBar.appendChild(this.toggleBtn);
     document.body.appendChild(this.topBar);
 
-    // Main controls container using pixel-art button sprites
+    // Unified cross D-pad + Action (A) pad
     this.root = document.createElement('div');
     this.root.className = 'touch-controls';
     this.root.innerHTML = `
