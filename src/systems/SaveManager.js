@@ -22,7 +22,15 @@ export function createDefaultSave() {
       currentMap: 'dorm_room',
       tileX: 9.5,
       tileY: 6,
-      facing: 'down'
+      facing: 'down',
+      appearance: {
+        base: 'player',
+        skin: 'default',
+        hair: 'default',
+        outfit: 'default',
+        acc: 'none',
+        accColor: '#38bdf8'
+      }
     },
     progress: {
       storyChapter: 1,
@@ -49,7 +57,9 @@ export function createDefaultSave() {
     reviewer: {
       unlockedGuideCards: [],
       drillBestTimesMs: {},
-      masteryStars: {}
+      masteryStars: {},
+      triviaBestScore: 0,
+      triviaBestStreak: 0
     },
     checksum: ''
   };
@@ -99,7 +109,13 @@ function normalizeSave(raw) {
       tileY: Number.isFinite(raw.player?.tileY) ? raw.player.tileY : base.player.tileY,
       facing: ['up', 'down', 'left', 'right'].includes(raw.player?.facing)
         ? raw.player.facing
-        : 'down'
+        : 'down',
+      appearance: {
+        ...base.player.appearance,
+        ...(raw.player?.appearance && typeof raw.player.appearance === 'object'
+          ? raw.player.appearance
+          : {})
+      }
     },
     progress: {
       storyChapter: Number.isInteger(raw.progress?.storyChapter) ? raw.progress.storyChapter : 1,
@@ -126,7 +142,13 @@ function normalizeSave(raw) {
       masteryStars:
         raw.reviewer?.masteryStars && typeof raw.reviewer.masteryStars === 'object'
           ? { ...raw.reviewer.masteryStars }
-          : {}
+          : {},
+      triviaBestScore: Number.isFinite(raw.reviewer?.triviaBestScore)
+        ? raw.reviewer.triviaBestScore
+        : 0,
+      triviaBestStreak: Number.isFinite(raw.reviewer?.triviaBestStreak)
+        ? raw.reviewer.triviaBestStreak
+        : 0
     },
     checksum: typeof raw.checksum === 'string' ? raw.checksum : ''
   };

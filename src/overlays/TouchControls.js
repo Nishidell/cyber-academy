@@ -19,27 +19,6 @@ const RETRO_TOUCH_CSS = `
 .hud-top-right.is-hidden {
   display: none;
 }
-.sound-hud-btn {
-  min-width: 66px;
-  height: 36px;
-  padding: 2px 10px 5px;
-  background-color: transparent;
-  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumWhite.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border: none;
-  font-family: monospace;
-  font-size: 10px;
-  font-weight: 900;
-  color: #1f2937;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.sound-hud-btn.is-muted {
-  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumRed.png');
-  color: #ffffff;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
-}
 .deck-menu-btn {
   min-width: 82px;
   height: 36px;
@@ -246,27 +225,12 @@ class TouchControls {
     this.menuBtn.type = 'button';
     this.menuBtn.className = 'deck-menu-btn';
     this.menuBtn.textContent = 'PHONE';
-    this.menuBtn.title = 'Open Cadet Phone (Seals, Texts, Journal, Guide & Save)';
+    this.menuBtn.title = 'Open Cadet Phone (Apps, Map, Guide, Audio & Save)';
     this.menuBtn.setAttribute('aria-label', 'Open Cadet Phone');
     this.menuBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');
       if (typeof this.onMenuClick === 'function') this.onMenuClick();
     });
-
-    this.soundBtn = document.createElement('button');
-    this.soundBtn.type = 'button';
-    this.soundBtn.className = 'sound-hud-btn';
-    this.soundBtn.title = 'Toggle Music and Sound Effects';
-    this.soundBtn.addEventListener('click', () => {
-      soundManager.toggleMute();
-    });
-
-    const syncSoundBtn = (isMuted) => {
-      this.soundBtn.textContent = isMuted ? 'MUTE' : 'SFX';
-      this.soundBtn.classList.toggle('is-muted', isMuted);
-    };
-    syncSoundBtn(soundManager.muted);
-    soundManager.onMuteChange(syncSoundBtn);
 
     this.toggleBtn = document.createElement('button');
     this.toggleBtn.type = 'button';
@@ -279,7 +243,6 @@ class TouchControls {
       this.syncVisibility();
     });
 
-    this.topBar.appendChild(this.soundBtn);
     this.topBar.appendChild(this.menuBtn);
     this.topBar.appendChild(this.toggleBtn);
     document.body.appendChild(this.topBar);

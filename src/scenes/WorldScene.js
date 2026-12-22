@@ -12,6 +12,9 @@ import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
 import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
+import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
+import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
+import { applyPlayerAppearance } from '../systems/PlayerSpriteFactory.js';
 
 const MOVE_SPEED = 80;
 const INTERACT_REACH = 22;
@@ -104,6 +107,18 @@ export class WorldScene extends Phaser.Scene {
     if (!this.registry.get('guideCards')) this.registry.set('guideCards', []);
     if (!this.registry.get('drillBestTimesMs')) this.registry.set('drillBestTimesMs', {});
     if (!this.registry.get('masteryStars')) this.registry.set('masteryStars', {});
+    if (!this.registry.get('triviaBestScore')) this.registry.set('triviaBestScore', 0);
+    if (!this.registry.get('triviaBestStreak')) this.registry.set('triviaBestStreak', 0);
+    if (!this.registry.get('playerAppearance')) {
+      this.registry.set('playerAppearance', {
+        base: 'player',
+        skin: 'default',
+        hair: 'default',
+        outfit: 'default',
+        acc: 'none',
+        accColor: '#38bdf8'
+      });
+    }
   }
 
   create() {
@@ -142,6 +157,7 @@ export class WorldScene extends Phaser.Scene {
     this.loadObjects(map);
 
     this.createPlayer(map);
+    this.separateWalkersFromPlayerSpawn();
     this.physics.add.collider(this.player, this.colliders);
 
     // Smooth camera follow with smart centering for compact rooms and edge-to-edge fullscreen outdoors
@@ -403,19 +419,53 @@ export class WorldScene extends Phaser.Scene {
         .map(([x, y]) => ({ x, y }));
 
       if (waypoints.length >= 2) {
+        // Randomize direction (clockwise vs reverse), starting segment, & progress so NPCs never race in sync
+        const ordered = Math.random() < 0.5 ? waypoints : [...waypoints].reverse();
+        const segIdx = Phaser.Math.Between(0, ordered.length - 1);
+        const nextIdx = (segIdx + 1) % ordered.length;
+        const a = ordered[segIdx];
+        const b = ordered[nextIdx];
+        const t = Math.random();
+        const startX = a.x + (b.x - a.x) * t;
+        const startY = a.y + (b.y - a.y) * t;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const initFacing =
+          Math.abs(dx) >= Math.abs(dy)
+            ? dx >= 0
+              ? 'right'
+              : 'left'
+            : dy >= 0
+              ? 'down'
+              : 'up';
+        const startsPaused = Math.random() < 0.45;
+        const checkingPhone = startsPaused && Math.random() < 0.5;
+
+        npcSprite.setPosition(startX, startY - 8);
+        npcSprite.setDepth(DEPTH_Y_BASE + startY + 8);
+        interactable.x = startX;
+        interactable.y = startY;
+        bodyBox.setPosition(startX, startY + 2);
+        bodyBox.body?.updateFromGameObject();
+        npcSprite.play(
+          checkingPhone ? `${spriteKey}-phone` : `${spriteKey}-idle-${initFacing}`,
+          true
+        );
+
+        const baseSpeed = Number(props.walkSpeed) || 26;
         this.walkingNpcs.push({
           sprite: npcSprite,
           spriteKey,
           bodyBox,
           interactable,
-          waypoints,
-          nextIdx: 1,
-          x: cx,
-          y: cy,
-          facing,
-          speed: Number(props.walkSpeed) || 26,
-          pauseMs: Phaser.Math.Between(400, 1400),
-          checkingPhone: false
+          waypoints: ordered,
+          nextIdx,
+          x: startX,
+          y: startY,
+          facing: initFacing,
+          speed: Math.max(18, baseSpeed + Phaser.Math.Between(-3, 3)),
+          pauseMs: startsPaused ? Phaser.Math.Between(700, 2400) : 0,
+          checkingPhone
         });
       }
     }
@@ -509,7 +559,12 @@ export class WorldScene extends Phaser.Scene {
     this.player.body.setSize(10, 10);
     this.player.body.setOffset(3, 20);
     this.player.setDepth(DEPTH_Y_BASE + this.player.y + 16);
-    this.player.play(`player-idle-${this.facing}`);
+    applyPlayerAppearance(
+      this,
+      this.registry.get('playerAppearance'),
+      this.player,
+      this.facing
+    );
   }
 
   setupInput() {
@@ -674,8 +729,13 @@ export class WorldScene extends Phaser.Scene {
     }
     if (this.isTransitioning) return;
 
-    // Pause world movement and actions cleanly while Phone, Monitor Terminal, or Tutorial is open
-    const overlayActive = cyberDeck.isOpen || terminalOverlay.isOpen || tutorialOverlay.isOpen;
+    // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, or Tutorial is open
+    const overlayActive =
+      cyberDeck.isOpen ||
+      terminalOverlay.isOpen ||
+      tutorialOverlay.isOpen ||
+      wardrobeOverlay.isOpen ||
+      bitBotTrivia.isOpen;
     if (this.input.keyboard) {
       this.input.keyboard.enabled = !overlayActive;
     }
@@ -751,6 +811,35 @@ export class WorldScene extends Phaser.Scene {
     } else {
       this.zoneBannerBg.setVisible(false);
       this.zoneBannerText.setVisible(false);
+    }
+  }
+
+  separateWalkersFromPlayerSpawn() {
+    if (!this.walkingNpcs.length || !this.player) return;
+    const px = this.player.x;
+    const py = this.player.y;
+    for (const npc of this.walkingNpcs) {
+      if (Math.hypot(npc.x - px, npc.y - py) >= 34) continue;
+      // Pick the waypoint farthest from the player's entry door so they never overlap on spawn
+      let bestIdx = 0;
+      let bestDist = -1;
+      npc.waypoints.forEach((wp, idx) => {
+        const d = Math.hypot(wp.x - px, wp.y - py);
+        if (d > bestDist) {
+          bestDist = d;
+          bestIdx = idx;
+        }
+      });
+      const wp = npc.waypoints[bestIdx];
+      npc.x = wp.x;
+      npc.y = wp.y;
+      npc.nextIdx = (bestIdx + 1) % npc.waypoints.length;
+      npc.sprite.setPosition(npc.x, npc.y - 8);
+      npc.sprite.setDepth(DEPTH_Y_BASE + npc.y + 8);
+      npc.interactable.x = npc.x;
+      npc.interactable.y = npc.y;
+      npc.bodyBox.setPosition(npc.x, npc.y + 2);
+      npc.bodyBox.body?.updateFromGameObject();
     }
   }
 
@@ -988,6 +1077,45 @@ export class WorldScene extends Phaser.Scene {
       if (dialogue.openTerminal) {
         this.openTerminal(dialogue.openTerminal);
       }
+      if (dialogue.openWardrobe) {
+        this.openWardrobe();
+      }
+      if (dialogue.openBitBotTrivia) {
+        this.openBitBotTrivia();
+      }
+    });
+  }
+
+  openWardrobe() {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    wardrobeOverlay.open({
+      scene: this,
+      currentAppearance: this.registry.get('playerAppearance'),
+      onSaveLook: (newAppearance) => {
+        this.registry.set('playerAppearance', newAppearance);
+        applyPlayerAppearance(this, newAppearance, this.player, this.facing);
+        this.persistSave(true);
+      }
+    });
+  }
+
+  openBitBotTrivia() {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    bitBotTrivia.open({
+      getState: () => ({
+        earnedSeals: this.registry.get('earnedSeals') || [],
+        triviaBestScore: this.registry.get('triviaBestScore') || 0,
+        triviaBestStreak: this.registry.get('triviaBestStreak') || 0
+      }),
+      onRecordResult: (score, maxStreak) => {
+        const prevScore = this.registry.get('triviaBestScore') || 0;
+        const prevStreak = this.registry.get('triviaBestStreak') || 0;
+        if (score > prevScore) this.registry.set('triviaBestScore', score);
+        if (maxStreak > prevStreak) this.registry.set('triviaBestStreak', maxStreak);
+        this.persistSave(true);
+      }
     });
   }
 
@@ -1128,12 +1256,16 @@ export class WorldScene extends Phaser.Scene {
       currentMap: this.mapKey,
       tileX: Number((this.player.x / 16).toFixed(2)),
       tileY: Number((this.player.y / 16).toFixed(2)),
-      facing: this.facing
+      facing: this.facing,
+      appearance: this.registry.get('playerAppearance')
     };
 
     const currentFlags = this.registry.get('storyFlags') || {};
     const result = saveManager.save({
-      player: playerPayload,
+      player: {
+        ...playerPayload,
+        appearance: playerPayload.appearance || this.registry.get('playerAppearance')
+      },
       progress: {
         storyChapter: currentFlags.reportedDept2Complete
           ? 3
@@ -1148,7 +1280,9 @@ export class WorldScene extends Phaser.Scene {
       reviewer: {
         unlockedGuideCards: this.registry.get('unlockedGuideCards') || [],
         drillBestTimesMs: this.registry.get('drillBestTimesMs') || {},
-        masteryStars: this.registry.get('masteryStars') || {}
+        masteryStars: this.registry.get('masteryStars') || {},
+        triviaBestScore: this.registry.get('triviaBestScore') || 0,
+        triviaBestStreak: this.registry.get('triviaBestStreak') || 0
       }
     });
 
@@ -1169,14 +1303,23 @@ export class WorldScene extends Phaser.Scene {
   }
 
   openCyberDeck() {
-    if (this.isTransitioning || this.dialogueBox?.isOpen || terminalOverlay.isOpen) return;
+    if (
+      this.isTransitioning ||
+      this.dialogueBox?.isOpen ||
+      terminalOverlay.isOpen ||
+      wardrobeOverlay.isOpen ||
+      bitBotTrivia.isOpen
+    ) {
+      return;
+    }
     touchControls.reset();
     cyberDeck.open({
-      initialTab: 'seals',
+      initialApp: 'home',
       getState: () => {
         const flags = this.registry.get('storyFlags') || {};
         const earnedSeals = this.registry.get('earnedSeals') || [];
         return {
+          currentMap: this.mapKey,
           mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
           activeQuest: getActiveQuest(flags, earnedSeals),
           storyFlags: flags,
@@ -1184,12 +1327,17 @@ export class WorldScene extends Phaser.Scene {
           journalEntries: this.registry.get('journalEntries') || [],
           guideCards: this.registry.get('guideCards') || [],
           masteryStars: this.registry.get('masteryStars') || {},
+          triviaBestScore: this.registry.get('triviaBestScore') || 0,
+          triviaBestStreak: this.registry.get('triviaBestStreak') || 0,
           savedAt: this.registry.get('savedAt') || null,
           checksum: this.registry.get('saveChecksum') || '',
           saveStatus: saveManager.lastStatus
         };
       },
       onManualSave: () => this.persistSave(true),
+      onFastTravel: (targetMap, targetSpawn) => {
+        this.transitionToMap(targetMap, targetSpawn);
+      },
       onOpenTutorial: () => tutorialOverlay.open(),
       onReturnTitle: () => {
         this.persistSave(false);
@@ -1205,6 +1353,10 @@ export class WorldScene extends Phaser.Scene {
         this.registry.set('guideCards', []);
         this.registry.set('drillBestTimesMs', {});
         this.registry.set('masteryStars', {});
+        this.registry.set('triviaBestScore', 0);
+        this.registry.set('triviaBestStreak', 0);
+        this.registry.set('playerAppearance', fresh.player.appearance);
+        applyPlayerAppearance(this, fresh.player.appearance, this.player, 'down');
         this.registry.set('savedAt', null);
         this.registry.set('saveChecksum', '');
         this.scene.restart({ mapKey: 'dorm_room', spawnName: 'player_spawn' });

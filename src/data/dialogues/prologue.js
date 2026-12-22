@@ -71,6 +71,18 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  if (targetName === 'wardrobe') {
+    return {
+      openWardrobe: true,
+      pages: [
+        {
+          speaker: 'CADET',
+          text: 'Checking my Dorm Wardrobe mirror! Time to customize my hairstyle, outfit, or accessories.'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'npc_dean_vera') {
     if (hasWebSeal) {
       return {
@@ -647,6 +659,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   if (targetName === 'npc_bitbot') {
     const count = earnedSeals.length;
     return {
+      openBitBotTrivia: true,
       pages: [
         {
           speaker: 'BITBOT',
@@ -654,11 +667,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'BITBOT',
-          text: 'NW: Arcade & Merch (Web Seal) | NE: AI Studio (Guardrail Seal) | SW: Signals Tower (Forensics) | SE: SOC Command!'
-        },
-        {
-          speaker: 'BITBOT',
-          text: 'Fun fact: Those West & East gates are reserved for future Post-Game Expansion Plazas once you finish the main Trial!'
+          text: 'Launching my Active-Recall Holo-Quiz! Great for solo cybersecurity review or letting a friend test their skills!'
         }
       ]
     };

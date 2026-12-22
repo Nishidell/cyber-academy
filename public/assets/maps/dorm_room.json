@@ -1683,6 +1683,29 @@
           "width": 16,
           "x": 224,
           "y": 48
+        },
+        {
+          "height": 16,
+          "id": 8,
+          "name": "wardrobe",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "WARDROBE"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[WARDROBE] Customize your Cadet hairstyle, outfit, and pixel accessories!"
+            }
+          ],
+          "rotation": 0,
+          "type": "interactable",
+          "visible": true,
+          "width": 32,
+          "x": 240,
+          "y": 48
         }
       ],
       "opacity": 1,
@@ -1693,7 +1716,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 7,
+  "nextobjectid": 9,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

@@ -286,6 +286,9 @@ export class TitleScene extends Phaser.Scene {
     this.registry.set('guideCards', getGuideCardsByIds(data.reviewer.unlockedGuideCards));
     this.registry.set('drillBestTimesMs', data.reviewer.drillBestTimesMs);
     this.registry.set('masteryStars', data.reviewer.masteryStars || {});
+    this.registry.set('triviaBestScore', data.reviewer.triviaBestScore || 0);
+    this.registry.set('triviaBestStreak', data.reviewer.triviaBestStreak || 0);
+    this.registry.set('playerAppearance', data.player.appearance);
     this.registry.set('savedAt', data.savedAt);
     this.registry.set('saveChecksum', data.checksum);
   }

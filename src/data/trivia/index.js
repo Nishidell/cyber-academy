@@ -1,0 +1,220 @@
+// Active-Recall Cybersecurity Trivia Question Bank for BitBot (Chapters 1, 2, & 3)
+// Designed for fast solo study sessions AND casual play with friends!
+
+export const TRIVIA_BANK = [
+  // --- CHAPTER 1: IDENTITY, WINDOWS EVENT LOGS & OSINT ---
+  {
+    chapter: 1,
+    tag: 'CH 1 - LOGS',
+    q: 'Which Windows Security Event ID proves a brand-new local user account was created?',
+    options: ['Event ID 4624', 'Event ID 4720', 'Event ID 4625'],
+    answer: 1,
+    why: '4720 = New local user account created! (4624 is Successful Logon, 4625 is Failed Logon.)'
+  },
+  {
+    chapter: 1,
+    tag: 'CH 1 - LOGS',
+    q: 'What does Windows Event ID 4732 alert you to in Event Viewer?',
+    options: [
+      'A user was added to a local security group (like Administrators)',
+      'A laptop battery dropped below 10%',
+      'A student cleared their browser history'
+    ],
+    answer: 0,
+    why: '4732 logs whenever an account is added to a security-enabled local group - huge clue for privilege escalation!'
+  },
+  {
+    chapter: 1,
+    tag: 'CH 1 - LOGS',
+    q: 'In Event Viewer, a single Event ID 4625 followed by a 4624 10 seconds later usually means:',
+    options: [
+      'An active ransomware takeover',
+      'A normal user made one password typo and then signed in cleanly',
+      'A new Administrator account was created'
+    ],
+    answer: 1,
+    why: 'One isolated 4625 (failed logon) is everyday human error; hundreds of rapid 4625s signal a brute-force attack.'
+  },
+  {
+    chapter: 1,
+    tag: 'CH 1 - IDENTITY',
+    q: 'Which analogy best explains the Principle of Least Privilege?',
+    options: [
+      'Giving a visitor a guest pass to one room instead of the building master key',
+      'Writing every password on a sticky note so nobody forgets',
+      'Disabling Wi-Fi across the whole campus forever'
+    ],
+    answer: 0,
+    why: 'Least Privilege grants every account ONLY the minimum permissions needed for its job.'
+  },
+  {
+    chapter: 1,
+    tag: 'CH 1 - HYGIENE',
+    q: 'Why must default onboarding passwords like "Welcome2026!" be rotated immediately?',
+    options: [
+      'They make computers boot up slower',
+      'Attackers guess or reuse predictable setup passwords left active after installation',
+      'Monitors cannot display exclamation marks'
+    ],
+    answer: 1,
+    why: 'Default setup credentials are one of the easiest entry points for unauthorized accounts!'
+  },
+  {
+    chapter: 1,
+    tag: 'CH 1 - OSINT',
+    q: 'During Orientation Hall, comparing the physical Roster Book to Event Viewer is an example of:',
+    options: [
+      'Correlating context clues with technical evidence before acting',
+      'Guessing randomly until something works',
+      'Installing extra firewall hardware'
+    ],
+    answer: 0,
+    why: 'Real defenders always corroborate context clues (who SHOULD be there) against logs (who ACTUALLY signed in).'
+  },
+
+  // --- CHAPTER 2: PHISHING, HTML SOURCE & LINUX CLI ---
+  {
+    chapter: 2,
+    tag: 'CH 2 - PHISHING',
+    q: 'Spotting "cyber-acaderny.local" ("r"+"n" mimicking "m") is catching what attack technique?',
+    options: ['Typosquatting / lookalike domain phishing', 'SQL Injection', 'Hardware overclocking'],
+    answer: 0,
+    why: 'Typosquatting swaps similar-looking letters ("rn" for "m", "1" for "l") hoping rushed users do not notice!'
+  },
+  {
+    chapter: 2,
+    tag: 'CH 2 - HTML',
+    q: 'Why is inspecting HTML View Page Source helpful when checking a suspicious login page?',
+    options: [
+      'It boosts your Wi-Fi speed',
+      'It reveals the real <form action="..."> destination and leftover HTML comments (<!-- -->)',
+      'It automatically changes your password'
+    ],
+    answer: 1,
+    why: 'View Source peeks behind the storefront curtain to show where submitted credentials actually get sent!'
+  },
+  {
+    chapter: 2,
+    tag: 'CH 2 - LINUX',
+    q: 'Why did plain "ls" hide the file ".secret_menu" in /opt/cafe-kiosk?',
+    options: [
+      'In Linux, files starting with a dot (.) are hidden unless you include the -a flag (ls -la)',
+      'Because the file was encrypted with AES-256',
+      'Because Linux only shows files under 10 bytes'
+    ],
+    answer: 0,
+    why: '"ls -la" lists ALL files including hidden dotfiles AND shows their detailed rwx permissions!'
+  },
+  {
+    chapter: 2,
+    tag: 'CH 2 - LINUX',
+    q: 'Which Linux command searches inside kiosk.conf for lines containing the word "redirect"?',
+    options: ['pwd redirect kiosk.conf', 'grep redirect kiosk.conf', 'rm redirect kiosk.conf'],
+    answer: 1,
+    why: '"grep <pattern> <file>" filters matching text lines fast - never use "rm" (which deletes files)!'
+  },
+  {
+    chapter: 2,
+    tag: 'CH 2 - CHMOD',
+    q: 'Why is "chmod 777 kiosk.conf" (-rwxrwxrwx) dangerous on a shared campus server?',
+    options: [
+      'Because 777 makes the file read-only for everyone',
+      'Because ANY user on the machine can overwrite or hijack the config file',
+      'Because Linux refuses to open files with a 7 in them'
+    ],
+    answer: 1,
+    why: '7 = Read(4) + Write(2) + Execute(1). Giving 7 to Owner, Group, AND Others leaves the dorm door wide open!'
+  },
+  {
+    chapter: 2,
+    tag: 'CH 2 - CHMOD',
+    q: 'What permission string does "chmod 644 kiosk.conf" produce?',
+    options: ['-rw-r--r-- (Owner read/write, Group & Others read-only)', '-rwxrwxrwx (Everyone full access)', '-r--r--r-- (Nobody can edit)'],
+    answer: 0,
+    why: '6 = 4(r) + 2(w) for Owner; 4 = 4(r) for Group; 4 = 4(r) for Others. Clean and safe for configs!'
+  },
+
+  // --- CHAPTER 3: WEB ENUMERATION, IDOR & RACE CONDITIONS ---
+  {
+    chapter: 3,
+    tag: 'CH 3 - WEB',
+    q: 'Does listing "Disallow: /dev-vouchers" in /robots.txt hide that URL from attackers?',
+    options: [
+      'Yes, browsers refuse to open Disallow links',
+      'No! /robots.txt is public, so Disallow entries often point attackers straight to sensitive routes',
+      'Yes, it encrypts the folder automatically'
+    ],
+    answer: 1,
+    why: '/robots.txt only politely asks search bots not to index pages - it is NEVER access control!'
+  },
+  {
+    chapter: 3,
+    tag: 'CH 3 - IDOR',
+    q: 'Changing /api/order?cadet_id=1042 to 1001 and viewing another student\'s voucher is called:',
+    options: ['IDOR (Insecure Direct Object Reference)', 'Phishing', 'DNS Tunneling'],
+    answer: 0,
+    why: 'IDOR happens when an API trusts a user-supplied ID number without verifying ownership on the server!'
+  },
+  {
+    chapter: 3,
+    tag: 'CH 3 - IDOR',
+    q: 'What is the proper backend fix to prevent IDOR attacks on /api/order?',
+    options: [
+      'Make the URL font smaller in CSS',
+      'Check on the server that the authenticated user session actually owns the requested cadet_id',
+      'Ask users politely not to edit the address bar'
+    ],
+    answer: 1,
+    why: 'Always enforce server-side object-level authorization tied to the logged-in session!'
+  },
+  {
+    chapter: 3,
+    tag: 'CH 3 - RACE',
+    q: 'How did 5 simultaneous POST /api/redeem requests claim 5 hoodies from a 1-use voucher?',
+    options: [
+      'Race Condition (TOCTOU): all 5 requests read "uses_left=1" before the first write updated it to 0',
+      'The hoodie display case was physically unlocked',
+      'The server forgot how to multiply by 5'
+    ],
+    answer: 0,
+    why: 'Time-of-Check to Time-of-Use race conditions happen when parallel requests share stale state!'
+  },
+  {
+    chapter: 3,
+    tag: 'CH 3 - RACE',
+    q: 'Why does simply disabling the "Redeem" button in CSS/JS fail to stop a Race Condition?',
+    options: [
+      'CSS colors load slowly on mobile',
+      'Attackers can send 5 parallel HTTP POST requests directly to the API, bypassing the browser UI',
+      'Buttons cannot be disabled in HTML'
+    ],
+    answer: 1,
+    why: 'Client-side UI checks are easy to bypass - security must always be enforced on the server!'
+  },
+  {
+    chapter: 3,
+    tag: 'CH 3 - RACE',
+    q: 'Which server-side mechanism reliably stops parallel Race Condition double-spends?',
+    options: [
+      'Atomic database transaction / row lock (or idempotency key)',
+      'Adding a countdown timer banner',
+      'Putting the API URL in /robots.txt'
+    ],
+    answer: 0,
+    why: 'An atomic DB transaction / row lock forces parallel requests to wait in line so only 1 succeeds and duplicates get 409 Conflict!'
+  }
+];
+
+export function pickTriviaQuestions(topic = 'ALL', count = 5) {
+  const pool =
+    topic === 'ALL'
+      ? [...TRIVIA_BANK]
+      : TRIVIA_BANK.filter((q) => q.chapter === Number(topic));
+
+  // Fisher-Yates shuffle
+  for (let i = pool.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return pool.slice(0, Math.min(count, pool.length));
+}

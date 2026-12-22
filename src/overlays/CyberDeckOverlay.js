@@ -1,5 +1,6 @@
-// Cadet Portrait Smartphone Overlay ("Cyber Phone"): Fixed-size portrait shell
-// Apps: Seals, Messages (Texts), Journal, Field Guide & Offline Save
+// Android-Style Cadet Smartphone OS ("Cyber Phone")
+// Home Screen + Instagram-style Messenger (pixel portraits & DM threads) + Pokemon 3x2 Top-Down Pixel World Map
+// + Seals/Mastery Stars + Notes + Field Guide + Settings (Audio & Offline Save)
 import { soundManager } from '../systems/SoundManager.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
@@ -11,6 +12,132 @@ const ALL_SEALS = [
   { id: 'guardrail_seal', name: 'Guardrail Seal', dept: 'Dept 4: AI & Robotics Studio' },
   { id: 'forensics_seal', name: 'Forensics Seal', dept: 'Dept 5: Forensics & Signals Tower' },
   { id: 'soc_seal', name: 'SOC Seal', dept: 'Dept 6: SOC Command' }
+];
+
+// Contacts metadata for Instagram-style Messenger with cropped pixel character portraits!
+// Row 0 Col 3 (x=48, y=0 on 384x224 sheet) is the crisp front-facing head portrait!
+const CONTACTS = {
+  mika: {
+    id: 'mika',
+    name: 'Mika',
+    handle: '@mika.sato',
+    accent: '#f472b6',
+    spriteUrl: 'assets/sprites/Amelia_16x16.png'
+  },
+  kai: {
+    id: 'kai',
+    name: 'Kai',
+    handle: '@kai.chen',
+    accent: '#4ade80',
+    spriteUrl: 'assets/sprites/Adam_16x16.png'
+  },
+  dean: {
+    id: 'dean',
+    name: 'Dean Vera',
+    handle: '@dean.vera',
+    accent: '#facc15',
+    spriteUrl: 'assets/sprites/Bob_16x16.png'
+  },
+  leo: {
+    id: 'leo',
+    name: 'Mentor Leo',
+    handle: '@mentor.leo',
+    accent: '#fb923c',
+    spriteUrl: 'assets/sprites/npcs/npc_leo.png'
+  },
+  system: {
+    id: 'system',
+    name: 'Academy OS',
+    handle: '@cyber.academy',
+    accent: '#38bdf8',
+    spriteUrl: null
+  }
+};
+
+// 6-Sector Pokemon-Style World Map Grid:
+//   [ 1 ] | [ 2: Campus Quad ] | [ 3 ]
+//   [ 4 ] | [ 5: South Plaza ] | [ 6 ]
+const WORLD_SECTORS = [
+  {
+    id: 1,
+    gridCol: 0,
+    gridRow: 0,
+    short: 'SECTOR 1',
+    name: 'Northwest Grounds',
+    desc: 'Unexplored campus hills reserved for future cybersecurity expansions.',
+    maps: [],
+    isUnlocked: () => false
+  },
+  {
+    id: 2,
+    gridCol: 1,
+    gridRow: 0,
+    short: 'QUAD',
+    name: 'Main Campus Quad',
+    desc: 'North Hub: Cadet Dorm, Dept 1 (Orientation Hall), & Dept 2 (Cafe & Linux Lab).',
+    maps: ['dorm_room', 'campus_quad', 'orientation_hall', 'cafe_linux_lab'],
+    mainTarget: { mapKey: 'campus_quad', spawn: 'player_spawn', label: 'MAIN QUAD' },
+    subTargets: [
+      { mapKey: 'dorm_room', spawn: 'from_quad', label: 'DORM', isUnlocked: () => true },
+      { mapKey: 'orientation_hall', spawn: 'from_quad', label: 'DEPT 1', isUnlocked: (f) => Boolean(f.metDeanVera) },
+      {
+        mapKey: 'cafe_linux_lab',
+        spawn: 'from_quad',
+        label: 'DEPT 2',
+        isUnlocked: (f, s) => Boolean(f.reportedDept1Complete && s.includes('identity_seal'))
+      }
+    ],
+    isUnlocked: () => true
+  },
+  {
+    id: 3,
+    gridCol: 2,
+    gridRow: 0,
+    short: 'SECTOR 3',
+    name: 'Northeast Woods',
+    desc: 'Unexplored eco-campus woods reserved for future cybersecurity expansions.',
+    maps: [],
+    isUnlocked: () => false
+  },
+  {
+    id: 4,
+    gridCol: 0,
+    gridRow: 1,
+    short: 'WEST',
+    name: 'West Expansion Plaza',
+    desc: 'Post-Game Expansion Zone: Future home for Cloud, Azure & Networking labs!',
+    maps: [],
+    isUnlocked: () => false
+  },
+  {
+    id: 5,
+    gridCol: 1,
+    gridRow: 1,
+    short: 'SOUTH',
+    name: 'South Campus Plaza',
+    desc: 'South Hub: BitBot Trivia, Pond Bridge, Dept 3 (Arcade), & Depts 4-6.',
+    maps: ['south_campus', 'arcade_merch_wing'],
+    mainTarget: { mapKey: 'south_campus', spawn: 'player_spawn', label: 'SOUTH PLAZA' },
+    subTargets: [
+      {
+        mapKey: 'arcade_merch_wing',
+        spawn: 'from_south',
+        label: 'DEPT 3',
+        isUnlocked: (f, s) => Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
+      }
+    ],
+    isUnlocked: (f, s) => Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
+  },
+  {
+    id: 6,
+    gridCol: 2,
+    gridRow: 1,
+    short: 'EAST',
+    name: 'East Expansion Plaza',
+    desc: 'Post-Game Expansion Zone: Future home for Purple Team & CTF Arenas!',
+    maps: [],
+    isUnlocked: () => false
+  }
 ];
 
 const PHONE_CSS = `
@@ -33,25 +160,25 @@ const PHONE_CSS = `
 .ph-backdrop.is-open {
   display: flex;
 }
-/* Fixed-size portrait smartphone hardware shell (never resizes when switching tabs) */
+/* Fixed-size vertical Android smartphone hardware shell (never jumps when navigating apps) */
 .ph-device {
-  width: min(300px, calc(92vh * 0.62), 88vw);
-  height: min(540px, 92vh);
+  width: min(306px, calc(92vh * 0.62), 88vw);
+  height: min(544px, 92vh);
   flex-shrink: 0;
   background: linear-gradient(160deg, #2b374b 0%, #111827 100%);
   border: 3px solid #475569;
-  border-radius: 26px;
-  padding: 10px 10px 8px;
+  border-radius: 28px;
+  padding: 9px 9px 7px;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.14),
-    0 18px 38px rgba(0, 0, 0, 0.82);
+    0 18px 38px rgba(0, 0, 0, 0.84);
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 6px;
+  gap: 5px;
 }
 .ph-top-notch {
-  height: 10px;
+  height: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -59,7 +186,7 @@ const PHONE_CSS = `
   flex-shrink: 0;
 }
 .ph-earpiece {
-  width: 38px;
+  width: 40px;
   height: 4px;
   border-radius: 99px;
   background: #0b1120;
@@ -74,9 +201,9 @@ const PHONE_CSS = `
 .ph-screen {
   flex: 1;
   min-height: 0;
-  background: #0f172a;
+  background: radial-gradient(circle at 50% 18%, #172554 0%, #0b1326 55%, #070d1c 100%);
   border: 2px solid #020617;
-  border-radius: 16px;
+  border-radius: 17px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -86,152 +213,398 @@ const PHONE_CSS = `
   align-items: center;
   justify-content: space-between;
   padding: 5px 10px;
-  background: #09101f;
-  border-bottom: 1px solid #1e293b;
+  background: rgba(6, 11, 23, 0.92);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
   font-size: 9px;
-  font-weight: 700;
-  color: #94a3b8;
+  font-weight: 800;
+  color: #cbd5e1;
   flex-shrink: 0;
 }
 .ph-status-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  color: #94a3b8;
 }
-.ph-close-btn {
+.ph-sig-dot { color: #4ade80; }
+.ph-mute-tag { color: #f87171; font-weight: 900; }
+.ph-app-topbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  background: #0f1b33;
+  border-bottom: 1px solid #1e3a5f;
+  flex-shrink: 0;
+}
+.ph-back-pill {
   font-family: monospace;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
-  color: #ffffff;
-  background: #dc2626;
-  border: 1px solid #f87171;
+  color: #e0f2fe;
+  background: #1e293b;
+  border: 1px solid #38bdf8;
   border-radius: 5px;
   padding: 2px 7px;
   cursor: pointer;
 }
+.ph-app-title {
+  font-size: 11px;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .ph-content {
   flex: 1;
   min-height: 0;
-  padding: 10px 10px 8px;
+  padding: 9px;
   overflow-y: auto;
   font-size: 11px;
   line-height: 1.42;
 }
-.ph-app-header {
-  font-size: 11px;
-  font-weight: 900;
-  color: #38bdf8;
-  letter-spacing: 0.6px;
-  margin-bottom: 8px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid #1e293b;
+.ph-content.is-map-mode {
+  padding: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
-/* Fixed bottom smartphone navigation dock */
-.ph-dock {
-  background: #09101f;
-  border-top: 1px solid #1e293b;
-  padding: 6px 5px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-  flex-shrink: 0;
-}
-.ph-app-btn {
-  position: relative;
+/* Android Home Screen */
+.ph-home-clock { text-align: center; margin: 4px 0 8px; }
+.ph-clock-big { font-size: 24px; font-weight: 900; color: #f8fafc; letter-spacing: 1.5px; line-height: 1.1; }
+.ph-clock-sub { font-size: 9px; color: #93c5fd; letter-spacing: 0.6px; }
+.ph-widget {
+  width: 100%;
+  text-align: left;
   font-family: monospace;
-  font-size: 8.5px;
-  font-weight: 800;
-  color: #94a3b8;
-  background: #131f35;
-  border: 1px solid #26354d;
-  border-radius: 7px;
-  padding: 7px 2px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #38bdf8;
+  border-left: 4px solid #4ade80;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin-bottom: 12px;
   cursor: pointer;
+  color: #f8fafc;
+}
+.ph-widget-lbl { font-size: 8.5px; font-weight: 900; color: #4ade80; margin-bottom: 2px; }
+.ph-widget-val { font-size: 10.5px; font-weight: 700; color: #fef08a; }
+.ph-widget-sub { font-size: 9px; color: #94a3b8; margin-top: 2px; }
+.ph-app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px 8px;
+  margin-top: 4px;
+}
+.ph-launcher-item {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  font-family: monospace;
+  color: #e2e8f0;
+}
+.ph-launcher-item:active .ph-app-icon { transform: scale(0.92); }
+.ph-app-icon {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
   justify-content: center;
-  gap: 2px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+  transition: transform 0.1s ease;
 }
-.ph-app-btn.is-active {
-  color: #020617;
-  background: #38bdf8;
-  border-color: #e0f2fe;
-}
-.ph-app-badge {
+.ph-app-icon.is-seals { background: linear-gradient(145deg, #f59e0b, #b45309); }
+.ph-app-icon.is-msgs  { background: linear-gradient(145deg, #22c55e, #15803d); }
+.ph-app-icon.is-notes { background: linear-gradient(145deg, #eab308, #a16207); }
+.ph-app-icon.is-guide { background: linear-gradient(145deg, #0ea5e9, #0369a1); }
+.ph-app-icon.is-map   { background: linear-gradient(145deg, #10b981, #047857); }
+.ph-app-icon.is-set   { background: linear-gradient(145deg, #64748b, #334155); }
+.ph-icon-badge {
   position: absolute;
-  top: -4px;
-  right: -2px;
-  font-size: 8px;
+  top: -5px;
+  right: -5px;
+  font-size: 8.5px;
   font-weight: 900;
   background: #f43f5e;
   color: #ffffff;
+  border: 1px solid #09101f;
   border-radius: 99px;
-  padding: 0 4px;
-  line-height: 13px;
+  padding: 1px 5px;
+  line-height: 12px;
 }
-.ph-app-btn.is-active .ph-app-badge {
-  background: #0f172a;
-  color: #38bdf8;
+.ph-launcher-name {
+  font-size: 9px;
+  font-weight: 800;
+  color: #e2e8f0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
-.ph-home-bar {
-  width: 68px;
-  height: 4px;
-  border-radius: 99px;
-  background: #475569;
-  align-self: center;
+/* Real Android Bottom 3-Button Navigation Bar */
+.ph-android-nav {
+  height: 34px;
+  background: #060b16;
+  border-top: 1px solid #1e293b;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
   flex-shrink: 0;
 }
+.ph-nav-btn {
+  height: 100%;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph-nav-btn:hover,
+.ph-nav-btn:active { color: #38bdf8; background: rgba(56, 189, 248, 0.12); }
+/* Instagram-Style Messenger Inbox & Chat Bubbles */
+.ph-dm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ph-dm-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  font-family: monospace;
+  background: rgba(19, 31, 54, 0.92);
+  border: 1px solid #243656;
+  border-radius: 10px;
+  padding: 8px 9px;
+  cursor: pointer;
+  color: #f8fafc;
+}
+.ph-dm-row:hover {
+  border-color: #38bdf8;
+  background: #172745;
+}
+.ph-avatar {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #0b1326;
+  border: 2px solid #38bdf8;
+  flex-shrink: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ph-avatar-face {
+  width: 32px;
+  height: 32px;
+  background-repeat: no-repeat;
+  /* 384x224 scaled 2x -> 768x448; Row 0 Col 3 front portrait starts at x=96px, y=14px */
+  background-size: 768px 448px;
+  background-position: -96px -14px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.ph-avatar-sys {
+  font-size: 15px;
+  font-weight: 900;
+  color: #38bdf8;
+}
+.ph-dm-info {
+  flex: 1;
+  min-width: 0;
+}
+.ph-dm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.ph-dm-name {
+  font-size: 11px;
+  font-weight: 900;
+  color: #f8fafc;
+}
+.ph-dm-time {
+  font-size: 8.5px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.ph-dm-preview {
+  font-size: 9.5px;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ph-dm-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  flex-shrink: 0;
+}
+.ph-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #1e293b;
+}
+.ph-chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ph-bubble-wrap {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+.ph-bubble-wrap.is-them { align-self: flex-start; }
+.ph-bubble-wrap.is-me   { align-self: flex-end; align-items: flex-end; }
+.ph-bubble {
+  padding: 7px 9px;
+  border-radius: 12px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.ph-bubble-wrap.is-them .ph-bubble {
+  background: #172540;
+  border: 1px solid #2b426a;
+  border-bottom-left-radius: 3px;
+  color: #f1f5f9;
+}
+.ph-bubble-wrap.is-me .ph-bubble {
+  background: #2563eb;
+  border: 1px solid #60a5fa;
+  border-bottom-right-radius: 3px;
+  color: #ffffff;
+}
+.ph-bubble-time {
+  font-size: 8px;
+  color: #64748b;
+  margin-top: 2px;
+  padding: 0 3px;
+}
+/* Pokemon GBA Style Full-Screen 3x2 Top-Down Pixel World Map */
+.ph-pkmn-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #071022;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: inset 0 0 14px rgba(14, 165, 233, 0.22);
+}
+.ph-pkmn-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+.ph-pkmn-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.ph-pkmn-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 2px 1px;
+  border-top: 1px solid #1e3a5f;
+  flex-shrink: 0;
+}
+.ph-pkmn-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ph-pkmn-sel {
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #facc15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ph-pkmn-keys {
+  font-size: 8px;
+  color: #94a3b8;
+  display: flex;
+  gap: 6px;
+}
+.ph-pkmn-tp-btn {
+  flex-shrink: 0;
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: #16a34a;
+  border: 1px solid #86efac;
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.ph-pkmn-tp-btn:hover:not(:disabled) {
+  background: #22c55e;
+}
+.ph-pkmn-tp-btn.is-here {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  cursor: default;
+}
+.ph-pkmn-tp-btn:disabled:not(.is-here) {
+  background: #1e293b;
+  border-color: #334155;
+  color: #64748b;
+  cursor: not-allowed;
+}
+/* Cards, Seals, Notes, Guide, Settings */
 .ph-card {
-  background: #162238;
+  background: rgba(22, 34, 56, 0.92);
   border: 1px solid #2c3e5e;
   border-radius: 8px;
   padding: 8px 10px;
   margin-bottom: 7px;
   color: #e2e8f0;
 }
-.ph-card.is-quest {
-  border-color: #4ade80;
-  background: #112a24;
-}
-.ph-card h4 {
-  color: #4ade80;
-  font-size: 10.5px;
-  margin-bottom: 4px;
-}
-.ph-card ul {
-  padding-left: 15px;
-}
-.ph-card li {
-  margin-bottom: 4px;
-}
-.ph-msg {
-  background: #162238;
-  border: 1px solid #334155;
-  border-left: 4px solid #38bdf8;
-  border-radius: 8px;
-  padding: 8px 9px;
-  margin-bottom: 7px;
-}
-.ph-msg.is-mika { border-left-color: #f472b6; }
-.ph-msg.is-dean { border-left-color: #facc15; }
-.ph-msg.is-kai { border-left-color: #4ade80; }
-.ph-msg-meta {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  font-weight: 700;
-  margin-bottom: 4px;
-  color: #94a3b8;
-}
-.ph-msg-sender {
-  color: #f8fafc;
-}
-.ph-seal-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
+.ph-card.is-quest { border-color: #4ade80; background: #112a24; }
+.ph-card h4 { color: #4ade80; font-size: 10.5px; margin-bottom: 4px; }
+.ph-card ul { padding-left: 15px; }
+.ph-card li { margin-bottom: 4px; }
+.ph-seal-grid { display: flex; flex-direction: column; gap: 6px; }
 .ph-seal-card {
   display: flex;
   align-items: center;
@@ -241,10 +614,7 @@ const PHONE_CSS = `
   border-radius: 8px;
   padding: 7px 9px;
 }
-.ph-seal-card.is-earned {
-  border-color: #4ade80;
-  background: #0b2c25;
-}
+.ph-seal-card.is-earned { border-color: #4ade80; background: #0b2c25; }
 .ph-seal-star {
   width: 22px;
   height: 22px;
@@ -254,39 +624,36 @@ const PHONE_CSS = `
   background-repeat: no-repeat;
   background-image: url('${UI_BASE}/Buttons/CheckBoxStar.png');
 }
-.ph-seal-card.is-earned .ph-seal-star {
-  background-image: url('${UI_BASE}/Buttons/CheckboxStarFill.png');
-}
-.ph-seal-name {
-  font-weight: 900;
-  font-size: 11px;
-  color: #f8fafc;
-}
-.ph-seal-dept {
-  font-size: 9px;
-  color: #94a3b8;
-}
-.ph-seal-status {
-  font-size: 9px;
-  font-weight: 900;
-  margin-top: 1px;
-  color: #64748b;
-}
-.ph-seal-card.is-earned .ph-seal-status {
-  color: #4ade80;
-}
-.ph-seal-stars {
-  color: #facc15;
-  letter-spacing: 1px;
-  margin-left: 5px;
-}
-.ph-save-row {
+.ph-seal-card.is-earned .ph-seal-star { background-image: url('${UI_BASE}/Buttons/CheckboxStarFill.png'); }
+.ph-seal-name { font-weight: 900; font-size: 11px; color: #f8fafc; }
+.ph-seal-dept { font-size: 9px; color: #94a3b8; }
+.ph-seal-status { font-size: 9px; font-weight: 900; margin-top: 1px; color: #64748b; }
+.ph-seal-card.is-earned .ph-seal-status { color: #4ade80; }
+.ph-seal-stars { color: #facc15; letter-spacing: 1px; margin-left: 5px; }
+.ph-setting-row {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 4px;
-  font-size: 10px;
+  gap: 8px;
+  background: #162238;
+  border: 1px solid #2c3e5e;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 7px;
 }
+.ph-switch {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 4px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  border: 1px solid #4ade80;
+  background: #15803d;
+  color: #ffffff;
+}
+.ph-switch.is-off { border-color: #f87171; background: #991b1b; }
+.ph-save-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 10px; }
 .ph-btn {
   width: 100%;
   font-family: monospace;
@@ -298,26 +665,10 @@ const PHONE_CSS = `
   margin-bottom: 6px;
   border: 2px solid transparent;
 }
-.ph-btn.is-blue {
-  color: #ffffff;
-  background: #2563eb;
-  border-color: #60a5fa;
-}
-.ph-btn.is-slate {
-  color: #e2e8f0;
-  background: #1e293b;
-  border-color: #475569;
-}
-.ph-btn.is-red {
-  color: #ffffff;
-  background: #b91c1c;
-  border-color: #f87171;
-  margin-bottom: 0;
-}
-.ph-btn-row {
-  display: flex;
-  gap: 6px;
-}
+.ph-btn.is-blue { color: #ffffff; background: #2563eb; border-color: #60a5fa; }
+.ph-btn.is-slate { color: #e2e8f0; background: #1e293b; border-color: #475569; }
+.ph-btn.is-red { color: #ffffff; background: #b91c1c; border-color: #f87171; margin-bottom: 0; }
+.ph-btn-row { display: flex; gap: 6px; }
 .ph-feedback {
   margin-top: 7px;
   padding: 7px 8px;
@@ -328,158 +679,174 @@ const PHONE_CSS = `
   font-size: 10px;
   font-weight: 700;
 }
-.ph-feedback.is-ok {
-  border-color: #4ade80;
-  background: rgba(6, 78, 59, 0.45);
-  color: #bbf7d0;
-}
-/* Keep true portrait proportions on short landscape mobile screens */
+.ph-feedback.is-ok { border-color: #4ade80; background: rgba(6, 78, 59, 0.45); color: #bbf7d0; }
+/* Keep true portrait Android proportions on short landscape mobile screens */
 @media (max-height: 460px) {
-  .ph-backdrop {
-    padding: 4px;
-  }
+  .ph-backdrop { padding: 4px; }
   .ph-device {
     height: 95vh;
-    width: clamp(236px, calc(95vh * 0.68), 280px);
-    border-radius: 20px;
+    width: clamp(242px, calc(95vh * 0.68), 286px);
+    border-radius: 22px;
     padding: 6px 6px 5px;
-    gap: 4px;
-  }
-  .ph-top-notch {
-    height: 7px;
-  }
-  .ph-screen {
-    border-radius: 13px;
-  }
-  .ph-status-bar {
-    padding: 4px 8px;
-    font-size: 8.5px;
-  }
-  .ph-content {
-    padding: 7px 8px 6px;
-    font-size: 10px;
-  }
-  .ph-dock {
-    padding: 4px 4px;
     gap: 3px;
   }
-  .ph-app-btn {
-    font-size: 7.5px;
-    padding: 5px 1px;
-  }
-  .ph-home-bar {
-    height: 3px;
-    width: 56px;
-  }
+  .ph-top-notch { height: 7px; }
+  .ph-screen { border-radius: 13px; }
+  .ph-status-bar { padding: 4px 8px; font-size: 8.5px; }
+  .ph-content { padding: 7px 8px 6px; font-size: 10px; }
+  .ph-clock-big { font-size: 18px; }
+  .ph-home-clock { margin: 1px 0 5px; }
+  .ph-widget { padding: 6px 8px; margin-bottom: 8px; }
+  .ph-app-grid { gap: 7px 6px; }
+  .ph-app-icon { width: 42px; height: 42px; font-size: 17px; border-radius: 11px; }
+  .ph-android-nav { height: 28px; }
 }
 `;
 
-function buildMessages(state) {
+// Build grouped Instagram-style DM threads ordered by most recent message
+function buildThreads(state) {
   const flags = state.storyFlags || {};
   const seals = state.earnedSeals || [];
-  const list = [];
+  const rawByContact = { mika: [], kai: [], dean: [], leo: [], system: [] };
 
-  if (flags.reportedDept3Complete) {
-    list.push({
-      sender: 'MENTOR LEO',
-      time: '09:05',
-      tone: 'dean',
-      body: '3 of 6 Seals down! Our merch API is finally safe from IDOR & race conditions. Get ready for Dept 4: AI & Robotics Studio next!'
+  if (flags.readRejectionText) {
+    rawByContact.mika.push({
+      from: 'them',
+      time: '08:01',
+      order: 10,
+      text: "Hey! You're really nice, I just want to focus on myself right now. Good luck with the Badge Trial though!"
     });
-  }
-
-  if (seals.includes('web_seal') && !flags.reportedDept3Complete) {
-    list.push({
-      sender: 'ACADEMY SYSTEM',
-      time: 'NOW',
-      tone: 'dean',
-      body: 'Web Seal verified! Talk to Mentor Leo inside Arcade & Merch Wing to log your Chapter 3 completion.'
-    });
-  }
-
-  if (flags.reportedDept2Complete) {
-    list.push({
-      sender: 'DEAN VERA',
-      time: '08:44',
-      tone: 'dean',
-      body: 'South Gate unlocked! Head south into South Campus Plaza and report to Mentor Leo in Dept 3: Arcade & Merch Wing.'
-    });
-    list.push({
-      sender: 'MIKA',
-      time: '08:42',
-      tone: 'mika',
-      body: 'Heard you saved Kai from that fake coffee site and fixed the Linux kiosk! Pretty impressive. Catch you around campus!'
-    });
-  }
-
-  if (seals.includes('shell_seal') && !flags.reportedDept2Complete) {
-    list.push({
-      sender: 'ACADEMY SYSTEM',
-      time: 'NOW',
-      tone: 'dean',
-      body: 'Shell Seal verified! Return to Dean Vera in the Campus Quad to log your Chapter 2 completion.'
-    });
-  }
-
-  if (flags.inspectedCafePhishing) {
-    list.push({
-      sender: 'KAI',
-      time: '08:31',
-      tone: 'kai',
-      body: 'WHOA!! "cyber-acaderny" with an R-N instead of an M?! You literally saved my Academy login! Good luck on that Linux terminal!'
-    });
-  }
-
-  if (flags.reportedDept1Complete) {
-    list.push({
-      sender: 'KAI',
-      time: '08:25',
-      tone: 'kai',
-      body: 'Yo!! Free iced latte portal at the Campus Cafe right now! Meet me inside Dept 2 before they run out!!'
-    });
-  }
-
-  if (seals.includes('identity_seal') && !flags.reportedDept1Complete) {
-    list.push({
-      sender: 'ACADEMY SYSTEM',
-      time: 'NOW',
-      tone: 'dean',
-      body: 'Identity Seal verified! Return to Dean Vera in the Campus Quad to log your Chapter 1 completion.'
+    rawByContact.mika.push({
+      from: 'me',
+      time: '08:02',
+      order: 11,
+      text: 'Thanks Mika, good luck to you too! Locking in for the Badge Trial.'
     });
   }
 
   if (flags.metDeanVera) {
-    list.push({
-      sender: 'KAI',
-      time: '08:16',
-      tone: 'kai',
-      body: 'Bet I snag the Identity Seal before you!! Wait... what does Windows Event ID 4720 mean again??'
-    });
-    list.push({
-      sender: 'DEAN VERA',
+    rawByContact.dean.push({
+      from: 'them',
       time: '08:15',
-      tone: 'dean',
-      body: 'Trial Rule #1: Prove everything with real evidence. Check the Notice Board and Roster Book inside Orientation Hall first.'
+      order: 20,
+      text: 'Trial Rule #1: Prove everything with real evidence. Check the Notice Board and Roster Book inside Orientation Hall first.'
+    });
+    rawByContact.kai.push({
+      from: 'them',
+      time: '08:16',
+      order: 21,
+      text: 'Bet I snag the Identity Seal before you!! Wait... what does Windows Event ID 4720 mean again??'
     });
   }
 
-  if (flags.readRejectionText) {
-    list.push({
-      sender: 'MIKA',
-      time: '08:01',
-      tone: 'mika',
-      body: "Hey! You're really nice, I just want to focus on myself right now. Good luck with the Badge Trial though!"
+  if (seals.includes('identity_seal')) {
+    rawByContact.system.push({
+      from: 'them',
+      time: '08:22',
+      order: 30,
+      text: 'Identity Seal verified! Report back to Dean Vera in the Main Campus Quad.'
     });
   }
 
-  return list;
+  if (flags.reportedDept1Complete) {
+    rawByContact.kai.push({
+      from: 'them',
+      time: '08:25',
+      order: 40,
+      text: 'Yo!! Free iced latte portal at the Campus Cafe right now! Meet me inside Dept 2 before they run out!!'
+    });
+  }
+
+  if (flags.inspectedCafePhishing) {
+    rawByContact.kai.push({
+      from: 'them',
+      time: '08:31',
+      order: 50,
+      text: 'WHOA!! "cyber-acaderny" with an R-N instead of an M?! You literally saved my Academy login! Good luck on that Linux terminal!'
+    });
+    rawByContact.kai.push({
+      from: 'me',
+      time: '08:32',
+      order: 51,
+      text: 'Always check the URL bar first! Locking down /opt/cafe-kiosk now.'
+    });
+  }
+
+  if (seals.includes('shell_seal')) {
+    rawByContact.system.push({
+      from: 'them',
+      time: '08:39',
+      order: 60,
+      text: 'Shell Seal verified! Report your Chapter 2 Linux audit to Dean Vera.'
+    });
+  }
+
+  if (flags.reportedDept2Complete) {
+    rawByContact.mika.push({
+      from: 'them',
+      time: '08:42',
+      order: 70,
+      text: 'Heard you saved Kai from that fake coffee site and fixed the Linux kiosk! Pretty impressive. Catch you around campus!'
+    });
+    rawByContact.dean.push({
+      from: 'them',
+      time: '08:44',
+      order: 71,
+      text: 'South Gate unlocked! Head south into South Campus Plaza and report to Mentor Leo in Dept 3: Arcade & Merch Wing.'
+    });
+  }
+
+  if (seals.includes('web_seal')) {
+    rawByContact.system.push({
+      from: 'them',
+      time: '09:02',
+      order: 80,
+      text: 'Web Seal verified! Talk to Mentor Leo inside Arcade & Merch Wing.'
+    });
+  }
+
+  if (flags.reportedDept3Complete) {
+    rawByContact.leo.push({
+      from: 'them',
+      time: '09:05',
+      order: 90,
+      text: '3 of 6 Seals down! Our merch API is finally safe from IDOR & race conditions. Get ready for Dept 4: AI & Robotics Studio next!'
+    });
+  }
+
+  return Object.entries(rawByContact)
+    .filter(([, msgs]) => msgs.length > 0)
+    .map(([contactId, msgs]) => ({
+      contact: CONTACTS[contactId],
+      messages: msgs,
+      latest: msgs[msgs.length - 1]
+    }))
+    .sort((a, b) => b.latest.order - a.latest.order);
 }
+
+function renderAvatarHtml(contact) {
+  const inner = contact.spriteUrl
+    ? `<div class="ph-avatar-face" style="background-image:url('${contact.spriteUrl}')"></div>`
+    : `<span class="ph-avatar-sys">A</span>`;
+  return `<div class="ph-avatar" style="border-color:${contact.accent}">${inner}</div>`;
+}
+
+const APP_TITLES = {
+  seals: 'SEALS & QUEST',
+  messages: 'MESSENGER',
+  journal: 'CADET NOTES',
+  guide: 'FIELD GUIDE',
+  map: 'WORLD MAP',
+  settings: 'SETTINGS & SAVE'
+};
 
 class CyberDeckOverlay {
   constructor() {
     this.isOpen = false;
     this.initialized = false;
-    this.activeTab = 'seals';
+    this.activeApp = 'home';
+    this.activeThreadId = null;
+    this.selectedSectorId = 2;
     this.saveMessage = null;
     this.confirmReset = false;
     this.getState = null;
@@ -487,6 +854,7 @@ class CyberDeckOverlay {
     this.onResetSave = null;
     this.onOpenTutorial = null;
     this.onReturnTitle = null;
+    this.onFastTravel = null;
   }
 
   init() {
@@ -504,34 +872,74 @@ class CyberDeckOverlay {
     this.backdrop = document.createElement('div');
     this.backdrop.className = 'ph-backdrop';
     this.backdrop.innerHTML = `
-      <div class="ph-device" role="dialog" aria-modal="true" aria-label="Cadet Cyber Phone">
+      <div class="ph-device" role="dialog" aria-modal="true" aria-label="Cadet Android Cyber Phone">
         <div class="ph-top-notch" aria-hidden="true">
           <span class="ph-earpiece"></span>
           <span class="ph-camera-dot"></span>
         </div>
         <div class="ph-screen">
           <div class="ph-status-bar">
-            <span>CYBER-PHONE</span>
+            <span class="ph-sb-time">08:45</span>
             <div class="ph-status-right">
+              <span class="ph-mute-tag js-sb-mute" style="display:none;">MUTE</span>
+              <span class="ph-sig-dot">LOCAL</span>
               <span>98%</span>
-              <button type="button" class="ph-close-btn" aria-label="Close Phone">X</button>
             </div>
           </div>
+          <div class="ph-app-topbar js-topbar" style="display:none;">
+            <button type="button" class="ph-back-pill js-top-back">&lt;- HOME</button>
+            <span class="ph-app-title js-top-title"></span>
+          </div>
           <div class="ph-content"></div>
-          <div class="ph-dock"></div>
+          <div class="ph-android-nav" aria-label="Android Navigation Bar">
+            <button type="button" class="ph-nav-btn js-nav-back" title="Back" aria-label="Back">&#9664;</button>
+            <button type="button" class="ph-nav-btn js-nav-home" title="Home Screen" aria-label="Home">&#9679;</button>
+            <button type="button" class="ph-nav-btn js-nav-close" title="Close Phone" aria-label="Close Phone">&#9632;</button>
+          </div>
         </div>
-        <div class="ph-home-bar" aria-hidden="true"></div>
       </div>
     `;
     document.body.appendChild(this.backdrop);
 
-    this.dockEl = this.backdrop.querySelector('.ph-dock');
+    this.timeEl = this.backdrop.querySelector('.ph-sb-time');
+    this.muteTagEl = this.backdrop.querySelector('.js-sb-mute');
+    this.topBarEl = this.backdrop.querySelector('.js-topbar');
+    this.topBackEl = this.backdrop.querySelector('.js-top-back');
+    this.topTitleEl = this.backdrop.querySelector('.js-top-title');
     this.contentEl = this.backdrop.querySelector('.ph-content');
 
-    this.backdrop.querySelector('.ph-close-btn').addEventListener('click', () => {
+    const handleBack = () => {
+      soundManager.playSfx('tap');
+      if (this.activeApp === 'messages' && this.activeThreadId) {
+        this.activeThreadId = null;
+        this.contentEl.scrollTop = 0;
+        this.render();
+      } else if (this.activeApp !== 'home') {
+        this.activeApp = 'home';
+        this.activeThreadId = null;
+        this.confirmReset = false;
+        this.contentEl.scrollTop = 0;
+        this.render();
+      } else {
+        this.close();
+      }
+    };
+
+    this.topBackEl.addEventListener('click', handleBack);
+    this.backdrop.querySelector('.js-nav-back').addEventListener('click', handleBack);
+    this.backdrop.querySelector('.js-nav-home').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.activeApp = 'home';
+      this.activeThreadId = null;
+      this.confirmReset = false;
+      this.contentEl.scrollTop = 0;
+      this.render();
+    });
+    this.backdrop.querySelector('.js-nav-close').addEventListener('click', () => {
       soundManager.playSfx('tap');
       this.close();
     });
+
     this.backdrop.addEventListener('click', (e) => {
       if (e.target === this.backdrop) this.close();
     });
@@ -539,21 +947,36 @@ class CyberDeckOverlay {
     window.addEventListener('keydown', (e) => {
       if (this.isOpen && e.key === 'Escape') {
         e.preventDefault();
-        this.close();
+        handleBack();
       }
     });
   }
 
-  open({ initialTab = 'seals', getState, onManualSave, onResetSave, onOpenTutorial, onReturnTitle }) {
+  open({
+    initialApp = 'home',
+    getState,
+    onManualSave,
+    onResetSave,
+    onOpenTutorial,
+    onReturnTitle,
+    onFastTravel
+  }) {
     this.init();
     this.getState = getState;
     this.onManualSave = onManualSave;
     this.onResetSave = onResetSave;
     this.onOpenTutorial = onOpenTutorial;
     this.onReturnTitle = onReturnTitle;
-    this.activeTab = initialTab;
+    this.onFastTravel = onFastTravel;
+    this.activeApp = initialApp;
+    this.activeThreadId = null;
     this.saveMessage = null;
     this.confirmReset = false;
+
+    const st = this.getState ? this.getState() : {};
+    const curSector = WORLD_SECTORS.find((s) => s.maps.includes(st.currentMap));
+    this.selectedSectorId = curSector ? curSector.id : 2;
+
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
     this.render();
@@ -564,51 +987,513 @@ class CyberDeckOverlay {
     this.backdrop?.classList.remove('is-open');
   }
 
+  openApp(appId) {
+    soundManager.playSfx('tap');
+    this.activeApp = appId;
+    this.activeThreadId = null;
+    this.confirmReset = false;
+    this.contentEl.scrollTop = 0;
+    this.render();
+  }
+
   render() {
     const state = this.getState
       ? this.getState()
       : { earnedSeals: [], journalEntries: [], guideCards: [], storyFlags: {} };
-    const msgs = buildMessages(state);
+    const threads = buildThreads(state);
+
+    const now = new Date();
+    this.timeEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(
+      now.getMinutes()
+    ).padStart(2, '0')}`;
+    this.muteTagEl.style.display = soundManager.muted ? 'inline' : 'none';
+
+    const isHome = this.activeApp === 'home';
+    this.topBarEl.style.display = isHome ? 'none' : 'flex';
+    if (!isHome) {
+      if (this.activeApp === 'messages' && this.activeThreadId) {
+        const contact = CONTACTS[this.activeThreadId];
+        this.topBackEl.textContent = '<- CHATS';
+        this.topTitleEl.textContent = contact ? contact.name.toUpperCase() : 'CHAT';
+      } else {
+        this.topBackEl.textContent = '<- HOME';
+        this.topTitleEl.textContent = APP_TITLES[this.activeApp] || 'CYBER PHONE';
+      }
+    }
+
+    this.contentEl.classList.toggle('is-map-mode', this.activeApp === 'map');
+
+    if (isHome) this.renderHome(state, threads);
+    else if (this.activeApp === 'seals') this.renderSeals(state);
+    else if (this.activeApp === 'messages') this.renderMessages(threads);
+    else if (this.activeApp === 'journal') this.renderJournal(state);
+    else if (this.activeApp === 'guide') this.renderGuide(state);
+    else if (this.activeApp === 'map') this.renderPokemonMap(state);
+    else this.renderSettings(state);
+  }
+
+  renderHome(state, threads) {
+    const questTitle = state.activeQuest?.title || 'Explore Cyber Academy';
+    const sealsCount = state.earnedSeals.length;
+
+    this.contentEl.innerHTML = `
+      <div class="ph-home-clock">
+        <div class="ph-clock-big">${this.timeEl.textContent}</div>
+        <div class="ph-clock-sub">${state.mapTitle || 'CYBER ACADEMY'} // CYBER-OS</div>
+      </div>
+      <button type="button" class="ph-widget js-open-seals">
+        <div class="ph-widget-lbl">ACTIVE QUEST (${sealsCount} / 6 SEALS)</div>
+        <div class="ph-widget-val">${questTitle}</div>
+        <div class="ph-widget-sub">Tap to view Seals, Stars &amp; Details</div>
+      </button>
+      <div class="ph-app-grid"></div>
+    `;
+
+    this.contentEl.querySelector('.js-open-seals').addEventListener('click', () => {
+      this.openApp('seals');
+    });
 
     const apps = [
-      { id: 'seals', label: 'SEALS', badge: `${state.earnedSeals.length}/6` },
-      { id: 'messages', label: 'TEXTS', badge: msgs.length ? `${msgs.length}` : '' },
-      { id: 'journal', label: 'NOTES', badge: '' },
-      { id: 'guide', label: 'GUIDE', badge: state.guideCards.length ? `${state.guideCards.length}` : '' },
-      { id: 'save', label: 'SAVE', badge: '' }
+      { id: 'seals', name: 'Seals', icon: '★', cls: 'is-seals', badge: `${sealsCount}/6` },
+      { id: 'messages', name: 'Messenger', icon: '✉', cls: 'is-msgs', badge: threads.length ? `${threads.length}` : '' },
+      { id: 'journal', name: 'Notes', icon: '✎', cls: 'is-notes', badge: '' },
+      {
+        id: 'guide',
+        name: 'Field Guide',
+        icon: '◈',
+        cls: 'is-guide',
+        badge: state.guideCards.length ? `${state.guideCards.length}` : ''
+      },
+      { id: 'map', name: 'World Map', icon: '⌖', cls: 'is-map', badge: '' },
+      { id: 'settings', name: 'Settings', icon: '⚙', cls: 'is-set', badge: soundManager.muted ? 'M' : '' }
     ];
 
-    this.dockEl.innerHTML = '';
+    const grid = this.contentEl.querySelector('.ph-app-grid');
     for (const app of apps) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `ph-app-btn ${this.activeTab === app.id ? 'is-active' : ''}`;
-      btn.innerHTML = `<span>${app.label}</span>${
-        app.badge ? `<span class="ph-app-badge">${app.badge}</span>` : ''
-      }`;
+      btn.className = 'ph-launcher-item';
+      btn.innerHTML = `
+        <div class="ph-app-icon ${app.cls}">
+          <span>${app.icon}</span>
+          ${app.badge ? `<span class="ph-icon-badge">${app.badge}</span>` : ''}
+        </div>
+        <span class="ph-launcher-name">${app.name}</span>
+      `;
+      btn.addEventListener('click', () => this.openApp(app.id));
+      grid.appendChild(btn);
+    }
+  }
+
+  // --- INSTAGRAM-STYLE MESSENGER (INBOX + CHAT BUBBLE THREADS) ---
+  renderMessages(threads) {
+    if (!threads.length) {
+      this.contentEl.innerHTML =
+        '<div class="ph-card">No conversations yet. Check your buzzing Dorm Desk PC!</div>';
+      return;
+    }
+
+    if (this.activeThreadId) {
+      const thread = threads.find((t) => t.contact.id === this.activeThreadId);
+      if (!thread) {
+        this.activeThreadId = null;
+      } else {
+        this.contentEl.innerHTML = `
+          <div class="ph-chat-head">
+            ${renderAvatarHtml(thread.contact)}
+            <div>
+              <div class="ph-dm-name">${thread.contact.name}</div>
+              <div class="ph-dm-time">${thread.contact.handle}</div>
+            </div>
+          </div>
+          <div class="ph-chat-thread"></div>
+        `;
+        const wrap = this.contentEl.querySelector('.ph-chat-thread');
+        for (const m of thread.messages) {
+          const item = document.createElement('div');
+          item.className = `ph-bubble-wrap ${m.from === 'me' ? 'is-me' : 'is-them'}`;
+          item.innerHTML = `
+            <div class="ph-bubble"></div>
+            <span class="ph-bubble-time">${m.time}</span>
+          `;
+          item.querySelector('.ph-bubble').textContent = m.text;
+          wrap.appendChild(item);
+        }
+        this.contentEl.scrollTop = this.contentEl.scrollHeight;
+        return;
+      }
+    }
+
+    this.contentEl.innerHTML = '<div class="ph-dm-list"></div>';
+    const listEl = this.contentEl.querySelector('.ph-dm-list');
+    for (const thread of threads) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ph-dm-row';
+      const prefix = thread.latest.from === 'me' ? 'You: ' : '';
+      btn.innerHTML = `
+        ${renderAvatarHtml(thread.contact)}
+        <div class="ph-dm-info">
+          <div class="ph-dm-top">
+            <span class="ph-dm-name">${thread.contact.name}</span>
+            <span class="ph-dm-time">${thread.latest.time}</span>
+          </div>
+          <div class="ph-dm-preview"></div>
+        </div>
+        <span class="ph-dm-dot"></span>
+      `;
+      btn.querySelector('.ph-dm-preview').textContent = `${prefix}${thread.latest.text}`;
       btn.addEventListener('click', () => {
         soundManager.playSfx('tap');
-        this.activeTab = app.id;
-        this.confirmReset = false;
+        this.activeThreadId = thread.contact.id;
         this.contentEl.scrollTop = 0;
         this.render();
       });
-      this.dockEl.appendChild(btn);
+      listEl.appendChild(btn);
     }
+  }
 
-    if (this.activeTab === 'seals') this.renderSeals(state);
-    else if (this.activeTab === 'messages') this.renderMessages(msgs);
-    else if (this.activeTab === 'journal') this.renderJournal(state);
-    else if (this.activeTab === 'guide') this.renderGuide(state);
-    else this.renderSave(state);
+  // --- POKEMON GBA STYLE FULL-SCREEN 3x2 TOP-DOWN PIXEL WORLD MAP (1|2|3 over 4|5|6) ---
+  renderPokemonMap(state) {
+    const flags = state.storyFlags || {};
+    const seals = state.earnedSeals || [];
+    const sector =
+      WORLD_SECTORS.find((s) => s.id === this.selectedSectorId) || WORLD_SECTORS[1];
+    const unlocked = sector.isUnlocked(flags, seals);
+    const target = sector.mainTarget || null;
+    const isHere = Boolean(target && state.currentMap === target.mapKey);
+    const canTeleport = Boolean(unlocked && target && !isHere);
+
+    const btnLabel = !unlocked ? 'LOCKED' : isHere ? 'HERE' : 'TELEPORT';
+    const subHint = !unlocked
+      ? sector.id === 5
+        ? 'Clear Dept 2 Shell Seal'
+        : 'Future Expansion Area'
+      : 'CYAN: YOU  |  GREEN !: QUEST';
+
+    this.contentEl.innerHTML = `
+      <div class="ph-pkmn-wrap">
+        <div class="ph-pkmn-stage">
+          <canvas class="ph-pkmn-canvas js-pkmn-map" width="240" height="336"></canvas>
+        </div>
+        <div class="ph-pkmn-footer">
+          <div class="ph-pkmn-meta">
+            <div class="ph-pkmn-sel">${sector.id}: ${sector.name.toUpperCase()}</div>
+            <div class="ph-pkmn-keys">${subHint}</div>
+          </div>
+          <button type="button" class="ph-pkmn-tp-btn ${isHere ? 'is-here' : ''} js-tp-btn" ${
+            canTeleport ? '' : 'disabled'
+          }>${btnLabel}</button>
+        </div>
+      </div>
+    `;
+
+    const canvas = this.contentEl.querySelector('.js-pkmn-map');
+    this.drawPokemonWorldCanvas(canvas, state);
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      const relY = (e.clientY - rect.top) / rect.height;
+      const col = Math.min(2, Math.max(0, Math.floor(relX * 3)));
+      const row = Math.min(1, Math.max(0, Math.floor(relY * 2)));
+      const pickedId = row * 3 + col + 1;
+      if (pickedId !== this.selectedSectorId) {
+        soundManager.playSfx('tap');
+        this.selectedSectorId = pickedId;
+        this.render();
+      }
+    });
+
+    const tpBtn = this.contentEl.querySelector('.js-tp-btn');
+    if (canTeleport) {
+      tpBtn.addEventListener('click', () => {
+        soundManager.playSfx('door');
+        this.close();
+        if (typeof this.onFastTravel === 'function') {
+          this.onFastTravel(target.mapKey, target.spawn);
+        }
+      });
+    }
+  }
+
+  drawPokemonWorldCanvas(canvas, state) {
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const W = canvas.width; // 240
+    const H = canvas.height; // 336
+    const cellW = 76;
+    const cellH = 163;
+    const padX = 4;
+    const padY = 4;
+    const gap = 2;
+
+    const flags = state.storyFlags || {};
+    const seals = state.earnedSeals || [];
+    const questTargets = state.activeQuest?.targetsByMap || {};
+
+    // Deep navy world grid frame
+    ctx.fillStyle = '#071326';
+    ctx.fillRect(0, 0, W, H);
+
+    const drawPixelBuilding = (x, y, w, h, roofDark, roofLight) => {
+      // Roof
+      ctx.fillStyle = roofDark;
+      ctx.fillRect(x, y, w, h - 5);
+      ctx.fillStyle = roofLight;
+      ctx.fillRect(x + 2, y + 2, w - 4, h - 9);
+      // Front wall + door
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(x + 1, y + h - 5, w - 2, 5);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(x + Math.floor(w / 2) - 2, y + h - 4, 4, 4);
+    };
+
+    const drawPadlock = (cx, cy) => {
+      // Shackle
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(cx - 4, cy - 8, 8, 2);
+      ctx.fillRect(cx - 4, cy - 6, 2, 4);
+      ctx.fillRect(cx + 2, cy - 6, 2, 4);
+      // Body
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(cx - 6, cy - 2, 12, 9);
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(cx - 5, cy - 1, 10, 7);
+      // Keyhole
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(cx - 1, cy + 1, 2, 3);
+    };
+
+    const drawBox = (s) => {
+      const bx = padX + s.gridCol * (cellW + gap);
+      const by = padY + s.gridRow * (cellH + gap);
+      const isUnlocked = s.isUnlocked(flags, seals);
+      const isSelected = s.id === this.selectedSectorId;
+      const isPlayerHere = s.maps.includes(state.currentMap);
+
+      const hasQuest = s.maps.some((m) => {
+        const tgt = questTargets[m];
+        return (
+          Boolean(tgt) &&
+          ![
+            'door_to_quad',
+            'door_to_south',
+            'door_to_dorm',
+            'door_to_dept1',
+            'door_to_dept2',
+            'door_to_dept3',
+            'south_gate'
+          ].includes(tgt)
+        );
+      });
+
+      if (!isUnlocked) {
+        // Misty unexplored GBA town-map sector
+        ctx.fillStyle = '#0d192e';
+        ctx.fillRect(bx, by, cellW, cellH);
+        ctx.fillStyle = '#152745';
+        for (let py = by + 10; py < by + cellH - 14; py += 16) {
+          for (let px = bx + 6; px < bx + cellW - 10; px += 18) {
+            ctx.fillRect(px + ((py / 16) % 2) * 4, py, 10, 4);
+          }
+        }
+        // Subtle dashed expansion roads hinting at Box 4 & Box 6 gates
+        if (s.id === 4) {
+          ctx.fillStyle = '#263a5c';
+          for (let px = bx + cellW - 22; px < bx + cellW; px += 6) {
+            ctx.fillRect(px, by + 54, 4, 4);
+          }
+        } else if (s.id === 6) {
+          ctx.fillStyle = '#263a5c';
+          for (let px = bx + 2; px < bx + 22; px += 6) {
+            ctx.fillRect(px, by + 54, 4, 4);
+          }
+        }
+        drawPadlock(bx + Math.floor(cellW / 2), by + Math.floor(cellH / 2) - 8);
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 9px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`[${s.id}] ${s.short}`, bx + cellW / 2, by + Math.floor(cellH / 2) + 14);
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 8px monospace';
+        ctx.fillText('LOCKED', bx + cellW / 2, by + Math.floor(cellH / 2) + 26);
+      } else if (s.id === 2) {
+        // BOX 2: MAIN CAMPUS QUAD (Rich top-down Pokemon pixel art!)
+        ctx.fillStyle = '#2d8a4e';
+        ctx.fillRect(bx, by, cellW, cellH);
+        // Subtle grass flecks
+        ctx.fillStyle = '#38a15d';
+        for (let gy = by + 22; gy < by + cellH - 22; gy += 14) {
+          ctx.fillRect(bx + 10 + ((gy * 3) % 52), gy, 3, 2);
+        }
+        // Lush north & side treelines
+        ctx.fillStyle = '#164e2e';
+        ctx.fillRect(bx, by, cellW, 18);
+        ctx.fillRect(bx, by, 6, cellH);
+        ctx.fillRect(bx + cellW - 6, by, 6, cellH);
+        ctx.fillStyle = '#1f7040';
+        for (let tx = bx + 4; tx < bx + cellW - 8; tx += 12) {
+          ctx.fillRect(tx, by + 4, 9, 10);
+        }
+        // Cobblestone upper walkway + central quad plaza + south boulevard
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(bx + 7, by + 49, cellW - 14, 11);
+        ctx.fillRect(bx + 21, by + 60, 34, 42);
+        ctx.fillRect(bx + 32, by + 102, 12, 61);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(bx + 8, by + 50, cellW - 16, 9);
+        ctx.fillRect(bx + 22, by + 61, 32, 40);
+        ctx.fillRect(bx + 33, by + 101, 10, 62);
+        // Courtyard fountain/plaza centerpiece
+        ctx.fillStyle = '#64748b';
+        ctx.fillRect(bx + 33, by + 76, 10, 10);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bx + 35, by + 78, 6, 6);
+        // 3 detailed pixel buildings: Dorm (brick), Dept 1 (slate), Dept 2 (mint)
+        drawPixelBuilding(bx + 8, by + 25, 18, 22, '#9a3412', '#ea580c');
+        drawPixelBuilding(bx + 29, by + 23, 18, 24, '#475569', '#94a3b8');
+        drawPixelBuilding(bx + 50, by + 25, 18, 22, '#0f766e', '#2dd4bf');
+        // West Eco-Pond + flowers
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(bx + 8, by + 70, 12, 24);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bx + 9, by + 72, 10, 20);
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(bx + 11, by + 75, 4, 2);
+        ctx.fillRect(bx + 13, by + 84, 3, 2);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(bx + 9, by + 97, 3, 3);
+        ctx.fillStyle = '#f472b6';
+        ctx.fillRect(bx + 15, by + 100, 3, 3);
+        // East cafe patio tables
+        ctx.fillStyle = '#92400e';
+        ctx.fillRect(bx + 58, by + 74, 8, 6);
+        ctx.fillRect(bx + 58, by + 86, 8, 6);
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(bx + 59, by + 75, 6, 4);
+        ctx.fillRect(bx + 59, by + 87, 6, 4);
+        // Crisp label tag
+        ctx.fillStyle = 'rgba(7, 13, 28, 0.86)';
+        ctx.fillRect(bx + 5, by + cellH - 16, cellW - 10, 12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 8px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('2: QUAD', bx + cellW / 2, by + cellH - 7);
+      } else if (s.id === 5) {
+        // BOX 5: SOUTH CAMPUS PLAZA (2x2 wings + reflecting pond bridge + E/W promenade!)
+        ctx.fillStyle = '#2d8a4e';
+        ctx.fillRect(bx, by, cellW, cellH);
+        ctx.fillStyle = '#38a15d';
+        for (let gy = by + 14; gy < by + cellH - 22; gy += 15) {
+          ctx.fillRect(bx + 10 + ((gy * 5) % 52), gy, 3, 2);
+        }
+        // Wooded lower & outer borders
+        ctx.fillStyle = '#164e2e';
+        ctx.fillRect(bx, by + cellH - 16, cellW, 16);
+        ctx.fillRect(bx, by, 5, cellH);
+        ctx.fillRect(bx + cellW - 5, by, 5, cellH);
+        // North gate connector + upper/lower avenues + E/W expansion promenade
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(bx + 32, by, 12, 54);
+        ctx.fillRect(bx + 6, by + 39, cellW - 12, 8);
+        ctx.fillRect(bx, by + 53, cellW, 9);
+        ctx.fillRect(bx + 20, by + 46, 36, 22);
+        ctx.fillRect(bx + 6, by + 101, cellW - 12, 8);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(bx + 33, by, 10, 54);
+        ctx.fillRect(bx + 7, by + 40, cellW - 14, 6);
+        ctx.fillRect(bx, by + 54, cellW, 7);
+        ctx.fillRect(bx + 21, by + 47, 34, 20);
+        ctx.fillRect(bx + 7, by + 102, cellW - 14, 6);
+        // Upper 2 buildings: Dept 3 Arcade (amber) & Dept 4 AI Studio (blue)
+        drawPixelBuilding(bx + 7, by + 18, 20, 20, '#a16207', '#facc15');
+        drawPixelBuilding(bx + 49, by + 18, 20, 20, '#1d4ed8', '#60a5fa');
+        // Reflecting Duck Pond + Golden Wooden Footbridge
+        ctx.fillStyle = '#0284c7';
+        ctx.fillRect(bx + 22, by + 73, 32, 23);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bx + 24, by + 75, 28, 19);
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillRect(bx + 27, by + 77, 6, 2);
+        ctx.fillRect(bx + 41, by + 89, 6, 2);
+        // Footbridge spanning across the pond
+        ctx.fillStyle = '#92400e';
+        ctx.fillRect(bx + 19, by + 81, 38, 7);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(bx + 20, by + 82, 36, 4);
+        // Lower 2 buildings: Dept 5 Forensics (crimson) & Dept 6 SOC (teal)
+        drawPixelBuilding(bx + 7, by + 112, 20, 21, '#991b1b', '#ef4444');
+        drawPixelBuilding(bx + 49, by + 112, 20, 21, '#0f766e', '#2dd4bf');
+        // Label tag
+        ctx.fillStyle = 'rgba(7, 13, 28, 0.86)';
+        ctx.fillRect(bx + 5, by + cellH - 16, cellW - 10, 12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 8px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('5: SOUTH', bx + cellW / 2, by + cellH - 7);
+      }
+
+      // Sector border (bold gold selection frame + corner ticks!)
+      ctx.strokeStyle = isSelected ? '#facc15' : isUnlocked ? '#38bdf8' : '#1e293b';
+      ctx.lineWidth = isSelected ? 2 : 1;
+      ctx.strokeRect(bx + 0.5, by + 0.5, cellW - 1, cellH - 1);
+      if (isSelected) {
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(bx, by, 7, 3);
+        ctx.fillRect(bx, by, 3, 7);
+        ctx.fillRect(bx + cellW - 7, by, 7, 3);
+        ctx.fillRect(bx + cellW - 3, by, 3, 7);
+        ctx.fillRect(bx, by + cellH - 3, 7, 3);
+        ctx.fillRect(bx, by + cellH - 7, 3, 7);
+        ctx.fillRect(bx + cellW - 7, by + cellH - 3, 7, 3);
+        ctx.fillRect(bx + cellW - 3, by + cellH - 7, 3, 7);
+      }
+
+      // Player "YOU" beacon (cyan pixel pin)
+      if (isPlayerHere) {
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(bx + 5, by + 5, 22, 11);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(bx + 6, by + 6, 20, 9);
+        ctx.fillStyle = '#020617';
+        ctx.font = 'bold 7px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('YOU', bx + 16, by + 13);
+      }
+
+      // Active Quest rounded green "!" beacon
+      if (hasQuest) {
+        ctx.fillStyle = '#16a34a';
+        ctx.fillRect(bx + cellW - 16, by + 5, 11, 12);
+        ctx.strokeStyle = '#86efac';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx + cellW - 15.5, by + 5.5, 10, 11);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('!', bx + cellW - 10.5, by + 14);
+      }
+    };
+
+    for (const s of WORLD_SECTORS) drawBox(s);
+
+    // Connecting road highlight bridging Box 2 -> Box 5
+    const s5Unlocked = WORLD_SECTORS[4].isUnlocked(flags, seals);
+    ctx.fillStyle = s5Unlocked ? '#facc15' : '#475569';
+    ctx.fillRect(padX + cellW + gap + 32, padY + cellH - 1, 12, gap + 2);
   }
 
   renderSeals(state) {
     const masteryStars = state.masteryStars || {};
-    this.contentEl.innerHTML = `
-      <div class="ph-app-header">DEPARTMENT SEALS (${state.earnedSeals.length} / 6)</div>
-      <div class="ph-seal-grid"></div>
-    `;
+    const questHtml = state.activeQuest
+      ? `<div class="ph-card is-quest">
+           <h4>CURRENT QUEST: ${state.activeQuest.title}</h4>
+           <div>${state.activeQuest.detail}</div>
+         </div>`
+      : '';
+
+    this.contentEl.innerHTML = `${questHtml}<div class="ph-seal-grid"></div>`;
     const grid = this.contentEl.querySelector('.ph-seal-grid');
     for (const seal of ALL_SEALS) {
       const earned = state.earnedSeals.includes(seal.id);
@@ -630,42 +1515,18 @@ class CyberDeckOverlay {
     }
   }
 
-  renderMessages(msgs) {
-    this.contentEl.innerHTML = '<div class="ph-app-header">CADET MESSAGES</div>';
-    if (msgs.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'ph-card';
-      empty.textContent = 'No saved messages yet. Check your buzzing Dorm Desk PC!';
-      this.contentEl.appendChild(empty);
-      return;
-    }
-
-    for (const m of msgs) {
-      const box = document.createElement('div');
-      box.className = `ph-msg is-${m.tone}`;
-      box.innerHTML = `
-        <div class="ph-msg-meta">
-          <span class="ph-msg-sender">${m.sender}</span>
-          <span>${m.time}</span>
-        </div>
-        <div>${m.body}</div>
-      `;
-      this.contentEl.appendChild(box);
-    }
-  }
-
   renderJournal(state) {
     const questHtml = state.activeQuest
       ? `<div class="ph-card is-quest">
-           <h4>ACTIVE QUEST: ${state.activeQuest.title}</h4>
+           <h4>PINNED NOTE: ${state.activeQuest.title}</h4>
            <div>${state.activeQuest.detail}</div>
          </div>`
       : '';
 
-    this.contentEl.innerHTML = `<div class="ph-app-header">DORM JOURNAL</div>${questHtml}`;
+    this.contentEl.innerHTML = questHtml;
     const entries = state.journalEntries.length
       ? state.journalEntries
-      : ['No journal entries yet. Check your Dorm Desk PC to start!'];
+      : ['No notes saved yet. Check your Dorm Desk PC to start!'];
     for (const entry of entries) {
       const card = document.createElement('div');
       card.className = 'ph-card';
@@ -675,12 +1536,12 @@ class CyberDeckOverlay {
   }
 
   renderGuide(state) {
-    this.contentEl.innerHTML = '<div class="ph-app-header">ANALYST FIELD GUIDE</div>';
+    this.contentEl.innerHTML = '';
     if (!state.guideCards.length) {
       const empty = document.createElement('div');
       empty.className = 'ph-card';
       empty.textContent =
-        'No Field Guide cards unlocked yet. Audit the Event Viewer in Orientation Hall to unlock Card #1!';
+        'No Field Guide cards unlocked yet. Clear Orientation Hall to unlock Card #1 (or review Tab 0. LEARN at any workstation)!';
       this.contentEl.appendChild(empty);
       return;
     }
@@ -694,20 +1555,34 @@ class CyberDeckOverlay {
     }
   }
 
-  renderSave(state) {
+  renderSettings(state) {
     const formattedTime = state.savedAt
       ? new Date(state.savedAt).toLocaleString()
       : 'Not saved yet';
 
     this.contentEl.innerHTML = `
-      <div class="ph-app-header">OFFLINE SAVE & SETTINGS</div>
+      <div class="ph-setting-row">
+        <div>
+          <div style="font-weight:900;font-size:10.5px;">Audio &amp; Lo-Fi BGM</div>
+          <div style="font-size:9px;color:#94a3b8;">Music + UI/terminal sound effects</div>
+        </div>
+        <button type="button" class="ph-switch ${soundManager.muted ? 'is-off' : ''} js-audio-toggle">
+          ${soundManager.muted ? 'OFF' : 'ON'}
+        </button>
+      </div>
       <div class="ph-card">
         <div class="ph-save-row"><span>Location:</span><strong>${state.mapTitle || 'CADET DORM'}</strong></div>
         <div class="ph-save-row"><span>Seals:</span><strong>${state.earnedSeals.length} / 6</strong></div>
+        <div class="ph-save-row"><span>BitBot Best:</span><strong>${state.triviaBestScore || 0} / 5 (Streak ${state.triviaBestStreak || 0})</strong></div>
         <div class="ph-save-row"><span>Saved:</span><strong>${formattedTime}</strong></div>
-        <div class="ph-save-row"><span>Check:</span><strong>${state.saveStatus || 'READY'}</strong></div>
+        <div class="ph-save-row"><span>Integrity:</span><strong>${state.saveStatus || 'READY'}</strong></div>
       </div>
     `;
+
+    this.contentEl.querySelector('.js-audio-toggle').addEventListener('click', () => {
+      soundManager.toggleMute();
+      this.render();
+    });
 
     const saveBtn = document.createElement('button');
     saveBtn.type = 'button';
@@ -764,7 +1639,7 @@ class CyberDeckOverlay {
         this.confirmReset = true;
         this.saveMessage = {
           ok: false,
-          text: 'Warning: Clears all Seals, Texts, Journal, and Guide cards. Tap Reset again to confirm.'
+          text: 'Warning: Clears all Seals, Texts, Notes, Wardrobe, and Guide cards. Tap Reset again to confirm.'
         };
         this.render();
         return;
