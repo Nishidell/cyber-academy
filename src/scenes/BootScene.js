@@ -11,6 +11,8 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('campus_quad', 'assets/maps/campus_quad.json');
     this.load.tilemapTiledJSON('orientation_hall', 'assets/maps/orientation_hall.json');
     this.load.tilemapTiledJSON('cafe_linux_lab', 'assets/maps/cafe_linux_lab.json');
+    this.load.tilemapTiledJSON('south_campus', 'assets/maps/south_campus.json');
+    this.load.tilemapTiledJSON('arcade_merch_wing', 'assets/maps/arcade_merch_wing.json');
 
     // Unified 16x16 3/4 top-down tilesets
     this.load.image('dorm_tiles', 'assets/tilesets/dorm_tiles.png');
@@ -89,6 +91,16 @@ export class BootScene extends Phaser.Scene {
       frameHeight: 14
     });
 
+    // Original eco-campus props, centered table spreads & animated BitBot helper drone
+    this.load.image('campus_lamp', 'assets/props/campus_lamp.png');
+    this.load.image('recycle_bin', 'assets/props/recycle_bin.png');
+    this.load.image('table_study_spread', 'assets/props/table_study_spread.png');
+    this.load.image('table_cafe_spread', 'assets/props/table_cafe_spread.png');
+    this.load.spritesheet('bitbot', 'assets/props/bitbot_strip.png', {
+      frameWidth: 16,
+      frameHeight: 24
+    });
+
     // Confirmed 384x224 character spritesheets (16x32 per frame, 24x7 grid)
     this.load.spritesheet('player', 'assets/sprites/player.png', {
       frameWidth: 16,
@@ -106,6 +118,32 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 16,
       frameHeight: 32
     });
+
+    // 16 distinct Cyber Academy NPC variants (hair colors, campus outfits & pixel accessories)
+    const npcVariants = [
+      'npc_leo',
+      'npc_solis',
+      'npc_tuxworth',
+      'npc_kael',
+      'npc_stu_01',
+      'npc_stu_02',
+      'npc_stu_03',
+      'npc_stu_04',
+      'npc_stu_05',
+      'npc_stu_06',
+      'npc_stu_07',
+      'npc_stu_08',
+      'npc_stu_09',
+      'npc_stu_10',
+      'npc_stu_11',
+      'npc_stu_12'
+    ];
+    for (const key of npcVariants) {
+      this.load.spritesheet(key, `assets/sprites/npcs/${key}.png`, {
+        frameWidth: 16,
+        frameHeight: 32
+      });
+    }
   }
 
   create() {

@@ -4,7 +4,14 @@
 const STORAGE_KEY = 'cyber_academy_save_v1';
 const SCHEMA_VERSION = 1;
 
-const VALID_MAPS = new Set(['dorm_room', 'campus_quad', 'orientation_hall', 'cafe_linux_lab']);
+const VALID_MAPS = new Set([
+  'dorm_room',
+  'campus_quad',
+  'orientation_hall',
+  'cafe_linux_lab',
+  'south_campus',
+  'arcade_merch_wing'
+]);
 
 export function createDefaultSave() {
   return {
@@ -32,6 +39,9 @@ export function createDefaultSave() {
         talkedKaiCafe: false,
         inspectedCafePhishing: false,
         reportedDept2Complete: false,
+        talkedMentorLeo: false,
+        inspectedMerchBoard: false,
+        reportedDept3Complete: false,
         sawMikaAtTower: false,
         unmaskedPhantomPacket: false
       }

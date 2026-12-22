@@ -374,7 +374,31 @@ function buildMessages(state) {
   const seals = state.earnedSeals || [];
   const list = [];
 
+  if (flags.reportedDept3Complete) {
+    list.push({
+      sender: 'MENTOR LEO',
+      time: '09:05',
+      tone: 'dean',
+      body: '3 of 6 Seals down! Our merch API is finally safe from IDOR & race conditions. Get ready for Dept 4: AI & Robotics Studio next!'
+    });
+  }
+
+  if (seals.includes('web_seal') && !flags.reportedDept3Complete) {
+    list.push({
+      sender: 'ACADEMY SYSTEM',
+      time: 'NOW',
+      tone: 'dean',
+      body: 'Web Seal verified! Talk to Mentor Leo inside Arcade & Merch Wing to log your Chapter 3 completion.'
+    });
+  }
+
   if (flags.reportedDept2Complete) {
+    list.push({
+      sender: 'DEAN VERA',
+      time: '08:44',
+      tone: 'dean',
+      body: 'South Gate unlocked! Head south into South Campus Plaza and report to Mentor Leo in Dept 3: Arcade & Merch Wing.'
+    });
     list.push({
       sender: 'MIKA',
       time: '08:42',

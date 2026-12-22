@@ -1,4 +1,4 @@
-// Structured dialogue scripts for Prologue, Cadet Dorm, Campus Quad, Orientation Hall, and Cafe & Linux Lab
+// Structured dialogue scripts for Prologue, Cadet Dorm, Campus Quad, Orientation Hall, Cafe & Linux Lab, South Plaza, and Arcade Wing
 
 export const SPEAKER_COLORS = {
   CADET: '#38bdf8',
@@ -6,6 +6,15 @@ export const SPEAKER_COLORS = {
   MIKA: '#f472b6',
   'DEAN VERA': '#facc15',
   KAI: '#4ade80',
+  'MENTOR LEO': '#fb923c',
+  BITBOT: '#38bdf8',
+  'DR. SOLIS': '#a78bfa',
+  RIKU: '#f87171',
+  HANA: '#c084fc',
+  SAM: '#60a5fa',
+  MAYA: '#fb7185',
+  DEVON: '#4ade80',
+  NOAH: '#93c5fd',
   JOURNAL: '#c084fc',
   PHONE: '#94a3b8',
   SYSTEM: '#38bdf8'
@@ -14,6 +23,7 @@ export const SPEAKER_COLORS = {
 export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
+  const hasWebSeal = earnedSeals.includes('web_seal');
 
   if (targetName === 'desk_pc') {
     if (!flags.readRejectionText) {
@@ -54,11 +64,26 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_dean_vera') {
+    if (hasWebSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: 'Halfway to your Blue Shield License! 3 of 6 Seals earned: Identity, Shell, and Web Seals!'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'Dr. Solis is prepping Dept 4: AI & Robotics Studio in South Plaza next. Keep up the sharp evidence work!'
+          }
+        ]
+      };
+    }
+
     if (hasShellSeal && !flags.reportedDept2Complete) {
       return {
         setFlag: 'reportedDept2Complete',
         journalEntry:
-          'Reported Shell Seal to Dean Vera! Chapter 2 complete. Ready for Dept 3: Arcade & Merch Wing.',
+          'Reported Shell Seal to Dean Vera! South Gate unlocked -> Head to South Campus Plaza & Dept 3: Arcade & Merch Wing.',
         pages: [
           {
             speaker: 'DEAN VERA',
@@ -70,7 +95,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'DEAN VERA',
-            text: 'Whoever "The Phantom Packet" is, they are stress-testing our sloppiest campus configs. Next up: Dept 3 (Arcade & Merch Wing)!'
+            text: 'I have unlocked the South Gate at the bottom of the Quad! Head into South Campus Plaza and report to Mentor Leo inside Dept 3: Arcade & Merch Wing.'
           }
         ]
       };
@@ -81,7 +106,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'DEAN VERA',
-            text: '2 of 6 Seals earned! Open PHONE anytime to study Field Guide Cards #1-2 or replay Orientation & Linux Lab in Drill Mode.'
+            text: 'The South Gate is open! Walk straight south from the courtyard into South Plaza and check Dept 3: Arcade & Merch Wing.'
           }
         ]
       };
@@ -184,6 +209,24 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_mika') {
+    if (hasWebSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'MIKA',
+            text: 'You cleared the Arcade & Merch Wing already?! Wait - five hoodies from one voucher? Whoever wrote that API really skipped transaction locks!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Yep! Caught /robots.txt, an IDOR bug, and a 4-millisecond race condition.'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'Seriously impressive. You are going to breeze right through the Trial at this rate!'
+          }
+        ]
+      };
+    }
     if (hasShellSeal) {
       return {
         pages: [
@@ -197,7 +240,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'MIKA',
-            text: 'Classic campus IT oversight... haha. Good luck on the rest of the Trial!'
+            text: 'Classic campus IT oversight... haha. Good luck in South Plaza!'
           }
         ]
       };
@@ -301,7 +344,9 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'KAI',
-            text: 'Go show Dean Vera your Shell Seal out in the Quad!'
+            text: flags.reportedDept2Complete
+              ? 'South Gate is open now! Go crush Dept 3 in South Plaza while I catch up on Linux commands!'
+              : 'Go show Dean Vera your Shell Seal out in the Quad!'
           }
         ]
       };
@@ -446,6 +491,299 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: 'TUX LINUX CHEAT SHEET: "grep <word> <file>" searches lines. "chmod 644 <file>" locks down unsafe 777 configs!'
+        }
+      ]
+    };
+  }
+
+  // --- DEPT 3: ARCADE & MERCH WING INTERACTABLES ---
+  if (targetName === 'npc_mentor_leo') {
+    if (hasWebSeal && !flags.reportedDept3Complete) {
+      return {
+        setFlag: 'reportedDept3Complete',
+        journalEntry:
+          'Reported Web Seal to Mentor Leo! Chapter 3 complete. Ready for Dept 4: AI & Robotics Studio in South Plaza.',
+        pages: [
+          {
+            speaker: 'MENTOR LEO',
+            text: 'Boom!! Now THAT is web security done right, Cadet! You exposed /dev-vouchers in /robots.txt, caught the IDOR leak, AND fixed the 5-hit race condition!'
+          },
+          {
+            speaker: 'MENTOR LEO',
+            text: 'That earns you the official Web Seal (3 of 6) and unlocks Analyst Field Guide Card #3 inside your Cyber Phone!'
+          },
+          {
+            speaker: 'MENTOR LEO',
+            text: 'Halfway to your Blue Shield License! Next up in Chapter 4: Dept 4 - AI & Robotics Studio across South Plaza.'
+          }
+        ]
+      };
+    }
+
+    if (hasWebSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'MENTOR LEO',
+            text: 'Our Merch Portal is rock-solid now thanks to your server-side ownership check and atomic DB locks! Re-open the Merch Kiosk anytime for Drill Mode.'
+          }
+        ]
+      };
+    }
+
+    if (!flags.talkedMentorLeo) {
+      return {
+        setFlag: 'talkedMentorLeo',
+        pages: [
+          {
+            speaker: 'MENTOR LEO',
+            text: 'Welcome to South Plaza and Dept 3: Arcade & Merch Wing, Cadet! Bad news - someone just drained ALL 5 limited-edition Cyber Hoodies!'
+          },
+          {
+            speaker: 'MENTOR LEO',
+            text: 'Worse yet, the logs claim all 5 hoodies were redeemed using ONE single voucher code in 4 milliseconds... signed by #PhantomPacket.'
+          },
+          {
+            speaker: 'MENTOR LEO',
+            text: 'Check our Prize Rules board on the north wall first, then open the Merch Web Kiosk beside it to trace how they broke the API!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Five hoodies from one voucher in 4 milliseconds? Smells like a web API flaw and a race condition. Checking the Prize Rules now!'
+          }
+        ]
+      };
+    }
+
+    return {
+      pages: [
+        {
+          speaker: 'MENTOR LEO',
+          text: flags.inspectedMerchBoard
+            ? 'Jump on the Merch Web Kiosk monitor! Check /robots.txt, test /api/order?cadet_id, and inspect the POST /api/redeem timeline.'
+            : 'Check the Prize Rules board on the north wall first so you know our exact voucher limits, then audit the Merch Kiosk!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'arcade_leaderboard') {
+    return {
+      setFlag: 'inspectedMerchBoard',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'ARCADE PRIZE RULES: Limited Cyber Academy Hoodies are strictly 1 redemption per voucher code.'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'DEV NOTE PINNED TO BOARD: "Do NOT expose staging tools publicly - test routes must never sit unprotected in robots.txt!"'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Aha! Time to open the Merch Web Kiosk monitor and inspect /robots.txt, /api/order, and the redeem timeline!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'merch_web_terminal') {
+    if (hasWebSeal) {
+      return {
+        openTerminal: 'dept3_web_inspector',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'MERCH PORTAL SECURED: IDOR patched and atomic transaction locks enabled. Opening Web DevTools archive...'
+          }
+        ]
+      };
+    }
+    return {
+      openTerminal: 'dept3_web_inspector',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'LAUNCHING ACADEMYDEVTOOLS: Connected to merch.cyber-academy.local API & Server Request Timeline.'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Let us enumerate /robots.txt, test the cadet_id parameter, and trace those 5 rapid redeem requests!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'door_to_dept4') {
+    if (hasWebSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'DEPT 4: AI & ROBOTICS STUDIO - Web Seal verified! Chapter 4 (Prompt Injection & Guardrail Seal) is coming up next.'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'DEPT 4: AI & ROBOTICS STUDIO - Earn the Web Seal inside Dept 3: Arcade & Merch Wing first!'
+        }
+      ]
+    };
+  }
+
+  // --- SOUTH CAMPUS PLAZA LIVELY CAST (BITBOT, DR. SOLIS & STUDENTS) ---
+  if (targetName === 'npc_bitbot') {
+    const count = earnedSeals.length;
+    return {
+      pages: [
+        {
+          speaker: 'BITBOT',
+          text: `Beep-boop! Welcome to South Campus Plaza, Cadet! Seal Tracker: ${count} / 6 Department Seals verified!`
+        },
+        {
+          speaker: 'BITBOT',
+          text: 'NW: Arcade & Merch (Web Seal) | NE: AI Studio (Guardrail Seal) | SW: Signals Tower (Forensics) | SE: SOC Command!'
+        },
+        {
+          speaker: 'BITBOT',
+          text: 'Fun fact: Those West & East gates are reserved for future Post-Game Expansion Plazas once you finish the main Trial!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_dr_solis') {
+    if (hasWebSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'DR. SOLIS',
+            text: 'Ah, you earned the Web Seal! Perfect timing - our campus assistant bot A.D.A. just started speaking like a pirate!'
+          },
+          {
+            speaker: 'DR. SOLIS',
+            text: 'Someone slipped a Prompt Injection into her notes. Once Dept 4 opens in Chapter 4, I will need your help building AI guardrails!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'DR. SOLIS',
+          text: 'Hello, Cadet! I run Dept 4: AI & Robotics Studio. Right now I am debugging why our helper bot A.D.A. keeps shouting "Ahoy, matey!"'
+        },
+        {
+          speaker: 'DR. SOLIS',
+          text: 'Check in with Mentor Leo at Arcade & Merch Wing first, then come see me with your Web Seal!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_arcade_gamer') {
+    if (hasWebSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'RIKU',
+            text: 'Whoa, you patched the Merch Portal AND stopped the 5-hoodie race condition?! Now I actually have a fair shot at a hoodie!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'RIKU',
+          text: 'Dude, all the limited Cyber Hoodies vanished from the Merch Wing in literally 4 milliseconds!'
+        },
+        {
+          speaker: 'RIKU',
+          text: 'Mentor Leo is inside Dept 3 right now trying to figure out how 1 voucher redeemed 5 times at once.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_texting_student') {
+    return {
+      pages: [
+        {
+          speaker: 'HANA',
+          text: 'Ooh, sorry - just checking my Cyber Phone! Did you know you can review all your unlocked Field Guide cards offline in the GUIDE app?'
+        },
+        {
+          speaker: 'HANA',
+          text: 'South Plaza is my favorite hangout spot. The wooden footbridge over the duck pond is super relaxing between labs!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_study_a') {
+    return {
+      pages: [
+        {
+          speaker: 'SAM',
+          text: 'Quiz question for you: does putting a secret page inside /robots.txt actually protect it from hackers?'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Nope! Anyone can read /robots.txt - Disallow only asks search bots nicely. You need real server authentication!'
+        },
+        {
+          speaker: 'SAM',
+          text: 'Nailed it! You are definitely ready for Mentor Leo\'s Arcade & Merch audit.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_study_b') {
+    return {
+      pages: [
+        {
+          speaker: 'MAYA',
+          text: 'We are reviewing IDOR bugs out here over iced coffee. Never trust a raw ID number in a URL like ?cadet_id=1001!'
+        },
+        {
+          speaker: 'MAYA',
+          text: 'Always verify on the backend that the logged-in user actually owns the record they are requesting.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_forensics_cadet') {
+    return {
+      pages: [
+        {
+          speaker: 'DEVON',
+          text: 'Love watching the duck swim under this wooden bridge! I am studying PNG magic bytes (89 50 4E 47) for Dept 5: Signals Tower.'
+        },
+        {
+          speaker: 'DEVON',
+          text: 'Even if someone renames a file extension, the first bytes inside the file still reveal its true format!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_soc_intern') {
+    return {
+      pages: [
+        {
+          speaker: 'NOAH',
+          text: 'Standing watch outside Dept 6: SOC Command! Every prank across campus - Orientation, Cafe, Arcade - leads back to one group.'
+        },
+        {
+          speaker: 'NOAH',
+          text: 'Also, once you earn your Blue Shield License, those West & East gates will expand into whole new post-game training plazas!'
         }
       ]
     };

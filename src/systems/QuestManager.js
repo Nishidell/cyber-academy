@@ -1,9 +1,10 @@
-// Incremental Story Quest Manager for Chapters 1 & 2
+// Incremental Story Quest Manager for Chapters 1, 2, & 3
 // Keeps progression linear and guided so players follow the story step by step
 
 export function getActiveQuest(flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
+  const hasWebSeal = earnedSeals.includes('web_seal');
 
   // --- PROLOGUE & CHAPTER 1: DEPT 1 (ORIENTATION HALL) ---
   if (!flags.readRejectionText) {
@@ -15,7 +16,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'desk_pc',
         campus_quad: 'door_to_dorm',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'door_to_quad'
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -29,7 +32,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'door_to_quad'
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -48,7 +53,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept1',
         orientation_hall: nextClue,
-        cafe_linux_lab: 'door_to_quad'
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -63,7 +70,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept1',
         orientation_hall: 'admin_terminal',
-        cafe_linux_lab: 'door_to_quad'
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -77,7 +86,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'door_to_quad'
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -93,7 +104,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'npc_kai_cafe'
+        cafe_linux_lab: 'npc_kai_cafe',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -108,7 +121,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'cafe_kiosk_pc'
+        cafe_linux_lab: 'cafe_kiosk_pc',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -123,7 +138,9 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'linux_lab_terminal'
+        cafe_linux_lab: 'linux_lab_terminal',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
       }
     };
   }
@@ -137,16 +154,87 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         dorm_room: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
         orientation_hall: 'door_to_quad',
-        cafe_linux_lab: 'door_to_quad'
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
+      }
+    };
+  }
+
+  // --- CHAPTER 3: SOUTH CAMPUS PLAZA & DEPT 3 (ARCADE & MERCH WING) ---
+  if (!flags.talkedMentorLeo && !hasWebSeal) {
+    return {
+      id: 'q10_go_south_plaza',
+      title: 'Head to South Plaza (Dept 3)',
+      detail:
+        'Walk through the South Gate at the bottom of Main Quad into South Plaza, enter Dept 3: Arcade & Merch Wing, and meet Mentor Leo!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_dept3',
+        arcade_merch_wing: 'npc_mentor_leo'
+      }
+    };
+  }
+
+  if (!flags.inspectedMerchBoard && !hasWebSeal) {
+    return {
+      id: 'q11_inspect_arcade_clues',
+      title: 'Check Arcade Prize Rules',
+      detail:
+        'Inspect the Prize Rules & Leaderboard on the north wall of Arcade & Merch Wing to verify voucher limits.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_dept3',
+        arcade_merch_wing: 'arcade_leaderboard'
+      }
+    };
+  }
+
+  if (!hasWebSeal) {
+    return {
+      id: 'q12_audit_web_kiosk',
+      title: 'Audit Merch Web Kiosk',
+      detail:
+        'Use the Merch Kiosk monitor to inspect /robots.txt, catch the IDOR parameter bug, spot the 5-hit race condition, and earn the Web Seal!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_dept3',
+        arcade_merch_wing: 'merch_web_terminal'
+      }
+    };
+  }
+
+  if (!flags.reportedDept3Complete) {
+    return {
+      id: 'q13_report_leo_ch3',
+      title: 'Report Web Seal to Mentor Leo',
+      detail:
+        'You earned the Web Seal! Talk to Mentor Leo inside Arcade & Merch Wing to log your Chapter 3 completion.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        cafe_linux_lab: 'door_to_quad',
+        south_campus: 'door_to_dept3',
+        arcade_merch_wing: 'npc_mentor_leo'
       }
     };
   }
 
   return {
-    id: 'q10_ch2_complete',
-    title: 'Ch 2 Clear! Ready for Dept 3',
+    id: 'q14_ch3_complete',
+    title: 'Ch 3 Clear! Ready for Dept 4',
     detail:
-      'Chapters 1 & 2 complete! Review Field Guide Cards #1-2 in your Phone or replay labs in Drill Mode.',
+      '3 of 6 Seals earned! Review Field Guide Cards #1-3 in your Phone or explore South Plaza before Dept 4 (AI & Robotics Studio).',
     targetsByMap: {}
   };
 }
@@ -155,6 +243,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
 export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
+  const hasWebSeal = earnedSeals.includes('web_seal');
 
   if (targetName === 'door_to_quad' && !flags.readRejectionText) {
     return [
@@ -223,6 +312,44 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
         text: 'I should inspect the suspicious Cafe Kiosk browser and its HTML Page Source first so I know which Linux path to audit!'
       }
     ];
+  }
+
+  if (targetName === 'south_gate') {
+    if (!hasShellSeal) {
+      return [
+        {
+          speaker: 'SYSTEM',
+          text: 'SOUTH CAMPUS PLAZA: Earn the Identity Seal (Dept 1) and Shell Seal (Dept 2) before heading south!'
+        }
+      ];
+    }
+    if (!flags.reportedDept2Complete) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Dean Vera is waiting in the central courtyard! Let me report my Shell Seal before unlocking the South Gate.'
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'merch_web_terminal' && !hasWebSeal) {
+    if (!flags.talkedMentorLeo) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Mentor Leo is standing right by the Merch Counter. Let me get briefed on the missing vouchers first!'
+        }
+      ];
+    }
+    if (!flags.inspectedMerchBoard) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Better check the Prize Rules board on the north wall first so I know the official hoodie voucher limits!'
+        }
+      ];
+    }
   }
 
   return null;

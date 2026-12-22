@@ -8925,6 +8925,25 @@
           "id": 99,
           "rotation": 0,
           "visible": true,
+          "name": "from_south",
+          "type": "spawn",
+          "point": true,
+          "x": 256,
+          "y": 316,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 100,
+          "rotation": 0,
+          "visible": true,
           "name": "player_spawn",
           "type": "spawn",
           "point": true,
@@ -8941,7 +8960,7 @@
           ]
         },
         {
-          "id": 100,
+          "id": 101,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dorm",
@@ -8969,7 +8988,7 @@
           ]
         },
         {
-          "id": 101,
+          "id": 102,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept1",
@@ -8997,7 +9016,7 @@
           ]
         },
         {
-          "id": 102,
+          "id": 103,
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept2",
@@ -9025,7 +9044,7 @@
           ]
         },
         {
-          "id": 103,
+          "id": 104,
           "rotation": 0,
           "visible": true,
           "name": "zone_dorm",
@@ -9043,7 +9062,7 @@
           ]
         },
         {
-          "id": 104,
+          "id": 105,
           "rotation": 0,
           "visible": true,
           "name": "zone_dept1",
@@ -9061,7 +9080,7 @@
           ]
         },
         {
-          "id": 105,
+          "id": 106,
           "rotation": 0,
           "visible": true,
           "name": "zone_dept2",
@@ -9079,7 +9098,7 @@
           ]
         },
         {
-          "id": 106,
+          "id": 107,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dorm",
@@ -9102,7 +9121,7 @@
           ]
         },
         {
-          "id": 107,
+          "id": 108,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dept1",
@@ -9125,7 +9144,7 @@
           ]
         },
         {
-          "id": 108,
+          "id": 109,
           "rotation": 0,
           "visible": true,
           "name": "signpost_dept2",
@@ -9148,7 +9167,7 @@
           ]
         },
         {
-          "id": 109,
+          "id": 110,
           "rotation": 0,
           "visible": true,
           "name": "quad_board",
@@ -9171,11 +9190,11 @@
           ]
         },
         {
-          "id": 110,
+          "id": 111,
           "rotation": 0,
           "visible": true,
           "name": "south_gate",
-          "type": "interactable",
+          "type": "door",
           "x": 240,
           "y": 336,
           "width": 32,
@@ -9184,17 +9203,22 @@
             {
               "name": "label",
               "type": "string",
-              "value": "SOUTH GATE"
+              "value": "SOUTH PLAZA"
             },
             {
-              "name": "promptText",
+              "name": "targetMap",
               "type": "string",
-              "value": "[SOUTH GATE] Leads to Arcade Wing, AI Studio, Signals Tower, and SOC Command."
+              "value": "south_campus"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_quad"
             }
           ]
         },
         {
-          "id": 111,
+          "id": 112,
           "rotation": 0,
           "visible": true,
           "name": "npc_dean_vera",
@@ -9227,7 +9251,7 @@
           ]
         },
         {
-          "id": 112,
+          "id": 113,
           "rotation": 0,
           "visible": true,
           "name": "npc_kai",
@@ -9260,7 +9284,7 @@
           ]
         },
         {
-          "id": 113,
+          "id": 114,
           "rotation": 0,
           "visible": true,
           "name": "npc_mika",
@@ -9301,7 +9325,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 114,
+  "nextobjectid": 115,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

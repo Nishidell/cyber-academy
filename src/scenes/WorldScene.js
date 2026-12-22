@@ -6,6 +6,7 @@ import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js'
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
+import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
@@ -19,10 +20,33 @@ const MAP_TITLES = {
   dorm_room: 'CADET DORM',
   campus_quad: 'CAMPUS QUAD',
   orientation_hall: 'DEPT 1: ORIENTATION HALL',
-  cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB'
+  cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB',
+  south_campus: 'SOUTH CAMPUS PLAZA',
+  arcade_merch_wing: 'DEPT 3: ARCADE & MERCH WING'
 };
 
-const CHARACTER_KEYS = ['player', 'npc_adam', 'npc_amelia', 'npc_bob'];
+const CHARACTER_KEYS = [
+  'player',
+  'npc_adam',
+  'npc_amelia',
+  'npc_bob',
+  'npc_leo',
+  'npc_solis',
+  'npc_tuxworth',
+  'npc_kael',
+  'npc_stu_01',
+  'npc_stu_02',
+  'npc_stu_03',
+  'npc_stu_04',
+  'npc_stu_05',
+  'npc_stu_06',
+  'npc_stu_07',
+  'npc_stu_08',
+  'npc_stu_09',
+  'npc_stu_10',
+  'npc_stu_11',
+  'npc_stu_12'
+];
 
 // Depth bands keep layered tiles, ground shadows, Y-sorted trees/characters, and HUD cleanly ordered
 const DEPTH_DECAL = 4;
@@ -85,8 +109,9 @@ export class WorldScene extends Phaser.Scene {
     touchControls.setGameplayHudVisible(true);
     touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
 
-    // Switch Lo-Fi ambiance smoothly between sunlit outdoor campus and cozy interior rooms
-    soundManager.playBgm(this.mapKey === 'campus_quad' ? 'campus' : 'indoor');
+    // Switch Lo-Fi ambiance smoothly between sunlit outdoor campus plazas and cozy interior rooms
+    const isOutdoor = this.mapKey === 'campus_quad' || this.mapKey === 'south_campus';
+    soundManager.playBgm(isOutdoor ? 'campus' : 'indoor');
 
     const map = this.make.tilemap({ key: this.mapKey });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -331,9 +356,21 @@ export class WorldScene extends Phaser.Scene {
     const cx = obj.x + (obj.width || 16) / 2;
     const cy = obj.y + (obj.height || 16) / 2;
 
-    const npcSprite = this.add.sprite(cx, cy - 8, spriteKey, 42);
+    const isCustom = Boolean(props.customAnim);
+    const isSeated = props.mode === 'sit-right' || props.mode === 'sit-left';
+    const spriteY = isCustom ? cy - 4 : isSeated ? cy - 11 : cy - 8;
+    const npcSprite = this.add.sprite(cx, spriteY, spriteKey, isCustom ? 0 : 42);
+    if (props.tint) {
+      npcSprite.setTint(Number(props.tint));
+    }
     npcSprite.setDepth(DEPTH_Y_BASE + cy + 8);
-    npcSprite.play(`${spriteKey}-idle-${facing}`);
+    if (isCustom && this.anims.exists(props.customAnim)) {
+      npcSprite.play(props.customAnim);
+    } else if (props.mode && this.anims.exists(`${spriteKey}-${props.mode}`)) {
+      npcSprite.play(`${spriteKey}-${props.mode}`);
+    } else {
+      npcSprite.play(`${spriteKey}-idle-${facing}`);
+    }
 
     const bodyBox = this.add.rectangle(cx, cy + 2, 12, 10, 0x000000, 0);
     this.physics.add.existing(bodyBox, true);
@@ -346,6 +383,8 @@ export class WorldScene extends Phaser.Scene {
       promptText: props.promptText || `${props.label || obj.name}: Hello, Cadet!`,
       sprite: npcSprite,
       spriteKey,
+      customAnim: props.customAnim || null,
+      lockedPose: isSeated,
       x: cx,
       y: cy,
       width: 16,
@@ -362,7 +401,10 @@ export class WorldScene extends Phaser.Scene {
       { suffix: 'walk-right', start: 48, end: 53, frameRate: 10 },
       { suffix: 'walk-up', start: 54, end: 59, frameRate: 10 },
       { suffix: 'walk-left', start: 60, end: 65, frameRate: 10 },
-      { suffix: 'walk-down', start: 66, end: 71, frameRate: 10 }
+      { suffix: 'walk-down', start: 66, end: 71, frameRate: 10 },
+      { suffix: 'sit-right', start: 120, end: 125, frameRate: 4 },
+      { suffix: 'sit-left', start: 126, end: 131, frameRate: 4 },
+      { suffix: 'phone', start: 144, end: 152, frameRate: 5 }
     ];
 
     for (const key of CHARACTER_KEYS) {
@@ -395,7 +437,8 @@ export class WorldScene extends Phaser.Scene {
       { key: 'hf-duck-left', sheet: 'hf_duck_left', end: 3, frameRate: 4 },
       { key: 'hf-duck-right', sheet: 'hf_duck_right', end: 3, frameRate: 4 },
       { key: 'hf-sparrow-peck-left', sheet: 'hf_sparrow_peck_left', end: 3, frameRate: 4 },
-      { key: 'hf-sparrow-peck-right', sheet: 'hf_sparrow_peck_right', end: 3, frameRate: 4 }
+      { key: 'hf-sparrow-peck-right', sheet: 'hf_sparrow_peck_right', end: 3, frameRate: 4 },
+      { key: 'bitbot-hover', sheet: 'bitbot', end: 3, frameRate: 5 }
     ];
 
     for (const spec of natureSpecs) {
@@ -782,7 +825,12 @@ export class WorldScene extends Phaser.Scene {
 
     soundManager.playSfx('interact');
 
-    if (this.activeTarget.kind === 'npc' && this.activeTarget.sprite) {
+    if (
+      this.activeTarget.kind === 'npc' &&
+      this.activeTarget.sprite &&
+      !this.activeTarget.customAnim &&
+      !this.activeTarget.lockedPose
+    ) {
       const dir = directionToward(
         this.activeTarget.x,
         this.activeTarget.y,
@@ -910,6 +958,35 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       });
+      return;
+    }
+
+    if (terminalId === 'dept3_web_inspector') {
+      terminalOverlay.open({
+        mode: 'dept3_web_inspector',
+        getState: readState,
+        onDept3Solved: () => {
+          const seals = this.registry.get('earnedSeals') || [];
+          if (!seals.includes(DEPT3_DATA.sealId)) {
+            seals.push(DEPT3_DATA.sealId);
+            this.registry.set('earnedSeals', seals);
+          }
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(DEPT3_DATA.id)) {
+            puzzles.push(DEPT3_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(DEPT3_DATA.guideCard.id)) {
+            cardIds.push(DEPT3_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(DEPT3_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
     }
   }
 
@@ -926,7 +1003,11 @@ export class WorldScene extends Phaser.Scene {
     const result = saveManager.save({
       player: playerPayload,
       progress: {
-        storyChapter: currentFlags.reportedDept1Complete ? 2 : 1,
+        storyChapter: currentFlags.reportedDept2Complete
+          ? 3
+          : currentFlags.reportedDept1Complete
+            ? 2
+            : 1,
         earnedSeals: this.registry.get('earnedSeals') || [],
         completedPuzzles: this.registry.get('completedPuzzles') || [],
         journalEntries: this.registry.get('journalEntries') || [],

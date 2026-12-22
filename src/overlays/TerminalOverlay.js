@@ -2,6 +2,7 @@
 // Used when interacting with technical devices (PCs, kiosks, terminals) for true workstation immersion
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
+import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { soundManager } from '../systems/SoundManager.js';
 
 function escapeHtml(text) {
@@ -514,6 +515,70 @@ const TERMINAL_CSS = `
 .cli-chip:active {
   background: #166534;
 }
+/* Dept 3 AcademyDevTools (Routes, IDOR JSON, Race Condition Timeline) */
+.web-resp-box {
+  background: #020812;
+  border: 1px solid #1e3a5f;
+  border-radius: 5px;
+  padding: 9px 10px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+}
+.web-resp-box.is-leak {
+  border-color: #f87171;
+  background: rgba(69, 10, 10, 0.35);
+  color: #fecaca;
+}
+.web-resp-box.is-safe {
+  border-color: #4ade80;
+  background: rgba(6, 78, 59, 0.35);
+  color: #bbf7d0;
+}
+.race-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.race-row {
+  background: #0b1424;
+  border: 1px solid #1e3a5f;
+  border-left: 4px solid #38bdf8;
+  border-radius: 4px;
+  padding: 6px 8px;
+  display: grid;
+  grid-template-columns: 54px 44px 1fr;
+  gap: 6px;
+  align-items: center;
+  font-size: 10.5px;
+}
+.race-row.is-stale {
+  border-left-color: #ef4444;
+  background: rgba(69, 10, 10, 0.28);
+}
+.race-row.is-blocked {
+  border-left-color: #4ade80;
+  background: rgba(6, 78, 59, 0.25);
+}
+.race-bar-track {
+  grid-column: 1 / -1;
+  height: 5px;
+  background: #0f172a;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.race-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #ef4444;
+}
+.race-row.is-blocked .race-bar-fill {
+  background: #4ade80;
+}
 /* Bottom monitor bezel chin with engraved label and green power LED */
 .term-chin {
   display: flex;
@@ -576,11 +641,15 @@ class TerminalOverlay {
     this.selectedLogIndex = 3;
     this.answers = {};
     this.kioskAnswers = {};
+    this.dept3Answers = {};
+    this.selectedRoutePath = '/';
+    this.selectedIdorId = '1042';
     this.feedback = null;
     this.getState = null;
     this.onDept1Solved = null;
     this.onDept2KioskVerified = null;
     this.onDept2CliSolved = null;
+    this.onDept3Solved = null;
     this.cliWasSolved = false;
     this.resetCliSession(false);
   }
@@ -666,7 +735,8 @@ class TerminalOverlay {
     getState,
     onDept1Solved,
     onDept2KioskVerified,
-    onDept2CliSolved
+    onDept2CliSolved,
+    onDept3Solved
   }) {
     this.init();
     this.mode = mode;
@@ -674,6 +744,7 @@ class TerminalOverlay {
     this.onDept1Solved = onDept1Solved;
     this.onDept2KioskVerified = onDept2KioskVerified;
     this.onDept2CliSolved = onDept2CliSolved;
+    this.onDept3Solved = onDept3Solved;
     this.feedback = null;
 
     const state = this.getState ? this.getState() : { earnedSeals: [], storyFlags: {} };
@@ -687,6 +758,8 @@ class TerminalOverlay {
       if (hasShellSeal !== this.cliWasSolved || (!hasShellSeal && !this.cliProgress.listedAll)) {
         this.resetCliSession(hasShellSeal);
       }
+    } else if (mode === 'dept3_web_inspector') {
+      this.activeTab = 'routes';
     }
 
     this.isOpen = true;
@@ -707,6 +780,8 @@ class TerminalOverlay {
       this.renderDept2Kiosk(state);
     } else if (this.mode === 'dept2_linux_cli') {
       this.renderDept2Cli(state);
+    } else if (this.mode === 'dept3_web_inspector') {
+      this.renderDept3Web(state);
     }
   }
 
@@ -1449,6 +1524,322 @@ class TerminalOverlay {
       kind: 'err',
       text: `bash: ${base}: command not found (type "help" or tap a quick-command chip below)`
     });
+    this.render();
+  }
+
+  // =========================================================================
+  // DEPT 3: ARCADE & MERCH WING - WEB ENUMERATION, IDOR & RACE TIMELINE
+  // =========================================================================
+  renderDept3Web(state) {
+    const solved = (state.earnedSeals || []).includes(DEPT3_DATA.sealId);
+    if (solved) {
+      for (const q of DEPT3_DATA.questions) {
+        this.dept3Answers[q.id] = q.answer;
+      }
+    }
+
+    this.titleEl.textContent = DEPT3_DATA.title;
+    this.chinLabelEl.textContent = 'ARCADE MERCH KIOSK // NODE-03';
+    this.navEl.style.display = 'flex';
+
+    const tabs = [
+      { id: 'routes', label: '1. ROUTES' },
+      { id: 'idor', label: '2. API & IDOR' },
+      { id: 'race', label: '3. RACE TIMELINE' },
+      { id: 'patch', label: solved ? '4. PATCH [VERIFIED]' : '4. PATCH & VERIFY' }
+    ];
+
+    this.renderNavTabs(tabs);
+
+    if (this.activeTab === 'routes') this.renderDept3Routes(solved);
+    else if (this.activeTab === 'idor') this.renderDept3Idor(solved);
+    else if (this.activeTab === 'race') this.renderDept3Race(solved);
+    else this.renderDept3Patch(solved);
+  }
+
+  renderDept3Routes(solved) {
+    const activeRoute =
+      DEPT3_DATA.routes.find((r) => r.path === this.selectedRoutePath) || DEPT3_DATA.routes[0];
+
+    this.bodyEl.innerHTML = `
+      <div class="term-banner ${solved ? 'is-ok' : ''}">
+        ${
+          solved
+            ? '[PORTAL HARDENED] Staging route /dev-vouchers disabled, IDOR patched, and atomic redeem locks active!'
+            : `[WEB ENUMERATION] ${DEPT3_DATA.briefing}`
+        }
+      </div>
+      <div class="term-filters"></div>
+      <div class="browser-bar">
+        <span class="browser-badge ${
+          solved && activeRoute.path === '/dev-vouchers'
+            ? 'is-safe'
+            : activeRoute.alert
+              ? 'is-danger'
+              : 'is-safe'
+        }">${
+          solved && activeRoute.path === '/dev-vouchers' ? '403 BLOCKED' : activeRoute.status
+        }</span>
+        <span class="browser-url">https://merch.cyber-academy.local${activeRoute.path}</span>
+      </div>
+      <div class="web-resp-box ${
+        solved && activeRoute.path === '/dev-vouchers'
+          ? 'is-safe'
+          : activeRoute.alert
+            ? 'is-leak'
+            : ''
+      }"></div>
+    `;
+
+    const chips = this.bodyEl.querySelector('.term-filters');
+    for (const r of DEPT3_DATA.routes) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `term-chip ${activeRoute.path === r.path ? 'is-active' : ''}`;
+      btn.textContent = `GET ${r.path}`;
+      btn.addEventListener('click', () => {
+        soundManager.playSfx('tap');
+        this.selectedRoutePath = r.path;
+        this.render();
+      });
+      chips.appendChild(btn);
+    }
+
+    const respBox = this.bodyEl.querySelector('.web-resp-box');
+    if (solved && activeRoute.path === '/dev-vouchers') {
+      respBox.textContent =
+        '403 FORBIDDEN\nStaging panel /dev-vouchers removed from production and protected behind admin auth!';
+    } else {
+      respBox.textContent = activeRoute.body.join('\n');
+    }
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'term-done-close-btn';
+    nextBtn.textContent = 'TEST /api/order IDOR ->';
+    nextBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.activeTab = 'idor';
+      this.render();
+    });
+    this.bodyEl.appendChild(nextBtn);
+  }
+
+  renderDept3Idor(solved) {
+    const rec =
+      DEPT3_DATA.idorRecords.find((r) => r.id === this.selectedIdorId) || DEPT3_DATA.idorRecords[0];
+    const blockedNow = solved && rec.isLeak;
+
+    this.bodyEl.innerHTML = `
+      <div class="term-banner ${solved ? 'is-ok' : ''}">
+        ${
+          solved
+            ? '[IDOR PATCHED] Backend now checks the authenticated session before returning any cadet_id order.'
+            : '[IDOR TEST] You are logged in as cadet_id=1042. Tap another cadet_id below to see if the server enforces ownership!'
+        }
+      </div>
+      <div class="term-filters"></div>
+      <div class="browser-bar">
+        <span class="browser-badge ${
+          blockedNow ? 'is-safe' : rec.isLeak ? 'is-danger' : 'is-safe'
+        }">${blockedNow ? '403 FORBIDDEN' : rec.status}</span>
+        <span class="browser-url">GET /api/order?cadet_id=${rec.id}</span>
+      </div>
+      <div class="web-resp-box ${
+        blockedNow ? 'is-safe' : rec.isLeak ? 'is-leak' : ''
+      }"></div>
+      <div class="term-detail"></div>
+    `;
+
+    const chips = this.bodyEl.querySelector('.term-filters');
+    for (const item of DEPT3_DATA.idorRecords) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `term-chip ${rec.id === item.id ? 'is-active' : ''}`;
+      btn.textContent = item.label;
+      btn.addEventListener('click', () => {
+        soundManager.playSfx(item.isLeak && !solved ? 'error' : 'tap');
+        this.selectedIdorId = item.id;
+        this.render();
+      });
+      chips.appendChild(btn);
+    }
+
+    const respBox = this.bodyEl.querySelector('.web-resp-box');
+    const detailBox = this.bodyEl.querySelector('.term-detail');
+    if (blockedNow) {
+      respBox.textContent = '{\n  "error": "403 Forbidden",\n  "message": "Authenticated cadet 1042 cannot access cadet_id ' + rec.id + '."\n}';
+      detailBox.innerHTML =
+        '<strong>&gt; SERVER-SIDE AUTHORIZATION VERIFIED:</strong> Direct object reference attacks are now blocked!';
+    } else {
+      respBox.textContent = rec.json.join('\n');
+      detailBox.innerHTML = `<strong>&gt; API ANALYSIS:</strong> ${rec.note}`;
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'term-actions';
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'term-done-close-btn';
+    nextBtn.textContent = 'INSPECT RACE TIMELINE ->';
+    nextBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.activeTab = 'race';
+      this.render();
+    });
+    actions.appendChild(nextBtn);
+    this.bodyEl.appendChild(actions);
+  }
+
+  renderDept3Race(solved) {
+    this.bodyEl.innerHTML = `
+      <div class="term-banner ${solved ? 'is-ok' : ''}">
+        ${
+          solved
+            ? '[ATOMIC LOCK ACTIVE] Row lock ensures only Request #1 redeems FREE-HOODIE-2026; parallel duplicates get 409 Conflict!'
+            : '[RACE CONDITION LOG] 5 simultaneous POST /api/redeem hits for voucher FREE-HOODIE-2026 (Limit: 1) arrived within 4ms!'
+        }
+      </div>
+      <div class="race-list"></div>
+      <div class="term-detail">
+        ${
+          solved
+            ? '<strong>&gt; FINAL DB STATE:</strong> uses_left = 0 (1 hoodie redeemed, 4 parallel retries safely rejected!).'
+            : '<strong>&gt; FINAL DB STATE (+9ms):</strong> uses_left = -4 -> 5 Limited Hoodies drained from 1 voucher before the database updated!'
+        }
+      </div>
+      <div class="term-actions"></div>
+    `;
+
+    const listEl = this.bodyEl.querySelector('.race-list');
+    DEPT3_DATA.raceTimeline.forEach((row, idx) => {
+      const item = document.createElement('div');
+      const isBlocked = solved && idx > 0;
+      item.className = `race-row ${isBlocked ? 'is-blocked' : row.stale ? 'is-stale' : ''}`;
+      const barWidth = Math.min(100, 26 + idx * 17);
+      item.innerHTML = `
+        <strong>${row.req}</strong>
+        <span style="color:#facc15;">${row.offset}</span>
+        <span>${
+          isBlocked
+            ? '409 CONFLICT - Row locked, voucher already redeemed (blocked!)'
+            : `${row.method}: ${row.detail}`
+        }</span>
+        <div class="race-bar-track"><div class="race-bar-fill" style="width:${barWidth}%"></div></div>
+      `;
+      listEl.appendChild(item);
+    });
+
+    const actions = this.bodyEl.querySelector('.term-actions');
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'term-submit-btn';
+    nextBtn.textContent = 'PROCEED TO PATCH & VERIFY ->';
+    nextBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.activeTab = 'patch';
+      this.render();
+    });
+    actions.appendChild(nextBtn);
+  }
+
+  renderDept3Patch(solved) {
+    this.bodyEl.innerHTML = '';
+
+    for (const q of DEPT3_DATA.questions) {
+      const card = document.createElement('div');
+      card.className = 'term-q-card';
+      card.innerHTML = `<div class="term-q-prompt">${q.prompt}</div><div class="term-opts"></div>`;
+      const optsEl = card.querySelector('.term-opts');
+
+      for (const opt of q.options) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `term-opt ${this.dept3Answers[q.id] === opt.value ? 'is-picked' : ''}`;
+        btn.textContent = opt.label;
+        btn.disabled = solved;
+        if (!solved) {
+          btn.addEventListener('click', () => {
+            soundManager.playSfx('tap');
+            this.dept3Answers[q.id] = opt.value;
+            this.feedback = null;
+            this.render();
+          });
+        }
+        optsEl.appendChild(btn);
+      }
+
+      this.bodyEl.appendChild(card);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'term-actions';
+
+    const submitBtn = document.createElement('button');
+    submitBtn.type = 'button';
+    submitBtn.className = 'term-submit-btn';
+    submitBtn.disabled = solved;
+    submitBtn.textContent = solved
+      ? 'PORTAL PATCHED - WEB SEAL GRANTED'
+      : 'DEPLOY PATCH & CLAIM WEB SEAL';
+    if (!solved) {
+      submitBtn.addEventListener('click', () => this.handleVerifyDept3());
+    }
+    actions.appendChild(submitBtn);
+
+    if (solved) {
+      actions.appendChild(this.makeCloseMonitorBtn());
+    }
+
+    this.bodyEl.appendChild(actions);
+
+    if (solved) {
+      const okBox = document.createElement('div');
+      okBox.className = 'term-feedback is-ok';
+      okBox.textContent =
+        'VERIFIED! Web Seal earned and Analyst Field Guide Card #3 unlocked in your Phone! Report back to Mentor Leo.';
+      this.bodyEl.appendChild(okBox);
+    } else if (this.feedback) {
+      const fb = document.createElement('div');
+      fb.className = `term-feedback ${this.feedback.ok ? 'is-ok' : ''}`;
+      fb.textContent = this.feedback.message;
+      this.bodyEl.appendChild(fb);
+    }
+  }
+
+  handleVerifyDept3() {
+    const state = this.getState ? this.getState() : { earnedSeals: [] };
+    if ((state.earnedSeals || []).includes(DEPT3_DATA.sealId)) return;
+
+    for (const q of DEPT3_DATA.questions) {
+      if (!this.dept3Answers[q.id]) {
+        soundManager.playSfx('error');
+        this.feedback = {
+          ok: false,
+          message: 'Answer all 3 web security checks before deploying the patch.'
+        };
+        this.render();
+        return;
+      }
+    }
+
+    for (const q of DEPT3_DATA.questions) {
+      if (this.dept3Answers[q.id] !== q.answer) {
+        soundManager.playSfx('error');
+        this.feedback = {
+          ok: false,
+          message: `Audit mismatch on "${q.prompt}" Hint: ${q.hint}`
+        };
+        this.render();
+        return;
+      }
+    }
+
+    soundManager.playSfx('seal');
+    if (typeof this.onDept3Solved === 'function') {
+      this.onDept3Solved();
+    }
+    this.feedback = null;
     this.render();
   }
 
