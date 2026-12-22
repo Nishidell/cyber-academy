@@ -1,0 +1,143 @@
+import Phaser from 'phaser';
+import { saveManager } from '../systems/SaveManager.js';
+import { getGuideCardsByIds } from '../data/guide-cards/index.js';
+
+export class BootScene extends Phaser.Scene {
+  constructor() {
+    super('BootScene');
+  }
+
+  preload() {
+    // Tiled JSON maps
+    this.load.tilemapTiledJSON('dorm_room', 'assets/maps/dorm_room.json');
+    this.load.tilemapTiledJSON('campus_quad', 'assets/maps/campus_quad.json');
+    this.load.tilemapTiledJSON('orientation_hall', 'assets/maps/orientation_hall.json');
+
+    // Unified 16x16 3/4 top-down tilesets
+    this.load.image('dorm_tiles', 'assets/tilesets/dorm_tiles.png');
+    this.load.image('interiors', 'assets/tilesets/Interiors_free_16x16.png');
+    this.load.image('atlas_16x', 'assets/tilesets/atlas_16x.png');
+    this.load.image('dorm_bed', 'assets/tilesets/dorm_bed.png');
+    this.load.image('serene_village', 'assets/tilesets/Serene_Village_16x16.png');
+    this.load.image('campus_cobble', 'assets/tilesets/campus_cobble.png');
+
+    // Honeyfield Core Nature (CC0) terrain tilesets
+    this.load.image('honey_grass', 'assets/nature/tilesets/fill_detailed_grass.png');
+    this.load.image('honey_water', 'assets/nature/tilesets/detailed_water_in_grass.png');
+
+    // Honeyfield Core Nature static sprites
+    this.load.image('hf_pine', 'assets/nature/sprites/pine_mature.png');
+    this.load.image('hf_stump', 'assets/nature/sprites/oak_stump.png');
+    this.load.image('hf_bush_big', 'assets/nature/sprites/bush_round_big.png');
+    this.load.image('hf_bush_flower', 'assets/nature/sprites/bush_flowering_small_white.png');
+    this.load.image('hf_clover', 'assets/nature/sprites/clover_1.png');
+    this.load.image('hf_lily', 'assets/nature/sprites/lily_1.png');
+    this.load.image('hf_daffodil', 'assets/nature/sprites/daffodil_bloom.png');
+    this.load.image('hf_crocus', 'assets/nature/sprites/crocus_bloom.png');
+    this.load.image('hf_tulip_bud', 'assets/nature/sprites/tulip_bud.png');
+    this.load.image('hf_rock_large', 'assets/nature/sprites/rock_large_8.png');
+    this.load.image('hf_rock_medium', 'assets/nature/sprites/rock_medium_4.png');
+    this.load.image('hf_rock_small', 'assets/nature/sprites/rock_small_1.png');
+    this.load.image('hf_pebbles', 'assets/nature/sprites/pebbles_2.png');
+    this.load.image('hf_decal_daisy', 'assets/nature/sprites/decal_daisy_pink.png');
+    this.load.image('hf_decal_yellow', 'assets/nature/sprites/decal_spike_yellow.png');
+    this.load.image('hf_decal_clover', 'assets/nature/sprites/decal_clover_1.png');
+    this.load.image('hf_decal_stones', 'assets/nature/sprites/decal_stones_1.png');
+
+    // Honeyfield Core Nature animated strips (oak expanded to 56x94 for rounded right canopy)
+    this.load.spritesheet('hf_oak_rustle', 'assets/nature/animations/oak_mature_rustle_strip.png', {
+      frameWidth: 56,
+      frameHeight: 94
+    });
+    this.load.spritesheet('hf_tulip_sway', 'assets/nature/animations/tulip_bloom_sway_strip.png', {
+      frameWidth: 9,
+      frameHeight: 11
+    });
+    this.load.spritesheet('hf_tuft1_sway', 'assets/nature/animations/tuft_1_sway_strip.png', {
+      frameWidth: 13,
+      frameHeight: 9
+    });
+    this.load.spritesheet('hf_tuft3_sway', 'assets/nature/animations/tuft_3_sway_strip.png', {
+      frameWidth: 13,
+      frameHeight: 13
+    });
+    this.load.spritesheet('hf_reeds_sway', 'assets/nature/animations/reeds_2_sway_strip.png', {
+      frameWidth: 16,
+      frameHeight: 17
+    });
+    this.load.spritesheet('hf_water_shimmer', 'assets/nature/animations/water_shimmer_strip.png', {
+      frameWidth: 32,
+      frameHeight: 32
+    });
+    this.load.spritesheet('hf_butterfly', 'assets/nature/animations/butterfly_orange_strip.png', {
+      frameWidth: 7,
+      frameHeight: 5
+    });
+    this.load.spritesheet('hf_duck_left', 'assets/nature/animations/duck_mallard_left_strip.png', {
+      frameWidth: 16,
+      frameHeight: 10
+    });
+    this.load.spritesheet('hf_duck_right', 'assets/nature/animations/duck_mallard_right_strip.png', {
+      frameWidth: 16,
+      frameHeight: 10
+    });
+    this.load.spritesheet('hf_sparrow_peck_left', 'assets/nature/animations/bird_sparrow_peck_left_strip.png', {
+      frameWidth: 12,
+      frameHeight: 14
+    });
+    this.load.spritesheet('hf_sparrow_peck_right', 'assets/nature/animations/bird_sparrow_peck_right_strip.png', {
+      frameWidth: 12,
+      frameHeight: 14
+    });
+
+    // Confirmed 384x224 character spritesheets (16x32 per frame, 24x7 grid)
+    this.load.spritesheet('player', 'assets/sprites/player.png', {
+      frameWidth: 16,
+      frameHeight: 32
+    });
+    this.load.spritesheet('npc_adam', 'assets/sprites/Adam_16x16.png', {
+      frameWidth: 16,
+      frameHeight: 32
+    });
+    this.load.spritesheet('npc_amelia', 'assets/sprites/Amelia_16x16.png', {
+      frameWidth: 16,
+      frameHeight: 32
+    });
+    this.load.spritesheet('npc_bob', 'assets/sprites/Bob_16x16.png', {
+      frameWidth: 16,
+      frameHeight: 32
+    });
+  }
+
+  create() {
+    const { isNew, data } = saveManager.load();
+
+    // Hydrate shared Phaser registry from offline local save
+    this.registry.set('storyFlags', data.progress.storyFlags);
+    this.registry.set('earnedSeals', data.progress.earnedSeals);
+    this.registry.set('completedPuzzles', data.progress.completedPuzzles);
+    this.registry.set('journalEntries', data.progress.journalEntries);
+    this.registry.set('unlockedGuideCards', data.reviewer.unlockedGuideCards);
+    this.registry.set('guideCards', getGuideCardsByIds(data.reviewer.unlockedGuideCards));
+    this.registry.set('drillBestTimesMs', data.reviewer.drillBestTimesMs);
+    this.registry.set('savedAt', data.savedAt);
+    this.registry.set('saveChecksum', data.checksum);
+
+    if (isNew) {
+      this.scene.start('WorldScene', {
+        mapKey: 'dorm_room',
+        spawnName: 'player_spawn'
+      });
+      return;
+    }
+
+    this.scene.start('WorldScene', {
+      mapKey: data.player.currentMap,
+      savedPosition: {
+        x: Math.round(data.player.tileX * 16),
+        y: Math.round(data.player.tileY * 16),
+        facing: data.player.facing
+      }
+    });
+  }
+}

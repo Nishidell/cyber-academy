@@ -1,0 +1,162 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #141824;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Subtle top-right toggle so desktop users can preview the mobile virtual pad */
+.touch-toggle-btn {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 60;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.85);
+  border: 2px solid #334155;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.touch-toggle-btn.is-on {
+  color: #0f172a;
+  background: #38bdf8;
+  border-color: #bae6fd;
+}
+
+/* Mobile GBA virtual D-pad + Action button overlay */
+.touch-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 18px 22px;
+  z-index: 50;
+}
+
+.touch-controls.is-visible {
+  display: flex;
+}
+
+.dpad {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: repeat(3, 46px);
+  gap: 3px;
+  touch-action: none;
+}
+
+.dpad-btn {
+  background: rgba(15, 23, 42, 0.78);
+  border: 2px solid rgba(148, 163, 184, 0.7);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.dpad-btn.is-active {
+  background: rgba(56, 189, 248, 0.85);
+  border-color: #e0f2fe;
+  color: #0f172a;
+}
+
+.dpad-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.dpad-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.dpad-center {
+  grid-column: 2;
+  grid-row: 2;
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 6px;
+}
+
+.dpad-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.dpad-down {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.action-pad {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.action-btn {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.85);
+  border: 3px solid #93c5fd;
+  color: #ffffff;
+  font-family: monospace;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.action-btn.is-active {
+  background: #facc15;
+  border-color: #fef08a;
+  color: #0f172a;
+  transform: scale(0.95);
+}
+
+.action-hint {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.72);
+  padding: 2px 6px;
+  border-radius: 4px;
+}

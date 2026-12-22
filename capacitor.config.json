@@ -1,0 +1,8 @@
+{
+  "appId": "com.cyberacademy.app",
+  "appName": "Cyber Academy",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#141824"
+  }
+}

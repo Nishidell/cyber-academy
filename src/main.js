@@ -1,0 +1,28 @@
+import Phaser from 'phaser';
+import './style.css';
+import { BootScene } from './scenes/BootScene.js';
+import { WorldScene } from './scenes/WorldScene.js';
+
+const config = {
+  type: Phaser.AUTO,
+  parent: 'app',
+  width: 320,
+  height: 192,
+  backgroundColor: '#141824',
+  pixelArt: true,
+  roundPixels: true,
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH
+  },
+  physics: {
+    default: 'arcade',
+    arcade: {
+      gravity: { y: 0 },
+      debug: false
+    }
+  },
+  scene: [BootScene, WorldScene]
+};
+
+new Phaser.Game(config);

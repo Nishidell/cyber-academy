@@ -1,0 +1,827 @@
+import Phaser from 'phaser';
+import { DialogueBox } from '../systems/DialogueBox.js';
+import { saveManager } from '../systems/SaveManager.js';
+import { getDialogueForTarget } from '../data/dialogues/prologue.js';
+import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
+import { getGuideCardsByIds } from '../data/guide-cards/index.js';
+import { touchControls } from '../overlays/TouchControls.js';
+import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
+
+const MOVE_SPEED = 80;
+const INTERACT_REACH = 22;
+
+const MAP_TITLES = {
+  dorm_room: 'CADET DORM',
+  campus_quad: 'CAMPUS QUAD',
+  orientation_hall: 'DEPT 1: ORIENTATION HALL'
+};
+
+const CHARACTER_KEYS = ['player', 'npc_adam', 'npc_amelia', 'npc_bob'];
+
+// Depth bands keep layered tiles, ground shadows, Y-sorted trees/characters, and HUD cleanly ordered
+const DEPTH_DECAL = 4;
+const DEPTH_SHADOW = 5;
+const DEPTH_Y_BASE = 100;
+const DEPTH_OVERHEAD_LAYER = 1000;
+const DEPTH_SIGN = 1100;
+const DEPTH_FLYING = 1150;
+const DEPTH_HUD = 2000;
+
+export class WorldScene extends Phaser.Scene {
+  constructor() {
+    super('WorldScene');
+    this.mapKey = 'dorm_room';
+    this.spawnName = 'player_spawn';
+    this.facing = 'down';
+    this.interactables = [];
+    this.zones = [];
+    this.activeZoneTitle = '';
+    this.critters = [];
+    this.activeTarget = null;
+    this.dialogueBox = null;
+    this.savedPosition = null;
+    this.saveToastTimer = null;
+    this.isTransitioning = false;
+  }
+
+  init(data) {
+    this.mapKey = data?.mapKey || 'dorm_room';
+    this.spawnName = data?.spawnName || 'player_spawn';
+    this.savedPosition = data?.savedPosition || null;
+    this.cameFromDoor = Boolean(data?.cameFromDoor);
+    this.isTransitioning = false;
+    this.activeTarget = null;
+    this.critters = [];
+    this.zones = [];
+    this.activeZoneTitle = '';
+
+    // Ensure registry defaults exist even if WorldScene starts directly
+    if (!this.registry.get('storyFlags')) {
+      this.registry.set('storyFlags', {
+        readRejectionText: false,
+        metDeanVera: false,
+        gotCyberDeck: false,
+        sawMikaAtTower: false,
+        unmaskedPhantomPacket: false
+      });
+    }
+    if (!this.registry.get('earnedSeals')) this.registry.set('earnedSeals', []);
+    if (!this.registry.get('completedPuzzles')) this.registry.set('completedPuzzles', []);
+    if (!this.registry.get('journalEntries')) this.registry.set('journalEntries', []);
+    if (!this.registry.get('unlockedGuideCards')) this.registry.set('unlockedGuideCards', []);
+    if (!this.registry.get('guideCards')) this.registry.set('guideCards', []);
+    if (!this.registry.get('drillBestTimesMs')) this.registry.set('drillBestTimesMs', {});
+  }
+
+  create() {
+    touchControls.init();
+    touchControls.reset();
+    touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
+
+    const map = this.make.tilemap({ key: this.mapKey });
+    this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+
+    // Register only the tilesets referenced by this map
+    const mapTilesets = map.tilesets
+      .map((ts) => map.addTilesetImage(ts.name, ts.name))
+      .filter(Boolean);
+
+    // Layered Tiled architecture: ground -> paths/walls -> buildings -> furniture -> Y-sorted entities -> overhead
+    this.createLayerIfPresent(map, 'ground', mapTilesets, 0);
+    this.createLayerIfPresent(map, 'walls', mapTilesets, 1);
+    this.createLayerIfPresent(map, 'floor_decor', mapTilesets, 2);
+    this.createLayerIfPresent(map, 'furniture', mapTilesets, 3);
+    this.createLayerIfPresent(map, 'overhead', mapTilesets, DEPTH_OVERHEAD_LAYER);
+
+    this.colliders = this.physics.add.staticGroup();
+    this.buildCollisions(map);
+
+    this.ensureCharacterAnimations();
+    this.ensureNatureAnimations();
+
+    this.interactables = [];
+    this.zones = [];
+    this.loadObjects(map);
+
+    this.createPlayer(map);
+    this.physics.add.collider(this.player, this.colliders);
+
+    // Smooth camera follow clamped to map bounds
+    this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
+    this.cameras.main.startFollow(this.player, true, 0.18, 0.18);
+    this.cameras.main.fadeIn(180, 20, 24, 36);
+
+    this.setupInput();
+    this.createHud();
+    this.dialogueBox = new DialogueBox(this, DEPTH_HUD + 10);
+
+    // Auto-save exact spawn coordinates when arriving at a new map through a door
+    if (this.cameFromDoor) {
+      this.persistSave(false);
+    }
+
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.dialogueBox?.destroy();
+    });
+  }
+
+  createLayerIfPresent(map, layerName, tilesets, depth) {
+    if (!map.getLayer(layerName)) return null;
+    const layer = map.createLayer(layerName, tilesets, 0, 0);
+    if (layer) layer.setDepth(depth);
+    return layer;
+  }
+
+  buildCollisions(map) {
+    const collisionLayer = map.getLayer('collisions');
+    if (!collisionLayer) return;
+
+    for (let row = 0; row < collisionLayer.height; row += 1) {
+      for (let col = 0; col < collisionLayer.width; col += 1) {
+        const tile = collisionLayer.data[row][col];
+        if (!tile || tile.index <= 0) continue;
+
+        const cx = tile.pixelX + tile.width / 2;
+        const cy = tile.pixelY + tile.height / 2;
+        const block = this.add.rectangle(cx, cy, tile.width, tile.height, 0x000000, 0);
+        this.physics.add.existing(block, true);
+        this.colliders.add(block);
+      }
+    }
+  }
+
+  loadObjects(map) {
+    const objectLayer = map.getObjectLayer('objects');
+    if (!objectLayer) return;
+
+    for (const obj of objectLayer.objects) {
+      const props = extractProperties(obj.properties);
+
+      if (obj.type === 'nature') {
+        this.spawnNatureObject(obj, props);
+        continue;
+      }
+
+      if (obj.type === 'zone') {
+        this.zones.push({
+          title: props.title || obj.name,
+          left: obj.x,
+          top: obj.y,
+          right: obj.x + obj.width,
+          bottom: obj.y + obj.height
+        });
+        continue;
+      }
+
+      if (obj.type === 'sign') {
+        this.add
+          .text(obj.x, obj.y, props.text || obj.name, {
+            fontFamily: 'monospace',
+            fontSize: '7px',
+            color: '#f8fafc',
+            backgroundColor: '#1e293b',
+            padding: { x: 3, y: 1 }
+          })
+          .setOrigin(0.5)
+          .setDepth(DEPTH_SIGN);
+        continue;
+      }
+
+      if (obj.type === 'npc') {
+        this.spawnNpc(obj, props);
+        continue;
+      }
+
+      if (obj.type === 'door') {
+        this.interactables.push({
+          kind: 'door',
+          name: obj.name,
+          label: props.label || 'ENTER',
+          targetMap: props.targetMap,
+          targetSpawn: props.targetSpawn || 'player_spawn',
+          x: obj.x + obj.width / 2,
+          y: obj.y + obj.height / 2,
+          width: obj.width,
+          height: obj.height
+        });
+        continue;
+      }
+
+      if (obj.type === 'interactable') {
+        this.interactables.push({
+          kind: 'interactable',
+          name: obj.name,
+          label: props.label || obj.name,
+          promptText: props.promptText || `Interacted with ${obj.name}.`,
+          x: obj.x + obj.width / 2,
+          y: obj.y + obj.height / 2,
+          width: obj.width,
+          height: obj.height
+        });
+      }
+    }
+  }
+
+  spawnNatureObject(obj, props) {
+    const key = props.key;
+    if (!key || !this.textures.exists(key)) return;
+
+    const anchorX = props.anchorX ?? 8;
+    const anchorY = props.anchorY ?? 8;
+    const topLeftX = obj.x - anchorX;
+    const topLeftY = obj.y - anchorY;
+
+    if (props.shadow) {
+      const [rx, ry, dx, dy] = props.shadow.split(',').map(Number);
+      this.add
+        .ellipse(obj.x + dx, obj.y + dy, rx * 2, ry * 2, 0x0f172a, 0.24)
+        .setDepth(DEPTH_SHADOW);
+    }
+
+    let sprite;
+    if (props.anim && this.anims.exists(props.anim)) {
+      sprite = this.add.sprite(topLeftX, topLeftY, key, 0).setOrigin(0, 0);
+      sprite.play(props.anim);
+      sprite.anims.setProgress(Math.random());
+    } else {
+      sprite = this.add.image(topLeftX, topLeftY, key).setOrigin(0, 0);
+    }
+
+    if (props.critter === 'butterfly') {
+      sprite.setDepth(DEPTH_FLYING);
+      this.critters.push({
+        kind: 'butterfly',
+        sprite,
+        originX: topLeftX,
+        originY: topLeftY,
+        range: props.range || 24,
+        phase: Math.random() * Math.PI * 2,
+        speed: Phaser.Math.FloatBetween(0.7, 1.1)
+      });
+    } else if (props.critter === 'duck') {
+      sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      this.critters.push({
+        kind: 'duck',
+        sprite,
+        originX: topLeftX,
+        originY: topLeftY,
+        range: props.range || 20,
+        dir: 1,
+        speed: 10
+      });
+    } else if (props.flat) {
+      sprite.setDepth(DEPTH_DECAL);
+    } else {
+      sprite.setDepth(DEPTH_Y_BASE + obj.y);
+    }
+
+    if (props.solid) {
+      const hitW = props.hitboxW || 14;
+      const hitH = props.hitboxH || 10;
+      const box = this.add.rectangle(obj.x, obj.y - hitH / 2 + 2, hitW, hitH, 0x000000, 0);
+      this.physics.add.existing(box, true);
+      this.colliders.add(box);
+    }
+  }
+
+  spawnNpc(obj, props) {
+    const spriteKey = props.sprite || 'npc_bob';
+    const facing = props.facing || 'down';
+    const cx = obj.x + (obj.width || 16) / 2;
+    const cy = obj.y + (obj.height || 16) / 2;
+
+    const npcSprite = this.add.sprite(cx, cy - 8, spriteKey, 42);
+    npcSprite.setDepth(DEPTH_Y_BASE + cy + 8);
+    npcSprite.play(`${spriteKey}-idle-${facing}`);
+
+    const bodyBox = this.add.rectangle(cx, cy + 2, 12, 10, 0x000000, 0);
+    this.physics.add.existing(bodyBox, true);
+    this.colliders.add(bodyBox);
+
+    this.interactables.push({
+      kind: 'npc',
+      name: obj.name,
+      label: props.label || obj.name,
+      promptText: props.promptText || `${props.label || obj.name}: Hello, Cadet!`,
+      sprite: npcSprite,
+      spriteKey,
+      x: cx,
+      y: cy,
+      width: 16,
+      height: 16
+    });
+  }
+
+  ensureCharacterAnimations() {
+    const specs = [
+      { suffix: 'idle-right', start: 24, end: 29, frameRate: 6 },
+      { suffix: 'idle-up', start: 30, end: 35, frameRate: 6 },
+      { suffix: 'idle-left', start: 36, end: 41, frameRate: 6 },
+      { suffix: 'idle-down', start: 42, end: 47, frameRate: 6 },
+      { suffix: 'walk-right', start: 48, end: 53, frameRate: 10 },
+      { suffix: 'walk-up', start: 54, end: 59, frameRate: 10 },
+      { suffix: 'walk-left', start: 60, end: 65, frameRate: 10 },
+      { suffix: 'walk-down', start: 66, end: 71, frameRate: 10 }
+    ];
+
+    for (const key of CHARACTER_KEYS) {
+      if (this.anims.exists(`${key}-idle-down`)) continue;
+      for (const spec of specs) {
+        this.anims.create({
+          key: `${key}-${spec.suffix}`,
+          frames: this.anims.generateFrameNumbers(key, {
+            start: spec.start,
+            end: spec.end
+          }),
+          frameRate: spec.frameRate,
+          repeat: -1
+        });
+      }
+    }
+  }
+
+  ensureNatureAnimations() {
+    if (this.anims.exists('hf-oak-rustle')) return;
+
+    const natureSpecs = [
+      { key: 'hf-oak-rustle', sheet: 'hf_oak_rustle', end: 3, frameRate: 4 },
+      { key: 'hf-tulip-sway', sheet: 'hf_tulip_sway', end: 3, frameRate: 4 },
+      { key: 'hf-tuft1-sway', sheet: 'hf_tuft1_sway', end: 3, frameRate: 4 },
+      { key: 'hf-tuft3-sway', sheet: 'hf_tuft3_sway', end: 3, frameRate: 4 },
+      { key: 'hf-reeds-sway', sheet: 'hf_reeds_sway', end: 3, frameRate: 4 },
+      { key: 'hf-water-shimmer', sheet: 'hf_water_shimmer', end: 7, frameRate: 3 },
+      { key: 'hf-butterfly', sheet: 'hf_butterfly', end: 3, frameRate: 8 },
+      { key: 'hf-duck-left', sheet: 'hf_duck_left', end: 3, frameRate: 4 },
+      { key: 'hf-duck-right', sheet: 'hf_duck_right', end: 3, frameRate: 4 },
+      { key: 'hf-sparrow-peck-left', sheet: 'hf_sparrow_peck_left', end: 3, frameRate: 4 },
+      { key: 'hf-sparrow-peck-right', sheet: 'hf_sparrow_peck_right', end: 3, frameRate: 4 }
+    ];
+
+    for (const spec of natureSpecs) {
+      this.anims.create({
+        key: spec.key,
+        frames: this.anims.generateFrameNumbers(spec.sheet, { start: 0, end: spec.end }),
+        frameRate: spec.frameRate,
+        repeat: -1
+      });
+    }
+  }
+
+  createPlayer(map) {
+    let spawnX = 152;
+    let spawnY = 96;
+    this.facing = 'down';
+
+    if (this.savedPosition) {
+      spawnX = Phaser.Math.Clamp(this.savedPosition.x, 24, map.widthInPixels - 24);
+      spawnY = Phaser.Math.Clamp(this.savedPosition.y, 32, map.heightInPixels - 24);
+      this.facing = this.savedPosition.facing || 'down';
+    } else {
+      const objectLayer = map.getObjectLayer('objects');
+      const spawn =
+        objectLayer?.objects.find((obj) => obj.name === this.spawnName) ||
+        objectLayer?.objects.find((obj) => obj.name === 'player_spawn');
+
+      const props = extractProperties(spawn?.properties);
+      this.facing = props.facing || 'down';
+      if (spawn) {
+        spawnX = spawn.x;
+        spawnY = spawn.y;
+      }
+    }
+
+    this.player = this.physics.add.sprite(spawnX, spawnY, 'player', 42);
+    this.player.setCollideWorldBounds(true);
+
+    this.player.body.setSize(10, 10);
+    this.player.body.setOffset(3, 20);
+    this.player.setDepth(DEPTH_Y_BASE + this.player.y + 16);
+    this.player.play(`player-idle-${this.facing}`);
+  }
+
+  setupInput() {
+    this.cursors = this.input.keyboard.createCursorKeys();
+    this.wasd = this.input.keyboard.addKeys({
+      up: Phaser.Input.Keyboard.KeyCodes.W,
+      down: Phaser.Input.Keyboard.KeyCodes.S,
+      left: Phaser.Input.Keyboard.KeyCodes.A,
+      right: Phaser.Input.Keyboard.KeyCodes.D
+    });
+    this.interactKeys = this.input.keyboard.addKeys({
+      e: Phaser.Input.Keyboard.KeyCodes.E,
+      space: Phaser.Input.Keyboard.KeyCodes.SPACE,
+      enter: Phaser.Input.Keyboard.KeyCodes.ENTER
+    });
+  }
+
+  createHud() {
+    const title = MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase();
+    this.locationBadge = this.add
+      .text(8, 6, title, {
+        fontFamily: 'monospace',
+        fontSize: '7px',
+        color: '#e2e8f0',
+        backgroundColor: '#0f172a',
+        padding: { x: 4, y: 2 }
+      })
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD);
+
+    // Top-center building banner shown automatically when walking near a building sign
+    this.zoneBannerBg = this.add
+      .rectangle(160, 14, 180, 16, 0x0f172a, 0.92)
+      .setStrokeStyle(1, 0x38bdf8)
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD + 2)
+      .setVisible(false);
+
+    this.zoneBannerText = this.add
+      .text(160, 14, '', {
+        fontFamily: 'monospace',
+        fontSize: '7px',
+        color: '#f8fafc'
+      })
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD + 3)
+      .setVisible(false);
+
+    this.nearHint = this.add
+      .text(0, 0, '[E] INTERACT', {
+        fontFamily: 'monospace',
+        fontSize: '7px',
+        color: '#0f172a',
+        backgroundColor: '#facc15',
+        padding: { x: 3, y: 1 }
+      })
+      .setOrigin(0.5)
+      .setDepth(DEPTH_HUD - 10)
+      .setVisible(false);
+
+    // Brief offline save toast badge at top-left below the location pill
+    this.saveToast = this.add
+      .text(8, 20, 'SAVED', {
+        fontFamily: 'monospace',
+        fontSize: '7px',
+        color: '#0f172a',
+        backgroundColor: '#4ade80',
+        padding: { x: 4, y: 1 }
+      })
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD + 1)
+      .setVisible(false);
+  }
+
+  update(time, delta) {
+    this.updateCritters(time, delta);
+    if (this.isTransitioning) return;
+
+    // Pause world movement and actions cleanly while Cyber Deck overlay is open
+    if (cyberDeck.isOpen) {
+      this.player.setVelocity(0, 0);
+      this.nearHint.setVisible(false);
+      touchControls.consumeAction();
+      return;
+    }
+
+    const actionPressed = this.isActionJustPressed();
+
+    // Lock movement while retro dialogue box is open
+    if (this.dialogueBox.isOpen) {
+      this.player.setVelocity(0, 0);
+      this.nearHint.setVisible(false);
+      const idleKey = `player-idle-${this.facing}`;
+      if (this.player.anims.currentAnim?.key !== idleKey) {
+        this.player.play(idleKey, true);
+      }
+      if (actionPressed) {
+        this.dialogueBox.advance();
+      }
+      return;
+    }
+
+    this.handleMovement();
+    this.player.setDepth(DEPTH_Y_BASE + this.player.body.bottom);
+    this.updateZoneBanner();
+    this.updateNearbyInteractable();
+
+    if (actionPressed) {
+      this.triggerInteraction();
+    }
+  }
+
+  isActionJustPressed() {
+    const keyHit =
+      Phaser.Input.Keyboard.JustDown(this.interactKeys.e) ||
+      Phaser.Input.Keyboard.JustDown(this.interactKeys.space) ||
+      Phaser.Input.Keyboard.JustDown(this.interactKeys.enter);
+    const touchHit = touchControls.consumeAction();
+    return keyHit || touchHit;
+  }
+
+  updateZoneBanner() {
+    if (this.zones.length === 0) return;
+    const px = this.player.body.center.x;
+    const py = this.player.body.center.y;
+
+    let matched = '';
+    for (const z of this.zones) {
+      if (px >= z.left && px <= z.right && py >= z.top && py <= z.bottom) {
+        matched = z.title;
+        break;
+      }
+    }
+
+    if (matched === this.activeZoneTitle) return;
+    this.activeZoneTitle = matched;
+
+    if (matched) {
+      this.zoneBannerText.setText(matched);
+      const boxWidth = Math.max(96, this.zoneBannerText.width + 16);
+      this.zoneBannerBg.setSize(boxWidth, 16);
+      this.zoneBannerBg.setVisible(true);
+      this.zoneBannerText.setVisible(true);
+    } else {
+      this.zoneBannerBg.setVisible(false);
+      this.zoneBannerText.setVisible(false);
+    }
+  }
+
+  updateCritters(time, delta) {
+    if (this.critters.length === 0) return;
+    const t = time / 1000;
+    const dt = delta / 1000;
+
+    for (const c of this.critters) {
+      if (c.kind === 'butterfly') {
+        c.sprite.x = c.originX + Math.sin(t * c.speed + c.phase) * c.range;
+        c.sprite.y = c.originY + Math.sin(t * c.speed * 1.7 + c.phase) * (c.range * 0.45);
+      } else if (c.kind === 'duck') {
+        c.sprite.x += c.dir * c.speed * dt;
+        c.sprite.y = c.originY + Math.sin(t * 1.5) * 1.5;
+        if (c.sprite.x > c.originX + c.range) {
+          c.dir = -1;
+          c.sprite.play('hf-duck-left', true);
+        } else if (c.sprite.x < c.originX - 4) {
+          c.dir = 1;
+          c.sprite.play('hf-duck-right', true);
+        }
+      }
+    }
+  }
+
+  handleMovement() {
+    const left = this.cursors.left.isDown || this.wasd.left.isDown || touchControls.state.left;
+    const right = this.cursors.right.isDown || this.wasd.right.isDown || touchControls.state.right;
+    const up = this.cursors.up.isDown || this.wasd.up.isDown || touchControls.state.up;
+    const down = this.cursors.down.isDown || this.wasd.down.isDown || touchControls.state.down;
+
+    let vx = 0;
+    let vy = 0;
+
+    if (left && !right) {
+      vx = -MOVE_SPEED;
+      this.facing = 'left';
+    } else if (right && !left) {
+      vx = MOVE_SPEED;
+      this.facing = 'right';
+    } else if (up && !down) {
+      vy = -MOVE_SPEED;
+      this.facing = 'up';
+    } else if (down && !up) {
+      vy = MOVE_SPEED;
+      this.facing = 'down';
+    }
+
+    this.player.setVelocity(vx, vy);
+
+    const animKey =
+      vx !== 0 || vy !== 0 ? `player-walk-${this.facing}` : `player-idle-${this.facing}`;
+    if (this.player.anims.currentAnim?.key !== animKey) {
+      this.player.play(animKey, true);
+    }
+  }
+
+  updateNearbyInteractable() {
+    const feetX = this.player.body.center.x;
+    const feetY = this.player.body.center.y;
+
+    let closest = null;
+    let bestDist = Infinity;
+
+    for (const item of this.interactables) {
+      const dist = distanceToRect(feetX, feetY, item);
+      if (dist <= INTERACT_REACH && dist < bestDist) {
+        closest = item;
+        bestDist = dist;
+      }
+    }
+
+    this.activeTarget = closest;
+
+    if (closest) {
+      const prefix = closest.kind === 'door' ? '[E] GO:' : '[E]';
+      this.nearHint.setText(`${prefix} ${closest.label}`);
+      this.nearHint.setPosition(
+        Phaser.Math.Clamp(this.player.x, 42, this.physics.world.bounds.width - 42),
+        Math.max(16, this.player.y - 20)
+      );
+      this.nearHint.setVisible(true);
+    } else {
+      this.nearHint.setVisible(false);
+    }
+  }
+
+  triggerInteraction() {
+    if (!this.activeTarget) return;
+
+    if (this.activeTarget.kind === 'door' && this.activeTarget.targetMap) {
+      this.transitionToMap(this.activeTarget.targetMap, this.activeTarget.targetSpawn);
+      return;
+    }
+
+    if (this.activeTarget.kind === 'npc' && this.activeTarget.sprite) {
+      const dir = directionToward(
+        this.activeTarget.x,
+        this.activeTarget.y,
+        this.player.body.center.x,
+        this.player.body.center.y
+      );
+      this.activeTarget.sprite.play(`${this.activeTarget.spriteKey}-idle-${dir}`, true);
+    }
+
+    const flags = this.registry.get('storyFlags') || {};
+    const earnedSeals = this.registry.get('earnedSeals') || [];
+    const dialogue = getDialogueForTarget(
+      this.activeTarget.name,
+      flags,
+      this.activeTarget.promptText,
+      earnedSeals
+    );
+
+    console.log(`[WorldScene] Opening dialogue for "${this.activeTarget.name}"`);
+    this.dialogueBox.open(dialogue.pages, () => {
+      let shouldAutoSave = Boolean(dialogue.triggerSave);
+      if (dialogue.setFlag) {
+        flags[dialogue.setFlag] = true;
+        this.registry.set('storyFlags', flags);
+        shouldAutoSave = true;
+      }
+      if (dialogue.journalEntry) {
+        this.addJournalEntry(dialogue.journalEntry);
+        shouldAutoSave = true;
+      }
+      if (shouldAutoSave) {
+        this.persistSave(true);
+      }
+      if (dialogue.openTerminal) {
+        this.openCyberDeck(dialogue.openTerminal);
+      }
+    });
+  }
+
+  addJournalEntry(entry) {
+    const journal = this.registry.get('journalEntries') || [];
+    if (!journal.includes(entry)) {
+      journal.push(entry);
+      this.registry.set('journalEntries', journal);
+    }
+  }
+
+  persistSave(showToast = false, overridePlayer = null) {
+    const playerPayload = overridePlayer || {
+      name: 'Cadet',
+      currentMap: this.mapKey,
+      tileX: Number((this.player.x / 16).toFixed(2)),
+      tileY: Number((this.player.y / 16).toFixed(2)),
+      facing: this.facing
+    };
+
+    const result = saveManager.save({
+      player: playerPayload,
+      progress: {
+        storyChapter: 1,
+        earnedSeals: this.registry.get('earnedSeals') || [],
+        completedPuzzles: this.registry.get('completedPuzzles') || [],
+        journalEntries: this.registry.get('journalEntries') || [],
+        storyFlags: this.registry.get('storyFlags') || {}
+      },
+      reviewer: {
+        unlockedGuideCards: this.registry.get('unlockedGuideCards') || [],
+        drillBestTimesMs: this.registry.get('drillBestTimesMs') || {}
+      }
+    });
+
+    if (result.ok) {
+      this.registry.set('savedAt', result.data.savedAt);
+      this.registry.set('saveChecksum', result.data.checksum);
+      if (showToast && this.saveToast) {
+        this.saveToast.setVisible(true);
+        if (this.saveToastTimer) this.saveToastTimer.remove(false);
+        this.saveToastTimer = this.time.delayedCall(1500, () => {
+          this.saveToast?.setVisible(false);
+        });
+      }
+    }
+
+    return result.ok;
+  }
+
+  openCyberDeck(mode) {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    cyberDeck.open({
+      mode,
+      getState: () => ({
+        mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
+        earnedSeals: this.registry.get('earnedSeals') || [],
+        journalEntries: this.registry.get('journalEntries') || [],
+        guideCards: this.registry.get('guideCards') || [],
+        savedAt: this.registry.get('savedAt') || null,
+        checksum: this.registry.get('saveChecksum') || '',
+        saveStatus: saveManager.lastStatus
+      }),
+      onDept1Solved: () => {
+        const seals = this.registry.get('earnedSeals') || [];
+        if (!seals.includes(DEPT1_DATA.sealId)) {
+          seals.push(DEPT1_DATA.sealId);
+          this.registry.set('earnedSeals', seals);
+        }
+        const puzzles = this.registry.get('completedPuzzles') || [];
+        if (!puzzles.includes(DEPT1_DATA.id)) {
+          puzzles.push(DEPT1_DATA.id);
+          this.registry.set('completedPuzzles', puzzles);
+        }
+        const cardIds = this.registry.get('unlockedGuideCards') || [];
+        if (!cardIds.includes(DEPT1_DATA.guideCard.id)) {
+          cardIds.push(DEPT1_DATA.guideCard.id);
+          this.registry.set('unlockedGuideCards', cardIds);
+          this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+        }
+        this.addJournalEntry(DEPT1_DATA.journalEntry);
+        this.persistSave(true);
+      },
+      onManualSave: () => this.persistSave(true),
+      onResetSave: () => {
+        const fresh = saveManager.reset();
+        this.registry.set('storyFlags', fresh.progress.storyFlags);
+        this.registry.set('earnedSeals', []);
+        this.registry.set('completedPuzzles', []);
+        this.registry.set('journalEntries', []);
+        this.registry.set('unlockedGuideCards', []);
+        this.registry.set('guideCards', []);
+        this.registry.set('drillBestTimesMs', {});
+        this.registry.set('savedAt', null);
+        this.registry.set('saveChecksum', '');
+        this.scene.restart({ mapKey: 'dorm_room', spawnName: 'player_spawn' });
+      }
+    });
+  }
+
+  transitionToMap(targetMap, targetSpawn) {
+    if (this.isTransitioning) return;
+    this.isTransitioning = true;
+    this.player.setVelocity(0, 0);
+    this.nearHint.setVisible(false);
+    touchControls.reset();
+
+    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.scene.restart({
+        mapKey: targetMap,
+        spawnName: targetSpawn,
+        cameFromDoor: true
+      });
+    });
+
+    this.cameras.main.fadeOut(180, 20, 24, 36);
+  }
+}
+
+function extractProperties(propertiesList) {
+  const result = {};
+  if (!Array.isArray(propertiesList)) return result;
+  for (const prop of propertiesList) {
+    result[prop.name] = prop.value;
+  }
+  return result;
+}
+
+function distanceToRect(px, py, rect) {
+  const left = rect.x - rect.width / 2;
+  const right = rect.x + rect.width / 2;
+  const top = rect.y - rect.height / 2;
+  const bottom = rect.y + rect.height / 2;
+
+  const clampedX = Phaser.Math.Clamp(px, left, right);
+  const clampedY = Phaser.Math.Clamp(py, top, bottom);
+  return Phaser.Math.Distance.Between(px, py, clampedX, clampedY);
+}
+
+function directionToward(fromX, fromY, toX, toY) {
+  const dx = toX - fromX;
+  const dy = toY - fromY;
+  if (Math.abs(dx) > Math.abs(dy)) {
+    return dx >= 0 ? 'right' : 'left';
+  }
+  return dy >= 0 ? 'down' : 'up';
+}

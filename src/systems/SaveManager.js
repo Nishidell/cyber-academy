@@ -1,0 +1,178 @@
+// Offline-first SaveManager (schemaVersion 1 with integrity checksum)
+// Uses localStorage for browser prototyping and keeps a clean adapter boundary for Capacitor SQLite in Step 7
+
+const STORAGE_KEY = 'cyber_academy_save_v1';
+const SCHEMA_VERSION = 1;
+
+const VALID_MAPS = new Set(['dorm_room', 'campus_quad', 'orientation_hall']);
+
+export function createDefaultSave() {
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    savedAt: null,
+    player: {
+      name: 'Cadet',
+      currentMap: 'dorm_room',
+      tileX: 9.5,
+      tileY: 6,
+      facing: 'down'
+    },
+    progress: {
+      storyChapter: 1,
+      earnedSeals: [],
+      completedPuzzles: [],
+      journalEntries: [],
+      storyFlags: {
+        readRejectionText: false,
+        metDeanVera: false,
+        gotCyberDeck: false,
+        sawMikaAtTower: false,
+        unmaskedPhantomPacket: false
+      }
+    },
+    reviewer: {
+      unlockedGuideCards: [],
+      drillBestTimesMs: {}
+    },
+    checksum: ''
+  };
+}
+
+// Fast, deterministic offline checksum (two independent 32-bit FNV-1a passes -> 16-char hex tag)
+// Works reliably offline across localhost, file://, and Capacitor Android WebViews
+function computeChecksum(payload) {
+  const canonical = JSON.stringify({
+    schemaVersion: payload.schemaVersion,
+    savedAt: payload.savedAt,
+    player: payload.player,
+    progress: payload.progress,
+    reviewer: payload.reviewer
+  });
+
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < canonical.length; i += 1) {
+    const c = canonical.charCodeAt(i);
+    h1 ^= c;
+    h1 = Math.imul(h1, 0x01000193);
+    h2 ^= c + ((i + 1) & 0xff);
+    h2 = Math.imul(h2, 0x85ebca6b);
+  }
+
+  const hex1 = (h1 >>> 0).toString(16).padStart(8, '0');
+  const hex2 = (h2 >>> 0).toString(16).padStart(8, '0');
+  return `ca1-${hex1}${hex2}`;
+}
+
+function normalizeSave(raw) {
+  const base = createDefaultSave();
+  if (!raw || typeof raw !== 'object') return base;
+
+  const mapName = VALID_MAPS.has(raw.player?.currentMap)
+    ? raw.player.currentMap
+    : base.player.currentMap;
+
+  return {
+    schemaVersion: SCHEMA_VERSION,
+    savedAt: typeof raw.savedAt === 'string' ? raw.savedAt : null,
+    player: {
+      name: typeof raw.player?.name === 'string' ? raw.player.name : base.player.name,
+      currentMap: mapName,
+      tileX: Number.isFinite(raw.player?.tileX) ? raw.player.tileX : base.player.tileX,
+      tileY: Number.isFinite(raw.player?.tileY) ? raw.player.tileY : base.player.tileY,
+      facing: ['up', 'down', 'left', 'right'].includes(raw.player?.facing)
+        ? raw.player.facing
+        : 'down'
+    },
+    progress: {
+      storyChapter: Number.isInteger(raw.progress?.storyChapter) ? raw.progress.storyChapter : 1,
+      earnedSeals: Array.isArray(raw.progress?.earnedSeals) ? [...raw.progress.earnedSeals] : [],
+      completedPuzzles: Array.isArray(raw.progress?.completedPuzzles)
+        ? [...raw.progress.completedPuzzles]
+        : [],
+      journalEntries: Array.isArray(raw.progress?.journalEntries)
+        ? [...raw.progress.journalEntries]
+        : [],
+      storyFlags: {
+        ...base.progress.storyFlags,
+        ...(raw.progress?.storyFlags || {})
+      }
+    },
+    reviewer: {
+      unlockedGuideCards: Array.isArray(raw.reviewer?.unlockedGuideCards)
+        ? [...raw.reviewer.unlockedGuideCards]
+        : [],
+      drillBestTimesMs:
+        raw.reviewer?.drillBestTimesMs && typeof raw.reviewer.drillBestTimesMs === 'object'
+          ? { ...raw.reviewer.drillBestTimesMs }
+          : {}
+    },
+    checksum: typeof raw.checksum === 'string' ? raw.checksum : ''
+  };
+}
+
+class SaveManager {
+  constructor() {
+    this.lastStatus = 'NEW GAME';
+  }
+
+  load() {
+    try {
+      const text = window.localStorage.getItem(STORAGE_KEY);
+      if (!text) {
+        this.lastStatus = 'NEW GAME';
+        return { ok: true, isNew: true, data: createDefaultSave() };
+      }
+
+      const parsed = JSON.parse(text);
+      if (parsed.schemaVersion !== SCHEMA_VERSION) {
+        console.warn('[SaveManager] Unsupported schema version, resetting to default save.');
+        this.lastStatus = 'SCHEMA RESET';
+        return { ok: false, isNew: true, data: createDefaultSave() };
+      }
+
+      const normalized = normalizeSave(parsed);
+      const expected = computeChecksum(normalized);
+      if (normalized.checksum !== expected) {
+        console.warn('[SaveManager] Save integrity checksum mismatch! Falling back to fresh save.');
+        this.lastStatus = 'CHECKSUM MISMATCH';
+        return { ok: false, isNew: true, data: createDefaultSave() };
+      }
+
+      this.lastStatus = 'VERIFIED';
+      return { ok: true, isNew: false, data: normalized };
+    } catch (err) {
+      console.warn('[SaveManager] Failed to load local save:', err);
+      this.lastStatus = 'LOAD ERROR';
+      return { ok: false, isNew: true, data: createDefaultSave() };
+    }
+  }
+
+  save(state) {
+    const normalized = normalizeSave(state);
+    normalized.savedAt = new Date().toISOString();
+    normalized.checksum = computeChecksum(normalized);
+
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      this.lastStatus = 'VERIFIED';
+      return { ok: true, data: normalized };
+    } catch (err) {
+      console.error('[SaveManager] Failed to save locally:', err);
+      this.lastStatus = 'WRITE ERROR';
+      return { ok: false, data: normalized };
+    }
+  }
+
+  reset() {
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (err) {
+      console.warn('[SaveManager] Could not clear localStorage:', err);
+    }
+    this.lastStatus = 'NEW GAME';
+    return createDefaultSave();
+  }
+}
+
+export const saveManager = new SaveManager();
