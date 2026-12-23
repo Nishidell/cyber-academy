@@ -1,6 +1,12 @@
-// Skippable Pokemon-Style Opening Prologue + Cadet ID Registration (Name, Gender, Skin Tone)
+// Skippable Pokemon-Style Opening Prologue + Full Cadet ID Customizer
 // Cozy childhood-friend backstory leading naturally into Day 1 Morning inside Dorm #04
-import { SKIN_OPTIONS, buildCustomizedCanvas } from '../systems/PlayerSpriteFactory.js';
+import {
+  SKIN_OPTIONS,
+  HAIR_OPTIONS,
+  OUTFIT_OPTIONS,
+  ACC_OPTIONS,
+  buildCustomizedCanvas
+} from '../systems/PlayerSpriteFactory.js';
 import { getCrushProfile, normalizePlayerName } from '../systems/PlayerProfile.js';
 import { soundManager } from '../systems/SoundManager.js';
 
@@ -151,6 +157,8 @@ const PROLOGUE_CSS = `
   align-items: start;
 }
 .pro-id-card {
+  position: sticky;
+  top: 0;
   background: linear-gradient(160deg, #162a4d 0%, #0a1426 100%);
   border: 2px solid #38bdf8;
   border-radius: 10px;
@@ -342,6 +350,10 @@ class PrologueOverlay {
     this.step = 0; // 0: welcome, 1: register, 2: childhood, 3: night_text, 4: morning
     this.gender = 'male';
     this.skin = 'default';
+    this.hair = 'default';
+    this.outfit = 'default';
+    this.acc = 'none';
+    this.accColor = '#38bdf8';
     this.nameDraft = '';
   }
 
@@ -398,6 +410,10 @@ class PrologueOverlay {
     this.step = 0;
     this.gender = 'male';
     this.skin = 'default';
+    this.hair = 'default';
+    this.outfit = 'default';
+    this.acc = 'none';
+    this.accColor = '#38bdf8';
     this.nameDraft = '';
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
@@ -415,10 +431,10 @@ class PrologueOverlay {
     return {
       base: this.gender === 'female' ? 'amelia' : 'player',
       skin: this.skin,
-      hair: 'default',
-      outfit: 'default',
-      acc: 'none',
-      accColor: '#38bdf8'
+      hair: this.hair,
+      outfit: this.outfit,
+      acc: this.acc,
+      accColor: this.accColor
     };
   }
 
@@ -500,7 +516,19 @@ class PrologueOverlay {
             <div class="pro-skin-row js-skins"></div>
           </div>
           <div>
-            <div class="pro-field-lbl">3. YOUR NAME (MAX 12)</div>
+            <div class="pro-field-lbl">3. HAIR COLOR</div>
+            <div class="pro-skin-row js-hairs"></div>
+          </div>
+          <div>
+            <div class="pro-field-lbl">4. CAMPUS OUTFIT</div>
+            <div class="pro-skin-row js-outfits"></div>
+          </div>
+          <div>
+            <div class="pro-field-lbl">5. ACCESSORY</div>
+            <div class="pro-skin-row js-accs"></div>
+          </div>
+          <div>
+            <div class="pro-field-lbl">6. YOUR NAME (MAX 12)</div>
             <input
               type="text"
               maxlength="12"
@@ -548,19 +576,39 @@ class PrologueOverlay {
       this.render();
     });
 
-    const skinsWrap = this.bodyEl.querySelector('.js-skins');
-    for (const s of SKIN_OPTIONS) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `pro-skin-btn ${this.skin === s.id ? 'is-active' : ''}`;
-      btn.innerHTML = `<span class="pro-swatch" style="background:${s.swatch}"></span><span>${s.label}</span>`;
-      btn.addEventListener('click', () => {
-        soundManager.playSfx('tap');
-        this.skin = s.id;
-        this.render();
-      });
-      skinsWrap.appendChild(btn);
-    }
+    const makeChipRow = (selector, items, currentId, onPick) => {
+      const wrap = this.bodyEl.querySelector(selector);
+      for (const item of items) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `pro-skin-btn ${currentId === item.id ? 'is-active' : ''}`;
+        btn.innerHTML = `${
+          item.swatch ? `<span class="pro-swatch" style="background:${item.swatch}"></span>` : ''
+        }<span>${item.label}</span>`;
+        btn.addEventListener('click', () => {
+          soundManager.playSfx('tap');
+          onPick(item);
+          wrap.querySelectorAll('.pro-skin-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          this.drawCadetBadgePreview(this.bodyEl.querySelector('.js-id-preview'));
+        });
+        wrap.appendChild(btn);
+      }
+    };
+
+    makeChipRow('.js-skins', SKIN_OPTIONS, this.skin, (item) => {
+      this.skin = item.id;
+    });
+    makeChipRow('.js-hairs', HAIR_OPTIONS, this.hair, (item) => {
+      this.hair = item.id;
+    });
+    makeChipRow('.js-outfits', OUTFIT_OPTIONS, this.outfit, (item) => {
+      this.outfit = item.id;
+    });
+    makeChipRow('.js-accs', ACC_OPTIONS, this.acc, (item) => {
+      this.acc = item.id;
+      this.accColor = item.color;
+    });
 
     const presetsWrap = this.bodyEl.querySelector('.js-presets');
     for (const p of presets) {

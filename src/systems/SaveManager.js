@@ -11,6 +11,7 @@ const VALID_MAPS = new Set([
   'academic_2f',
   'academic_3f',
   'cafe_linux_lab',
+  'cafe_2f',
   'south_campus',
   'arcade_merch_wing'
 ]);
@@ -56,6 +57,9 @@ export function createDefaultSave() {
         talkedMilo2F: false,
         foundStickyTicket2F: false,
         patchedLabServer2F: false,
+        talkedTessaCafe2F: false,
+        inspectedWifiNotice2F: false,
+        clearedCafe2fWifiQuest: false,
         sawMikaAtTower: false,
         unmaskedPhantomPacket: false
       }

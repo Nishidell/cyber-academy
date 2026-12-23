@@ -28,10 +28,31 @@ export const SPEAKER_COLORS = {
   MILO: '#38bdf8',
   SAKI: '#f472b6',
   ARIA: '#facc15',
+  TESSA: '#fbbf24',
+  BEN: '#60a5fa',
+  CLAIRE: '#34d399',
   JOURNAL: '#c084fc',
   PHONE: '#94a3b8',
   SYSTEM: '#38bdf8'
 };
+
+// Rotating active-recall tips & campus vending flavors for lively world polish
+let tipIndex = 0;
+const CAMPUS_CYBER_TIPS = [
+  'CYBER TIP #1 (MFA): Even if a hacker steals your password, Multi-Factor Authentication blocks 99% of account takeovers!',
+  'CYBER TIP #2 (PHISHING): Always inspect the exact domain spelling. Lookalikes like "acaderny" (r+n) try to mimic "academy" (m).',
+  'CYBER TIP #3 (CHMOD): On Linux, "777" lets anyone read, write, and execute a file. Use "644" or "600" for config files!',
+  'CYBER TIP #4 (IDOR): Never trust a client-supplied user ID in a URL (?cadet_id=1001). Always verify ownership on the server!',
+  'CYBER TIP #5 (RACE CONDITION): Without an atomic database lock, 5 simultaneous requests can redeem the same one-time coupon 5 times!',
+  'CYBER TIP #6 (EVIL TWIN WI-FI): Open "Free_WiFi" hotspots can intercept traffic or spoof login portals. Verify official WPA3 SSIDs!'
+];
+
+let vendIndex = 0;
+const VENDING_FLAVORS = [
+  'Dispensed: [COLD MATCHA BYTE] - Crisp green tea energy for auditing Event ID 4720 logs!',
+  'Dispensed: [ZERO-DAY COLA] - Fizzy dark soda with zero calories and zero plaintext passwords!',
+  'Dispensed: [PIXEL ESPRESSO] - Extra-bold roast brewed for late-night Linux Lab debugging!'
+];
 
 export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
@@ -1129,11 +1150,221 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: `[3F NETWORK RADAR] Academic Hall 1F: ${
+          text: `[3F NETWORK RADAR] Academic 1F: ${
             hasIdentitySeal ? 'SECURED' : 'ALERT (4720)'
-          } | Cafe Linux Lab: ${hasShellSeal ? 'SECURED' : 'PENDING'} | South Arcade API: ${
+          } | Cafe 1F Linux: ${hasShellSeal ? 'SECURED' : 'PENDING'} | Arcade API: ${
             hasWebSeal ? 'SECURED' : 'PENDING'
-          } | 2F Office Server: ${flags.patchedLabServer2F ? 'SSH SECURED' : 'PORT 23 OPEN!'}`
+          }`
+        },
+        {
+          speaker: 'SYSTEM',
+          text: `[SIDE-QUEST SENSORS] Academic 2F Rack: ${
+            flags.patchedLabServer2F ? 'SSH SECURED' : 'PORT 23 OPEN!'
+          } | Cafe 2F Wi-Fi: ${flags.clearedCafe2fWifiQuest ? 'WPA3 CLEAN' : 'EVIL TWIN AP DETECTED!'}`
+        }
+      ]
+    };
+  }
+
+  // --- DEPT 2 2F: ROOFTOP STUDY LOUNGE & WI-FI LAB (EVIL-TWIN SIDE-QUEST!) ---
+  if (targetName === 'npc_cafe_2f_tessa') {
+    if (flags.clearedCafe2fWifiQuest) {
+      return {
+        pages: [
+          {
+            speaker: 'TESSA',
+            text: 'You unplugged a rogue USB hotspot dongle hiding right behind the router?! No wonder "Academy_Free_WiFi_5G" kept popping up!'
+          },
+          {
+            speaker: 'TESSA',
+            text: 'Thank you so much, Cadet! I switched straight back to official encrypted "CyberAcademy-WPA3". Lesson learned: never trust surprise open Wi-Fi!'
+          }
+        ]
+      };
+    }
+
+    if (flags.inspectedWifiNotice2F) {
+      return {
+        pages: [
+          {
+            speaker: 'TESSA',
+            text: 'So the real network is encrypted "CyberAcademy-WPA3" and NEVER asks for passwords on a popup! Check the 2F Wi-Fi Analyzer right beside the stairs!'
+          }
+        ]
+      };
+    }
+
+    return {
+      setFlag: 'talkedTessaCafe2F',
+      pages: [
+        {
+          speaker: 'TESSA',
+          text: 'Hey Cadet! Welcome up to the 2F Cafe Study Lounge! Wait... could you help me with something sketchy?'
+        },
+        {
+          speaker: 'TESSA',
+          text: 'My laptop just auto-joined an open hotspot called "Academy_Free_WiFi_5G", and a browser popup asked for my Cyber Academy password!'
+        },
+        {
+          speaker: 'TESSA',
+          text: 'Can you check the Official Wi-Fi Notice on the north wall, then inspect the 2F Wi-Fi Analyzer on the right to see if a fake Evil Twin AP is running?'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_wifi_notice') {
+    return {
+      setFlag: 'inspectedWifiNotice2F',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[OFFICIAL CAMPUS WI-FI NOTICE] Verified SSID: "CyberAcademy-WPA3" (WPA3-Enterprise Encrypted, BSSID AA:12:44:80:01).'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '[SECURITY RULE] Cyber Academy NEVER hosts open "Free_WiFi" networks and NEVER asks for your password inside a web captive portal!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Aha! "Academy_Free_WiFi_5G" is an Evil Twin rogue hotspot! Let me check the 2F Wi-Fi Analyzer beside the router rack!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_wifi_router') {
+    if (flags.clearedCafe2fWifiQuest) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[2F WI-FI ANALYZER] Active Channels: "CyberAcademy-WPA3" (WPA3 Encrypted - VERIFIED). Rogue Evil Twin AP: REMOVED!'
+          }
+        ]
+      };
+    }
+    if (!flags.inspectedWifiNotice2F) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[2F WI-FI ANALYZER] 2 SSIDs detected: "CyberAcademy-WPA3" (WPA3) and "Academy_Free_WiFi_5G" (OPEN / Unencrypted).'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Better read the Official Campus Wi-Fi Notice on the north wall first so I verify the official BSSID before unplugging anything!'
+          }
+        ]
+      };
+    }
+    return {
+      setFlag: 'clearedCafe2fWifiQuest',
+      playSfx: 'seal',
+      journalEntry:
+        'Cafe 2F Side-Quest Clear! Spotted & unplugged a rogue Evil Twin Wi-Fi dongle ("Academy_Free_WiFi_5G", OPEN) and verified encrypted "CyberAcademy-WPA3" for Tessa.',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F WI-FI ANALYZER] ALERT! Unauthorized USB AP found behind rack: SSID "Academy_Free_WiFi_5G" | BSSID DE:AD:BE:EF:00 | Security: OPEN (Evil Twin!).'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'Unplugging rogue Evil Twin dongle... Disabling spoofed captive portal... Only verified "CyberAcademy-WPA3" remains active!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Got it! That rogue hotspot was trying to harvest student logins over unencrypted Wi-Fi. Let me tell Tessa!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_cafe_2f_ben') {
+    return {
+      pages: [
+        {
+          speaker: 'BEN',
+          text: 'Upstairs in Cafe 2F is the best coding spot on campus! Good coffee aroma, quiet desks, and zero distractions.'
+        },
+        {
+          speaker: 'BEN',
+          text: 'Fun networking tip: An "Evil Twin" is a fake Wi-Fi access point copying a trusted place name to capture passwords or intercept unencrypted traffic!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_2f_espresso') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F ESPRESSO BAR] Poured a warm caramel oat latte! Steam rises gently as you look out across the sunlit Campus Quad.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_2f_window') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F QUAD OVERLOOK] Through the panoramic glass you can see the Main Campus Quad walkways, the 3-storey Academic Hall, and students strolling below.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'cafe_2f_study_notes') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[WI-FI SECURITY FLASHCARD] WPA3 > WPA2 > WEP/Open. Never log into sensitive accounts on unknown open public Wi-Fi without HTTPS or a trusted VPN!'
+        }
+      ]
+    };
+  }
+
+  // --- LIVELY WORLD POLISH: AMBIENT NPCS & ROTATING INTERACTABLES ---
+  if (targetName === 'npc_quad_coffee') {
+    return {
+      pages: [
+        {
+          speaker: 'CLAIRE',
+          text: 'Just grabbed an iced matcha from Dept 2! Did you know they opened the 2F Study Lounge & Wi-Fi Lab upstairs?'
+        },
+        {
+          speaker: 'CLAIRE',
+          text: 'Take the northeast staircase inside the Cafe & Linux Lab if you want to check out the view or help Tessa troubleshoot the Wi-Fi!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'vending_arcade') {
+    const pick = VENDING_FLAVORS[vendIndex % VENDING_FLAVORS.length];
+    vendIndex += 1;
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: `[SOUTH PLAZA VENDING] *CLUNK!* ${pick}`
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'south_tip_kiosk') {
+    const tip = CAMPUS_CYBER_TIPS[tipIndex % CAMPUS_CYBER_TIPS.length];
+    tipIndex += 1;
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: `[ACTIVE-RECALL KIOSK] ${tip}`
         }
       ]
     };

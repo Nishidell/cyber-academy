@@ -1795,70 +1795,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        221,
-        221,
-        221,
-        221,
-        221,
-        221,
-        221,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         272,
         272,
         272,
@@ -1883,6 +1819,70 @@
         238,
         238,
         238,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        240,
+        241,
+        241,
+        241,
+        241,
+        241,
+        242,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        410,
+        411,
+        411,
+        411,
+        411,
+        411,
+        412,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        257,
+        258,
+        258,
+        258,
+        258,
+        258,
+        259,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        427,
+        428,
+        428,
+        428,
+        428,
+        428,
+        429,
         0,
         0,
         0,
@@ -2211,70 +2211,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        255,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        221,
-        221,
-        221,
-        221,
-        221,
-        221,
-        221,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         272,
         272,
         272,
@@ -2299,6 +2235,70 @@
         238,
         238,
         238,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        206,
+        207,
+        207,
+        207,
+        207,
+        207,
+        208,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        274,
+        275,
+        275,
+        275,
+        275,
+        275,
+        276,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        223,
+        224,
+        224,
+        224,
+        224,
+        224,
+        225,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        291,
+        292,
+        292,
+        292,
+        292,
+        292,
+        293,
         0,
         0,
         0,
@@ -2673,6 +2673,11 @@
         0,
         0,
         0,
+        905,
+        906,
+        0,
+        905,
+        906,
         0,
         0,
         0,
@@ -2685,6 +2690,26 @@
         0,
         0,
         0,
+        905,
+        906,
+        0,
+        905,
+        906,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        921,
+        922,
+        0,
+        921,
+        922,
         0,
         0,
         0,
@@ -2697,36 +2722,11 @@
         0,
         0,
         0,
+        921,
+        922,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        921,
+        922,
         0,
         0,
         0,
@@ -2911,7 +2911,7 @@
         0,
         808,
         809,
-        0,
+        573,
         0,
         0,
         0,
@@ -2943,7 +2943,7 @@
         0,
         824,
         825,
-        0,
+        589,
         0,
         0,
         0,
@@ -3024,7 +3024,7 @@
         0,
         2225,
         2226,
-        2227,
+        0,
         0,
         0,
         0,
@@ -3089,11 +3089,11 @@
         0,
         0,
         0,
+        905,
+        906,
         0,
-        0,
-        0,
-        0,
-        0,
+        905,
+        906,
         0,
         0,
         0,
@@ -3106,6 +3106,26 @@
         0,
         0,
         0,
+        905,
+        906,
+        0,
+        905,
+        906,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        921,
+        922,
+        0,
+        921,
+        922,
         0,
         0,
         0,
@@ -3118,31 +3138,11 @@
         0,
         0,
         0,
+        921,
+        922,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        921,
+        922,
         0,
         0,
         0,
@@ -4330,30 +4330,30 @@
         1,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         1,
-        0,
-        0,
         1,
-        0,
-        0,
+        1,
+        1,
+        1,
+        1,
+        1,
         0,
         0,
         0,
+        1,
         0,
         0,
+        1,
         0,
         0,
         0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
         0,
         0,
         1,
@@ -4633,7 +4633,7 @@
         0,
         1,
         1,
-        0,
+        1,
         0,
         0,
         0,
@@ -4714,7 +4714,6 @@
         1,
         1,
         1,
-        1,
         0,
         0,
         0,
@@ -4737,6 +4736,7 @@
         0,
         0,
         0,
+        0,
         1,
         1,
         1,
@@ -4744,22 +4744,15 @@
         1,
         1,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         0,
         0,
-        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
         0,
         0,
         0,
@@ -4770,6 +4763,13 @@
         0,
         0,
         0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
         0,
         0,
         1,
@@ -5647,163 +5647,6 @@
           ]
         },
         {
-          "id": 13,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_oak_rustle",
-          "type": "nature",
-          "point": true,
-          "x": 70,
-          "y": 56,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_oak_rustle"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 26
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 91
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-oak-rustle"
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "24,10,8,4"
-            }
-          ]
-        },
-        {
-          "id": 14,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_pine",
-          "type": "nature",
-          "point": true,
-          "x": 118,
-          "y": 54,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_pine"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 93
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 14
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "18,10,8,4"
-            }
-          ]
-        },
-        {
-          "id": 15,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_oak_rustle",
-          "type": "nature",
-          "point": true,
-          "x": 166,
-          "y": 56,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_oak_rustle"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 26
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 91
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-oak-rustle"
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "24,10,8,4"
-            }
-          ]
-        },
-        {
           "id": 16,
           "rotation": 0,
           "visible": true,
@@ -5902,163 +5745,6 @@
           ]
         },
         {
-          "id": 18,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_oak_rustle",
-          "type": "nature",
-          "point": true,
-          "x": 349,
-          "y": 56,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_oak_rustle"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 26
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 91
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-oak-rustle"
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "24,10,8,4"
-            }
-          ]
-        },
-        {
-          "id": 19,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_pine",
-          "type": "nature",
-          "point": true,
-          "x": 397,
-          "y": 54,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_pine"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 93
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 14
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "18,10,8,4"
-            }
-          ]
-        },
-        {
-          "id": 20,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_oak_rustle",
-          "type": "nature",
-          "point": true,
-          "x": 445,
-          "y": 56,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_oak_rustle"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 26
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 91
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-oak-rustle"
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "24,10,8,4"
-            }
-          ]
-        },
-        {
           "id": 21,
           "rotation": 0,
           "visible": true,
@@ -6153,104 +5839,6 @@
               "name": "shadow",
               "type": "string",
               "value": "15,5,3,1"
-            }
-          ]
-        },
-        {
-          "id": 23,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_bush_flower",
-          "type": "nature",
-          "point": true,
-          "x": 96,
-          "y": 56,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_bush_flower"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 17
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "10,4,3,1"
-            }
-          ]
-        },
-        {
-          "id": 24,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_rock_large",
-          "type": "nature",
-          "point": true,
-          "x": 144,
-          "y": 54,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_rock_large"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 17
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "13,4,2,0"
             }
           ]
         },
@@ -6451,104 +6039,6 @@
           ]
         },
         {
-          "id": 29,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_bush_flower",
-          "type": "nature",
-          "point": true,
-          "x": 371,
-          "y": 56,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_bush_flower"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 17
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "10,4,3,1"
-            }
-          ]
-        },
-        {
-          "id": 30,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_rock_large",
-          "type": "nature",
-          "point": true,
-          "x": 419,
-          "y": 54,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_rock_large"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 17
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "13,4,2,0"
-            }
-          ]
-        },
-        {
           "id": 31,
           "rotation": 0,
           "visible": true,
@@ -6594,240 +6084,6 @@
               "name": "shadow",
               "type": "string",
               "value": "15,5,3,1"
-            }
-          ]
-        },
-        {
-          "id": 32,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tuft3_sway",
-          "type": "nature",
-          "point": true,
-          "x": 83,
-          "y": 45,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tuft3_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 6
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tuft3-sway"
-            }
-          ]
-        },
-        {
-          "id": 33,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tuft1_sway",
-          "type": "nature",
-          "point": true,
-          "x": 138,
-          "y": 38,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tuft1_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 6
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tuft1-sway"
-            }
-          ]
-        },
-        {
-          "id": 34,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tuft3_sway",
-          "type": "nature",
-          "point": true,
-          "x": 365,
-          "y": 42,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tuft3_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 6
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tuft3-sway"
-            }
-          ]
-        },
-        {
-          "id": 35,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tuft1_sway",
-          "type": "nature",
-          "point": true,
-          "x": 429,
-          "y": 38,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tuft1_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 6
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tuft1-sway"
-            }
-          ]
-        },
-        {
-          "id": 36,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_decal_daisy",
-          "type": "nature",
-          "point": true,
-          "x": 109,
-          "y": 40,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_decal_daisy"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 37,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_decal_yellow",
-          "type": "nature",
-          "point": true,
-          "x": 384,
-          "y": 40,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_decal_yellow"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
             }
           ]
         },
@@ -9738,104 +8994,6 @@
           ]
         },
         {
-          "id": 102,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_bush_big",
-          "type": "nature",
-          "point": true,
-          "x": 154,
-          "y": 256,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_bush_big"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 15
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 24
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "15,5,3,1"
-            }
-          ]
-        },
-        {
-          "id": 103,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_bush_big",
-          "type": "nature",
-          "point": true,
-          "x": 358,
-          "y": 256,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_bush_big"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 15
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 24
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 20
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "15,5,3,1"
-            }
-          ]
-        },
-        {
           "id": 104,
           "rotation": 0,
           "visible": true,
@@ -10207,84 +9365,6 @@
           ]
         },
         {
-          "id": 113,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tulip_sway",
-          "type": "nature",
-          "point": true,
-          "x": 99,
-          "y": 259,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tulip_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tulip-sway"
-            }
-          ]
-        },
-        {
-          "id": 114,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tulip_sway",
-          "type": "nature",
-          "point": true,
-          "x": 394,
-          "y": 259,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tulip_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tulip-sway"
-            }
-          ]
-        },
-        {
           "id": 115,
           "rotation": 0,
           "visible": true,
@@ -10293,162 +9373,6 @@
           "point": true,
           "x": 458,
           "y": 182,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tulip_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tulip-sway"
-            }
-          ]
-        },
-        {
-          "id": 116,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tulip_sway",
-          "type": "nature",
-          "point": true,
-          "x": 86,
-          "y": 253,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tulip_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tulip-sway"
-            }
-          ]
-        },
-        {
-          "id": 117,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tulip_sway",
-          "type": "nature",
-          "point": true,
-          "x": 131,
-          "y": 259,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tulip_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tulip-sway"
-            }
-          ]
-        },
-        {
-          "id": 118,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tulip_sway",
-          "type": "nature",
-          "point": true,
-          "x": 374,
-          "y": 259,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "hf_tulip_sway"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 4
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "hf-tulip-sway"
-            }
-          ]
-        },
-        {
-          "id": 119,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_hf_tulip_sway",
-          "type": "nature",
-          "point": true,
-          "x": 422,
-          "y": 253,
           "width": 0,
           "height": 0,
           "properties": [
@@ -11796,6 +10720,29 @@
               "value": "188,252;316,252;316,366;188,366"
             }
           ]
+        },
+        {
+          "height": 16,
+          "id": 201,
+          "name": "south_tip_kiosk",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "CYBER TIP KIOSK"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[CYBER TIP KIOSK] Daily active-recall security tip terminal!"
+            }
+          ],
+          "rotation": 0,
+          "type": "interactable",
+          "visible": true,
+          "width": 16,
+          "x": 304,
+          "y": 192
         }
       ],
       "opacity": 1,
@@ -11806,7 +10753,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 164,
+  "nextobjectid": 202,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

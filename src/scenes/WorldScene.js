@@ -15,7 +15,10 @@ import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
 import { elevatorOverlay, ACADEMIC_FLOORS } from '../overlays/ElevatorOverlay.js';
-import { applyPlayerAppearance } from '../systems/PlayerSpriteFactory.js';
+import {
+  applyPlayerAppearance,
+  CUSTOM_PLAYER_ANIM_PREFIX
+} from '../systems/PlayerSpriteFactory.js';
 import {
   getCrushProfile,
   personalizeDialoguePages,
@@ -31,7 +34,8 @@ const MAP_TITLES = {
   orientation_hall: 'ACADEMIC HALL 1F: ORIENTATION',
   academic_2f: 'ACADEMIC HALL 2F: CYBER OFFICE',
   academic_3f: 'ACADEMIC HALL 3F: DEAN COMMAND',
-  cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB',
+  cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB (1F)',
+  cafe_2f: 'CAFE 2F: STUDY & WI-FI LAB',
   south_campus: 'SOUTH CAMPUS PLAZA',
   arcade_merch_wing: 'DEPT 3: ARCADE & MERCH WING'
 };
@@ -772,7 +776,10 @@ export class WorldScene extends Phaser.Scene {
       this.player.setVelocity(0, 0);
       this.pauseWalkingNpcAnims();
       this.nearHint.setVisible(false);
-      const idleKey = `player-idle-${this.facing}`;
+      const animPrefix = this.anims.exists(`${CUSTOM_PLAYER_ANIM_PREFIX}-idle-${this.facing}`)
+        ? CUSTOM_PLAYER_ANIM_PREFIX
+        : 'player';
+      const idleKey = `${animPrefix}-idle-${this.facing}`;
       if (this.player.anims.currentAnim?.key !== idleKey) {
         this.player.play(idleKey, true);
       }
@@ -997,8 +1004,11 @@ export class WorldScene extends Phaser.Scene {
 
     this.player.setVelocity(vx, vy);
 
+    const animPrefix = this.anims.exists(`${CUSTOM_PLAYER_ANIM_PREFIX}-idle-${this.facing}`)
+      ? CUSTOM_PLAYER_ANIM_PREFIX
+      : 'player';
     const animKey =
-      vx !== 0 || vy !== 0 ? `player-walk-${this.facing}` : `player-idle-${this.facing}`;
+      vx !== 0 || vy !== 0 ? `${animPrefix}-walk-${this.facing}` : `${animPrefix}-idle-${this.facing}`;
     if (this.player.anims.currentAnim?.key !== animKey) {
       this.player.play(animKey, true);
     }
@@ -1076,11 +1086,13 @@ export class WorldScene extends Phaser.Scene {
         'sticky_note_desk',
         'study_desk_2f',
         'office_whiteboard',
-        'dean_office_desk'
+        'dean_office_desk',
+        'cafe_wifi_notice',
+        'cafe_2f_study_notes'
       ].includes(tName)
     ) {
       soundManager.playSfx('page');
-    } else if (['snack_fridge', 'cafe_counter', 'office_coffee'].includes(tName)) {
+    } else if (['snack_fridge', 'cafe_counter', 'office_coffee', 'cafe_2f_espresso', 'vending_arcade'].includes(tName)) {
       soundManager.playSfx('coffee');
     } else {
       soundManager.playSfx('interact');
@@ -1116,6 +1128,9 @@ export class WorldScene extends Phaser.Scene {
         flags[dialogue.setFlag] = true;
         this.registry.set('storyFlags', flags);
         shouldAutoSave = true;
+      }
+      if (dialogue.playSfx) {
+        soundManager.playSfx(dialogue.playSfx);
       }
       if (dialogue.journalEntry) {
         this.addJournalEntry(personalizeText(dialogue.journalEntry, playerName, playerGender));

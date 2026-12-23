@@ -23,6 +23,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         academic_2f: 'stairs_to_1f',
         academic_3f: 'stairs_to_2f',
         cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -41,6 +42,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         academic_2f: 'stairs_to_1f',
         academic_3f: 'stairs_to_2f',
         cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -64,6 +66,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         academic_2f: 'stairs_to_1f',
         academic_3f: 'stairs_to_2f',
         cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -83,6 +86,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         academic_2f: 'stairs_to_1f',
         academic_3f: 'stairs_to_2f',
         cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -101,6 +105,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         academic_2f: 'stairs_to_1f',
         academic_3f: 'stairs_to_2f',
         cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -119,6 +124,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
         cafe_linux_lab: 'npc_kai_cafe',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -136,6 +142,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
         cafe_linux_lab: 'cafe_kiosk_pc',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -153,6 +160,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
         cafe_linux_lab: 'linux_lab_terminal',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }
@@ -171,6 +179,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         academic_2f: 'stairs_to_1f',
         academic_3f: 'stairs_to_2f',
         cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
         south_campus: 'door_to_quad',
         arcade_merch_wing: 'door_to_south'
       }

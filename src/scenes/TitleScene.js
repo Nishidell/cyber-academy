@@ -288,6 +288,7 @@ export class TitleScene extends Phaser.Scene {
       academic_2f: 'ACADEMIC HALL 2F',
       academic_3f: 'ACADEMIC HALL 3F',
       cafe_linux_lab: 'CAFE & LINUX LAB',
+      cafe_2f: 'CAFE & LAB 2F',
       south_campus: 'SOUTH PLAZA',
       arcade_merch_wing: 'ARCADE & MERCH WING'
     };

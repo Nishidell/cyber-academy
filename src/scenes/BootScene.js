@@ -13,6 +13,7 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('academic_2f', 'assets/maps/academic_2f.json');
     this.load.tilemapTiledJSON('academic_3f', 'assets/maps/academic_3f.json');
     this.load.tilemapTiledJSON('cafe_linux_lab', 'assets/maps/cafe_linux_lab.json');
+    this.load.tilemapTiledJSON('cafe_2f', 'assets/maps/cafe_2f.json');
     this.load.tilemapTiledJSON('south_campus', 'assets/maps/south_campus.json');
     this.load.tilemapTiledJSON('arcade_merch_wing', 'assets/maps/arcade_merch_wing.json');
 

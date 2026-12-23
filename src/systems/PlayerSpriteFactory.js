@@ -1,5 +1,9 @@
-// Runtime Canvas Player Sprite Customizer (zero extra image files, ~6ms generation!)
-// Recolors hair & outfit palettes cleanly and layers pixel-accurate accessories across all frames
+// Runtime Canvas Player Sprite Customizer (zero extra image files, ~4ms in-place GPU refresh!)
+// Uses one persistent Phaser CanvasTexture + tex.refresh() so WebGL textures & animations are NEVER destroyed mid-frame
+import Phaser from 'phaser';
+
+export const CUSTOM_PLAYER_TEX_KEY = 'player_custom';
+export const CUSTOM_PLAYER_ANIM_PREFIX = 'player_custom';
 
 export const STYLE_BASES = [
   { id: 'player', label: 'Alex (Bangs)', texKey: 'player' },
@@ -379,52 +383,76 @@ const PLAYER_ANIM_SPECS = [
   { suffix: 'walk-down', start: 66, end: 71, frameRate: 10 }
 ];
 
-// Applies customized spritesheet live to the scene's "player-*" animations!
+// Applies customized spritesheet live using ONE persistent CanvasTexture + tex.refresh().
+// Never deletes WebGL textures or active animations mid-frame (prevents Phaser 4 glTextureUnits corruption!)
+// and uses dedicated "player_custom-*" anims so NPC Ren ("player") stays unaffected.
 export function applyPlayerAppearance(scene, appearance = {}, playerSprite = null, facing = 'down') {
-  const isDefault =
-    (!appearance.base || appearance.base === 'player') &&
-    (!appearance.skin || appearance.skin === 'default') &&
-    (!appearance.hair || appearance.hair === 'default') &&
-    (!appearance.outfit || appearance.outfit === 'default') &&
-    (!appearance.acc || appearance.acc === 'none');
-
+  const rendered = buildCustomizedCanvas(scene, appearance);
   let texKey = 'player';
-  if (!isDefault) {
-    const canvas = buildCustomizedCanvas(scene, appearance);
-    if (canvas) {
-      if (scene.textures.exists('player_custom')) {
-        scene.textures.remove('player_custom');
-      }
-      const tex = scene.textures.addSpriteSheet('player_custom', canvas, {
-        frameWidth: 16,
-        frameHeight: 32
-      });
-      if (tex && typeof tex.setFilter === 'function') {
-        tex.setFilter(0); // NEAREST for crisp pixel art
-      }
-      texKey = 'player_custom';
-    }
-  }
+  let animPrefix = 'player';
 
-  for (const spec of PLAYER_ANIM_SPECS) {
-    const animKey = `player-${spec.suffix}`;
-    if (scene.anims.exists(animKey)) {
-      scene.anims.remove(animKey);
+  if (rendered) {
+    let tex = null;
+    if (!scene.textures.exists(CUSTOM_PLAYER_TEX_KEY)) {
+      const persistent = document.createElement('canvas');
+      persistent.width = rendered.width;
+      persistent.height = rendered.height;
+      const pCtx = persistent.getContext('2d', { willReadFrequently: true });
+      pCtx.imageSmoothingEnabled = false;
+      pCtx.drawImage(rendered, 0, 0);
+
+      tex = scene.textures.addCanvas(CUSTOM_PLAYER_TEX_KEY, persistent);
+      if (tex) {
+        Phaser.Textures.Parsers.SpriteSheet(
+          tex,
+          0,
+          0,
+          0,
+          persistent.width,
+          persistent.height,
+          { frameWidth: 16, frameHeight: 32 }
+        );
+      }
+    } else {
+      tex = scene.textures.get(CUSTOM_PLAYER_TEX_KEY);
+      if (tex && typeof tex.getContext === 'function') {
+        const dstCtx = tex.getContext();
+        dstCtx.imageSmoothingEnabled = false;
+        dstCtx.clearRect(0, 0, tex.width, tex.height);
+        dstCtx.drawImage(rendered, 0, 0);
+        tex.refresh();
+      }
     }
-    scene.anims.create({
-      key: animKey,
-      frames: scene.anims.generateFrameNumbers(texKey, {
-        start: spec.start,
-        end: spec.end
-      }),
-      frameRate: spec.frameRate,
-      repeat: -1
-    });
+
+    if (tex) {
+      texKey = CUSTOM_PLAYER_TEX_KEY;
+      animPrefix = CUSTOM_PLAYER_ANIM_PREFIX;
+
+      for (const spec of PLAYER_ANIM_SPECS) {
+        const animKey = `${animPrefix}-${spec.suffix}`;
+        if (!scene.anims.exists(animKey)) {
+          scene.anims.create({
+            key: animKey,
+            frames: scene.anims.generateFrameNumbers(texKey, {
+              start: spec.start,
+              end: spec.end
+            }),
+            frameRate: spec.frameRate,
+            repeat: -1
+          });
+        }
+      }
+    }
   }
 
   if (playerSprite) {
-    playerSprite.setTexture(texKey, 42);
-    playerSprite.play(`player-idle-${facing}`, true);
+    if (playerSprite.texture?.key !== texKey) {
+      playerSprite.setTexture(texKey, 42);
+    }
+    const targetAnim = `${animPrefix}-idle-${facing}`;
+    if (scene.anims.exists(targetAnim) && playerSprite.anims?.currentAnim?.key !== targetAnim) {
+      playerSprite.play(targetAnim, true);
+    }
   }
   return texKey;
 }

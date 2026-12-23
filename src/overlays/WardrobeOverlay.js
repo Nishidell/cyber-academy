@@ -30,12 +30,12 @@ const WARDROBE_CSS = `
   display: flex;
 }
 .wd-card {
-  width: min(640px, 95vw);
+  width: min(650px, 95vw);
   max-height: 92vh;
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-  border: 3px solid #d97706;
+  background: #0f172a;
+  border: 2px solid #2b4c7e;
   border-radius: 12px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.82);
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.88);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -45,41 +45,49 @@ const WARDROBE_CSS = `
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  background: #172033;
-  border-bottom: 2px solid #92400e;
+  background: #060d19;
+  border-bottom: 1px solid #2b4c7e;
+  flex-shrink: 0;
 }
 .wd-title {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 900;
-  color: #fde68a;
+  color: #38bdf8;
   letter-spacing: 0.7px;
 }
 .wd-close {
   font-family: monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 900;
-  color: #fee2e2;
-  background: #991b1b;
+  color: #f8fafc;
+  background: #060d19;
   border: 1px solid #ef4444;
-  border-radius: 4px;
-  padding: 3px 9px;
+  border-radius: 6px;
+  padding: 4px 9px;
   cursor: pointer;
+}
+.wd-close:hover {
+  background: #ef4444;
+  color: #060d19;
 }
 .wd-body {
   display: grid;
   grid-template-columns: 168px 1fr;
   gap: 12px;
   padding: 12px;
-  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 .wd-mirror-col {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  background: #0b1324;
-  border: 2px solid #334155;
-  border-radius: 8px;
+  background: #060d19;
+  border: 2px solid #2b4c7e;
+  border-radius: 10px;
   padding: 10px 8px;
 }
 .wd-mirror-lbl {
@@ -91,8 +99,8 @@ const WARDROBE_CSS = `
 .wd-canvas {
   width: 96px;
   height: 128px;
-  background: radial-gradient(circle at 50% 62%, #1e3a5f 0%, #091223 78%);
-  border: 2px solid #475569;
+  background: radial-gradient(circle at 50% 62%, #13223b 0%, #060d19 78%);
+  border: 2px solid #2b4c7e;
   border-radius: 8px;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -108,16 +116,20 @@ const WARDROBE_CSS = `
   font-size: 9.5px;
   font-weight: 900;
   color: #e2e8f0;
-  background: #1e293b;
-  border: 1px solid #475569;
-  border-radius: 4px;
+  background: #13223b;
+  border: 1px solid #2b4c7e;
+  border-radius: 6px;
   padding: 5px 4px;
   cursor: pointer;
 }
+.wd-sm-btn:hover { border-color: #38bdf8; }
 .wd-controls {
   display: flex;
   flex-direction: column;
   gap: 9px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 4px 4px 0;
 }
 .wd-group-lbl {
   font-size: 9.5px;
@@ -135,17 +147,18 @@ const WARDROBE_CSS = `
   font-size: 9.5px;
   font-weight: 800;
   color: #cbd5e1;
-  background: #131f35;
-  border: 1px solid #334155;
-  border-radius: 5px;
+  background: #13223b;
+  border: 1px solid #2b4c7e;
+  border-radius: 6px;
   padding: 4px 8px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
+.wd-chip:hover { border-color: #38bdf8; }
 .wd-chip.is-picked {
-  color: #020617;
+  color: #060d19;
   background: #facc15;
   border-color: #fef08a;
 }
@@ -160,24 +173,30 @@ const WARDROBE_CSS = `
   display: flex;
   gap: 8px;
   padding: 8px 12px;
-  background: #0b1324;
-  border-top: 1px solid #1e293b;
+  background: #060d19;
+  border-top: 1px solid #2b4c7e;
+  flex-shrink: 0;
 }
 .wd-save-btn {
   flex: 1;
   font-family: monospace;
   font-size: 11.5px;
   font-weight: 900;
-  color: #052e16;
+  color: #060d19;
   background: #4ade80;
-  border: 2px solid #86efac;
-  border-radius: 5px;
-  padding: 8px 10px;
+  border: 2px solid #060d19;
+  border-radius: 8px;
+  padding: 9px 10px;
   cursor: pointer;
+  box-shadow: 0 2px 0 0 #060d19;
 }
 @media (max-width: 520px) {
   .wd-body {
     grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  .wd-controls {
+    overflow-y: visible;
   }
   .wd-canvas {
     width: 80px;
