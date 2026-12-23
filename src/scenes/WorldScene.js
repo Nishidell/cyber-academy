@@ -14,6 +14,7 @@ import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
+import { elevatorOverlay, ACADEMIC_FLOORS } from '../overlays/ElevatorOverlay.js';
 import { applyPlayerAppearance } from '../systems/PlayerSpriteFactory.js';
 import {
   getCrushProfile,
@@ -27,7 +28,9 @@ const INTERACT_REACH = 9;
 const MAP_TITLES = {
   dorm_room: 'CADET DORM',
   campus_quad: 'CAMPUS QUAD',
-  orientation_hall: 'DEPT 1: ORIENTATION HALL',
+  orientation_hall: 'ACADEMIC HALL 1F: ORIENTATION',
+  academic_2f: 'ACADEMIC HALL 2F: CYBER OFFICE',
+  academic_3f: 'ACADEMIC HALL 3F: DEAN COMMAND',
   cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB',
   south_campus: 'SOUTH CAMPUS PLAZA',
   arcade_merch_wing: 'DEPT 3: ARCADE & MERCH WING'
@@ -741,13 +744,14 @@ export class WorldScene extends Phaser.Scene {
     }
     if (this.isTransitioning) return;
 
-    // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, or Tutorial is open
+    // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, Elevator, or Tutorial is open
     const overlayActive =
       cyberDeck.isOpen ||
       terminalOverlay.isOpen ||
       tutorialOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
-      bitBotTrivia.isOpen;
+      bitBotTrivia.isOpen ||
+      elevatorOverlay.isOpen;
     if (this.input.keyboard) {
       this.input.keyboard.enabled = !overlayActive;
     }
@@ -1048,10 +1052,35 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
 
+    if (this.activeTarget.name === 'elevator_academic') {
+      soundManager.playSfx('tap');
+      touchControls.reset();
+      elevatorOverlay.open({
+        buildingTitle: 'MAIN ACADEMIC HALL',
+        currentMap: this.mapKey,
+        floors: ACADEMIC_FLOORS,
+        onSelectFloor: (targetMap, targetSpawn) => {
+          this.transitionToMap(targetMap, targetSpawn);
+        }
+      });
+      return;
+    }
+
     const tName = this.activeTarget.name;
-    if (['bookshelf', 'checkin_desk', 'osint_board', 'arcade_leaderboard'].includes(tName)) {
+    if (
+      [
+        'bookshelf',
+        'checkin_desk',
+        'osint_board',
+        'arcade_leaderboard',
+        'sticky_note_desk',
+        'study_desk_2f',
+        'office_whiteboard',
+        'dean_office_desk'
+      ].includes(tName)
+    ) {
       soundManager.playSfx('page');
-    } else if (['snack_fridge', 'cafe_counter'].includes(tName)) {
+    } else if (['snack_fridge', 'cafe_counter', 'office_coffee'].includes(tName)) {
       soundManager.playSfx('coffee');
     } else {
       soundManager.playSfx('interact');
@@ -1335,7 +1364,8 @@ export class WorldScene extends Phaser.Scene {
       this.dialogueBox?.isOpen ||
       terminalOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
-      bitBotTrivia.isOpen
+      bitBotTrivia.isOpen ||
+      elevatorOverlay.isOpen
     ) {
       return;
     }

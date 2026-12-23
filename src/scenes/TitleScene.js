@@ -203,7 +203,9 @@ export class TitleScene extends Phaser.Scene {
     const mapLabels = {
       dorm_room: 'CADET DORM',
       campus_quad: 'CAMPUS QUAD',
-      orientation_hall: 'ORIENTATION HALL',
+      orientation_hall: 'ACADEMIC HALL 1F',
+      academic_2f: 'ACADEMIC HALL 2F',
+      academic_3f: 'ACADEMIC HALL 3F',
       cafe_linux_lab: 'CAFE & LINUX LAB',
       south_campus: 'SOUTH PLAZA',
       arcade_merch_wing: 'ARCADE & MERCH WING'

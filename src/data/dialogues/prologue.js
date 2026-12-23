@@ -25,6 +25,9 @@ export const SPEAKER_COLORS = {
   OWEN: '#34d399',
   'PROF. TUXWORTH': '#4ade80',
   'PROF. KAEL': '#38bdf8',
+  MILO: '#38bdf8',
+  SAKI: '#f472b6',
+  ARIA: '#facc15',
   JOURNAL: '#c084fc',
   PHONE: '#94a3b8',
   SYSTEM: '#38bdf8'
@@ -919,7 +922,240 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'PROF. KAEL',
-          text: 'Earn all 5 Department Seals and I will see you at Dept 6: SOC Command for your final Blue Shield evaluation!'
+          text: 'By the way, feel free to ride the Elevator or climb the Stairs to 2F (Cyber Office) and 3F (Dean Command Deck) anytime!'
+        }
+      ]
+    };
+  }
+
+  // --- MAIN ACADEMIC HALL 2F: CYBER LAB & STUDENT OFFICE (ADVENT-STYLE OFFICE SIDE-QUEST!) ---
+  if (targetName === 'npc_milo') {
+    if (flags.patchedLabServer2F) {
+      return {
+        pages: [
+          {
+            speaker: 'MILO',
+            text: 'You seriously saved my shift, Cadet! Telnet (Port 23) is disabled and encrypted SSH (Port 22) is running cleanly!'
+          },
+          {
+            speaker: 'MILO',
+            text: 'Never send admin passwords in plaintext over the network - SSH encryption keeps eavesdroppers blind!'
+          }
+        ]
+      };
+    }
+    if (flags.foundStickyTicket2F) {
+      return {
+        pages: [
+          {
+            speaker: 'MILO',
+            text: 'Awesome, you found Ticket #IT-443 on the Sticky-Note Desk! Walk up to the Lab Server Rack right beside me and patch Port 23 -> SSH Port 22!'
+          }
+        ]
+      };
+    }
+    return {
+      setFlag: 'talkedMilo2F',
+      pages: [
+        {
+          speaker: 'MILO',
+          text: 'Hey Cadet! Welcome to 2F: Cyber Lab & Student Office! Could you lend me a hand with a quick office security task?'
+        },
+        {
+          speaker: 'MILO',
+          text: 'Our Lab Server Rack right beside me still has an old unencrypted Port 23 (Telnet) left open from testing!'
+        },
+        {
+          speaker: 'MILO',
+          text: 'Check the Sticky-Note Desk over on the left side of the office for Ticket #IT-443, then come back to patch the Lab Server Rack!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'sticky_note_desk') {
+    if (flags.patchedLabServer2F) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[TICKET #IT-443 - CLOSED] Port 23 (Telnet plaintext) disabled; Port 22 (SSH encrypted) verified active.'
+          }
+        ]
+      };
+    }
+    return {
+      setFlag: 'foundStickyTicket2F',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[STICKY NOTE - TICKET #IT-443] "URGENT: Disable plaintext Telnet (Port 23) on 2F Lab Server Rack and enforce encrypted SSH (Port 22)!"'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Got Ticket #IT-443! Telnet sends passwords in plain readable text, while SSH encrypts the tunnel. Heading to the Lab Server Rack!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'office_server_rack') {
+    if (flags.patchedLabServer2F) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[2F LAB SERVER RACK] Status: HARDENED | Port 23 (Telnet): CLOSED | Port 22 (SSH): ENCRYPTED & ACTIVE.'
+          }
+        ]
+      };
+    }
+    if (!flags.foundStickyTicket2F) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[2F LAB SERVER RACK] WARNING: Legacy Port 23 (Telnet) open! Verify change ticket before applying config.'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Better check the Sticky-Note Desk on the left (or talk to Milo beside this rack) for the IT change ticket first!'
+          }
+        ]
+      };
+    }
+    return {
+      setFlag: 'patchedLabServer2F',
+      journalEntry:
+        '2F Office Side-Quest Complete! Read Ticket #IT-443, closed plaintext Telnet (Port 23), and enabled encrypted SSH (Port 22) for Milo.',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F LAB SERVER RACK] Applying Ticket #IT-443: Closing Port 23 (Telnet)... Enabling Port 22 (SSH)... DONE!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Nice! No more plaintext passwords floating across the 2F office network. Let me tell Milo!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_saki') {
+    return {
+      pages: [
+        {
+          speaker: 'SAKI',
+          text: 'Hey Cadet! Welcome to the 2F Tech Club office! Having multi-floor buildings beats running across ten separate cottages, right?'
+        },
+        {
+          speaker: 'SAKI',
+          text: 'Take the stairs or elevator up to 3F to see the Blue Shield Trophy Case and the view overlooking the whole Campus Quad!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'office_whiteboard') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F WHITEBOARD] Common Port Cheat Sheet: 22 = SSH (Encrypted), 23 = Telnet (Plaintext - Avoid!), 80 = HTTP, 443 = HTTPS.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'study_desk_2f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[STUDY FLASHCARDS] CIA Triad: Confidentiality (keep secrets private), Integrity (prevent tampering), Availability (keep systems online).'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'office_coffee') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F COFFEE BAR] Fresh campus cold brew poured! Smells way safer than Kai\'s shady free-latte website.'
+        }
+      ]
+    };
+  }
+
+  // --- MAIN ACADEMIC HALL 3F: DEAN'S COMMAND SUITE & BLUE SHIELD TROPHY DECK ---
+  if (targetName === 'trophy_case_3f') {
+    const count = earnedSeals.length;
+    const sealNames = earnedSeals.length ? earnedSeals.join(', ') : 'None yet - clear Dept 1 downstairs!';
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: `[BLUE SHIELD HALL OF FAME] Your Current Progress: ${count} / 6 Department Seals earned! (${sealNames})`
+        },
+        {
+          speaker: 'CADET',
+          text: count >= 3
+            ? 'Halfway to the Blue Shield License! These plaques look awesome up here on 3F.'
+            : 'Someday all 6 Department Seals are going to shine right inside this trophy case!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_aria') {
+    return {
+      pages: [
+        {
+          speaker: 'ARIA',
+          text: 'Welcome to the 3F Command Deck, Cadet! I graduated last year with my Blue Shield License and now mentor rookies.'
+        },
+        {
+          speaker: 'ARIA',
+          text: 'Pro tip: whenever you forget an Event ID, Linux permission bit, or web bug, pop open your Cyber Phone Field Guide or drill with BitBot in South Plaza!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'campus_radar_3f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: `[3F NETWORK RADAR] Academic Hall 1F: ${
+            hasIdentitySeal ? 'SECURED' : 'ALERT (4720)'
+          } | Cafe Linux Lab: ${hasShellSeal ? 'SECURED' : 'PENDING'} | South Arcade API: ${
+            hasWebSeal ? 'SECURED' : 'PENDING'
+          } | 2F Office Server: ${flags.patchedLabServer2F ? 'SSH SECURED' : 'PORT 23 OPEN!'}`
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'dean_office_desk') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[DEAN VERA\'S DESK] Neatly stacked cadet applications, Blue Shield badge molds, and a sticky note: "Always verify with evidence."'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'campus_telescope_3f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[3F OBSERVATION DECK] From up here you can see the whole sunlit Campus Quad, the Eco-Pond ducks, and South Plaza beyond the southern trees!'
         }
       ]
     };

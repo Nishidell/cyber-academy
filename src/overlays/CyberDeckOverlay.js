@@ -77,7 +77,7 @@ const WORLD_SECTORS = [
     short: 'QUAD',
     name: 'Main Campus Quad',
     desc: 'North Hub: Cadet Dorm, Dept 1 (Orientation Hall), & Dept 2 (Cafe & Linux Lab).',
-    maps: ['dorm_room', 'campus_quad', 'orientation_hall', 'cafe_linux_lab'],
+    maps: ['dorm_room', 'campus_quad', 'orientation_hall', 'academic_2f', 'academic_3f', 'cafe_linux_lab'],
     mainTarget: { mapKey: 'campus_quad', spawn: 'player_spawn', label: 'MAIN QUAD' },
     subTargets: [
       { mapKey: 'dorm_room', spawn: 'from_quad', label: 'DORM', isUnlocked: () => true },
@@ -1633,7 +1633,9 @@ class CyberDeckOverlay {
             'door_to_dept1',
             'door_to_dept2',
             'door_to_dept3',
-            'south_gate'
+            'south_gate',
+            'stairs_to_1f',
+            'stairs_to_2f'
           ].includes(tgt)
         );
       });

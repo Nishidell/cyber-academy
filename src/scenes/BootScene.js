@@ -10,6 +10,8 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('dorm_room', 'assets/maps/dorm_room.json');
     this.load.tilemapTiledJSON('campus_quad', 'assets/maps/campus_quad.json');
     this.load.tilemapTiledJSON('orientation_hall', 'assets/maps/orientation_hall.json');
+    this.load.tilemapTiledJSON('academic_2f', 'assets/maps/academic_2f.json');
+    this.load.tilemapTiledJSON('academic_3f', 'assets/maps/academic_3f.json');
     this.load.tilemapTiledJSON('cafe_linux_lab', 'assets/maps/cafe_linux_lab.json');
     this.load.tilemapTiledJSON('south_campus', 'assets/maps/south_campus.json');
     this.load.tilemapTiledJSON('arcade_merch_wing', 'assets/maps/arcade_merch_wing.json');
@@ -96,6 +98,10 @@ export class BootScene extends Phaser.Scene {
     this.load.image('recycle_bin', 'assets/props/recycle_bin.png');
     this.load.image('table_study_spread', 'assets/props/table_study_spread.png');
     this.load.image('table_cafe_spread', 'assets/props/table_cafe_spread.png');
+    this.load.image('elevator_door', 'assets/props/elevator_door.png');
+    this.load.image('stairs_up', 'assets/props/stairs_up.png');
+    this.load.image('stairs_down', 'assets/props/stairs_down.png');
+    this.load.image('trophy_case', 'assets/props/trophy_case.png');
     this.load.spritesheet('bitbot', 'assets/props/bitbot_strip.png', {
       frameWidth: 16,
       frameHeight: 24

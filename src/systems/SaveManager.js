@@ -8,6 +8,8 @@ const VALID_MAPS = new Set([
   'dorm_room',
   'campus_quad',
   'orientation_hall',
+  'academic_2f',
+  'academic_3f',
   'cafe_linux_lab',
   'south_campus',
   'arcade_merch_wing'
@@ -51,6 +53,9 @@ export function createDefaultSave() {
         talkedMentorLeo: false,
         inspectedMerchBoard: false,
         reportedDept3Complete: false,
+        talkedMilo2F: false,
+        foundStickyTicket2F: false,
+        patchedLabServer2F: false,
         sawMikaAtTower: false,
         unmaskedPhantomPacket: false
       }

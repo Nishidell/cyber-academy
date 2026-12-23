@@ -786,8 +786,6 @@
         0,
         0,
         0,
-        1490,
-        1491,
         0,
         0,
         0,
@@ -800,14 +798,16 @@
         0,
         0,
         0,
-        1492,
-        1493,
         0,
         0,
         0,
         0,
-        1506,
-        1507,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         973,
@@ -820,14 +820,14 @@
         0,
         969,
         523,
-        1508,
-        1509,
         0,
         0,
         0,
         0,
-        1522,
-        1523,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         989,
@@ -840,8 +840,8 @@
         0,
         985,
         539,
-        1524,
-        1525,
+        0,
+        0,
         0,
         0,
         0,
@@ -1332,8 +1332,8 @@
         1,
         1,
         1,
-        1,
-        1,
+        0,
+        0,
         0,
         0,
         1,
@@ -1346,8 +1346,8 @@
         0,
         1,
         1,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -1732,8 +1732,165 @@
           "type": "npc",
           "visible": true,
           "width": 16,
+          "x": 240,
+          "y": 112
+        },
+        {
+          "height": 0,
+          "id": 30,
+          "name": "prop_elevator",
+          "point": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "elevator_door"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 0,
+          "x": 32,
+          "y": 16
+        },
+        {
+          "height": 0,
+          "id": 31,
+          "name": "prop_stairs_up",
+          "point": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "stairs_up"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ],
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 0,
           "x": 256,
-          "y": 64
+          "y": 16
+        },
+        {
+          "height": 16,
+          "id": 32,
+          "name": "elevator_academic",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "ELEVATOR (1F-3F)"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "Main Academic Hall Elevator."
+            }
+          ],
+          "rotation": 0,
+          "type": "interactable",
+          "visible": true,
+          "width": 32,
+          "x": 32,
+          "y": 32
+        },
+        {
+          "height": 16,
+          "id": 33,
+          "name": "stairs_to_2f",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "STAIRS UP (2F)"
+            },
+            {
+              "name": "targetMap",
+              "type": "string",
+              "value": "academic_2f"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_1f_stairs"
+            }
+          ],
+          "rotation": 0,
+          "type": "door",
+          "visible": true,
+          "width": 32,
+          "x": 256,
+          "y": 32
+        },
+        {
+          "height": 0,
+          "id": 34,
+          "name": "from_elevator",
+          "point": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 48,
+          "y": 56
+        },
+        {
+          "height": 0,
+          "id": 35,
+          "name": "from_2f_stairs",
+          "point": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 272,
+          "y": 56
         }
       ],
       "opacity": 1,
@@ -1744,7 +1901,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 10,
+  "nextobjectid": 36,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

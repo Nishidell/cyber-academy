@@ -9334,7 +9334,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "ORIENTATION"
+              "value": "ACADEMIC HALL (1F-3F)"
             },
             {
               "name": "targetMap",
@@ -9408,7 +9408,7 @@
             {
               "name": "title",
               "type": "string",
-              "value": "DEPT 1: ORIENTATION HALL"
+              "value": "MAIN ACADEMIC HALL (1F-3F)"
             }
           ]
         },
@@ -9472,7 +9472,7 @@
             {
               "name": "promptText",
               "type": "string",
-              "value": "[DEPT 1: ORIENTATION HALL] Identity Seal Wing - Accounts, Event Logs & OSINT."
+              "value": "[MAIN ACADEMIC HALL] 1F: Orientation Hall (Dept 1) | 2F: Cyber Lab & Student Office | 3F: Dean Command & Trophy Deck (Elevator & Stairs inside!)"
             }
           ]
         },
