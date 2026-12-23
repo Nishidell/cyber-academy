@@ -690,7 +690,7 @@ class PrologueOverlay {
       this.render();
     });
     this.footerEl.querySelector('.js-start').addEventListener('click', () => {
-      soundManager.playSfx('door');
+      soundManager.playSfx('chime');
       this.finish();
     });
   }

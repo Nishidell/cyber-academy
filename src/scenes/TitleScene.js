@@ -128,7 +128,8 @@ export class TitleScene extends Phaser.Scene {
   create() {
     touchControls.init();
     touchControls.setGameplayHudVisible(false);
-    soundManager.playBgm('campus');
+    soundManager.setOutdoorAmbience(false);
+    soundManager.playBgm();
 
     // Render live sunlit Campus Quad panning gently behind the Title Screen
     this.buildAnimatedBackdrop();

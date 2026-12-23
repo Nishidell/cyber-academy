@@ -134,9 +134,10 @@ export class WorldScene extends Phaser.Scene {
     touchControls.setGameplayHudVisible(true);
     touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
 
-    // Switch Lo-Fi ambiance smoothly between sunlit outdoor campus plazas and cozy interior rooms
+    // Play selected Campus Radio track + subtle sunlit outdoor birdsong on open plazas
     const isOutdoor = this.mapKey === 'campus_quad' || this.mapKey === 'south_campus';
-    soundManager.playBgm(isOutdoor ? 'campus' : 'indoor');
+    soundManager.playBgm();
+    soundManager.setOutdoorAmbience(isOutdoor);
 
     const map = this.make.tilemap({ key: this.mapKey });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -1036,7 +1037,7 @@ export class WorldScene extends Phaser.Scene {
     // Enforce incremental story progression gates before doors or terminals
     const blockPages = getGateBlockMessage(this.activeTarget.name, flags, earnedSeals);
     if (blockPages) {
-      soundManager.playSfx('error');
+      soundManager.playSfx(this.activeTarget.kind === 'door' ? 'knock' : 'error');
       this.dialogueBox.open(personalizeDialoguePages(blockPages, playerName, playerGender));
       return;
     }
@@ -1047,7 +1048,14 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
 
-    soundManager.playSfx('interact');
+    const tName = this.activeTarget.name;
+    if (['bookshelf', 'checkin_desk', 'osint_board', 'arcade_leaderboard'].includes(tName)) {
+      soundManager.playSfx('page');
+    } else if (['snack_fridge', 'cafe_counter'].includes(tName)) {
+      soundManager.playSfx('coffee');
+    } else {
+      soundManager.playSfx('interact');
+    }
 
     if (
       this.activeTarget.kind === 'npc' &&

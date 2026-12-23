@@ -457,19 +457,18 @@ const PHONE_CSS = `
 }
 .ph-sp-bar {
   width: 100%;
-  height: 4px;
+  height: 6px;
   border-radius: 99px;
   background: #1e293b;
   overflow: hidden;
+  cursor: pointer;
 }
 .ph-sp-bar-fill {
   height: 100%;
-  width: 35%;
+  width: 0%;
   border-radius: 99px;
   background: linear-gradient(90deg, #22c55e, #4ade80);
-}
-.ph-sp-bar-fill.is-playing {
-  animation: spBarPulse 6s ease-in-out infinite;
+  transition: width 0.25s linear;
 }
 .ph-sp-bar-meta {
   display: flex;
@@ -1167,6 +1166,7 @@ class CyberDeckOverlay {
     this.activeApp = 'home';
     this.activeThreadId = null;
     this.selectedSectorId = 2;
+    this.musicProgressTimer = null;
     this.saveMessage = null;
     this.confirmReset = false;
     this.getState = null;
@@ -1315,12 +1315,20 @@ class CyberDeckOverlay {
   }
 
   close() {
+    this.stopMusicTimer();
     this.isOpen = false;
     this.backdrop?.classList.remove('is-open');
   }
 
+  stopMusicTimer() {
+    if (this.musicProgressTimer) {
+      window.clearInterval(this.musicProgressTimer);
+      this.musicProgressTimer = null;
+    }
+  }
+
   openApp(appId) {
-    soundManager.playSfx('tap');
+    soundManager.playSfx(appId === 'guide' || appId === 'journal' ? 'page' : 'tap');
     this.activeApp = appId;
     this.activeThreadId = null;
     this.confirmReset = false;
@@ -1355,6 +1363,7 @@ class CyberDeckOverlay {
 
     this.contentEl.classList.toggle('is-map-mode', this.activeApp === 'map');
     this.contentEl.classList.toggle('is-music-mode', this.activeApp === 'music');
+    if (this.activeApp !== 'music') this.stopMusicTimer();
 
     if (isHome) this.renderHome(state, threads);
     else if (this.activeApp === 'seals') this.renderSeals(state);
@@ -1897,10 +1906,18 @@ class CyberDeckOverlay {
   }
 
   renderMusic() {
+    this.stopMusicTimer();
     const activeTrack = soundManager.getSelectedTrack();
     const tracks = soundManager.getTracks();
     const idx = soundManager.getTrackIndex();
     const playing = soundManager.isBgmPlaying();
+
+    const formatClock = (sec) => {
+      if (!Number.isFinite(sec) || sec <= 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    };
 
     const dotsHtml = tracks
       .map(
@@ -1910,6 +1927,8 @@ class CyberDeckOverlay {
           }" aria-label="${t.name}"></button>`
       )
       .join('');
+
+    const initProg = soundManager.getPlaybackProgress();
 
     this.contentEl.innerHTML = `
       <div class="ph-sp-wrap">
@@ -1931,12 +1950,12 @@ class CyberDeckOverlay {
           <div class="ph-sp-desc">${activeTrack.desc}</div>
         </div>
         <div class="ph-sp-bar-wrap">
-          <div class="ph-sp-bar">
-            <div class="ph-sp-bar-fill ${playing ? 'is-playing' : ''}"></div>
+          <div class="ph-sp-bar js-sp-bar" title="Tap to seek">
+            <div class="ph-sp-bar-fill js-sp-fill" style="width:${initProg.pct.toFixed(1)}%"></div>
           </div>
           <div class="ph-sp-bar-meta">
-            <span>${playing ? 'LIVE LOOP' : 'PAUSED'}</span>
-            <span>${activeTrack.bpm}</span>
+            <span class="js-sp-cur">${playing ? formatClock(initProg.currentTime) : 'PAUSED'}</span>
+            <span class="js-sp-dur">${initProg.duration > 0 ? formatClock(initProg.duration) : activeTrack.tag}</span>
           </div>
         </div>
         <div class="ph-sp-controls">
@@ -1956,6 +1975,30 @@ class CyberDeckOverlay {
     `;
 
     this.drawAlbumArt(this.contentEl.querySelector('.js-sp-art'), activeTrack.id);
+
+    const fillEl = this.contentEl.querySelector('.js-sp-fill');
+    const curEl = this.contentEl.querySelector('.js-sp-cur');
+    const durEl = this.contentEl.querySelector('.js-sp-dur');
+    const barEl = this.contentEl.querySelector('.js-sp-bar');
+
+    const updateBar = () => {
+      if (!this.isOpen || this.activeApp !== 'music') {
+        this.stopMusicTimer();
+        return;
+      }
+      const p = soundManager.getPlaybackProgress();
+      fillEl.style.width = `${p.pct.toFixed(1)}%`;
+      curEl.textContent = soundManager.isBgmPlaying() ? formatClock(p.currentTime) : 'PAUSED';
+      if (p.duration > 0) durEl.textContent = formatClock(p.duration);
+    };
+    this.musicProgressTimer = window.setInterval(updateBar, 450);
+
+    barEl.addEventListener('click', (e) => {
+      const rect = barEl.getBoundingClientRect();
+      const ratio = (e.clientX - rect.left) / rect.width;
+      soundManager.seekToRatio(ratio);
+      updateBar();
+    });
 
     this.contentEl.querySelector('.js-sp-prev').addEventListener('click', () => {
       soundManager.stepTrack(-1);
@@ -1996,30 +2039,26 @@ class CyberDeckOverlay {
     const W = canvas.width; // 160
     const H = canvas.height; // 120
 
-    if (trackId === 'upbeat') {
-      // Sunlit Campus Groove cover banner
+    if (trackId === 'morning_walk') {
+      // Morning Campus Walk: sunlit sky, academy building, trees & bright cobblestone path
       ctx.fillStyle = '#0ea5e9';
       ctx.fillRect(0, 0, W, 52);
       ctx.fillStyle = '#38bdf8';
       ctx.fillRect(0, 32, W, 30);
       ctx.fillStyle = '#bae6fd';
       ctx.fillRect(0, 56, W, 16);
-      // Glowing pixel sun
       ctx.fillStyle = '#fef08a';
       ctx.fillRect(114, 14, 24, 24);
       ctx.fillStyle = '#facc15';
       ctx.fillRect(118, 18, 16, 16);
-      // Pixel clouds
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(18, 18, 28, 8);
       ctx.fillRect(24, 12, 16, 6);
       ctx.fillRect(62, 26, 22, 6);
-      // Lush green campus hill & silhouette
       ctx.fillStyle = '#15803d';
       ctx.fillRect(0, 72, W, 48);
       ctx.fillStyle = '#22c55e';
       ctx.fillRect(0, 80, W, 40);
-      // Mini Academy tower + red roof + cobblestone walk
       ctx.fillStyle = '#cbd5e1';
       ctx.fillRect(66, 86, 28, 34);
       ctx.fillStyle = '#9a3412';
@@ -2033,7 +2072,6 @@ class CyberDeckOverlay {
       ctx.fillRect(88, 64, 8, 8);
       ctx.fillStyle = '#334155';
       ctx.fillRect(76, 68, 8, 18);
-      // Trees & floating pixel music notes
       ctx.fillStyle = '#14532d';
       ctx.fillRect(18, 54, 20, 20);
       ctx.fillRect(122, 56, 20, 18);
@@ -2044,18 +2082,16 @@ class CyberDeckOverlay {
       ctx.fillRect(40, 34, 4, 12);
       ctx.fillRect(36, 42, 8, 5);
       ctx.fillRect(40, 34, 10, 3);
-    } else if (trackId === 'thrill') {
-      // Cyber Sprint synthwave neon grid banner
+    } else if (trackId === 'sprint') {
+      // Whiteboard Sprint: neon cyber lab grid + glowing terminal spectrum
       ctx.fillStyle = '#0f0728';
       ctx.fillRect(0, 0, W, 68);
       ctx.fillStyle = '#31105c';
       ctx.fillRect(0, 36, W, 32);
-      // Striped neon synthwave sun
       for (let i = 0; i < 6; i += 1) {
         ctx.fillStyle = i < 2 ? '#fde047' : i < 4 ? '#fb7185' : '#e879f9';
         ctx.fillRect(56, 16 + i * 7, 48, 5);
       }
-      // Horizon cyber grid
       ctx.fillStyle = '#12082e';
       ctx.fillRect(0, 68, W, 52);
       ctx.fillStyle = '#ec4899';
@@ -2063,94 +2099,75 @@ class CyberDeckOverlay {
       ctx.fillStyle = '#38bdf8';
       for (let y = 78; y < H; y += 10) ctx.fillRect(0, y, W, 1);
       for (let x = 10; x < W; x += 22) ctx.fillRect(x, 70, 2, 50);
-      // Speed streaks
       ctx.fillStyle = '#22d3ee';
       ctx.fillRect(12, 24, 24, 3);
       ctx.fillRect(124, 34, 24, 3);
       ctx.fillRect(18, 48, 18, 2);
-    } else if (trackId === 'arcade') {
-      // Arcade Pulse retro cabinet & stars banner
+    } else if (trackId === 'jazz_lofi') {
+      // Bus Shelter Jazz: cozy evening twilight, warm streetlamp glow, shelter roof & rain shimmer
+      ctx.fillStyle = '#0b1126';
+      ctx.fillRect(0, 0, W, 68);
       ctx.fillStyle = '#1e1b4b';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#312e81';
-      ctx.fillRect(12, 12, W - 24, H - 24);
-      // Pixel equalizer spectrum bars
-      const cols = ['#f43f5e', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#a855f7'];
-      const heights = [42, 66, 54, 78, 60, 48];
-      cols.forEach((c, i) => {
-        ctx.fillStyle = c;
-        ctx.fillRect(22 + i * 20, H - 20 - heights[i], 14, heights[i]);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(22 + i * 20, H - 24 - heights[i], 14, 3);
-      });
-      // Pixel stars
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(24, 22, 4, 4);
-      ctx.fillRect(130, 20, 4, 4);
-      ctx.fillRect(78, 16, 4, 4);
-    } else if (trackId === 'lofi_sun') {
-      // Sunny Lo-Fi golden dorm desk + steaming mug banner
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(0, 0, W, H);
-      // Warm sunset window
-      ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(22, 12, 116, 58);
-      ctx.fillStyle = '#fcd34d';
-      ctx.fillRect(26, 16, 108, 32);
-      ctx.fillStyle = '#fb7185';
-      ctx.fillRect(26, 48, 108, 18);
-      // Window cross frame
-      ctx.fillStyle = '#78350f';
-      ctx.fillRect(78, 12, 4, 58);
-      ctx.fillRect(22, 40, 116, 4);
-      // Desk + steaming coffee mug + laptop
-      ctx.fillStyle = '#92400e';
-      ctx.fillRect(0, 76, W, 44);
-      ctx.fillStyle = '#b45309';
-      ctx.fillRect(0, 76, W, 6);
-      // Laptop
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(28, 56, 38, 24);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(32, 60, 30, 16);
-      // Steaming mug
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(98, 66, 16, 16);
-      ctx.fillRect(114, 69, 4, 9);
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(102, 54, 2, 8);
-      ctx.fillRect(108, 50, 2, 10);
-    } else {
-      // Midnight Study starry night + moon + desk lamp banner
-      ctx.fillStyle = '#020617';
-      ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 66, W, 54);
-      // Crescent moon
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(116, 16, 20, 20);
-      ctx.fillStyle = '#020617';
-      ctx.fillRect(122, 14, 16, 16);
-      // Twinkling stars
-      ctx.fillStyle = '#bae6fd';
-      [
-        [18, 18],
-        [44, 30],
-        [72, 14],
-        [92, 34],
-        [30, 50],
-        [142, 48]
-      ].forEach(([sx, sy]) => ctx.fillRect(sx, sy, 3, 3));
-      // Glowing cyan terminal desk glow
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(46, 56, 48, 30);
-      ctx.fillStyle = '#0ea5e9';
-      ctx.fillRect(50, 60, 40, 22);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillRect(54, 65, 20, 3);
-      ctx.fillRect(54, 71, 28, 3);
+      ctx.fillRect(0, 34, W, 34);
+      // Warm streetlamp glow halo
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.16)';
+      ctx.fillRect(92, 16, 48, 48);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(110, 28, 12, 10);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(114, 38, 4, 48);
+      // Bus shelter silhouette + warm backlit bench
       ctx.fillStyle = '#334155';
-      ctx.fillRect(40, 86, 60, 6);
+      ctx.fillRect(18, 44, 78, 6);
+      ctx.fillRect(22, 50, 4, 36);
+      ctx.fillRect(88, 50, 4, 36);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(26, 52, 62, 26);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(32, 74, 50, 6);
+      // Wet evening street & golden reflections
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 86, W, 34);
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.35)';
+      ctx.fillRect(102, 92, 28, 4);
+      ctx.fillRect(108, 102, 18, 3);
+      // Soft diagonal rain streaks
+      ctx.fillStyle = '#7dd3fc';
+      [
+        [14, 14],
+        [44, 18],
+        [74, 12],
+        [140, 20],
+        [36, 36],
+        [136, 56],
+        [62, 28]
+      ].forEach(([rx, ry]) => ctx.fillRect(rx, ry, 2, 7));
+    } else {
+      // Quiet Momentum: golden horizon sunrise + piano keys motif
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(0, 0, W, 36);
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(0, 36, W, 24);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(0, 56, W, 16);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(62, 42, 36, 22);
+      // Silhouette hills
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 68, W, 52);
+      // Stylized pixel piano keys along lower panel
+      for (let k = 0; k < 10; k += 1) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(10 + k * 14, 78, 12, 30);
+        if (k !== 2 && k !== 6 && k !== 9) {
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(19 + k * 14, 78, 6, 17);
+        }
+      }
+      ctx.fillStyle = '#bae6fd';
+      ctx.fillRect(20, 14, 3, 3);
+      ctx.fillRect(132, 18, 3, 3);
+      ctx.fillRect(88, 10, 3, 3);
     }
   }
 
