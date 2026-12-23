@@ -210,5 +210,44 @@ export const PRE_LESSONS = {
         takeaway: 'Defense in depth: No secrets in prompts + sandbox untrusted data + human tool approval!'
       }
     ]
+  },
+
+  dept5_forensics: {
+    heading: 'PRE-MISSION LESSON // FORENSICS, HEX & DNS TUNNELING',
+    slides: [
+      {
+        badge: 'CONCEPT 1 OF 3 - ANALOGY',
+        title: 'File Magic Bytes = The Wax Seal Inside an Envelope',
+        analogy:
+          'Renaming a file to ".png" does not make it a real PNG! Operating systems check the first 8 raw hex bytes (Magic Bytes). If someone zeroes out the first two bytes, the image looks "corrupted" until you restore them.',
+        visual: [
+          '  BROKEN HEADER:  00 00 4E 47 0D 0A 1A 0A  (Image viewer fails!)',
+          '  TRUE PNG MAGIC: 89 50 4E 47 0D 0A 1A 0A  (\\x89PNG\\r\\n\\x1a\\n)'
+        ],
+        takeaway: 'Always remember PNG magic bytes start with 89 50 4E 47!'
+      },
+      {
+        badge: 'CONCEPT 2 OF 3 - ANALOGY',
+        title: 'Polyglots & Binwalk = A False Bottom Inside a Suitcase',
+        analogy:
+          'Every PNG ends with a special chunk called IEND. Normal image viewers stop right at IEND and ignore anything glued after it - so attackers hide secret files past IEND! Forensics tool Binwalk scans past IEND to carve them out.',
+        visual: [
+          '  [ 0x0000: PNG Pixels ] -> [ 0x2E80: IEND ] -> [ 0x2E8C: HIDDEN PAYLOAD! ]',
+          '  BINWALK SCAN: Inspect bytes AFTER IEND to expose polyglot attachments.'
+        ],
+        takeaway: 'Huge file size on a tiny PNG? Scan past IEND with Binwalk!'
+      },
+      {
+        badge: 'CONCEPT 3 OF 3 - ANALOGY',
+        title: 'DNS Tunneling & Encoding vs. Encryption (Postcard in Pig Latin)',
+        analogy:
+          'Firewalls often allow DNS lookups, so attackers smuggle data out inside weird subdomains (U0hJ.exfil.lab). They use Base64 encoding (often ending in "=") - which ANYONE can reverse without a key! Encoding is NOT encryption.',
+        visual: [
+          '  STAGE 1 (Hex Lab):    Restore PNG bytes 89 50 & Binwalk carve past IEND.',
+          '  STAGE 2 (Traffic):    Intercept 4 DNS tunnel chunks & identify Base64 encoding!'
+        ],
+        takeaway: 'Base64/Base32 = reversible encoding (no key). AES = encryption (secret key).'
+      }
+    ]
   }
 };

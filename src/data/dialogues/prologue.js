@@ -33,6 +33,7 @@ export const SPEAKER_COLORS = {
   CLAIRE: '#34d399',
   'A.D.A.': '#38bdf8',
   PRIYA: '#c084fc',
+  MARA: '#2dd4bf',
   JOURNAL: '#c084fc',
   PHONE: '#94a3b8',
   SYSTEM: '#38bdf8'
@@ -47,7 +48,8 @@ const CAMPUS_CYBER_TIPS = [
   'CYBER TIP #4 (IDOR): Never trust a client-supplied user ID in a URL (?cadet_id=1001). Always verify ownership on the server!',
   'CYBER TIP #5 (RACE CONDITION): Without an atomic database lock, 5 simultaneous requests can redeem the same one-time coupon 5 times!',
   'CYBER TIP #6 (EVIL TWIN WI-FI): Open "Free_WiFi" hotspots can intercept traffic or spoof login portals. Verify official WPA3 SSIDs!',
-  'CYBER TIP #7 (PROMPT INJECTION): Never hide secrets in an AI system prompt, treat external files as untrusted data, and require human confirmation for sensitive tools!'
+  'CYBER TIP #7 (PROMPT INJECTION): Never hide secrets in an AI system prompt, treat external files as untrusted data, and require human confirmation for sensitive tools!',
+  'CYBER TIP #8 (FORENSICS): PNG files begin with magic bytes 89 50 4E 47! Remember: Base64 is reversible encoding (no key), NOT encryption!'
 ];
 
 let vendIndex = 0;
@@ -62,6 +64,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   const hasShellSeal = earnedSeals.includes('shell_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
   const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
+  const hasForensicsSeal = earnedSeals.includes('forensics_seal');
 
   if (targetName === 'desk_pc') {
     if (!flags.readRejectionText) {
@@ -1133,7 +1136,9 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
             hasIdentitySeal ? 'SECURED' : 'ALERT (4720)'
           } | Cafe 1F: ${hasShellSeal ? 'SECURED' : 'PENDING'} | Arcade API: ${
             hasWebSeal ? 'SECURED' : 'PENDING'
-          } | Dept 4 A.D.A.: ${hasGuardrailSeal ? 'GUARDRAILED' : 'PIRATED!'}`
+          } | Dept 4 A.D.A.: ${hasGuardrailSeal ? 'GUARDRAILED' : 'PIRATED!'} | Dept 5 DNS: ${
+            hasForensicsSeal ? 'CLEAN' : 'TUNNELING!'
+          }`
         },
         {
           speaker: 'SYSTEM',
@@ -1314,6 +1319,186 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: '[AI MODEL SANDBOX RACK] Running isolated prompt red-team tests. Zero production credentials or campus vault APIs connected to this rack!'
+        }
+      ]
+    };
+  }
+
+  // --- DEPT 5: FORENSICS & SIGNALS TOWER (1F & 2F - FORENSICS SEAL) ---
+  if (targetName === 'npc_kael_tower') {
+    if (hasForensicsSeal && !flags.reportedDept5Complete) {
+      return {
+        setFlag: 'reportedDept5Complete',
+        journalEntry:
+          'Reported the Forensics Seal to Prof. Kael! 5 of 6 Seals earned. Only Dept 6: SOC Command stands between me and the Blue Shield License!',
+        pages: [
+          {
+            speaker: 'PROF. KAEL',
+            text: 'Superb forensics work, Cadet! Restoring 89 50 4E 47 brought showcase_banner.png right back, and Binwalk caught the hidden PCAP past IEND!'
+          },
+          {
+            speaker: 'PROF. KAEL',
+            text: 'And catching those Base64 DNS tunnel chunks ("U0hJRUxELTQwNA==" -> "SHIELD-404") proves the same Phantom Packet crew hit all 5 wings.'
+          },
+          {
+            speaker: 'PROF. KAEL',
+            text: '5 of 6 Seals verified! Take a breather up in our 2F Signals Observatory, then prepare for the Grand Finale inside Dept 6: SOC Command!'
+          }
+        ]
+      };
+    }
+
+    if (hasForensicsSeal) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. KAEL',
+            text: 'Five Department Seals already! Feel free to replay the Hex & DNS Console in Drill Mode anytime, or visit Mara up on 2F.'
+          }
+        ]
+      };
+    }
+
+    if (flags.inspectedCorruptedBanner && flags.inspectedPcapRack) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. KAEL',
+            text: 'You checked both showcase_banner.png\'s broken header AND the suspicious DNS traffic tap! Fire up the Forensics Console on the right to crack it!'
+          }
+        ]
+      };
+    }
+
+    return {
+      setFlag: 'talkedKaelTower',
+      pages: [
+        {
+          speaker: 'PROF. KAEL',
+          text: 'Welcome to Dept 5: Forensics & Signals Tower, Cadet! Right before the Grand Showcase, our official poster file showcase_banner.png refused to open!'
+        },
+        {
+          speaker: 'PROF. KAEL',
+          text: 'Stranger still, our roof antenna caught weird encoded DNS queries leaving the tower. Someone tampered with the bytes and hid data inside the traffic!'
+        },
+        {
+          speaker: 'PROF. KAEL',
+          text: 'Inspect showcase_banner.png on the north wall AND the DNS Packet Capture Rack beside the console, then run the Forensics Console to earn your 5th Seal!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_mika_tower') {
+    return {
+      setFlag: 'sawMikaAtTower',
+      pages: [
+        {
+          speaker: 'MIKA',
+          text: 'Hey Cadet! Whoa, you are already at Dept 5: Forensics & Signals Tower?! That is seriously impressive - 4 Seals in one morning!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'I just swung by to drop off some Media Club showcase slides and grab my USB cable before the big presentation later.'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'Good luck cracking the hex puzzle! You are going to crush the Blue Shield License trial. Catch you at the Showcase!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'corrupted_banner_easel') {
+    return {
+      setFlag: 'inspectedCorruptedBanner',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[FILE: showcase_banner.png] Status: CANNOT OPEN | First 8 Bytes: "00 00 4E 47 0D 0A 1A 0A" | File Size: 184 KB (Expected: ~12 KB!).'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Aha! Someone zeroed out the first two PNG magic bytes (should be 89 50 4E 47!), AND 184 KB is way too big - there must be a hidden polyglot file glued past IEND!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'pcap_capture_rack') {
+    return {
+      setFlag: 'inspectedPcapRack',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[PACKET CAPTURE TAP - dns_exfil.pcap] Outbound DNS bursts detected: "U0hJ.exfil.lab", "RUxE.exfil.lab", "LTQw.exfil.lab", "NA==.exfil.lab".'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Look at that "==" padding at the end! That is classic DNS Tunneling carrying Base64-encoded chunks out over port 53!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'signal_scope_1f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[RF & PACKET OSCILLOSCOPE] Green waveform spikes every 2 seconds on UDP Port 53 (DNS). Normal HTTPS and NTP signals remain flat and steady.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'forensics_hex_notes') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[MAGIC BYTES CHEAT SHEET] PNG = 89 50 4E 47 0D 0A 1A 0A | ZIP = 50 4B 03 04 | PDF = 25 50 44 46 | JPEG = FF D8 FF E0.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'forensics_terminal') {
+    return {
+      openTerminal: 'dept5_forensics',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: hasForensicsSeal
+            ? 'Opening AcademyForensics Hex & DNS Console (Mission Cleared - Drill Mode & Lesson Review available)...'
+            : 'Opening AcademyForensics Hex Carver & DNS Traffic Analyzer (Pre-Mission Lesson ready)...'
+        }
+      ]
+    };
+  }
+
+  // --- DEPT 5 2F: SIGNALS OBSERVATORY ---
+  if (targetName === 'npc_for_2f_mara') {
+    return {
+      pages: [
+        {
+          speaker: 'MARA',
+          text: 'Welcome up to the 2F Signals Observatory, Cadet! We monitor campus RF dishes and DNS traffic from right above the tower roof.'
+        },
+        {
+          speaker: 'MARA',
+          text: 'Fun forensics rule of thumb: Encoding (Base64/Hex) makes data portable, Hashing (SHA-256) verifies integrity, and Encryption (AES) protects secrets with a key!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'for_2f_board') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[ENCODING VS. ENCRYPTION] Base64 = Reversible format (NO key) | AES-256 = Secret-key encryption | SHA-256 = One-way integrity hash.'
         }
       ]
     };

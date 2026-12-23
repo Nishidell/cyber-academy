@@ -15,7 +15,9 @@ const VALID_MAPS = new Set([
   'south_campus',
   'arcade_merch_wing',
   'ai_robotics_studio',
-  'ai_studio_2f'
+  'ai_studio_2f',
+  'forensics_tower',
+  'forensics_2f'
 ]);
 
 export function createDefaultSave() {
@@ -60,6 +62,10 @@ export function createDefaultSave() {
         inspectedAiPolicyBoard: false,
         inspectedProjectNotes: false,
         reportedDept4Complete: false,
+        talkedKaelTower: false,
+        inspectedCorruptedBanner: false,
+        inspectedPcapRack: false,
+        reportedDept5Complete: false,
         talkedMilo2F: false,
         foundStickyTicket2F: false,
         patchedLabServer2F: false,

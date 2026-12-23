@@ -11,6 +11,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
   const hasShellSeal = earnedSeals.includes('shell_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
   const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
+  const hasForensicsSeal = earnedSeals.includes('forensics_seal');
 
   // --- PROLOGUE & CHAPTER 1: DEPT 1 (ORIENTATION HALL) ---
   if (!flags.readRejectionText) {
@@ -358,11 +359,114 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
     };
   }
 
+  // --- CHAPTER 5: DEPT 5 (FORENSICS & SIGNALS TOWER - FORENSICS SEAL) ---
+  if (!flags.talkedKaelTower && !hasForensicsSeal) {
+    return {
+      id: 'q18_enter_dept5',
+      title: 'Meet Prof. Kael in Dept 5',
+      detail:
+        'Enter Dept 5: Forensics & Signals Tower (SW South Plaza) and talk to Prof. Kael about the corrupted banner & DNS signals!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept5',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'npc_kael_tower',
+        forensics_2f: 'stairs_to_for_1f'
+      }
+    };
+  }
+
+  const forClueCount =
+    (flags.inspectedCorruptedBanner ? 1 : 0) + (flags.inspectedPcapRack ? 1 : 0);
+
+  if (!hasForensicsSeal && forClueCount < 2) {
+    const nextForClue = !flags.inspectedCorruptedBanner
+      ? 'corrupted_banner_easel'
+      : 'pcap_capture_rack';
+    return {
+      id: 'q19_gather_for_clues',
+      title: `Gather Forensics clues (${forClueCount}/2)`,
+      detail:
+        'Inspect showcase_banner.png on the north wall and the DNS Packet Capture Rack beside the workstation!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept5',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: nextForClue,
+        forensics_2f: 'stairs_to_for_1f'
+      }
+    };
+  }
+
+  if (!hasForensicsSeal) {
+    return {
+      id: 'q20_audit_forensics',
+      title: 'Run Forensics & DNS Console',
+      detail:
+        'Use the Forensics Console to repair PNG magic bytes (89 50), Binwalk carve past IEND, intercept DNS tunneling, and earn the Forensics Seal!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept5',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'forensics_terminal',
+        forensics_2f: 'stairs_to_for_1f'
+      }
+    };
+  }
+
+  if (!flags.reportedDept5Complete) {
+    return {
+      id: 'q21_report_kael_ch5',
+      title: 'Report Forensics Seal to Kael',
+      detail:
+        'Forensics Seal earned! Report your findings to Prof. Kael inside Dept 5: Forensics & Signals Tower.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept5',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'npc_kael_tower',
+        forensics_2f: 'stairs_to_for_1f'
+      }
+    };
+  }
+
   return {
-    id: 'q18_ch4_complete',
-    title: 'Ch 4 Clear! Ready for Dept 5',
+    id: 'q22_ch5_complete',
+    title: 'Ch 5 Clear! Ready for SOC Finale',
     detail:
-      '4 of 6 Seals earned! Review Field Guide Cards #1-4, explore 2F Robotics Loft, or drill with BitBot before Dept 5 (Forensics & Signals Tower).',
+      '5 of 6 Seals earned! Review Field Guide Cards #1-5 or explore 2F Signals Observatory before the Grand Finale in Dept 6: SOC Command!',
     targetsByMap: {}
   };
 }
@@ -373,6 +477,7 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
   const hasShellSeal = earnedSeals.includes('shell_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
   const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
+  const hasForensicsSeal = earnedSeals.includes('forensics_seal');
 
   if (targetName === 'door_to_quad' && !flags.readRejectionText) {
     return [
@@ -515,6 +620,47 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
         {
           speaker: 'CADET',
           text: `Prove it with evidence! Let me inspect the ${missing} first so I know where the prompt injection came from.`
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'door_to_dept5' && !FREE_ACCESS_SOUTH_PLAZA) {
+    if (!hasGuardrailSeal) {
+      return [
+        {
+          speaker: 'SYSTEM',
+          text: 'FORENSICS & SIGNALS TOWER: Earn the Guardrail Seal inside Dept 4: AI & Robotics Studio first!'
+        }
+      ];
+    }
+    if (!flags.reportedDept4Complete) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Better report my Guardrail Seal to Dr. Solis inside Dept 4 before heading into Signals Tower!'
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'forensics_terminal' && !hasForensicsSeal) {
+    if (!flags.talkedKaelTower) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Prof. Kael is standing right here by the Oscilloscope. Let me get briefed on the corrupted banner first!'
+        }
+      ];
+    }
+    if (!flags.inspectedCorruptedBanner || !flags.inspectedPcapRack) {
+      const missing = !flags.inspectedCorruptedBanner
+        ? 'showcase_banner.png display'
+        : 'DNS Packet Capture Rack';
+      return [
+        {
+          speaker: 'CADET',
+          text: `Better inspect the ${missing} first so I have the exact hex & traffic clues before running the Forensics Console!`
         }
       ];
     }

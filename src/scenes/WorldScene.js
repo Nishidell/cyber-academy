@@ -8,6 +8,7 @@ import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
+import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
@@ -40,7 +41,9 @@ const MAP_TITLES = {
   south_campus: 'SOUTH CAMPUS PLAZA',
   arcade_merch_wing: 'DEPT 3: ARCADE & MERCH WING',
   ai_robotics_studio: 'DEPT 4: AI & ROBOTICS STUDIO (1F)',
-  ai_studio_2f: 'DEPT 4 2F: ROBOTICS SANDBOX LOFT'
+  ai_studio_2f: 'DEPT 4 2F: ROBOTICS SANDBOX LOFT',
+  forensics_tower: 'DEPT 5: FORENSICS & SIGNALS TOWER (1F)',
+  forensics_2f: 'DEPT 5 2F: SIGNALS OBSERVATORY'
 };
 
 const CHARACTER_KEYS = [
@@ -389,7 +392,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     // Dynamically swap childhood-friend NPC (Mika for Male Cadet, Ren for Female Cadet)
-    const isCrushNpc = obj.name === 'npc_mika';
+    const isCrushNpc = obj.name === 'npc_mika' || obj.name === 'npc_mika_tower';
     const crush = isCrushNpc ? getCrushProfile(this.registry.get('playerGender')) : null;
     const spriteKey = isCrushNpc ? crush.spriteKey : props.sprite || 'npc_bob';
     const npcLabel = isCrushNpc ? crush.name : props.label || obj.name;
@@ -1094,7 +1097,10 @@ export class WorldScene extends Phaser.Scene {
         'cafe_2f_study_notes',
         'ai_policy_board',
         'project_notes_desk',
-        'ai_2f_cheatsheet'
+        'ai_2f_cheatsheet',
+        'corrupted_banner_easel',
+        'forensics_hex_notes',
+        'for_2f_board'
       ].includes(tName)
     ) {
       soundManager.playSfx('page');
@@ -1351,6 +1357,36 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       });
+      return;
+    }
+
+    if (terminalId === 'dept5_forensics') {
+      terminalOverlay.open({
+        mode: 'dept5_forensics',
+        getState: readState,
+        onDept5Solved: (stars = 3) => {
+          const seals = this.registry.get('earnedSeals') || [];
+          if (!seals.includes(DEPT5_DATA.sealId)) {
+            seals.push(DEPT5_DATA.sealId);
+            this.registry.set('earnedSeals', seals);
+          }
+          recordStars(DEPT5_DATA.sealId, stars);
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(DEPT5_DATA.id)) {
+            puzzles.push(DEPT5_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(DEPT5_DATA.guideCard.id)) {
+            cardIds.push(DEPT5_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(DEPT5_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
     }
   }
 
@@ -1374,13 +1410,15 @@ export class WorldScene extends Phaser.Scene {
         appearance: playerPayload.appearance || this.registry.get('playerAppearance')
       },
       progress: {
-        storyChapter: currentFlags.reportedDept3Complete
-          ? 4
-          : currentFlags.reportedDept2Complete
-            ? 3
-            : currentFlags.reportedDept1Complete
-              ? 2
-              : 1,
+        storyChapter: currentFlags.reportedDept4Complete
+          ? 5
+          : currentFlags.reportedDept3Complete
+            ? 4
+            : currentFlags.reportedDept2Complete
+              ? 3
+              : currentFlags.reportedDept1Complete
+                ? 2
+                : 1,
         earnedSeals: this.registry.get('earnedSeals') || [],
         completedPuzzles: this.registry.get('completedPuzzles') || [],
         journalEntries: this.registry.get('journalEntries') || [],
@@ -1484,6 +1522,10 @@ export class WorldScene extends Phaser.Scene {
       inspectedAiPolicyBoard: false,
       inspectedProjectNotes: false,
       reportedDept4Complete: false,
+      talkedKaelTower: false,
+      inspectedCorruptedBanner: false,
+      inspectedPcapRack: false,
+      reportedDept5Complete: false,
       talkedMilo2F: false,
       foundStickyTicket2F: false,
       patchedLabServer2F: false,
@@ -1543,6 +1585,18 @@ export class WorldScene extends Phaser.Scene {
       stars[DEPT4_DATA.sealId] = 3;
       journal.push(DEPT4_DATA.journalEntry);
     };
+    const clearCh5 = () => {
+      baseFlags.sawMikaAtTower = true;
+      baseFlags.talkedKaelTower = true;
+      baseFlags.inspectedCorruptedBanner = true;
+      baseFlags.inspectedPcapRack = true;
+      baseFlags.reportedDept5Complete = true;
+      seals.push(DEPT5_DATA.sealId);
+      puzzles.push(DEPT5_DATA.id);
+      cardIds.push(DEPT5_DATA.guideCard.id);
+      stars[DEPT5_DATA.sealId] = 3;
+      journal.push(DEPT5_DATA.journalEntry);
+    };
 
     if (presetId === 'ch2') {
       clearCh1();
@@ -1559,11 +1613,19 @@ export class WorldScene extends Phaser.Scene {
       clearCh3();
       targetMap = 'ai_robotics_studio';
       targetSpawn = 'from_south';
-    } else if (presetId === 'all4') {
+    } else if (presetId === 'ch5') {
       clearCh1();
       clearCh2();
       clearCh3();
       clearCh4();
+      targetMap = 'forensics_tower';
+      targetSpawn = 'from_south';
+    } else if (presetId === 'all5') {
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      clearCh4();
+      clearCh5();
       targetMap = 'south_campus';
       targetSpawn = 'player_spawn';
     }

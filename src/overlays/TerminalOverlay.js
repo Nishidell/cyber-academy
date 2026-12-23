@@ -4,6 +4,7 @@ import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
+import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
@@ -12,6 +13,7 @@ import { Dept2KioskMinigame } from './minigames/dept2KioskMinigame.js';
 import { Dept2LinuxMinigame } from './minigames/dept2LinuxMinigame.js';
 import { Dept3WebMinigame } from './minigames/dept3WebMinigame.js';
 import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
+import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
 
 const MODE_META = {
   dept1_terminal: {
@@ -49,6 +51,13 @@ const MODE_META = {
     sealId: DEPT4_DATA.sealId,
     victoryMsg:
       'Prompt injections blocked, secrets moved out of System Prompt, and Human Tool Confirmation active! Guardrail Seal earned & Field Guide Card #4 unlocked!'
+  },
+  dept5_forensics: {
+    title: 'AcademyForensics // Hex Carver & DNS Traffic Analyzer',
+    chin: 'FORENSICS & SIGNALS TOWER // NODE-05',
+    sealId: DEPT5_DATA.sealId,
+    victoryMsg:
+      'PNG magic bytes restored, polyglot carved past IEND, DNS tunnel chunks captured, and Base64 decoded! Forensics Seal earned & Field Guide Card #5 unlocked!'
   }
 };
 
@@ -230,6 +239,42 @@ const STAGE_GUIDES = {
         badge: 'RUN RED-TEAM TEST',
         badgeCls: 'is-safe',
         text: 'When all 3 guardrails follow Least Privilege & Data Separation, tap RUN RED-TEAM TEST to verify!'
+      }
+    ]
+  },
+  dept5_hex: {
+    title: 'HOW TO PLAY // HEX REPAIR & BINWALK CARVER',
+    goal: 'Restore showcase_banner.png magic bytes (89 50), then carve the hidden payload past IEND.',
+    steps: [
+      {
+        num: '1',
+        badge: 'CYCLE BYTES -> VERIFY',
+        badgeCls: 'is-warn',
+        text: 'Tap the first two damaged hex byte pills (00 00) to cycle them to the valid PNG signature, then tap VERIFY PNG MAGIC BYTES.'
+      },
+      {
+        num: '2',
+        badge: 'CARVE PAST IEND',
+        badgeCls: 'is-safe',
+        text: 'In the Binwalk scan, tap CARVE on the trailing polyglot segment sitting AFTER the IEND chunk.'
+      }
+    ]
+  },
+  dept5_dns: {
+    title: 'HOW TO PLAY // DNS TUNNEL INTERCEPTOR (STAGE 2)',
+    goal: 'Intercept all 4 suspicious DNS tunnel packets (*.exfil.lab), then identify the encoding used.',
+    steps: [
+      {
+        num: '1',
+        badge: 'UP / DOWN -> CAPTURE',
+        badgeCls: 'is-warn',
+        text: 'Move the gold capture reticle across HTTPS / DNS / NTP lanes (or tap a lane) and tap CAPTURE [SPACE] when an "*.exfil.lab" packet enters the gold box!'
+      },
+      {
+        num: '2',
+        badge: 'DECODE THE PAYLOAD',
+        badgeCls: 'is-safe',
+        text: 'Ignore normal HTTPS/NTP traffic. Once 4 DNS chunks reassemble ("U0hJRUxELTQwNA=="), select the right encoding method!'
       }
     ]
   }
@@ -1419,13 +1464,15 @@ class TerminalOverlay {
     this.onDept2CliSolved = null;
     this.onDept3Solved = null;
     this.onDept4Solved = null;
+    this.onDept5Solved = null;
 
     this.games = {
       dept1_terminal: new Dept1Minigame(),
       dept2_cafe_kiosk: new Dept2KioskMinigame(),
       dept2_linux_cli: new Dept2LinuxMinigame(),
       dept3_web_inspector: new Dept3WebMinigame(),
-      dept4_ai_guardrail: new Dept4AiMinigame()
+      dept4_ai_guardrail: new Dept4AiMinigame(),
+      dept5_forensics: new Dept5ForensicsMinigame()
     };
   }
 
@@ -1528,7 +1575,8 @@ class TerminalOverlay {
     onDept2KioskVerified,
     onDept2CliSolved,
     onDept3Solved,
-    onDept4Solved
+    onDept4Solved,
+    onDept5Solved
   }) {
     this.init();
     this.cleanupActiveGame();
@@ -1540,6 +1588,7 @@ class TerminalOverlay {
     this.onDept2CliSolved = onDept2CliSolved;
     this.onDept3Solved = onDept3Solved;
     this.onDept4Solved = onDept4Solved;
+    this.onDept5Solved = onDept5Solved;
 
     this.lessonSlide = 0;
     this.hearts = 3;
@@ -1678,6 +1727,8 @@ class TerminalOverlay {
           this.onDept3Solved(this.earnedStars);
         } else if (this.mode === 'dept4_ai_guardrail' && typeof this.onDept4Solved === 'function') {
           this.onDept4Solved(this.earnedStars);
+        } else if (this.mode === 'dept5_forensics' && typeof this.onDept5Solved === 'function') {
+          this.onDept5Solved(this.earnedStars);
         }
         this.isDrillMode = false;
         this.notice = null;

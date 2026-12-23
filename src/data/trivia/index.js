@@ -272,6 +272,68 @@ export const TRIVIA_BANK = [
     ],
     answer: 1,
     why: 'Separating untrusted data from instructions is the core defense against Indirect Prompt Injection!'
+  },
+
+  // --- CHAPTER 5: DIGITAL FORENSICS, MAGIC BYTES, BINWALK & DNS TUNNELING ---
+  {
+    chapter: 5,
+    tag: 'CH 5 - MAGIC BYTES',
+    q: 'What are the first 4 hex Magic Bytes of every valid PNG image file?',
+    options: ['89 50 4E 47', '00 00 00 00', 'FF D8 FF E0'],
+    answer: 0,
+    why: 'Every PNG starts with 89 50 4E 47 0D 0A 1A 0A (ASCII "PNG" sits right in bytes 50 4E 47)!'
+  },
+  {
+    chapter: 5,
+    tag: 'CH 5 - POLYGLOTS',
+    q: 'Where do attackers commonly hide secret polyglot data inside a PNG image so normal viewers ignore it?',
+    options: [
+      'Appended right after the PNG IEND end-of-image chunk',
+      'Inside the monitor brightness settings',
+      'Inside the mouse cursor icon'
+    ],
+    answer: 0,
+    why: 'Image viewers stop reading at IEND, so tools like Binwalk check for hidden files glued past IEND!'
+  },
+  {
+    chapter: 5,
+    tag: 'CH 5 - TOOLS',
+    q: 'Which forensics command-line tool scans binary files to find and carve embedded files (polyglots)?',
+    options: ['binwalk', 'mkdir', 'echo'],
+    answer: 0,
+    why: 'Binwalk inspects file signatures across offsets to detect and extract hidden files inside images or firmware!'
+  },
+  {
+    chapter: 5,
+    tag: 'CH 5 - DNS',
+    q: 'Repeated outbound queries like "U0hJ.exfil.lab" and "RUxE.exfil.lab" are a classic sign of:',
+    options: ['DNS Tunneling (data exfiltration over DNS subdomains)', 'Normal printer discovery', 'A broken keyboard'],
+    answer: 0,
+    why: 'DNS Tunneling hides small encoded chunks inside subdomain names because outbound DNS port 53 is often permitted!'
+  },
+  {
+    chapter: 5,
+    tag: 'CH 5 - ENCODING',
+    q: 'Is Base64 (for example "U0hJRUxELTQwNA==") a form of strong encryption?',
+    options: [
+      'No! Base64 is reversible ENCODING that anyone can decode without a secret key',
+      'Yes, it is unbreakable military encryption',
+      'Yes, it requires a hardware USB key to decode'
+    ],
+    answer: 0,
+    why: 'Encoding (Base64/Base32/Hex) only transforms text format for transport - never confuse encoding with encryption!'
+  },
+  {
+    chapter: 5,
+    tag: 'CH 5 - HASHING',
+    q: 'How does a cryptographic hash like SHA-256 differ from Base64 encoding?',
+    options: [
+      'SHA-256 is a one-way fingerprint for integrity verification; Base64 is two-way reversible encoding',
+      'SHA-256 can be reversed back to the original file anytime',
+      'Both are identical and always end with =='
+    ],
+    answer: 0,
+    why: 'Hashing verifies integrity (one-way), Encoding formats data (two-way, no key), Encryption protects confidentiality (two-way, needs a key)!'
   }
 ];
 

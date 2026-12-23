@@ -3,12 +3,14 @@ import { DEPT1_DATA } from '../chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../chapters/dept4_ai_robotics.js';
+import { DEPT5_DATA } from '../chapters/dept5_forensics.js';
 
 const ALL_GUIDE_CARDS = [
   DEPT1_DATA.guideCard,
   DEPT2_DATA.guideCard,
   DEPT3_DATA.guideCard,
-  DEPT4_DATA.guideCard
+  DEPT4_DATA.guideCard,
+  DEPT5_DATA.guideCard
 ];
 
 const CARDS_BY_ID = Object.fromEntries(ALL_GUIDE_CARDS.map((card) => [card.id, card]));

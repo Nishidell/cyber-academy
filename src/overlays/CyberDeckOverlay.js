@@ -119,7 +119,14 @@ const WORLD_SECTORS = [
     short: 'SOUTH',
     name: 'South Campus Plaza',
     desc: 'South Hub: BitBot Trivia, Pond Bridge, Dept 3 (Arcade), & Depts 4-6.',
-    maps: ['south_campus', 'arcade_merch_wing', 'ai_robotics_studio', 'ai_studio_2f'],
+    maps: [
+      'south_campus',
+      'arcade_merch_wing',
+      'ai_robotics_studio',
+      'ai_studio_2f',
+      'forensics_tower',
+      'forensics_2f'
+    ],
     mainTarget: { mapKey: 'south_campus', spawn: 'player_spawn', label: 'SOUTH PLAZA' },
     subTargets: [
       {
@@ -1265,7 +1272,25 @@ function buildThreads(state) {
       from: 'them',
       time: '09:29',
       order: 111,
-      text: '4 of 6 Seals earned! Outstanding work on Prompt Injection & AI Guardrails. Prepare for Dept 5: Forensics & Signals Tower next!'
+      text: '4 of 6 Seals earned! Outstanding work on Prompt Injection & AI Guardrails. Report to Prof. Kael inside Dept 5: Forensics & Signals Tower next!'
+    });
+  }
+
+  if (seals.includes('forensics_seal')) {
+    rawByContact.system.push({
+      from: 'them',
+      time: '09:44',
+      order: 120,
+      text: 'Forensics Seal verified! Report your hex & DNS findings to Prof. Kael inside Dept 5: Forensics & Signals Tower.'
+    });
+  }
+
+  if (flags.reportedDept5Complete) {
+    rawByContact.dean.push({
+      from: 'them',
+      time: '09:48',
+      order: 130,
+      text: '5 of 6 Seals earned! Only ONE Wing remains: Dept 6 (SOC Command) for your Blue Shield License and the final SIEM correlation trial!'
     });
   }
 
@@ -2645,7 +2670,8 @@ class CyberDeckOverlay {
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch2">CH 2: DEPT 2</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch3">CH 3: DEPT 3</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch4">CH 4: DEPT 4</button>
-                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all4">ALL CLEAR (4/6 SEALS) -&gt; SOUTH PLAZA</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch5">CH 5: DEPT 5</button>
+                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all5">ALL CLEAR (5/6 SEALS) -&gt; SOUTH PLAZA</button>
                </div>
              </div>`
           : ''

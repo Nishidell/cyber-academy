@@ -292,7 +292,9 @@ export class TitleScene extends Phaser.Scene {
       south_campus: 'SOUTH PLAZA',
       arcade_merch_wing: 'ARCADE & MERCH WING',
       ai_robotics_studio: 'AI & ROBOTICS STUDIO 1F',
-      ai_studio_2f: 'AI & ROBOTICS STUDIO 2F'
+      ai_studio_2f: 'AI & ROBOTICS STUDIO 2F',
+      forensics_tower: 'FORENSICS & SIGNALS TOWER 1F',
+      forensics_2f: 'FORENSICS & SIGNALS TOWER 2F'
     };
     const locLabel = mapLabels[data.player.currentMap] || 'CADET DORM';
     const sealsCount = data.progress.earnedSeals.length;

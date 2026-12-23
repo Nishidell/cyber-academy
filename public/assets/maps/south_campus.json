@@ -10076,7 +10076,7 @@
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept5",
-          "type": "interactable",
+          "type": "door",
           "x": 96,
           "y": 320,
           "width": 32,
@@ -10085,12 +10085,17 @@
             {
               "name": "label",
               "type": "string",
-              "value": "SIGNALS TOWER"
+              "value": "SIGNALS TOWER (1F-2F)"
             },
             {
-              "name": "promptText",
+              "name": "targetMap",
               "type": "string",
-              "value": "[DEPT 5: FORENSICS & SIGNALS TOWER] Forensics Seal Wing - Unlocks in Chapter 5 after AI & Robotics Studio."
+              "value": "forensics_tower"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_south"
             }
           ]
         },
@@ -10167,7 +10172,7 @@
             {
               "name": "title",
               "type": "string",
-              "value": "DEPT 5: FORENSICS & SIGNALS TOWER"
+              "value": "DEPT 5: FORENSICS & SIGNALS TOWER (1F-2F)"
             }
           ]
         },
@@ -10277,7 +10282,7 @@
             {
               "name": "promptText",
               "type": "string",
-              "value": "[DEPT 5: FORENSICS & SIGNALS TOWER] Forensics Seal Wing - File Signatures, Binwalk & DNS Analysis."
+              "value": "[DEPT 5: FORENSICS & SIGNALS TOWER] 1F: Hex Lab & Packet Analysis (Forensics Seal) | 2F: Signals Observatory (Stairs inside!)."
             }
           ]
         },
@@ -10767,6 +10772,25 @@
           "width": 0,
           "x": 384,
           "y": 144
+        },
+        {
+          "height": 0,
+          "id": 221,
+          "name": "from_dept5",
+          "point": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 112,
+          "y": 352
         }
       ],
       "opacity": 1,
@@ -10777,7 +10801,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 212,
+  "nextobjectid": 222,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",
