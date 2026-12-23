@@ -165,81 +165,130 @@ const PHONE_CSS = `
 .ph-backdrop.is-open {
   display: flex;
 }
-/* Fixed-size vertical Android smartphone hardware shell (never jumps when navigating apps) */
+/* Fixed-size vertical Android smartphone hardware shell matching Stitch CyberPhoneOS */
 .ph-device {
-  width: min(306px, calc(92vh * 0.62), 88vw);
-  height: min(544px, 92vh);
+  position: relative;
+  width: min(308px, calc(92vh * 0.62), 88vw);
+  height: min(550px, 92vh);
   flex-shrink: 0;
-  background: linear-gradient(160deg, #2b374b 0%, #111827 100%);
-  border: 3px solid #475569;
-  border-radius: 28px;
+  background: #1e293b;
+  border: 2px solid #2b4c7e;
+  border-radius: 26px;
   padding: 9px 9px 7px;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.14),
-    0 18px 38px rgba(0, 0, 0, 0.84);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 42px rgba(2, 6, 23, 0.86);
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 5px;
 }
+.ph-side-btn {
+  position: absolute;
+  width: 3px;
+  background: #2b4c7e;
+  pointer-events: none;
+}
+.ph-side-btn.pwr { right: -4px; top: 94px; height: 42px; border-radius: 0 2px 2px 0; }
+.ph-side-btn.vol1 { left: -4px; top: 82px; height: 32px; border-radius: 2px 0 0 2px; }
+.ph-side-btn.vol2 { left: -4px; top: 122px; height: 32px; border-radius: 2px 0 0 2px; }
 .ph-top-notch {
-  height: 9px;
+  height: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   flex-shrink: 0;
 }
+.ph-sensor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #060d19;
+  border: 1px solid #2b4c7e;
+}
 .ph-earpiece {
-  width: 40px;
-  height: 4px;
+  width: 48px;
+  height: 5px;
   border-radius: 99px;
-  background: #0b1120;
+  background: #060d19;
+  border: 1px solid #2b4c7e;
 }
 .ph-camera-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #0b1120;
-  border: 1px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.35);
+  border: 1px solid #2b4c7e;
+}
+.ph-chin-bar {
+  height: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.ph-chin-pill {
+  width: 44px;
+  height: 3px;
+  border-radius: 99px;
+  background: #2b4c7e;
 }
 .ph-screen {
+  position: relative;
   flex: 1;
   min-height: 0;
-  background: radial-gradient(circle at 50% 18%, #172554 0%, #0b1326 55%, #070d1c 100%);
-  border: 2px solid #020617;
-  border-radius: 17px;
+  background: #060d19;
+  border: 2px solid #2b4c7e;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+.ph-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(6, 13, 25, 0) 0px,
+    rgba(6, 13, 25, 0) 3px,
+    rgba(6, 13, 25, 0.1) 4px
+  );
 }
 .ph-status-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 5px 10px;
-  background: rgba(6, 11, 23, 0.92);
-  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  background: #0f172a;
+  border-bottom: 1px solid #2b4c7e;
   font-size: 9px;
   font-weight: 800;
-  color: #cbd5e1;
+  color: #f8fafc;
   flex-shrink: 0;
 }
+.ph-status-left,
 .ph-status-right {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: #94a3b8;
+  gap: 5px;
 }
-.ph-sig-dot { color: #4ade80; }
+.ph-os-brand {
+  color: #38bdf8;
+  letter-spacing: 0.4px;
+}
+.ph-bat-txt { color: #4ade80; }
 .ph-mute-tag { color: #f87171; font-weight: 900; }
 .ph-app-topbar {
   display: flex;
   align-items: center;
   gap: 7px;
   padding: 6px 9px;
-  background: #0f1b33;
-  border-bottom: 1px solid #1e3a5f;
+  background: #0f172a;
+  border-bottom: 1px solid #2b4c7e;
   flex-shrink: 0;
 }
 .ph-back-pill {
@@ -247,17 +296,17 @@ const PHONE_CSS = `
   font-size: 9.5px;
   font-weight: 900;
   color: #e0f2fe;
-  background: #1e293b;
+  background: #13223b;
   border: 1px solid #38bdf8;
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 2px 7px;
   cursor: pointer;
 }
 .ph-app-title {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 900;
   color: #38bdf8;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -265,7 +314,7 @@ const PHONE_CSS = `
 .ph-content {
   flex: 1;
   min-height: 0;
-  padding: 9px;
+  padding: 10px;
   overflow-y: auto;
   font-size: 11px;
   line-height: 1.42;
@@ -276,31 +325,51 @@ const PHONE_CSS = `
   display: flex;
   flex-direction: column;
 }
-/* Android Home Screen */
-.ph-home-clock { text-align: center; margin: 4px 0 8px; }
-.ph-clock-big { font-size: 24px; font-weight: 900; color: #f8fafc; letter-spacing: 1.5px; line-height: 1.1; }
-.ph-clock-sub { font-size: 9px; color: #93c5fd; letter-spacing: 0.6px; }
+/* Stitch Cyber Phone Home Screen */
 .ph-widget {
   width: 100%;
   text-align: left;
   font-family: monospace;
-  background: rgba(15, 23, 42, 0.9);
+  background: #13223b;
   border: 2px solid #2b4c7e;
-  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
-  border-radius: 10px;
-  padding: 8px 10px;
-  margin-bottom: 12px;
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 13px;
   cursor: pointer;
   color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 120ms ease;
 }
-.ph-widget-lbl { font-size: 8.5px; font-weight: 900; color: #4ade80; margin-bottom: 2px; }
-.ph-widget-val { font-size: 10.5px; font-weight: 700; color: #fef08a; }
-.ph-widget-sub { font-size: 9px; color: #94a3b8; margin-top: 2px; }
+.ph-widget:hover { border-color: #38bdf8; }
+.ph-widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ph-widget-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9px;
+  font-weight: 900;
+  color: #facc15;
+  letter-spacing: 0.6px;
+}
+.ph-widget-tag {
+  font-size: 9px;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: 0.5px;
+}
+.ph-widget-val { font-size: 11.5px; font-weight: 900; color: #f8fafc; }
+.ph-widget-sub { font-size: 9.5px; color: #cbd5e1; line-height: 1.35; }
 .ph-app-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 11px 8px;
-  margin-top: 4px;
+  gap: 12px 8px;
 }
 .ph-launcher-item {
   display: flex;
@@ -312,31 +381,29 @@ const PHONE_CSS = `
   cursor: pointer;
   padding: 2px;
   font-family: monospace;
-  color: #e2e8f0;
+  color: #f8fafc;
 }
-.ph-launcher-item:active .ph-app-icon { transform: scale(0.92); }
+.ph-launcher-item:hover .ph-app-icon { border-color: #38bdf8; }
+.ph-launcher-item:active .ph-app-icon { transform: translateY(2px); }
 .ph-app-icon {
   position: relative;
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  font-weight: 900;
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
-  transition: transform 0.1s ease;
+  background: #13223b;
+  border: 2px solid #2b4c7e;
+  box-shadow: 0 3px 0 #060d19;
+  transition: transform 90ms ease, border-color 120ms ease;
 }
-.ph-app-icon.is-seals { background: linear-gradient(145deg, #f59e0b, #b45309); }
-.ph-app-icon.is-msgs  { background: linear-gradient(145deg, #22c55e, #15803d); }
-.ph-app-icon.is-music { background: linear-gradient(145deg, #ec4899, #7c3aed); }
-.ph-app-icon.is-notes { background: linear-gradient(145deg, #eab308, #a16207); }
-.ph-app-icon.is-guide { background: linear-gradient(145deg, #0ea5e9, #0369a1); }
-.ph-app-icon.is-map   { background: linear-gradient(145deg, #10b981, #047857); }
-.ph-app-icon.is-set   { background: linear-gradient(145deg, #64748b, #334155); }
+.ph-app-icon svg {
+  width: 28px;
+  height: 28px;
+  shape-rendering: crispEdges;
+}
+.ph-px-icon { shape-rendering: crispEdges; }
 /* Spotify-Style Campus Music Player UI */
 @keyframes spEqBounce {
   0%, 100% { height: 4px; }
@@ -639,16 +706,17 @@ const PHONE_CSS = `
   line-height: 12px;
 }
 .ph-launcher-name {
-  font-size: 9px;
-  font-weight: 800;
-  color: #e2e8f0;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  font-size: 8.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  color: #f8fafc;
+  text-transform: uppercase;
 }
 /* Real Android Bottom 3-Button Navigation Bar */
 .ph-android-nav {
-  height: 34px;
-  background: #060b16;
-  border-top: 1px solid #1e293b;
+  height: 36px;
+  background: #0f172a;
+  border-top: 1px solid #2b4c7e;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
@@ -990,9 +1058,12 @@ const PHONE_CSS = `
   .ph-content { padding: 7px 8px 6px; font-size: 10px; }
   .ph-clock-big { font-size: 18px; }
   .ph-home-clock { margin: 1px 0 5px; }
-  .ph-widget { padding: 6px 8px; margin-bottom: 8px; }
+  .ph-widget { padding: 6px 8px; margin-bottom: 8px; gap: 2px; }
+  .ph-widget-sub { font-size: 8.5px; line-height: 1.25; }
   .ph-app-grid { gap: 7px 6px; }
-  .ph-app-icon { width: 42px; height: 42px; font-size: 17px; border-radius: 11px; }
+  .ph-app-icon { width: 42px; height: 42px; border-radius: 10px; }
+  .ph-app-icon svg { width: 22px; height: 22px; }
+  .ph-chin-bar { height: 3px; }
   .ph-android-nav { height: 28px; }
 }
 `;
@@ -1197,17 +1268,31 @@ class CyberDeckOverlay {
     this.backdrop.className = 'ph-backdrop';
     this.backdrop.innerHTML = `
       <div class="ph-device" role="dialog" aria-modal="true" aria-label="Cadet Android Cyber Phone">
+        <span class="ph-side-btn pwr" aria-hidden="true"></span>
+        <span class="ph-side-btn vol1" aria-hidden="true"></span>
+        <span class="ph-side-btn vol2" aria-hidden="true"></span>
         <div class="ph-top-notch" aria-hidden="true">
+          <span class="ph-sensor-dot"></span>
           <span class="ph-earpiece"></span>
           <span class="ph-camera-dot"></span>
         </div>
         <div class="ph-screen">
           <div class="ph-status-bar">
+            <div class="ph-status-left">
+              <svg class="ph-px-icon" width="13" height="11" viewBox="0 0 14 12" fill="#38bdf8" aria-hidden="true">
+                <rect x="0" y="9" width="2" height="3"/><rect x="3" y="7" width="2" height="5"/>
+                <rect x="6" y="4" width="2" height="8"/><rect x="9" y="1" width="2" height="11"/>
+              </svg>
+              <span class="ph-os-brand">CYBER-OS 5G</span>
+            </div>
             <span class="ph-sb-time">08:45</span>
             <div class="ph-status-right">
               <span class="ph-mute-tag js-sb-mute" style="display:none;">MUTE</span>
-              <span class="ph-sig-dot">LOCAL</span>
-              <span>98%</span>
+              <span class="ph-bat-txt">98%</span>
+              <svg class="ph-px-icon" width="15" height="9" viewBox="0 0 16 10" fill="#4ade80" aria-hidden="true">
+                <rect x="0" y="1" width="13" height="8" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+                <rect x="13" y="3" width="2" height="4"/><rect x="2" y="3" width="8" height="4"/>
+              </svg>
             </div>
           </div>
           <div class="ph-app-topbar js-topbar" style="display:none;">
@@ -1216,11 +1301,12 @@ class CyberDeckOverlay {
           </div>
           <div class="ph-content"></div>
           <div class="ph-android-nav" aria-label="Android Navigation Bar">
-            <button type="button" class="ph-nav-btn js-nav-back" title="Back" aria-label="Back">&#9664;</button>
-            <button type="button" class="ph-nav-btn js-nav-home" title="Home Screen" aria-label="Home">&#9679;</button>
-            <button type="button" class="ph-nav-btn js-nav-close" title="Close Phone" aria-label="Close Phone">&#9632;</button>
+            <button type="button" class="ph-nav-btn js-nav-back" title="Back" aria-label="Back">&lt;</button>
+            <button type="button" class="ph-nav-btn js-nav-home" title="Home Screen" aria-label="Home">O</button>
+            <button type="button" class="ph-nav-btn js-nav-close" title="Close Phone" aria-label="Close Phone">[]</button>
           </div>
         </div>
+        <div class="ph-chin-bar" aria-hidden="true"><span class="ph-chin-pill"></span></div>
       </div>
     `;
     document.body.appendChild(this.backdrop);
@@ -1381,17 +1467,22 @@ class CyberDeckOverlay {
 
   renderHome(state, threads) {
     const questTitle = state.activeQuest?.title || 'Explore Cyber Academy';
+    const questDetail = state.activeQuest?.detail || 'Tap to view Seals, Stars & Details.';
     const sealsCount = state.earnedSeals.length;
 
     this.contentEl.innerHTML = `
-      <div class="ph-home-clock">
-        <div class="ph-clock-big">${this.timeEl.textContent}</div>
-        <div class="ph-clock-sub">${state.mapTitle || 'CYBER ACADEMY'} // CYBER-OS</div>
-      </div>
       <button type="button" class="ph-widget js-open-seals">
-        <div class="ph-widget-lbl">ACTIVE QUEST (${sealsCount} / 6 SEALS)</div>
+        <div class="ph-widget-head">
+          <span class="ph-widget-lbl">
+            <svg class="ph-px-icon" width="12" height="12" viewBox="0 0 16 16" fill="#facc15" aria-hidden="true">
+              <path d="M8 1L10 6H15L11 9.2L12.5 14.5L8 11.4L3.5 14.5L5 9.2L1 6H6L8 1Z"/>
+            </svg>
+            ACTIVE MISSION
+          </span>
+          <span class="ph-widget-tag">${sealsCount}/6 SEALS</span>
+        </div>
         <div class="ph-widget-val">${questTitle}</div>
-        <div class="ph-widget-sub">Tap to view Seals, Stars &amp; Details</div>
+        <div class="ph-widget-sub">${questDetail}</div>
       </button>
       <div class="ph-app-grid"></div>
     `;
@@ -1400,26 +1491,63 @@ class CyberDeckOverlay {
       this.openApp('seals');
     });
 
+    const PIXEL_ICONS = {
+      seals: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 1L2 3.5V7.5C2 11.2 4.5 14.2 8 15C11.5 14.2 14 11.2 14 7.5V3.5L8 1Z" fill="#facc15"/>
+        <path d="M8 3L4 4.7V7.4C4 10 5.7 12.1 8 12.8C10.3 12.1 12 10 12 7.4V4.7L8 3Z" fill="#13223b"/>
+        <rect x="7" y="5" width="2" height="5" fill="#4ade80"/><rect x="5.5" y="6.5" width="5" height="2" fill="#4ade80"/>
+      </svg>`,
+      messages: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="2" y="3" width="12" height="8" rx="1" fill="#38bdf8"/>
+        <polygon points="4,11 4,14 8,11" fill="#38bdf8"/>
+        <rect x="4" y="6" width="2" height="2" fill="#060d19"/>
+        <rect x="7" y="6" width="2" height="2" fill="#060d19"/>
+        <rect x="10" y="6" width="2" height="2" fill="#060d19"/>
+      </svg>`,
+      music: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="4" y="2" width="1.5" height="4" fill="#facc15"/>
+        <rect x="2" y="6" width="12" height="8" fill="#475569"/>
+        <rect x="3" y="7" width="6" height="6" fill="#0f172a"/>
+        <rect x="4" y="8" width="4" height="4" fill="#38bdf8"/>
+        <rect x="10" y="8" width="3" height="2" fill="#4ade80"/>
+        <rect x="10" y="11" width="3" height="1" fill="#cbd5e1"/>
+      </svg>`,
+      journal: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="3" y="2" width="10" height="12" fill="#cbd5e1"/>
+        <rect x="3" y="2" width="10" height="3" fill="#38bdf8"/>
+        <rect x="5" y="7" width="6" height="1.5" fill="#0f172a"/>
+        <rect x="5" y="10" width="5" height="1.5" fill="#0f172a"/>
+      </svg>`,
+      guide: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="2" y="2" width="12" height="12" fill="#4ade80"/>
+        <rect x="4" y="2" width="8" height="12" fill="#13223b"/>
+        <rect x="6" y="4" width="4" height="3" fill="#facc15"/>
+        <rect x="5" y="9" width="6" height="1.5" fill="#cbd5e1"/>
+      </svg>`,
+      map: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="2" y="2" width="12" height="12" fill="#0f172a"/>
+        <rect x="3" y="3" width="10" height="10" fill="#38bdf8" opacity="0.25"/>
+        <rect x="4" y="4" width="4" height="3" fill="#4ade80"/>
+        <rect x="9" y="8" width="3" height="4" fill="#4ade80"/>
+        <rect x="7" y="6" width="2" height="2" fill="#ef4444"/>
+      </svg>`,
+      settings: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="6" y="1" width="4" height="14" fill="#94a3b8"/>
+        <rect x="1" y="6" width="14" height="4" fill="#94a3b8"/>
+        <rect x="3" y="3" width="10" height="10" fill="#cbd5e1"/>
+        <rect x="5.5" y="5.5" width="5" height="5" fill="#13223b"/>
+        <rect x="7" y="7" width="2" height="2" fill="#38bdf8"/>
+      </svg>`
+    };
+
     const apps = [
-      { id: 'seals', name: 'Seals', icon: '★', cls: 'is-seals', badge: `${sealsCount}/6` },
-      { id: 'messages', name: 'Messenger', icon: '✉', cls: 'is-msgs', badge: threads.length ? `${threads.length}` : '' },
-      { id: 'map', name: 'World Map', icon: '⌖', cls: 'is-map', badge: '' },
-      {
-        id: 'music',
-        name: 'Music',
-        icon: '♪',
-        cls: 'is-music',
-        badge: soundManager.isBgmPlaying() ? '' : '||'
-      },
-      { id: 'journal', name: 'Notes', icon: '✎', cls: 'is-notes', badge: '' },
-      {
-        id: 'guide',
-        name: 'Field Guide',
-        icon: '◈',
-        cls: 'is-guide',
-        badge: state.guideCards.length ? `${state.guideCards.length}` : ''
-      },
-      { id: 'settings', name: 'Settings', icon: '⚙', cls: 'is-set', badge: '' }
+      { id: 'seals', name: 'SEALS', badge: `${sealsCount}/6` },
+      { id: 'messages', name: 'MESSENGER', badge: threads.length ? `${threads.length}` : '' },
+      { id: 'music', name: 'RADIO', badge: soundManager.isBgmPlaying() ? '' : '||' },
+      { id: 'journal', name: 'NOTES', badge: '' },
+      { id: 'guide', name: 'GUIDE', badge: state.guideCards.length ? `${state.guideCards.length}` : '' },
+      { id: 'map', name: 'WORLD MAP', badge: '' },
+      { id: 'settings', name: 'SETTINGS', badge: '' }
     ];
 
     const grid = this.contentEl.querySelector('.ph-app-grid');
@@ -1428,8 +1556,8 @@ class CyberDeckOverlay {
       btn.type = 'button';
       btn.className = 'ph-launcher-item';
       btn.innerHTML = `
-        <div class="ph-app-icon ${app.cls}">
-          <span>${app.icon}</span>
+        <div class="ph-app-icon">
+          ${PIXEL_ICONS[app.id]}
           ${app.badge ? `<span class="ph-icon-badge">${app.badge}</span>` : ''}
         </div>
         <span class="ph-launcher-name">${app.name}</span>

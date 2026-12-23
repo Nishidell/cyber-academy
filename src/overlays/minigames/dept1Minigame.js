@@ -431,14 +431,18 @@ export class Dept1Minigame {
       </div>
     `;
 
+    const USER_SVG = `<svg class="mg-sw-avatar" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="6" height="5"/><rect x="3" y="9" width="10" height="5"/></svg>`;
     const listEl = host.bodyEl.querySelector('.mg-sw-list');
     for (const acc of this.sw.accounts) {
       const row = document.createElement('div');
       row.className = 'mg-sw-row';
       row.innerHTML = `
-        <div class="mg-sw-meta">
-          <strong>${acc.id}</strong>
-          <span>${acc.role}</span>
+        <div class="mg-sw-user">
+          ${USER_SVG}
+          <div class="mg-sw-meta">
+            <strong>${acc.id}</strong>
+            <span>${acc.role}</span>
+          </div>
         </div>
         <div class="mg-sw-controls">
           <button type="button" class="mg-toggle ${acc.active ? 'is-on' : 'is-off'} js-active">
