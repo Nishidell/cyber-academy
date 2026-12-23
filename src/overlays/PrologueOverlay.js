@@ -109,8 +109,8 @@ const PROLOGUE_CSS = `
 }
 .pro-dialog-box {
   background: #0d1930;
-  border: 1px solid #2b426a;
-  border-left: 4px solid #38bdf8;
+  border: 2px solid #2b4c7e;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.2);
   border-radius: 8px;
   padding: 9px 11px;
   font-size: 11px;
@@ -670,7 +670,7 @@ class PrologueOverlay {
       <div class="pro-stage-box">
         <canvas class="pro-scene-canvas js-art" width="260" height="106"></canvas>
       </div>
-      <div class="pro-dialog-box" style="border-left-color:#4ade80;">
+      <div class="pro-dialog-box" style="border-color:#22c55e;">
         <div class="pro-speaker" style="color:#4ade80;">DAY 1 MORNING // DORM #04</div>
         <div>
           Warm morning sunlight fills Dorm #04! Today is the big Badge Trial, <strong>${playerName}</strong>. Suddenly, your phone buzzes on your <strong>Desk PC</strong>: <strong>1 New Message from ${crush.name}!</strong>

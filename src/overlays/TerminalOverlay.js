@@ -43,6 +43,141 @@ const MODE_META = {
   }
 };
 
+const STAGE_GUIDES = {
+  dept1_triage: {
+    title: 'HOW TO PLAY // LOG TRIAGE (STAGE 1)',
+    goal: 'Sort all 6 login logs into Safe vs. Threat without losing all 3 Hearts.',
+    steps: [
+      {
+        num: '1',
+        badge: 'EVENT 4624 / 1x 4625',
+        badgeCls: 'is-safe',
+        text: 'Normal staff or cadet sign-ins (or a single typo) -> Tap APPROVE (SAFE).'
+      },
+      {
+        num: '2',
+        badge: '4720 / 4732 / ROGUE',
+        badgeCls: 'is-danger',
+        text: 'Unauthorized account creation, Admin escalation, or phantom_guest -> Tap QUARANTINE.'
+      }
+    ]
+  },
+  dept1_switchboard: {
+    title: 'HOW TO PLAY // SWITCHBOARD (STAGE 2)',
+    goal: 'Neutralize phantom_guest and rotate the weak default password without locking out real users.',
+    steps: [
+      {
+        num: '1',
+        badge: 'phantom_guest',
+        badgeCls: 'is-danger',
+        text: 'Tap ACTIVE and ADMIN on phantom_guest to switch both OFF.'
+      },
+      {
+        num: '2',
+        badge: 'REAL USERS',
+        badgeCls: 'is-safe',
+        text: 'Leave dean.vera, kai.chen, and your classmate untouched!'
+      },
+      {
+        num: '3',
+        badge: 'WEAK DEFAULT!',
+        badgeCls: 'is-warn',
+        text: 'Tap the weak password toggle to rotate it to SAFE, then tap APPLY SWITCHBOARD.'
+      }
+    ]
+  },
+  dept2_kiosk: {
+    title: 'HOW TO PLAY // SPOT-THE-PHISH',
+    goal: 'Find and tap 3 hidden phishing traps across Browser View (1) and HTML Source (2).',
+    steps: [
+      {
+        num: '1',
+        badge: 'BROWSER VIEW',
+        badgeCls: 'is-warn',
+        text: 'Tap directly on the fake lookalike URL bar (avoid harmless promo/footer text).'
+      },
+      {
+        num: '2',
+        badge: 'HTML SOURCE',
+        badgeCls: 'is-danger',
+        text: 'Switch to HTML SOURCE and tap the password-stealing <form> tag + leaked comment.'
+      }
+    ]
+  },
+  dept2_cli: {
+    title: 'HOW TO PLAY // LINUX COMMAND BUILDER',
+    goal: 'Run 3 safe Linux commands to inspect hidden files and find the kiosk redirect.',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP TOKENS -> RUN',
+        badgeCls: 'is-safe',
+        text: 'Tap green words below to assemble a command (or type), then tap RUN. Use CLEAR anytime!'
+      },
+      {
+        num: '2',
+        badge: '3 TARGET COMMANDS',
+        badgeCls: 'is-warn',
+        text: 'Run: (1) ls -la   (2) cat .secret_menu   (3) grep redirect kiosk.conf  (Never run rm!)'
+      }
+    ]
+  },
+  dept2_vault: {
+    title: 'HOW TO PLAY // 9-BIT rwx VAULT',
+    goal: 'Lock kiosk.conf down from unsafe 777 to safe 644 (or 600).',
+    steps: [
+      {
+        num: '1',
+        badge: 'OWNER = 6',
+        badgeCls: 'is-safe',
+        text: 'Keep OWNER Read (+4) and Write (+2) ON so the kiosk can update its own file.'
+      },
+      {
+        num: '2',
+        badge: 'NO W / NO X',
+        badgeCls: 'is-danger',
+        text: 'Turn OFF Write (W) for Group & Others, and turn OFF all Execute (X) buttons, then APPLY.'
+      }
+    ]
+  },
+  dept3_enum: {
+    title: 'HOW TO PLAY // ROUTE & IDOR HUNT',
+    goal: 'Uncover the leaked staging route in /robots.txt, then capture another cadet\'s leaked order.',
+    steps: [
+      {
+        num: '1',
+        badge: 'GET /robots.txt',
+        badgeCls: 'is-warn',
+        text: 'Tap GET /robots.txt above, then tap the highlighted Disallow: /dev-vouchers line.'
+      },
+      {
+        num: '2',
+        badge: 'cadet_id=1001/1002',
+        badgeCls: 'is-danger',
+        text: 'Switch away from your own ID (1042) to another cadet\'s ID and tap CAPTURE IDOR EVIDENCE.'
+      }
+    ]
+  },
+  dept3_defense: {
+    title: 'HOW TO PLAY // 5-PACKET RACE DEFENSE',
+    goal: 'Arm all 3 Server Guards so 5 simultaneous voucher requests only dispense 1 hoodie.',
+    steps: [
+      {
+        num: '1',
+        badge: '3 RED GUARDS',
+        badgeCls: 'is-danger',
+        text: 'Tap each red Server Guard card to cycle it until all 3 turn GREEN (Block staging, Session check, Atomic Lock).'
+      },
+      {
+        num: '2',
+        badge: 'STRESS TEST',
+        badgeCls: 'is-safe',
+        text: 'Tap LAUNCH 5-PACKET STRESS TEST and watch your Atomic Lock block duplicate packets!'
+      }
+    ]
+  }
+};
+
 const TERMINAL_CSS = `
 .term-backdrop,
 .term-backdrop * {
@@ -77,6 +212,7 @@ const TERMINAL_CSS = `
   flex-direction: column;
 }
 .term-screen {
+  position: relative;
   background: #060d19;
   border: 3px solid #020617;
   border-radius: 6px;
@@ -143,6 +279,17 @@ const TERMINAL_CSS = `
 }
 .term-heart.is-full { color: #f43f5e; }
 .term-heart.is-empty { color: #334155; }
+.term-help-btn {
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #fde68a;
+  background: #1e293b;
+  border: 1px solid #facc15;
+  border-radius: 4px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
 .term-close-btn {
   font-family: monospace;
   font-size: 10.5px;
@@ -204,15 +351,15 @@ const TERMINAL_CSS = `
   line-height: 1.45;
 }
 .term-banner {
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid #1e3a5f;
-  border-left: 4px solid #38bdf8;
+  background: #0c182e;
+  border: 1px solid #2b4c7e;
+  border-radius: 5px;
   padding: 7px 10px;
   margin-bottom: 8px;
   color: #cbd5e1;
 }
 .term-banner.is-ok {
-  border-left-color: #4ade80;
+  border-color: #22c55e;
   background: rgba(6, 78, 59, 0.35);
   color: #bbf7d0;
 }
@@ -279,25 +426,119 @@ const TERMINAL_CSS = `
 .les-dot.is-active {
   background: #38bdf8;
 }
-/* Shared Minigame UI */
-.mg-howto {
-  background: rgba(15, 23, 42, 0.94);
-  border: 1px solid #38bdf8;
-  border-left: 4px solid #facc15;
-  border-radius: 5px;
-  padding: 7px 10px;
-  margin-bottom: 8px;
-  font-size: 10px;
-  line-height: 1.45;
-  color: #e2e8f0;
+/* Pre-Stage Visual How-to-Play Modal + Pulsing Interactive Tap Cues */
+.htp-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  background: rgba(4, 10, 22, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
 }
-.mg-howto-goal {
-  color: #fde047;
+.htp-overlay.is-open {
+  display: flex;
+}
+.htp-box {
+  width: min(500px, 96%);
+  max-height: 94%;
+  overflow-y: auto;
+  background: #0c172b;
+  border: 2px solid #38bdf8;
+  border-radius: 10px;
+  padding: 12px 13px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.htp-title {
+  font-size: 11px;
   font-weight: 900;
-  margin-bottom: 2px;
+  color: #38bdf8;
+  letter-spacing: 0.6px;
 }
-.mg-howto-steps {
+.htp-goal {
+  background: #10203a;
+  border: 1px solid #2b4c7e;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #fde047;
+}
+.htp-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.htp-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #081224;
+  border: 1px solid #1e3557;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
   color: #cbd5e1;
+  line-height: 1.4;
+}
+.htp-num {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1e3a5f;
+  color: #7dd3fc;
+  font-size: 9.5px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.htp-badge {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-bottom: 3px;
+}
+.htp-badge.is-safe { background: #14532d; color: #bbf7d0; border: 1px solid #4ade80; }
+.htp-badge.is-danger { background: #7f1d1d; color: #fecaca; border: 1px solid #f87171; }
+.htp-badge.is-warn { background: #713f12; color: #fef08a; border: 1px solid #facc15; }
+.htp-go-btn {
+  font-family: monospace;
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #052e16;
+  background: #4ade80;
+  border: 2px solid #86efac;
+  border-radius: 6px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+@keyframes mgTapPulse {
+  0%, 100% { box-shadow: 0 0 0 1px #facc15, 0 0 6px rgba(250, 204, 21, 0.35); }
+  50% { box-shadow: 0 0 0 2px #fde047, 0 0 14px rgba(250, 204, 21, 0.78); }
+}
+.mg-tap-cue {
+  animation: mgTapPulse 1.35s ease-in-out infinite;
+  border-color: #facc15 !important;
+}
+.mg-tap-pill {
+  display: inline-block;
+  font-size: 8px;
+  font-weight: 900;
+  color: #020617;
+  background: #facc15;
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-left: 5px;
+  vertical-align: middle;
 }
 .mg-stage-bar {
   display: flex;
@@ -1021,6 +1262,9 @@ class TerminalOverlay {
     this.notice = null;
     this.lastFailReason = '';
     this.isDrillMode = false;
+    this.seenStages = new Set();
+    this.currentStageKey = null;
+    this.activeGuideKey = null;
 
     this.getState = null;
     this.onDept1Solved = null;
@@ -1064,11 +1308,13 @@ class TerminalOverlay {
             </div>
             <div class="term-os-right">
               <div class="term-hearts" aria-label="Accuracy Hearts"></div>
+              <button type="button" class="term-help-btn js-help-btn" title="How to Play" style="display:none;">?</button>
               <button type="button" class="term-close-btn">EXIT [X]</button>
             </div>
           </div>
           <div class="term-nav"></div>
           <div class="term-body"></div>
+          <div class="htp-overlay js-htp-overlay" role="dialog" aria-modal="true" aria-label="How to Play"></div>
         </div>
         <div class="term-chin">
           <span class="term-chin-label">CYBER ACADEMY WORKSTATION</span>
@@ -1080,9 +1326,18 @@ class TerminalOverlay {
 
     this.titleEl = this.backdrop.querySelector('.term-os-title');
     this.heartsEl = this.backdrop.querySelector('.term-hearts');
+    this.helpBtnEl = this.backdrop.querySelector('.js-help-btn');
     this.navEl = this.backdrop.querySelector('.term-nav');
     this.bodyEl = this.backdrop.querySelector('.term-body');
+    this.htpEl = this.backdrop.querySelector('.js-htp-overlay');
     this.chinLabelEl = this.backdrop.querySelector('.term-chin-label');
+
+    this.helpBtnEl.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      if (this.currentStageKey) {
+        this.openStageGuide(this.currentStageKey);
+      }
+    });
 
     this.backdrop.querySelector('.term-close-btn').addEventListener('click', () => {
       soundManager.playSfx('tap');
@@ -1140,6 +1395,10 @@ class TerminalOverlay {
     this.notice = null;
     this.lastFailReason = '';
     this.isDrillMode = false;
+    this.seenStages.clear();
+    this.currentStageKey = null;
+    this.activeGuideKey = null;
+    this.htpEl?.classList.remove('is-open');
     this.games[mode]?.reset();
 
     const solved = this.isModeAlreadySolved();
@@ -1170,9 +1429,46 @@ class TerminalOverlay {
     this.hearts = 3;
     this.notice = null;
     this.lastFailReason = '';
+    this.seenStages.clear();
+    this.activeGuideKey = null;
+    this.htpEl?.classList.remove('is-open');
     this.games[this.mode]?.reset();
     this.view = 'play';
     this.render();
+  }
+
+  openStageGuide(stageKey) {
+    const guide = STAGE_GUIDES[stageKey];
+    if (!guide || !this.htpEl) return;
+    this.activeGuideKey = stageKey;
+    const stepsHtml = guide.steps
+      .map(
+        (s) => `
+          <div class="htp-step">
+            <span class="htp-num">${s.num}</span>
+            <div>
+              <span class="htp-badge ${s.badgeCls}">${s.badge}</span>
+              <div>${s.text}</div>
+            </div>
+          </div>
+        `
+      )
+      .join('');
+
+    this.htpEl.innerHTML = `
+      <div class="htp-box">
+        <div class="htp-title">${guide.title}</div>
+        <div class="htp-goal">GOAL: ${guide.goal}</div>
+        <div class="htp-steps">${stepsHtml}</div>
+        <button type="button" class="htp-go-btn js-htp-go">GOT IT - START!</button>
+      </div>
+    `;
+    this.htpEl.classList.add('is-open');
+    this.htpEl.querySelector('.js-htp-go').addEventListener('click', () => {
+      soundManager.playSfx('interact');
+      this.activeGuideKey = null;
+      this.htpEl.classList.remove('is-open');
+    });
   }
 
   makeHost() {
@@ -1180,6 +1476,13 @@ class TerminalOverlay {
       bodyEl: this.bodyEl,
       getState: () => (this.getState ? this.getState() : {}),
       getHearts: () => this.hearts,
+      ensureStageGuide: (stageKey) => {
+        this.currentStageKey = stageKey;
+        if (this.view === 'play' && !this.seenStages.has(stageKey)) {
+          this.seenStages.add(stageKey);
+          this.openStageGuide(stageKey);
+        }
+      },
       setNotice: (text, ok = false) => {
         this.notice = text ? { text, ok } : null;
       },
@@ -1236,9 +1539,16 @@ class TerminalOverlay {
     this.titleEl.textContent = meta.title;
     this.chinLabelEl.textContent = meta.chin;
 
-    // Render live 3-Heart Accuracy Meter during active play
+    // Render live 3-Heart Accuracy Meter + [?] How-to-Play button during active play
     const showHearts = this.view === 'play' || this.view === 'failed';
     this.heartsEl.style.display = showHearts ? 'flex' : 'none';
+    if (this.helpBtnEl) {
+      this.helpBtnEl.style.display = this.view === 'play' ? 'inline-block' : 'none';
+    }
+    if (this.view !== 'play') {
+      this.activeGuideKey = null;
+      this.htpEl?.classList.remove('is-open');
+    }
     this.heartsEl.innerHTML = [1, 2, 3]
       .map(
         (n) =>

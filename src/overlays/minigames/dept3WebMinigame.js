@@ -48,17 +48,14 @@ export class Dept3WebMinigame {
   }
 
   renderEnumAndIdor(host) {
+    host.ensureStageGuide('dept3_enum');
     const allIdor = [...DEPT3_DATA.idorRecords, EXTRA_RECORD_1099];
     const rec = allIdor.find((r) => r.id === this.selectedId) || allIdor[0];
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 1 / 2: ROUTE DISCOVERY &amp; IDOR CAPTURE</span>
-        <span>${this.foundDevRoute ? 'STAGING FOUND!' : 'ENUMERATE /robots.txt'}</span>
-      </div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Uncover the leaked staging route in /robots.txt, then capture another student's private order (IDOR).</div>
-        <div class="mg-howto-steps">HOW TO PLAY: (1) Tap <strong>GET /robots.txt</strong> below, then tap the highlighted <strong>Disallow: /dev-vouchers</strong> line to unlock it. (2) Inside /dev-vouchers, switch <strong>cadet_id</strong> away from your own (1042) to <strong>1001</strong> or <strong>1002</strong> and tap <strong>CAPTURE IDOR EVIDENCE</strong>.</div>
+        <span>${this.foundDevRoute ? 'STAGING FOUND!' : 'STEP 1: CHECK /robots.txt'}</span>
       </div>
       <div class="term-filters js-routes"></div>
       <div class="mg-route-pane"></div>
@@ -70,10 +67,15 @@ export class Dept3WebMinigame {
       : ['/', '/robots.txt'];
 
     for (const r of visibleRoutes) {
+      const pulseRobots = !this.foundDevRoute && this.routePath === '/' && r === '/robots.txt';
+      const pulseDev = this.foundDevRoute && this.routePath !== '/dev-vouchers' && r === '/dev-vouchers';
+      const shouldPulse = pulseRobots || pulseDev;
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = `term-chip ${this.routePath === r ? 'is-active' : ''}`;
-      btn.textContent = `GET ${r}`;
+      btn.className = `term-chip ${this.routePath === r ? 'is-active' : ''} ${
+        shouldPulse ? 'mg-tap-cue' : ''
+      }`;
+      btn.innerHTML = `GET ${r}${shouldPulse ? '<span class="mg-tap-pill">TAP</span>' : ''}`;
       btn.addEventListener('click', () => {
         soundManager.playSfx('tap');
         this.routePath = r;
@@ -108,11 +110,11 @@ export class Dept3WebMinigame {
           <div class="mg-static-line">User-agent: *</div>
           <div class="mg-static-line">Allow: /shop</div>
           <button type="button" class="mg-scan-btn is-code ${
-            this.foundDevRoute ? 'is-caught' : ''
+            this.foundDevRoute ? 'is-caught' : 'mg-tap-cue'
           } js-unlock-dev">
             <span>Disallow: /dev-vouchers</span>
             <span class="mg-caught-tag">${
-              this.foundDevRoute ? '[UNLOCKED!]' : '[TAP TO INVESTIGATE!]'
+              this.foundDevRoute ? '[UNLOCKED!]' : '<span class="mg-tap-pill">TAP</span>'
             }</span>
           </button>
           <div class="mg-static-line"># TODO (dev): remove staging panel before Showcase!</div>
@@ -137,17 +139,20 @@ export class Dept3WebMinigame {
         <div class="term-filters js-idor-ids"></div>
         <div class="web-resp-box ${rec.isLeak ? 'is-leak' : ''}"></div>
         <div class="term-actions">
-          <button type="button" class="term-submit-btn js-capture">
-            CAPTURE IDOR EVIDENCE (cadet_id=${rec.id})
+          <button type="button" class="term-submit-btn ${rec.isLeak ? 'mg-tap-cue' : ''} js-capture">
+            CAPTURE IDOR EVIDENCE (cadet_id=${rec.id})${rec.isLeak ? ' <span class="mg-tap-pill">TAP</span>' : ''}
           </button>
         </div>
       `;
 
       const idsWrap = pane.querySelector('.js-idor-ids');
       for (const item of allIdor) {
+        const pulseOtherId = !rec.isLeak && item.id !== '1042' && item.id !== rec.id;
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `term-chip ${rec.id === item.id ? 'is-active' : ''}`;
+        b.className = `term-chip ${rec.id === item.id ? 'is-active' : ''} ${
+          pulseOtherId ? 'mg-tap-cue' : ''
+        }`;
         b.textContent = item.label;
         b.addEventListener('click', () => {
           soundManager.playSfx(item.isLeak ? 'interact' : 'tap');
@@ -185,9 +190,14 @@ export class Dept3WebMinigame {
   }
 
   renderDefenseArena(host) {
+    host.ensureStageGuide('dept3_defense');
     const running = this.simState === 'running';
     const breached = this.simState === 'breached';
     const defended = this.simState === 'defended';
+    const allArmed =
+      this.guards.staging === 'blocked' &&
+      this.guards.auth === 'session_check' &&
+      this.guards.lock === 'atomic_lock';
 
     const stagingLabel =
       this.guards.staging === 'blocked' ? 'REMOVED / 403 (SAFE)' : 'OPEN /dev-vouchers';
@@ -231,27 +241,29 @@ export class Dept3WebMinigame {
         <span>STAGE 2 / 2: RACE-CONDITION PACKET DEFENSE</span>
         <span>5 SIMULTANEOUS POST /api/redeem HITS</span>
       </div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Configure all 3 Server Guards so 5 simultaneous voucher packets only dispense 1 hoodie!</div>
-        <div class="mg-howto-steps">HOW TO PLAY: (1) Tap each of the <strong>3 red Server Guard cards</strong> below to cycle them until all 3 turn <strong>GREEN</strong> (Blocked staging, Verify session owner, Atomic DB Row Lock). (2) Tap <strong>LAUNCH 5-PACKET STRESS TEST</strong> to verify your defense!</div>
-      </div>
       <div class="mg-guards-grid">
         <button type="button" class="mg-guard-btn ${
-          this.guards.staging === 'blocked' ? 'is-armed' : ''
+          this.guards.staging === 'blocked' ? 'is-armed' : 'mg-tap-cue'
         } js-g-staging" ${running ? 'disabled' : ''}>
-          <span class="mg-guard-k">1. STAGING ROUTE</span>
+          <span class="mg-guard-k">1. STAGING ROUTE${
+            this.guards.staging === 'blocked' ? '' : '<span class="mg-tap-pill">TAP</span>'
+          }</span>
           <span class="mg-guard-v">${stagingLabel}</span>
         </button>
         <button type="button" class="mg-guard-btn ${
-          this.guards.auth === 'session_check' ? 'is-armed' : ''
+          this.guards.auth === 'session_check' ? 'is-armed' : 'mg-tap-cue'
         } js-g-auth" ${running ? 'disabled' : ''}>
-          <span class="mg-guard-k">2. API OWNERSHIP</span>
+          <span class="mg-guard-k">2. API OWNERSHIP${
+            this.guards.auth === 'session_check' ? '' : '<span class="mg-tap-pill">TAP</span>'
+          }</span>
           <span class="mg-guard-v">${authLabel}</span>
         </button>
         <button type="button" class="mg-guard-btn ${
-          this.guards.lock === 'atomic_lock' ? 'is-armed' : ''
+          this.guards.lock === 'atomic_lock' ? 'is-armed' : 'mg-tap-cue'
         } js-g-lock" ${running ? 'disabled' : ''}>
-          <span class="mg-guard-k">3. REDEEM LOCK</span>
+          <span class="mg-guard-k">3. REDEEM LOCK${
+            this.guards.lock === 'atomic_lock' ? '' : '<span class="mg-tap-pill">TAP</span>'
+          }</span>
           <span class="mg-guard-v">${lockLabel}</span>
         </button>
       </div>
@@ -265,8 +277,16 @@ export class Dept3WebMinigame {
       </div>
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-enum" ${running ? 'disabled' : ''}>&lt;- ROUTES</button>
-        <button type="button" class="term-submit-btn js-launch" ${running ? 'disabled' : ''}>
-          ${running ? 'RUNNING 5-PACKET BURST...' : 'LAUNCH 5-PACKET STRESS TEST!'}
+        <button type="button" class="term-submit-btn ${allArmed && !running ? 'mg-tap-cue' : ''} js-launch" ${
+          running ? 'disabled' : ''
+        }>
+          ${
+            running
+              ? 'RUNNING 5-PACKET BURST...'
+              : allArmed
+                ? 'LAUNCH 5-PACKET STRESS TEST! <span class="mg-tap-pill">TAP</span>'
+                : 'LAUNCH 5-PACKET STRESS TEST!'
+          }
         </button>
       </div>
     `;

@@ -6,12 +6,10 @@ const TOKEN_BANK = [
   'ls',
   'cat',
   'grep',
-  'pwd',
+  'clear',
   'rm',
   '-la',
-  '-r',
   'redirect',
-  'latte',
   '.secret_menu',
   'kiosk.conf',
   'menu.txt'
@@ -37,7 +35,7 @@ export class Dept2LinuxMinigame {
     this.history = [
       {
         kind: 'ok',
-        text: 'TuxOS v6.8 LTS - Connected to /opt/cafe-kiosk. Assemble commands from tokens below (or type freehand)!'
+        text: 'TuxOS /opt/cafe-kiosk ready. Build commands below and tap RUN (or CLEAR anytime).'
       }
     ];
     // 9-bit live chmod permission tumbler starting at unsafe 777 (rwxrwxrwx)
@@ -57,10 +55,13 @@ export class Dept2LinuxMinigame {
   }
 
   renderCliBuilder(host) {
+    host.ensureStageGuide('dept2_cli');
     const p = this.progress;
     const cliDone = p.listedAll && p.readSecret && p.greppedRedirect;
+    const hasDraft = Boolean(this.draft.trim());
 
-    const historyHtml = this.history
+    const visibleHistory = this.history.slice(-10);
+    const historyHtml = visibleHistory
       .map((entry) => {
         const cls =
           entry.kind === 'cmd'
@@ -79,14 +80,10 @@ export class Dept2LinuxMinigame {
         <span>STAGE 1 / 2: LINUX COMMAND BUILDER</span>
         <span>${(p.listedAll ? 1 : 0) + (p.readSecret ? 1 : 0) + (p.greppedRedirect ? 1 : 0)} / 3 CLUES</span>
       </div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Run 3 safe Linux investigation commands to uncover the kiosk hijack clue.</div>
-        <div class="mg-howto-steps">HOW TO PLAY: Tap words from the green token tray below to build a command (or type it), then tap <strong>RUN</strong>! Run in order: <strong>ls -la</strong>, then <strong>cat .secret_menu</strong>, then <strong>grep redirect kiosk.conf</strong>. Never run red <strong>rm</strong>!</div>
-      </div>
       <div class="cli-goals">
-        <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} Reveal dotfiles &amp; perms</div>
-        <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} Read .secret_menu</div>
-        <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} Search kiosk.conf for hijack</div>
+        <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} ls -la (reveal dotfiles)</div>
+        <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} cat .secret_menu</div>
+        <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} grep redirect kiosk.conf</div>
         <div class="cli-goal ${cliDone ? 'is-done' : ''}">[4] Unlock rwx Permission Vault</div>
       </div>
       <div class="cli-console" id="mg-cli-box">${historyHtml}</div>
@@ -95,18 +92,23 @@ export class Dept2LinuxMinigame {
         <input
           type="text"
           class="cli-input js-cli-input"
-          placeholder="Tap tokens below or type command..."
+          placeholder="Tap tokens below or type..."
           autocomplete="off"
           autocapitalize="none"
           spellcheck="false"
         />
-        <button type="button" class="mg-mini-btn js-del">DEL</button>
-        <button type="button" class="cli-run-btn js-run">RUN</button>
+        <button type="button" class="mg-mini-btn js-clear" title="Clear console">CLEAR</button>
+        <button type="button" class="mg-mini-btn js-del" title="Delete last word">DEL</button>
+        <button type="button" class="cli-run-btn ${hasDraft ? 'mg-tap-cue' : ''} js-run">RUN</button>
       </div>
       <div class="cli-chips js-tokens"></div>
       <div class="term-actions">
-        <button type="button" class="term-submit-btn js-next-vault" ${cliDone ? '' : 'disabled'}>
-          ${cliDone ? 'OPEN 9-BIT rwx PERMISSION LOCK ->' : 'FIND ALL 3 LINUX CLUES TO UNLOCK CHMOD VAULT'}
+        <button type="button" class="term-submit-btn ${cliDone ? 'mg-tap-cue' : ''} js-next-vault" ${cliDone ? '' : 'disabled'}>
+          ${
+            cliDone
+              ? 'OPEN 9-BIT rwx PERMISSION LOCK -> <span class="mg-tap-pill">TAP</span>'
+              : 'FIND ALL 3 LINUX CLUES TO UNLOCK CHMOD VAULT'
+          }
         </button>
       </div>
     `;
@@ -130,6 +132,14 @@ export class Dept2LinuxMinigame {
       }
     });
 
+    host.bodyEl.querySelector('.js-clear').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.draft = '';
+      this.history = [{ kind: 'ok', text: 'Console cleared (/opt/cafe-kiosk).' }];
+      host.setNotice(null);
+      host.render();
+    });
+
     host.bodyEl.querySelector('.js-del').addEventListener('click', () => {
       soundManager.playSfx('tap');
       const parts = this.draft.trim().split(/\s+/).filter(Boolean);
@@ -150,8 +160,14 @@ export class Dept2LinuxMinigame {
       btn.textContent = tok;
       btn.addEventListener('click', () => {
         soundManager.playSfx('tap');
+        if (tok === 'clear') {
+          this.draft = '';
+          this.history = [{ kind: 'ok', text: 'Console cleared (/opt/cafe-kiosk).' }];
+          host.render();
+          return;
+        }
         this.draft = this.draft.trim() ? `${this.draft.trim()} ${tok}` : tok;
-        inputEl.value = this.draft;
+        host.render();
       });
       tokenWrap.appendChild(btn);
     }
@@ -277,6 +293,7 @@ export class Dept2LinuxMinigame {
   }
 
   renderVaultLock(host) {
+    host.ensureStageGuide('dept2_vault');
     const { octal, symbolic } = this.computeOctal();
     const isSafe = octal === '644' || octal === '600' || octal === '640';
 
@@ -285,10 +302,6 @@ export class Dept2LinuxMinigame {
         <span>STAGE 2 / 2: 9-BIT rwx PERMISSION VAULT</span>
         <span>TARGET: SAFE CONFIG (644 OR 600)</span>
       </div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Lock kiosk.conf permissions down from unsafe 777 to safe 644 (or 600).</div>
-        <div class="mg-howto-steps">HOW TO PLAY: Tap the <strong>R / W / X</strong> buttons to toggle each permission ON or OFF. Keep OWNER at <strong>R+W (6)</strong>, turn <strong>OFF</strong> Write (W) on Group &amp; Others, and turn <strong>OFF</strong> all Execute (X) buttons, then tap <strong>APPLY chmod</strong>!</div>
-      </div>
       <div class="mg-vault-readout ${isSafe ? 'is-safe' : 'is-danger'}">
         <div class="mg-vault-cmd">chmod <strong>${octal}</strong> kiosk.conf</div>
         <div class="mg-vault-sym">${symbolic}</div>
@@ -296,7 +309,9 @@ export class Dept2LinuxMinigame {
       <div class="mg-vault-grid"></div>
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-cli">&lt;- CLI</button>
-        <button type="button" class="term-submit-btn js-lock">APPLY chmod ${octal} &amp; LOCK VAULT</button>
+        <button type="button" class="term-submit-btn ${isSafe ? 'mg-tap-cue' : ''} js-lock">
+          APPLY chmod ${octal} &amp; LOCK VAULT${isSafe ? ' <span class="mg-tap-pill">TAP</span>' : ''}
+        </button>
       </div>
     `;
 

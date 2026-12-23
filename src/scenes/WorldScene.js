@@ -22,7 +22,7 @@ import {
 } from '../systems/PlayerProfile.js';
 
 const MOVE_SPEED = 80;
-const INTERACT_REACH = 22;
+const INTERACT_REACH = 9;
 
 const MAP_TITLES = {
   dorm_room: 'CADET DORM',

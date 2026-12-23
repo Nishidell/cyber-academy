@@ -106,9 +106,11 @@ export class Dept1Minigame {
   }
 
   renderTriage(host) {
+    host.ensureStageGuide('dept1_triage');
     const ev = this.events[this.eventIdx];
     const progressPct = Math.round((this.eventIdx / this.events.length) * 100);
     const isAlertCode = ev.eventId === '4720' || ev.eventId === '4732';
+    const firstCue = this.eventIdx === 0 ? 'mg-tap-cue' : '';
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
@@ -116,10 +118,6 @@ export class Dept1Minigame {
         <span>EVENT ${this.eventIdx + 1} / ${this.events.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${progressPct}%"></div></div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Sort all 6 security logs (Approve safe logins, Quarantine threats).</div>
-        <div class="mg-howto-steps">HOW TO PLAY: Read the Event ID and Account below. Tap <strong>APPROVE (SAFE)</strong> for normal staff/student logins (4624 / single 4625 typo), or tap <strong>QUARANTINE (THREAT)</strong> for rogue account creation (4720), Admin escalation (4732), or phantom_guest logins.</div>
-      </div>
       <div class="mg-ticket">
         <div class="mg-ticket-head">
           <span class="mg-code ${isAlertCode ? 'is-alert' : ''}">EVENT ID ${ev.eventId}</span>
@@ -130,8 +128,8 @@ export class Dept1Minigame {
         <div class="mg-ticket-det">${ev.details}</div>
       </div>
       <div class="mg-stamp-row">
-        <button type="button" class="mg-stamp is-safe js-approve">APPROVE (SAFE)</button>
-        <button type="button" class="mg-stamp is-danger js-quarantine">QUARANTINE (THREAT)</button>
+        <button type="button" class="mg-stamp is-safe ${firstCue} js-approve">APPROVE (SAFE)</button>
+        <button type="button" class="mg-stamp is-danger ${firstCue} js-quarantine">QUARANTINE (THREAT)</button>
       </div>
     `;
 
@@ -166,36 +164,43 @@ export class Dept1Minigame {
   }
 
   renderSwitchboard(host) {
+    host.ensureStageGuide('dept1_switchboard');
+    const rogue = this.sw.accounts.find((a) => a.id === 'phantom_guest');
+    const allFixed = Boolean(rogue && !rogue.active && !rogue.admin && this.sw.defaultPwdRotated);
+
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: ACCOUNT PERMISSION SWITCHBOARD</span>
         <span>LEAST PRIVILEGE FIX</span>
       </div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Disable the rogue account and rotate the weak default password without locking out real users.</div>
-        <div class="mg-howto-steps">HOW TO PLAY: (1) Flip <strong>phantom_guest</strong> ACTIVE and ADMIN to <strong>OFF</strong>. (2) Keep dean.vera, kai.chen, and ${this.crush.account} as they are. (3) Tap <strong>WEAK DEFAULT!</strong> to rotate it to SAFE, then tap <strong>APPLY SWITCHBOARD</strong>.</div>
-      </div>
       <div class="mg-sw-list"></div>
       <div class="mg-sw-global"></div>
       <div class="term-actions">
-        <button type="button" class="term-submit-btn js-apply">APPLY SWITCHBOARD &amp; RESTORE KIOSK</button>
+        <button type="button" class="term-submit-btn ${allFixed ? 'mg-tap-cue' : ''} js-apply">
+          APPLY SWITCHBOARD &amp; RESTORE KIOSK${allFixed ? ' <span class="mg-tap-pill">TAP</span>' : ''}
+        </button>
       </div>
     `;
 
     const listEl = host.bodyEl.querySelector('.mg-sw-list');
     for (const acc of this.sw.accounts) {
+      const isRogue = acc.id === 'phantom_guest';
       const row = document.createElement('div');
-      row.className = `mg-sw-row ${acc.id === 'phantom_guest' && (acc.active || acc.admin) ? 'is-warn' : ''}`;
+      row.className = `mg-sw-row ${isRogue && (acc.active || acc.admin) ? 'is-warn' : ''}`;
       row.innerHTML = `
         <div class="mg-sw-meta">
           <strong>${acc.id}</strong>
           <span>${acc.role}</span>
         </div>
         <div class="mg-sw-controls">
-          <button type="button" class="mg-toggle ${acc.active ? 'is-on' : 'is-off'} js-active">
+          <button type="button" class="mg-toggle ${acc.active ? 'is-on' : 'is-off'} ${
+            isRogue && acc.active ? 'mg-tap-cue' : ''
+          } js-active">
             ACTIVE: ${acc.active ? 'ON' : 'OFF'}
           </button>
-          <button type="button" class="mg-toggle ${acc.admin ? 'is-admin' : 'is-off'} js-admin">
+          <button type="button" class="mg-toggle ${acc.admin ? 'is-admin' : 'is-off'} ${
+            isRogue && acc.admin ? 'mg-tap-cue' : ''
+          } js-admin">
             ADMIN: ${acc.admin ? 'ON' : 'OFF'}
           </button>
         </div>
@@ -222,7 +227,7 @@ export class Dept1Minigame {
           <strong>kiosk_setup Default Password ("Welcome2026!")</strong>
           <span>Onboarding credential hygiene</span>
         </div>
-        <button type="button" class="mg-toggle ${this.sw.defaultPwdRotated ? 'is-on' : 'is-admin'} js-pwd">
+        <button type="button" class="mg-toggle ${this.sw.defaultPwdRotated ? 'is-on' : 'is-admin mg-tap-cue'} js-pwd">
           ${this.sw.defaultPwdRotated ? 'ROTATED (SAFE)' : 'WEAK DEFAULT!'}
         </button>
       </div>

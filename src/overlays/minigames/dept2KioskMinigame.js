@@ -75,9 +75,12 @@ export class Dept2KioskMinigame {
   }
 
   render(host) {
+    host.ensureStageGuide('dept2_kiosk');
     const browserLeft = this.caught.has('url_typo') ? 0 : 1;
     const sourceLeft =
       (this.caught.has('steal_form') ? 0 : 1) + (this.caught.has('hidden_comment') ? 0 : 1);
+    const pulseBrowserTab = this.view !== 'browser' && browserLeft > 0;
+    const pulseSourceTab = this.view !== 'source' && sourceLeft > 0 && browserLeft === 0;
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
@@ -87,16 +90,16 @@ export class Dept2KioskMinigame {
       <div class="mg-progress-track">
         <div class="mg-progress-fill" style="width:${Math.round((this.caught.size / 3) * 100)}%"></div>
       </div>
-      <div class="mg-howto">
-        <div class="mg-howto-goal">GOAL: Spot and tap 3 hidden phishing traps (1 in Browser View, 2 in HTML Source).</div>
-        <div class="mg-howto-steps">HOW TO PLAY: Tap directly on suspicious lines below (the lookalike URL, the credential-stealing form tag, and the leaked hidden comment). Switch tabs below to inspect both views and avoid tapping normal text!</div>
-      </div>
       <div class="mg-subtabs">
-        <button type="button" class="term-chip ${this.view === 'browser' ? 'is-active' : ''} js-vb">
-          BROWSER VIEW (${browserLeft} trap left)
+        <button type="button" class="term-chip ${this.view === 'browser' ? 'is-active' : ''} ${
+          pulseBrowserTab ? 'mg-tap-cue' : ''
+        } js-vb">
+          BROWSER VIEW (${browserLeft} left)${pulseBrowserTab ? '<span class="mg-tap-pill">TAP</span>' : ''}
         </button>
-        <button type="button" class="term-chip ${this.view === 'source' ? 'is-active' : ''} js-vs">
-          HTML SOURCE (${sourceLeft} traps left)
+        <button type="button" class="term-chip ${this.view === 'source' ? 'is-active' : ''} ${
+          pulseSourceTab ? 'mg-tap-cue' : ''
+        } js-vs">
+          HTML SOURCE (${sourceLeft} left)${pulseSourceTab ? '<span class="mg-tap-pill">TAP</span>' : ''}
         </button>
       </div>
       <div class="mg-scan-area"></div>
@@ -130,8 +133,8 @@ export class Dept2KioskMinigame {
         btn.disabled = isFound;
         btn.innerHTML = `
           ${item.badge ? `<span class="browser-badge is-danger">${item.badge}</span>` : ''}
-          <span>${item.text}</span>
-          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : ''}
+          <span style="flex:1">${item.text}</span>
+          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#64748b;flex-shrink:0;">[TAP?]</span>'}
         `;
         btn.addEventListener('click', () => this.handleTap(host, item));
         scanArea.appendChild(btn);
@@ -152,7 +155,7 @@ export class Dept2KioskMinigame {
         btn.innerHTML = `
           <span class="source-ln">${item.ln}</span>
           <span class="mg-code-txt"></span>
-          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : ''}
+          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#64748b;flex-shrink:0;">[TAP?]</span>'}
         `;
         btn.querySelector('.mg-code-txt').textContent = item.code;
         btn.addEventListener('click', () => this.handleTap(host, item));

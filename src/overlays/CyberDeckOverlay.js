@@ -281,9 +281,9 @@ const PHONE_CSS = `
   width: 100%;
   text-align: left;
   font-family: monospace;
-  background: rgba(15, 23, 42, 0.85);
-  border: 1px solid #38bdf8;
-  border-left: 4px solid #4ade80;
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid #2b4c7e;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.25);
   border-radius: 10px;
   padding: 8px 10px;
   margin-bottom: 12px;
