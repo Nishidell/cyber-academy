@@ -13,7 +13,9 @@ const VALID_MAPS = new Set([
   'cafe_linux_lab',
   'cafe_2f',
   'south_campus',
-  'arcade_merch_wing'
+  'arcade_merch_wing',
+  'ai_robotics_studio',
+  'ai_studio_2f'
 ]);
 
 export function createDefaultSave() {
@@ -54,6 +56,10 @@ export function createDefaultSave() {
         talkedMentorLeo: false,
         inspectedMerchBoard: false,
         reportedDept3Complete: false,
+        talkedDrSolisLab: false,
+        inspectedAiPolicyBoard: false,
+        inspectedProjectNotes: false,
+        reportedDept4Complete: false,
         talkedMilo2F: false,
         foundStickyTicket2F: false,
         patchedLabServer2F: false,

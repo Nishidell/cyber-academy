@@ -7,6 +7,7 @@ import { getDialogueForTarget } from '../data/dialogues/prologue.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
+import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
@@ -37,7 +38,9 @@ const MAP_TITLES = {
   cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB (1F)',
   cafe_2f: 'CAFE 2F: STUDY & WI-FI LAB',
   south_campus: 'SOUTH CAMPUS PLAZA',
-  arcade_merch_wing: 'DEPT 3: ARCADE & MERCH WING'
+  arcade_merch_wing: 'DEPT 3: ARCADE & MERCH WING',
+  ai_robotics_studio: 'DEPT 4: AI & ROBOTICS STUDIO (1F)',
+  ai_studio_2f: 'DEPT 4 2F: ROBOTICS SANDBOX LOFT'
 };
 
 const CHARACTER_KEYS = [
@@ -1088,7 +1091,10 @@ export class WorldScene extends Phaser.Scene {
         'office_whiteboard',
         'dean_office_desk',
         'cafe_wifi_notice',
-        'cafe_2f_study_notes'
+        'cafe_2f_study_notes',
+        'ai_policy_board',
+        'project_notes_desk',
+        'ai_2f_cheatsheet'
       ].includes(tName)
     ) {
       soundManager.playSfx('page');
@@ -1315,6 +1321,36 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       });
+      return;
+    }
+
+    if (terminalId === 'dept4_ai_guardrail') {
+      terminalOverlay.open({
+        mode: 'dept4_ai_guardrail',
+        getState: readState,
+        onDept4Solved: (stars = 3) => {
+          const seals = this.registry.get('earnedSeals') || [];
+          if (!seals.includes(DEPT4_DATA.sealId)) {
+            seals.push(DEPT4_DATA.sealId);
+            this.registry.set('earnedSeals', seals);
+          }
+          recordStars(DEPT4_DATA.sealId, stars);
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(DEPT4_DATA.id)) {
+            puzzles.push(DEPT4_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(DEPT4_DATA.guideCard.id)) {
+            cardIds.push(DEPT4_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(DEPT4_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
     }
   }
 
@@ -1338,11 +1374,13 @@ export class WorldScene extends Phaser.Scene {
         appearance: playerPayload.appearance || this.registry.get('playerAppearance')
       },
       progress: {
-        storyChapter: currentFlags.reportedDept2Complete
-          ? 3
-          : currentFlags.reportedDept1Complete
-            ? 2
-            : 1,
+        storyChapter: currentFlags.reportedDept3Complete
+          ? 4
+          : currentFlags.reportedDept2Complete
+            ? 3
+            : currentFlags.reportedDept1Complete
+              ? 2
+              : 1,
         earnedSeals: this.registry.get('earnedSeals') || [],
         completedPuzzles: this.registry.get('completedPuzzles') || [],
         journalEntries: this.registry.get('journalEntries') || [],
@@ -1412,6 +1450,9 @@ export class WorldScene extends Phaser.Scene {
       onFastTravel: (targetMap, targetSpawn) => {
         this.transitionToMap(targetMap, targetSpawn);
       },
+      onQuickJumpChapter: (presetId) => {
+        this.applyQaChapterPreset(presetId);
+      },
       onOpenTutorial: () => tutorialOverlay.open(),
       onReturnTitle: () => {
         this.persistSave(false);
@@ -1422,6 +1463,129 @@ export class WorldScene extends Phaser.Scene {
         this.scene.start('TitleScene');
       }
     });
+  }
+
+  applyQaChapterPreset(presetId) {
+    // Testing-only preset loader: sets Seals, Flags, and Guide Cards cleanly while preserving Cadet Name & Wardrobe look!
+    const baseFlags = {
+      readRejectionText: true,
+      metDeanVera: true,
+      gotCyberDeck: true,
+      inspectedOsintBoard: false,
+      inspectedRosterBook: false,
+      reportedDept1Complete: false,
+      talkedKaiCafe: false,
+      inspectedCafePhishing: false,
+      reportedDept2Complete: false,
+      talkedMentorLeo: false,
+      inspectedMerchBoard: false,
+      reportedDept3Complete: false,
+      talkedDrSolisLab: false,
+      inspectedAiPolicyBoard: false,
+      inspectedProjectNotes: false,
+      reportedDept4Complete: false,
+      talkedMilo2F: false,
+      foundStickyTicket2F: false,
+      patchedLabServer2F: false,
+      talkedTessaCafe2F: false,
+      inspectedWifiNotice2F: false,
+      clearedCafe2fWifiQuest: false,
+      sawMikaAtTower: false,
+      unmaskedPhantomPacket: false
+    };
+
+    const seals = [];
+    const puzzles = [];
+    const cardIds = [];
+    const stars = {};
+    const journal = ["Status: Time to lock in. At least packets don't ghost me."];
+    let targetMap = 'orientation_hall';
+    let targetSpawn = 'from_quad';
+
+    const clearCh1 = () => {
+      baseFlags.inspectedOsintBoard = true;
+      baseFlags.inspectedRosterBook = true;
+      baseFlags.reportedDept1Complete = true;
+      seals.push(DEPT1_DATA.sealId);
+      puzzles.push(DEPT1_DATA.id);
+      cardIds.push(DEPT1_DATA.guideCard.id);
+      stars[DEPT1_DATA.sealId] = 3;
+      journal.push(DEPT1_DATA.journalEntry);
+    };
+    const clearCh2 = () => {
+      baseFlags.talkedKaiCafe = true;
+      baseFlags.inspectedCafePhishing = true;
+      baseFlags.reportedDept2Complete = true;
+      seals.push(DEPT2_DATA.sealId);
+      puzzles.push(DEPT2_DATA.id);
+      cardIds.push(DEPT2_DATA.guideCard.id);
+      stars[DEPT2_DATA.sealId] = 3;
+      journal.push(DEPT2_DATA.journalEntry);
+    };
+    const clearCh3 = () => {
+      baseFlags.talkedMentorLeo = true;
+      baseFlags.inspectedMerchBoard = true;
+      baseFlags.reportedDept3Complete = true;
+      seals.push(DEPT3_DATA.sealId);
+      puzzles.push(DEPT3_DATA.id);
+      cardIds.push(DEPT3_DATA.guideCard.id);
+      stars[DEPT3_DATA.sealId] = 3;
+      journal.push(DEPT3_DATA.journalEntry);
+    };
+    const clearCh4 = () => {
+      baseFlags.talkedDrSolisLab = true;
+      baseFlags.inspectedAiPolicyBoard = true;
+      baseFlags.inspectedProjectNotes = true;
+      baseFlags.reportedDept4Complete = true;
+      seals.push(DEPT4_DATA.sealId);
+      puzzles.push(DEPT4_DATA.id);
+      cardIds.push(DEPT4_DATA.guideCard.id);
+      stars[DEPT4_DATA.sealId] = 3;
+      journal.push(DEPT4_DATA.journalEntry);
+    };
+
+    if (presetId === 'ch2') {
+      clearCh1();
+      targetMap = 'cafe_linux_lab';
+      targetSpawn = 'from_quad';
+    } else if (presetId === 'ch3') {
+      clearCh1();
+      clearCh2();
+      targetMap = 'arcade_merch_wing';
+      targetSpawn = 'from_south';
+    } else if (presetId === 'ch4') {
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      targetMap = 'ai_robotics_studio';
+      targetSpawn = 'from_south';
+    } else if (presetId === 'all4') {
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      clearCh4();
+      targetMap = 'south_campus';
+      targetSpawn = 'player_spawn';
+    }
+
+    this.registry.set('storyFlags', baseFlags);
+    this.registry.set('earnedSeals', seals);
+    this.registry.set('completedPuzzles', puzzles);
+    this.registry.set('unlockedGuideCards', cardIds);
+    this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+    this.registry.set('masteryStars', stars);
+    this.registry.set('journalEntries', journal);
+
+    this.persistSave(false, {
+      name: this.registry.get('playerName') || 'Cadet',
+      gender: this.registry.get('playerGender') || 'male',
+      currentMap: targetMap,
+      tileX: targetMap === 'south_campus' ? 16 : 10,
+      tileY: targetMap === 'south_campus' ? 14 : 7,
+      facing: targetMap === 'south_campus' ? 'down' : 'up',
+      appearance: this.registry.get('playerAppearance')
+    });
+    this.transitionToMap(targetMap, targetSpawn);
   }
 
   transitionToMap(targetMap, targetSpawn) {

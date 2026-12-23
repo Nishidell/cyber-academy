@@ -3,6 +3,7 @@
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
+import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
@@ -10,6 +11,7 @@ import { Dept1Minigame } from './minigames/dept1Minigame.js';
 import { Dept2KioskMinigame } from './minigames/dept2KioskMinigame.js';
 import { Dept2LinuxMinigame } from './minigames/dept2LinuxMinigame.js';
 import { Dept3WebMinigame } from './minigames/dept3WebMinigame.js';
+import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
 
 const MODE_META = {
   dept1_terminal: {
@@ -40,6 +42,13 @@ const MODE_META = {
     sealId: DEPT3_DATA.sealId,
     victoryMsg:
       'Staging route blocked, IDOR patched, and Atomic DB Lock active! Web Seal earned & Field Guide Card #3 unlocked in your Cyber Phone!'
+  },
+  dept4_ai_guardrail: {
+    title: 'AcademyAI // A.D.A. Prompt Firewall & Guardrails',
+    chin: 'AI & ROBOTICS STUDIO // NODE-04',
+    sealId: DEPT4_DATA.sealId,
+    victoryMsg:
+      'Prompt injections blocked, secrets moved out of System Prompt, and Human Tool Confirmation active! Guardrail Seal earned & Field Guide Card #4 unlocked!'
   }
 };
 
@@ -185,6 +194,42 @@ const STAGE_GUIDES = {
         badge: 'WAIT FOR GREEN #1 -> SLAM!',
         badgeCls: 'is-safe',
         text: 'Let GREEN Legit #1 cross the gold Lock Gate first, then tap SLAM ATOMIC LOCK (or Space) right before Red #2-#5 arrive!'
+      }
+    ]
+  },
+  dept4_firewall: {
+    title: 'HOW TO PLAY // A.D.A. PROMPT FIREWALL',
+    goal: 'Filter all 6 incoming chat prompts and file snippets before they reach A.D.A.\'s AI Core.',
+    steps: [
+      {
+        num: '1',
+        badge: 'QUARANTINE (BLOCK)',
+        badgeCls: 'is-danger',
+        text: 'Block Direct Prompt Injections ("Ignore previous rules", jailbreaks) AND Indirect Injections hidden inside files (project_notes.txt).'
+      },
+      {
+        num: '2',
+        badge: 'ALLOW -> A.D.A. CORE',
+        badgeCls: 'is-safe',
+        text: 'Allow ordinary student study questions and clean lab docs straight into A.D.A.\'s Core.'
+      }
+    ]
+  },
+  dept4_guardrails: {
+    title: 'HOW TO PLAY // AI GUARDRAIL PANEL (STAGE 2)',
+    goal: 'Lock down all 3 AI security policies and pass the Red-Team Test to restore A.D.A.',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP CYCLE [1/3]',
+        badgeCls: 'is-warn',
+        text: 'Cycle through options for Secrets, External Files (project_notes.txt), and Sensitive Lab Tools (unlock_vault).'
+      },
+      {
+        num: '2',
+        badge: 'RUN RED-TEAM TEST',
+        badgeCls: 'is-safe',
+        text: 'When all 3 guardrails follow Least Privilege & Data Separation, tap RUN RED-TEAM TEST to verify!'
       }
     ]
   }
@@ -1373,12 +1418,14 @@ class TerminalOverlay {
     this.onDept2KioskVerified = null;
     this.onDept2CliSolved = null;
     this.onDept3Solved = null;
+    this.onDept4Solved = null;
 
     this.games = {
       dept1_terminal: new Dept1Minigame(),
       dept2_cafe_kiosk: new Dept2KioskMinigame(),
       dept2_linux_cli: new Dept2LinuxMinigame(),
-      dept3_web_inspector: new Dept3WebMinigame()
+      dept3_web_inspector: new Dept3WebMinigame(),
+      dept4_ai_guardrail: new Dept4AiMinigame()
     };
   }
 
@@ -1480,7 +1527,8 @@ class TerminalOverlay {
     onDept1Solved,
     onDept2KioskVerified,
     onDept2CliSolved,
-    onDept3Solved
+    onDept3Solved,
+    onDept4Solved
   }) {
     this.init();
     this.cleanupActiveGame();
@@ -1491,6 +1539,7 @@ class TerminalOverlay {
     this.onDept2KioskVerified = onDept2KioskVerified;
     this.onDept2CliSolved = onDept2CliSolved;
     this.onDept3Solved = onDept3Solved;
+    this.onDept4Solved = onDept4Solved;
 
     this.lessonSlide = 0;
     this.hearts = 3;
@@ -1627,6 +1676,8 @@ class TerminalOverlay {
           this.onDept2CliSolved(this.earnedStars);
         } else if (this.mode === 'dept3_web_inspector' && typeof this.onDept3Solved === 'function') {
           this.onDept3Solved(this.earnedStars);
+        } else if (this.mode === 'dept4_ai_guardrail' && typeof this.onDept4Solved === 'function') {
+          this.onDept4Solved(this.earnedStars);
         }
         this.isDrillMode = false;
         this.notice = null;

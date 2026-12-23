@@ -16,6 +16,8 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('cafe_2f', 'assets/maps/cafe_2f.json');
     this.load.tilemapTiledJSON('south_campus', 'assets/maps/south_campus.json');
     this.load.tilemapTiledJSON('arcade_merch_wing', 'assets/maps/arcade_merch_wing.json');
+    this.load.tilemapTiledJSON('ai_robotics_studio', 'assets/maps/ai_robotics_studio.json');
+    this.load.tilemapTiledJSON('ai_studio_2f', 'assets/maps/ai_studio_2f.json');
 
     // Unified 16x16 3/4 top-down tilesets
     this.load.image('dorm_tiles', 'assets/tilesets/dorm_tiles.png');
@@ -103,6 +105,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('stairs_up', 'assets/props/stairs_up.png');
     this.load.image('stairs_down', 'assets/props/stairs_down.png');
     this.load.image('trophy_case', 'assets/props/trophy_case.png');
+    this.load.image('ada_core', 'assets/props/ada_core.png');
     this.load.spritesheet('bitbot', 'assets/props/bitbot_strip.png', {
       frameWidth: 16,
       frameHeight: 24

@@ -338,7 +338,8 @@ class BitBotTriviaOverlay {
       { id: 'ALL', label: 'ALL TOPICS (MIX)' },
       { id: '1', label: 'CH 1: EVENT LOGS' },
       { id: '2', label: 'CH 2: PHISH & LINUX' },
-      { id: '3', label: 'CH 3: WEB & IDOR' }
+      { id: '3', label: 'CH 3: WEB & IDOR' },
+      { id: '4', label: 'CH 4: AI SECURITY' }
     ];
 
     this.bodyEl.innerHTML = `

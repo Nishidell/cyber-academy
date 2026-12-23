@@ -1,14 +1,16 @@
 // Incremental Story Quest Manager for Chapters 1, 2, & 3
 // Keeps progression linear and guided so players follow the story step by step
 
-// Temporary testing toggle: lets you walk into or fast-travel to South Campus Plaza immediately
-// without re-clearing Chapters 1 & 2 after a fresh save. Set to false to re-lock for release.
+// Temporary testing toggles: allow direct exploration of South Plaza & 1-tap Chapter Quick-Jump in Settings.
+// Flip both back to false when locking final linear chapter progression for release.
 export const FREE_ACCESS_SOUTH_PLAZA = true;
+export const ENABLE_QA_QUICK_JUMP = true;
 
 export function getActiveQuest(flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
+  const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
 
   // --- PROLOGUE & CHAPTER 1: DEPT 1 (ORIENTATION HALL) ---
   if (!flags.readRejectionText) {
@@ -263,11 +265,104 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
     };
   }
 
+  // --- CHAPTER 4: DEPT 4 (AI & ROBOTICS STUDIO - GUARDRAIL SEAL) ---
+  if (!flags.talkedDrSolisLab && !hasGuardrailSeal) {
+    return {
+      id: 'q14_enter_dept4',
+      title: 'Meet Dr. Solis in Dept 4',
+      detail:
+        'Enter Dept 4: AI & Robotics Studio (NE South Plaza) and talk to Dr. Solis about pirate-speaking bot A.D.A.!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept4',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'npc_dr_solis_lab',
+        ai_studio_2f: 'stairs_to_ai_1f'
+      }
+    };
+  }
+
+  const aiClueCount =
+    (flags.inspectedAiPolicyBoard ? 1 : 0) + (flags.inspectedProjectNotes ? 1 : 0);
+
+  if (!hasGuardrailSeal && aiClueCount < 2) {
+    const nextAiClue = !flags.inspectedAiPolicyBoard ? 'ai_policy_board' : 'project_notes_desk';
+    return {
+      id: 'q15_gather_ai_clues',
+      title: `Inspect AI Studio clues (${aiClueCount}/2)`,
+      detail:
+        'Inspect the AI Policy Board on the north wall and project_notes.txt on the researcher desk to trace the injection!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept4',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: nextAiClue,
+        ai_studio_2f: 'stairs_to_ai_1f'
+      }
+    };
+  }
+
+  if (!hasGuardrailSeal) {
+    return {
+      id: 'q16_audit_ada',
+      title: 'Fix A.D.A. Guardrail Console',
+      detail:
+        'Use the Guardrail Console beside A.D.A. to filter prompt injections, lock down 3 AI guardrails, and earn the Guardrail Seal!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept4',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'ai_guardrail_terminal',
+        ai_studio_2f: 'stairs_to_ai_1f'
+      }
+    };
+  }
+
+  if (!flags.reportedDept4Complete) {
+    return {
+      id: 'q17_report_solis_ch4',
+      title: 'Report Guardrail Seal to Solis',
+      detail:
+        'A.D.A. is restored! Report your Guardrail Seal to Dr. Solis inside Dept 4: AI & Robotics Studio.',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept4',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'npc_dr_solis_lab',
+        ai_studio_2f: 'stairs_to_ai_1f'
+      }
+    };
+  }
+
   return {
-    id: 'q14_ch3_complete',
-    title: 'Ch 3 Clear! Ready for Dept 4',
+    id: 'q18_ch4_complete',
+    title: 'Ch 4 Clear! Ready for Dept 5',
     detail:
-      '3 of 6 Seals earned! Review Field Guide Cards #1-3 in your Phone or explore South Plaza before Dept 4 (AI & Robotics Studio).',
+      '4 of 6 Seals earned! Review Field Guide Cards #1-4, explore 2F Robotics Loft, or drill with BitBot before Dept 5 (Forensics & Signals Tower).',
     targetsByMap: {}
   };
 }
@@ -277,6 +372,7 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
+  const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
 
   if (targetName === 'door_to_quad' && !flags.readRejectionText) {
     return [
@@ -380,6 +476,45 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
         {
           speaker: 'CADET',
           text: 'Better check the Prize Rules board on the north wall first so I know the official hoodie voucher limits!'
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'door_to_dept4' && !FREE_ACCESS_SOUTH_PLAZA) {
+    if (!hasWebSeal) {
+      return [
+        {
+          speaker: 'SYSTEM',
+          text: 'AI & ROBOTICS STUDIO: Earn the Web Seal inside Dept 3: Arcade & Merch Wing first!'
+        }
+      ];
+    }
+    if (!flags.reportedDept3Complete) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Better report my Web Seal to Mentor Leo inside Arcade & Merch Wing before starting Dept 4!'
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'ai_guardrail_terminal' && !hasGuardrailSeal) {
+    if (!flags.talkedDrSolisLab) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Dr. Solis is right beside A.D.A. looking stressed! Let me get briefed on what went wrong first.'
+        }
+      ];
+    }
+    if (!flags.inspectedAiPolicyBoard || !flags.inspectedProjectNotes) {
+      const missing = !flags.inspectedAiPolicyBoard ? 'AI Policy Board' : 'project_notes.txt Desk';
+      return [
+        {
+          speaker: 'CADET',
+          text: `Prove it with evidence! Let me inspect the ${missing} first so I know where the prompt injection came from.`
         }
       ];
     }

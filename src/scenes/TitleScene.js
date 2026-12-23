@@ -290,7 +290,9 @@ export class TitleScene extends Phaser.Scene {
       cafe_linux_lab: 'CAFE & LINUX LAB',
       cafe_2f: 'CAFE & LAB 2F',
       south_campus: 'SOUTH PLAZA',
-      arcade_merch_wing: 'ARCADE & MERCH WING'
+      arcade_merch_wing: 'ARCADE & MERCH WING',
+      ai_robotics_studio: 'AI & ROBOTICS STUDIO 1F',
+      ai_studio_2f: 'AI & ROBOTICS STUDIO 2F'
     };
     const locLabel = mapLabels[data.player.currentMap] || 'CADET DORM';
     const sealsCount = data.progress.earnedSeals.length;

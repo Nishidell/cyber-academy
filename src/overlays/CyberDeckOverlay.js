@@ -4,7 +4,7 @@
 import { soundManager } from '../systems/SoundManager.js';
 import { touchControls } from './TouchControls.js';
 import { getCrushProfile, normalizePlayerName } from '../systems/PlayerProfile.js';
-import { FREE_ACCESS_SOUTH_PLAZA } from '../systems/QuestManager.js';
+import { FREE_ACCESS_SOUTH_PLAZA, ENABLE_QA_QUICK_JUMP } from '../systems/QuestManager.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -119,7 +119,7 @@ const WORLD_SECTORS = [
     short: 'SOUTH',
     name: 'South Campus Plaza',
     desc: 'South Hub: BitBot Trivia, Pond Bridge, Dept 3 (Arcade), & Depts 4-6.',
-    maps: ['south_campus', 'arcade_merch_wing'],
+    maps: ['south_campus', 'arcade_merch_wing', 'ai_robotics_studio', 'ai_studio_2f'],
     mainTarget: { mapKey: 'south_campus', spawn: 'player_spawn', label: 'SOUTH PLAZA' },
     subTargets: [
       {
@@ -1031,6 +1031,46 @@ const PHONE_CSS = `
 .ph-btn.is-slate { color: #e2e8f0; background: #1e293b; border-color: #475569; }
 .ph-btn.is-red { color: #ffffff; background: #b91c1c; border-color: #f87171; margin-bottom: 0; }
 .ph-btn-row { display: flex; gap: 6px; }
+.ph-qa-card {
+  background: #0d192e;
+  border: 1px solid #facc15;
+  border-radius: 8px;
+  padding: 8px 9px;
+  margin-bottom: 7px;
+}
+.ph-qa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #facc15;
+  margin-bottom: 3px;
+}
+.ph-qa-sub {
+  font-size: 8.5px;
+  color: #94a3b8;
+  margin-bottom: 7px;
+  line-height: 1.3;
+}
+.ph-qa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+.ph-qa-btn {
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 900;
+  color: #e0f2fe;
+  background: #13223b;
+  border: 1px solid #2b4c7e;
+  border-radius: 6px;
+  padding: 6px 5px;
+  cursor: pointer;
+}
+.ph-qa-btn:hover { border-color: #38bdf8; color: #ffffff; }
+.ph-qa-btn.is-wide { grid-column: span 2; border-color: #4ade80; color: #bbf7d0; }
 .ph-feedback {
   margin-top: 7px;
   padding: 7px 8px;
@@ -1201,7 +1241,31 @@ function buildThreads(state) {
       from: 'them',
       time: '09:05',
       order: 90,
-      text: '3 of 6 Seals down! Our merch API is finally safe from IDOR & race conditions. Get ready for Dept 4: AI & Robotics Studio next!'
+      text: '3 of 6 Seals down! Our merch API is finally safe from IDOR & race conditions. Dr. Solis needs you inside Dept 4: AI & Robotics Studio next!'
+    });
+  }
+
+  if (seals.includes('guardrail_seal')) {
+    rawByContact.system.push({
+      from: 'them',
+      time: '09:24',
+      order: 100,
+      text: 'Guardrail Seal verified! Report back to Dr. Solis inside Dept 4: AI & Robotics Studio.'
+    });
+  }
+
+  if (flags.reportedDept4Complete) {
+    rawByContact.crush.push({
+      from: 'them',
+      time: '09:27',
+      order: 110,
+      text: `Wait, you fixed A.D.A. after that pirate prompt injection, ${playerName}?! Dr. Solis was bragging about your Guardrail Seal all across campus!`
+    });
+    rawByContact.dean.push({
+      from: 'them',
+      time: '09:29',
+      order: 111,
+      text: '4 of 6 Seals earned! Outstanding work on Prompt Injection & AI Guardrails. Prepare for Dept 5: Forensics & Signals Tower next!'
     });
   }
 
@@ -1379,7 +1443,8 @@ class CyberDeckOverlay {
     onResetSave,
     onOpenTutorial,
     onReturnTitle,
-    onFastTravel
+    onFastTravel,
+    onQuickJumpChapter
   }) {
     this.init();
     this.getState = getState;
@@ -1388,6 +1453,7 @@ class CyberDeckOverlay {
     this.onOpenTutorial = onOpenTutorial;
     this.onReturnTitle = onReturnTitle;
     this.onFastTravel = onFastTravel;
+    this.onQuickJumpChapter = onQuickJumpChapter;
     this.activeApp = initialApp;
     this.activeThreadId = null;
     this.saveMessage = null;
@@ -2566,7 +2632,36 @@ class CyberDeckOverlay {
         <div class="ph-save-row"><span>Saved:</span><strong>${formattedTime}</strong></div>
         <div class="ph-save-row"><span>Integrity:</span><strong>${state.saveStatus || 'READY'}</strong></div>
       </div>
+      ${
+        ENABLE_QA_QUICK_JUMP
+          ? `<div class="ph-qa-card">
+               <div class="ph-qa-head">
+                 <span>QA CHAPTER QUICK-JUMP</span>
+                 <span>TEST ONLY</span>
+               </div>
+               <div class="ph-qa-sub">Sets Seals &amp; story flags and warps straight to a chapter while keeping your Cadet look!</div>
+               <div class="ph-qa-grid">
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch1">CH 1: DEPT 1</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch2">CH 2: DEPT 2</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch3">CH 3: DEPT 3</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch4">CH 4: DEPT 4</button>
+                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all4">ALL CLEAR (4/6 SEALS) -&gt; SOUTH PLAZA</button>
+               </div>
+             </div>`
+          : ''
+      }
     `;
+
+    this.contentEl.querySelectorAll('.js-qa-jump').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundManager.playSfx('door');
+        const presetId = btn.dataset.preset;
+        this.close();
+        if (typeof this.onQuickJumpChapter === 'function') {
+          this.onQuickJumpChapter(presetId);
+        }
+      });
+    });
 
     this.contentEl.querySelector('.js-hap-toggle').addEventListener('click', () => {
       soundManager.toggleHaptics();
