@@ -1470,6 +1470,7 @@ class TerminalOverlay {
 
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
+    soundManager.setTaskMusicActive(true);
     this.render();
   }
 
@@ -1481,9 +1482,11 @@ class TerminalOverlay {
   }
 
   close() {
+    if (!this.isOpen) return;
     this.cleanupActiveGame();
     this.isOpen = false;
     this.backdrop?.classList.remove('is-open');
+    soundManager.setTaskMusicActive(false);
   }
 
   startFreshAttempt() {

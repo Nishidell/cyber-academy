@@ -1,48 +1,99 @@
-// Offline Streaming Audio Engine (HTMLAudioElement MP3 BGM + WAV Campus SFX + 0ms Web Audio UI blips)
-// Keeps RAM footprint minimal on 4GB laptops & Android WebViews while delivering full studio music
+// Offline Streaming Audio Engine (HTMLAudioElement BGM + WAV Campus SFX + 0ms Web Audio UI blips)
+// Keeps RAM footprint minimal on 4GB laptops & Android WebViews while delivering dynamic RPG music
 
 const MUTE_STORAGE_KEY = 'cyber_academy_muted_v1';
-const TRACK_STORAGE_KEY = 'cyber_academy_bgm_track_v3';
+const TRACK_STORAGE_KEY = 'cyber_academy_bgm_track_v4';
 const BGM_PAUSED_KEY = 'cyber_academy_bgm_paused_v1';
 const HAPTICS_STORAGE_KEY = 'cyber_academy_haptics_v1';
 
-// 4 Real Studio Offline MP3 Tracks for the Spotify-Style Campus Radio (Cozy Quiet Momentum is the default!)
+// 9 Offline MP3 Tracks for Cyber Academy & the Spotify-Style Campus Radio (Soothing Backyard is the Core Campus Theme!)
 export const BGM_TRACKS = [
   {
-    id: 'momentum',
-    name: 'Quiet Momentum',
-    vibe: 'CHILL',
-    tag: 'COZY PIANO',
-    desc: 'Warm cozy piano & strings for relaxed campus study',
-    url: 'assets/audio/bgm/quiet_momentum.mp3'
+    id: 'backyard',
+    name: 'Soothing Backyard',
+    vibe: 'COZY RPG',
+    tag: 'CAMPUS THEME',
+    desc: 'Peaceful sunlit hometown melody for exploring Cyber Academy',
+    url: 'assets/audio/bgm/soothing_backyard.mp3',
+    vol: 0.56
+  },
+  {
+    id: 'the_cafe',
+    name: 'The Cafe',
+    vibe: 'CHILL GROOVE',
+    tag: 'LOUNGE FUNK',
+    desc: 'Warm Rhodes chords & laid-back campus cafe guitar vibes',
+    url: 'assets/audio/bgm/the_cafe.mp3',
+    vol: 0.42
   },
   {
     id: 'jazz_lofi',
     name: 'Bus Shelter Jazz',
     vibe: 'JAZZ LO-FI',
-    tag: 'WARM JAZZ',
-    desc: 'Silky jazz piano & soft vinyl chill beats',
-    url: 'assets/audio/bgm/bus_shelter_jazz.mp3'
-  },
-  {
-    id: 'morning_walk',
-    name: 'Morning Campus Walk',
-    vibe: 'SUNNY',
-    tag: 'ACOUSTIC POP',
-    desc: 'Bright summer ukulele stroll across the quad',
-    url: 'assets/audio/bgm/morning_campus_walk.mp3'
+    tag: 'PROLOGUE',
+    desc: 'Silky twilight jazz piano & soft vinyl chill from opening night',
+    url: 'assets/audio/bgm/bus_shelter_jazz.mp3',
+    vol: 0.42
   },
   {
     id: 'sprint',
     name: 'Whiteboard Sprint',
-    vibe: 'TECH',
-    tag: 'ELECTRO POP',
-    desc: 'Snappy modern tech groove for coding & labs',
-    url: 'assets/audio/bgm/whiteboard_sprint.mp3'
+    vibe: 'MISSION',
+    tag: 'LAB FOCUS',
+    desc: 'Snappy cyber-lab groove (auto-plays during Terminals & Trivia)',
+    url: 'assets/audio/bgm/whiteboard_sprint.mp3',
+    vol: 0.4
+  },
+  {
+    id: 'slow_ride',
+    name: 'Slow Ride',
+    vibe: 'RETRO GROOVE',
+    tag: 'CRUISING',
+    desc: 'Bouncy handheld-era electric piano & synth bass stroll',
+    url: 'assets/audio/bgm/slow_ride.mp3',
+    vol: 0.44
+  },
+  {
+    id: 'panorama',
+    name: 'Panorama',
+    vibe: 'CITY JAZZ',
+    tag: 'FUSION',
+    desc: 'Bright slap-bass & Rhodes skyline fusion from the top deck',
+    url: 'assets/audio/bgm/panorama.mp3',
+    vol: 0.42
+  },
+  {
+    id: 'lets_go',
+    name: "Let's Go",
+    vibe: 'ADVENTURE',
+    tag: 'ROUTE POP',
+    desc: 'Cheerful sunny adventure melody for heading to the next seal',
+    url: 'assets/audio/bgm/lets_go.mp3',
+    vol: 0.42
+  },
+  {
+    id: 'traffic_lights',
+    name: 'Traffic Lights',
+    vibe: 'ARCADE FUNK',
+    tag: 'DOWNTOWN',
+    desc: 'Cheeky upbeat downtown puzzle funk with crisp snare snaps',
+    url: 'assets/audio/bgm/traffic_lights.mp3',
+    vol: 0.42
+  },
+  {
+    id: 'party_tonight',
+    name: 'Party Tonight',
+    vibe: 'CHIPTUNE',
+    tag: 'RETRO CLUB',
+    desc: 'High-energy retro arcade disco beat for celebrating a clear',
+    url: 'assets/audio/bgm/party_tonight.mp3',
+    vol: 0.42
   }
 ];
 
 const PROLOGUE_JAZZ_URL = 'assets/audio/bgm/bus_shelter_jazz.mp3';
+const TASK_MUSIC_URL = 'assets/audio/bgm/whiteboard_sprint.mp3';
+const TASK_MUSIC_VOL = 0.4;
 
 const WAV_SFX_URLS = {
   page: { url: 'assets/audio/sfx/page_turn.wav', vol: 0.55 },
@@ -69,9 +120,12 @@ class SoundManager {
     this.muted = false;
     this.bgmPaused = false;
     this.hapticsEnabled = true;
-    this.selectedTrackId = 'momentum';
+    this.selectedTrackId = 'backyard';
     this.bgmActive = false;
     this.prologueJazzActive = false;
+    this.taskMusicActive = false;
+    this.savedOverworldUrl = null;
+    this.savedOverworldTime = 0;
     this.lastBlipAt = 0;
     this.listeners = new Set();
 
@@ -177,7 +231,14 @@ class SoundManager {
 
   getDesiredBgmUrl() {
     if (this.prologueJazzActive) return PROLOGUE_JAZZ_URL;
+    if (this.taskMusicActive) return TASK_MUSIC_URL;
     return this.getSelectedTrack().url;
+  }
+
+  getDesiredBgmVolume() {
+    if (this.prologueJazzActive) return 0.42;
+    if (this.taskMusicActive) return TASK_MUSIC_VOL;
+    return this.getSelectedTrack().vol ?? 0.44;
   }
 
   syncBgmPlayback(forceRestart = false) {
@@ -195,14 +256,46 @@ class SoundManager {
 
     const desiredUrl = this.getDesiredBgmUrl();
     if (this.loadedBgmUrl !== desiredUrl || forceRestart) {
+      const resumeAt =
+        !forceRestart &&
+        !this.taskMusicActive &&
+        !this.prologueJazzActive &&
+        desiredUrl === this.savedOverworldUrl &&
+        this.savedOverworldTime > 0
+          ? this.savedOverworldTime
+          : 0;
+      if (resumeAt > 0) {
+        this.savedOverworldTime = 0;
+      }
+
       el.pause();
       this.loadedBgmUrl = desiredUrl;
       el.src = desiredUrl;
       el.currentTime = 0;
       el.load();
+
+      if (resumeAt > 0) {
+        el.addEventListener(
+          'loadedmetadata',
+          () => {
+            if (
+              this.loadedBgmUrl === desiredUrl &&
+              Number.isFinite(el.duration) &&
+              resumeAt < el.duration - 1
+            ) {
+              try {
+                el.currentTime = resumeAt;
+              } catch {
+                // Ignore seek error before playback ready
+              }
+            }
+          },
+          { once: true }
+        );
+      }
     }
 
-    el.volume = this.prologueJazzActive ? 0.42 : 0.44;
+    el.volume = this.getDesiredBgmVolume();
     if (el.paused) {
       const p = el.play();
       if (p && typeof p.catch === 'function') p.catch(() => {});
@@ -272,6 +365,8 @@ class SoundManager {
   selectTrack(trackId, autoPlay = false) {
     if (!TRACK_MAP[trackId]) return;
     this.selectedTrackId = trackId;
+    this.savedOverworldTime = 0;
+    this.savedOverworldUrl = null;
     try {
       window.localStorage.setItem(TRACK_STORAGE_KEY, trackId);
     } catch {
@@ -353,6 +448,7 @@ class SoundManager {
 
   // Exclusive romantic jazz track played ONLY during the Opening Prologue
   playPrologueJazz() {
+    this.taskMusicActive = false;
     this.prologueJazzActive = true;
     this.syncAmbiencePlayback();
     this.syncBgmPlayback(true);
@@ -362,6 +458,29 @@ class SoundManager {
     this.prologueJazzActive = false;
     this.syncBgmPlayback(true);
     this.syncAmbiencePlayback();
+  }
+
+  // Contextual task music: auto-plays Whiteboard Sprint during Workstation Terminals & BitBot Trivia,
+  // then seamlessly resumes the Campus Overworld track right where it left off!
+  setTaskMusicActive(active) {
+    const next = Boolean(active);
+    if (this.taskMusicActive === next) return;
+
+    if (
+      next &&
+      this.bgmAudio &&
+      this.loadedBgmUrl &&
+      this.loadedBgmUrl !== TASK_MUSIC_URL &&
+      !this.prologueJazzActive
+    ) {
+      this.savedOverworldUrl = this.loadedBgmUrl;
+      this.savedOverworldTime = Number.isFinite(this.bgmAudio.currentTime)
+        ? this.bgmAudio.currentTime
+        : 0;
+    }
+
+    this.taskMusicActive = next;
+    this.syncBgmPlayback();
   }
 
   playBgm() {

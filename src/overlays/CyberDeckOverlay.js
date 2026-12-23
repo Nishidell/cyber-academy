@@ -543,11 +543,12 @@ const PHONE_CSS = `
 .ph-sp-dots {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 .ph-sp-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   border: none;
   padding: 0;
@@ -555,7 +556,7 @@ const PHONE_CSS = `
   cursor: pointer;
 }
 .ph-sp-dot.is-active {
-  width: 18px;
+  width: 14px;
   border-radius: 99px;
   background: #4ade80;
 }
@@ -2041,49 +2042,122 @@ class CyberDeckOverlay {
     const W = canvas.width; // 160
     const H = canvas.height; // 120
 
-    if (trackId === 'morning_walk') {
-      // Morning Campus Walk: sunlit sky, academy building, trees & bright cobblestone path
-      ctx.fillStyle = '#0ea5e9';
-      ctx.fillRect(0, 0, W, 52);
+    if (trackId === 'backyard') {
+      // Soothing Backyard: peaceful sunlit pixel hometown sky, 3-storey Academic Hall, lush layered trees & wildflowers
       ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(0, 32, W, 30);
-      ctx.fillStyle = '#bae6fd';
-      ctx.fillRect(0, 56, W, 16);
+      ctx.fillRect(0, 0, W, 38);
+      ctx.fillStyle = '#7dd3fc';
+      ctx.fillRect(0, 32, W, 26);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(0, 54, W, 16);
+      // Warm morning sun & soft clouds
       ctx.fillStyle = '#fef08a';
-      ctx.fillRect(114, 14, 24, 24);
+      ctx.fillRect(116, 12, 22, 22);
       ctx.fillStyle = '#facc15';
-      ctx.fillRect(118, 18, 16, 16);
+      ctx.fillRect(120, 16, 14, 14);
       ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(18, 18, 28, 8);
-      ctx.fillRect(24, 12, 16, 6);
-      ctx.fillRect(62, 26, 22, 6);
+      ctx.fillRect(16, 16, 28, 7);
+      ctx.fillRect(22, 11, 16, 5);
+      ctx.fillRect(62, 22, 20, 5);
+      // Lush meadow backyard & cobblestone walkway
       ctx.fillStyle = '#15803d';
-      ctx.fillRect(0, 72, W, 48);
+      ctx.fillRect(0, 70, W, 50);
       ctx.fillStyle = '#22c55e';
-      ctx.fillRect(0, 80, W, 40);
+      ctx.fillRect(0, 78, W, 42);
       ctx.fillStyle = '#cbd5e1';
-      ctx.fillRect(66, 86, 28, 34);
+      ctx.fillRect(68, 86, 24, 34);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(72, 92, 6, 4);
+      ctx.fillRect(82, 100, 6, 4);
+      ctx.fillRect(74, 110, 8, 4);
+      // Cozy multi-storey Cyber Academy building silhouette
       ctx.fillStyle = '#9a3412';
-      ctx.fillRect(54, 46, 52, 12);
+      ctx.fillRect(54, 34, 52, 8);
       ctx.fillStyle = '#ea580c';
-      ctx.fillRect(58, 42, 44, 6);
+      ctx.fillRect(58, 30, 44, 5);
       ctx.fillStyle = '#f1f5f9';
-      ctx.fillRect(58, 58, 44, 28);
+      ctx.fillRect(58, 42, 44, 44);
       ctx.fillStyle = '#0284c7';
-      ctx.fillRect(64, 64, 8, 8);
-      ctx.fillRect(88, 64, 8, 8);
+      [48, 60].forEach((wy) => {
+        ctx.fillRect(64, wy, 7, 7);
+        ctx.fillRect(76, wy, 8, 7);
+        ctx.fillRect(89, wy, 7, 7);
+      });
       ctx.fillStyle = '#334155';
-      ctx.fillRect(76, 68, 8, 18);
+      ctx.fillRect(75, 72, 10, 14);
+      // Layered pixel backyard trees + flowers
       ctx.fillStyle = '#14532d';
-      ctx.fillRect(18, 54, 20, 20);
-      ctx.fillRect(122, 56, 20, 18);
+      ctx.fillRect(12, 48, 26, 24);
+      ctx.fillRect(122, 50, 26, 22);
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(16, 44, 18, 12);
+      ctx.fillRect(126, 46, 18, 12);
       ctx.fillStyle = '#78350f';
-      ctx.fillRect(26, 74, 4, 10);
-      ctx.fillRect(130, 74, 4, 10);
+      ctx.fillRect(22, 72, 6, 12);
+      ctx.fillRect(132, 72, 6, 12);
       ctx.fillStyle = '#fde047';
-      ctx.fillRect(40, 34, 4, 12);
-      ctx.fillRect(36, 42, 8, 5);
-      ctx.fillRect(40, 34, 10, 3);
+      [
+        [14, 96],
+        [34, 106],
+        [48, 92],
+        [114, 94],
+        [136, 104]
+      ].forEach(([fx, fy]) => ctx.fillRect(fx, fy, 4, 4));
+      ctx.fillStyle = '#f472b6';
+      ctx.fillRect(26, 100, 4, 4);
+      ctx.fillRect(124, 108, 4, 4);
+    } else if (trackId === 'the_cafe') {
+      // The Cafe: warm afternoon campus coffee shop awning, glowing amber window, steaming pixel mug & music notes
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(0, 26, W, 62);
+      // Striped cafe awning across the top
+      for (let x = 0; x < W; x += 20) {
+        ctx.fillStyle = (x / 20) % 2 === 0 ? '#dc2626' : '#fef3c7';
+        ctx.fillRect(x, 0, 20, 22);
+        ctx.fillStyle = (x / 20) % 2 === 0 ? '#991b1b' : '#fde68a';
+        ctx.fillRect(x, 22, 20, 5);
+      }
+      // Warm backlit cafe window
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(22, 34, 116, 48);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(26, 38, 108, 40);
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(32, 42, 96, 32);
+      // Cozy steaming pixel coffee mug centered on counter
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(66, 54, 24, 18);
+      ctx.fillRect(90, 58, 6, 10);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(90, 60, 3, 6);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(69, 57, 18, 4);
+      // Rising steam wisps
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(72, 45, 3, 6);
+      ctx.fillRect(79, 43, 3, 8);
+      ctx.fillRect(85, 46, 3, 5);
+      // Wooden counter & warm pendant note accents
+      ctx.fillStyle = '#291508';
+      ctx.fillRect(0, 88, W, 32);
+      ctx.fillStyle = '#b45309';
+      ctx.fillRect(0, 88, W, 6);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(14, 72, 12, 16);
+      ctx.fillRect(134, 72, 12, 16);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(16, 82, 8, 6);
+      ctx.fillRect(136, 82, 8, 6);
+      // Pixel music notes floating inside the cafe glow
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(42, 50, 3, 12);
+      ctx.fillRect(39, 58, 6, 4);
+      ctx.fillRect(42, 50, 8, 3);
+      ctx.fillRect(110, 48, 3, 12);
+      ctx.fillRect(107, 56, 6, 4);
+      ctx.fillRect(110, 48, 8, 3);
     } else if (trackId === 'sprint') {
       // Whiteboard Sprint: neon cyber lab grid + glowing terminal spectrum
       ctx.fillStyle = '#0f0728';
@@ -2105,7 +2179,177 @@ class CyberDeckOverlay {
       ctx.fillRect(12, 24, 24, 3);
       ctx.fillRect(124, 34, 24, 3);
       ctx.fillRect(18, 48, 18, 2);
-    } else if (trackId === 'jazz_lofi') {
+    } else if (trackId === 'slow_ride') {
+      // Slow Ride: sunset boardwalk coast, warm peach sky, ocean reflections & palm silhouette
+      ctx.fillStyle = '#312e81';
+      ctx.fillRect(0, 0, W, 28);
+      ctx.fillStyle = '#be185d';
+      ctx.fillRect(0, 28, W, 22);
+      ctx.fillStyle = '#fb923c';
+      ctx.fillRect(0, 50, W, 18);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(64, 36, 32, 32);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.fillRect(0, 68, W, 26);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(68, 72, 24, 3);
+      ctx.fillRect(72, 79, 16, 3);
+      ctx.fillRect(76, 86, 8, 2);
+      // Wooden boardwalk railing
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(0, 94, W, 26);
+      ctx.fillStyle = '#92400e';
+      ctx.fillRect(0, 94, W, 4);
+      for (let px = 8; px < W; px += 20) ctx.fillRect(px, 98, 4, 22);
+      // Palm tree silhouette on left
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(20, 44, 6, 52);
+      ctx.fillRect(8, 36, 28, 6);
+      ctx.fillRect(14, 30, 18, 6);
+      ctx.fillRect(26, 40, 14, 5);
+    } else if (trackId === 'panorama') {
+      // Panorama: campus rooftop dusk skyline, twinkling pixel towers, crescent moon & bridge lights
+      ctx.fillStyle = '#090d24';
+      ctx.fillRect(0, 0, W, 44);
+      ctx.fillStyle = '#1e1b4b';
+      ctx.fillRect(0, 44, W, 34);
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(126, 14, 14, 14);
+      ctx.fillStyle = '#090d24';
+      ctx.fillRect(131, 12, 11, 11);
+      // Stars
+      ctx.fillStyle = '#e0f2fe';
+      [
+        [18, 12],
+        [44, 20],
+        [82, 10],
+        [104, 24],
+        [62, 28]
+      ].forEach(([sx, sy]) => ctx.fillRect(sx, sy, 2, 2));
+      // Distant skyline towers
+      const towers = [
+        [8, 48, 22, 50],
+        [34, 36, 26, 62],
+        [64, 52, 20, 46],
+        [88, 30, 28, 68],
+        [120, 44, 32, 54]
+      ];
+      towers.forEach(([tx, ty, tw, th]) => {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(tx, ty, tw, th);
+        ctx.fillStyle = '#38bdf8';
+        for (let wy = ty + 6; wy < 90; wy += 9) {
+          for (let wx = tx + 4; wx < tx + tw - 5; wx += 7) {
+            if ((wx + wy) % 3 !== 0) ctx.fillRect(wx, wy, 4, 4);
+          }
+        }
+      });
+      // Rooftop terrace rail
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, 96, W, 24);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(0, 96, W, 2);
+    } else if (trackId === 'lets_go') {
+      // Let's Go: sunny Route 1 adventure sky, rolling hills, trail & fluttering academy pennant
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(0, 0, W, 42);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(0, 38, W, 32);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(16, 14, 30, 8);
+      ctx.fillRect(22, 9, 18, 5);
+      ctx.fillRect(102, 18, 34, 8);
+      ctx.fillRect(110, 12, 18, 6);
+      // Rolling pixel hills
+      ctx.fillStyle = '#16a34a';
+      ctx.fillRect(0, 66, 92, 54);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(46, 56, 114, 64);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(0, 84, W, 36);
+      // Winding adventure trail
+      ctx.fillStyle = '#fde68a';
+      ctx.fillRect(62, 84, 36, 36);
+      ctx.fillRect(72, 74, 20, 12);
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillRect(62, 84, 3, 36);
+      ctx.fillRect(95, 84, 3, 36);
+      // Fluttering pennant flag on the crest
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(110, 34, 3, 32);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(113, 34, 24, 12);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(117, 38, 12, 4);
+    } else if (trackId === 'traffic_lights') {
+      // Traffic Lights: cheeky pixel crosswalk street with glowing 3-color signal box & night headlights
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, W, 76);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(10, 18, 34, 58);
+      ctx.fillRect(116, 14, 34, 62);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(16, 26, 8, 8);
+      ctx.fillRect(28, 26, 8, 8);
+      ctx.fillRect(122, 22, 8, 8);
+      ctx.fillRect(134, 22, 8, 8);
+      // Centered pixel Traffic Signal box
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(64, 10, 32, 64);
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(68, 14, 24, 56);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(73, 18, 14, 14);
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(73, 36, 14, 14);
+      ctx.fillStyle = '#22c55e';
+      ctx.fillRect(73, 54, 14, 14);
+      // Asphalt avenue + crisp crosswalk stripes
+      ctx.fillStyle = '#111827';
+      ctx.fillRect(0, 76, W, 44);
+      ctx.fillStyle = '#f8fafc';
+      for (let cx = 14; cx < W; cx += 24) ctx.fillRect(cx, 92, 14, 18);
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillRect(6, 82, 28, 3);
+      ctx.fillStyle = '#fde047';
+      ctx.fillRect(124, 82, 30, 3);
+    } else if (trackId === 'party_tonight') {
+      // Party Tonight: retro arcade disco hall with pixel mirror ball, neon beams & checkered dance floor
+      ctx.fillStyle = '#1e0b36';
+      ctx.fillRect(0, 0, W, 74);
+      // Diagonal neon spotlight beams
+      ctx.fillStyle = 'rgba(236, 72, 153, 0.25)';
+      ctx.fillRect(18, 0, 26, 74);
+      ctx.fillStyle = 'rgba(34, 211, 238, 0.25)';
+      ctx.fillRect(116, 0, 26, 74);
+      // Hanging pixel disco mirror ball
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(79, 0, 2, 18);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(64, 18, 32, 32);
+      for (let dy = 20; dy < 48; dy += 7) {
+        for (let dx = 66; dx < 94; dx += 7) {
+          ctx.fillStyle = (dx + dy) % 2 === 0 ? '#38bdf8' : '#f472b6';
+          ctx.fillRect(dx, dy, 5, 5);
+        }
+      }
+      // Sparkles
+      ctx.fillStyle = '#fef08a';
+      [
+        [24, 24],
+        [44, 42],
+        [114, 28],
+        [136, 46]
+      ].forEach(([sx, sy]) => ctx.fillRect(sx, sy, 4, 4));
+      // Glowing checkered dancefloor
+      const colors = ['#ec4899', '#8b5cf6', '#06b6d4', '#facc15'];
+      for (let fy = 74; fy < H; fy += 12) {
+        for (let fx = 0; fx < W; fx += 20) {
+          ctx.fillStyle = colors[(Math.floor(fx / 20) + Math.floor(fy / 12)) % colors.length];
+          ctx.fillRect(fx, fy, 18, 10);
+        }
+      }
+    } else {
       // Bus Shelter Jazz: cozy evening twilight, warm streetlamp glow, shelter roof & rain shimmer
       ctx.fillStyle = '#0b1126';
       ctx.fillRect(0, 0, W, 68);
@@ -2144,32 +2388,6 @@ class CyberDeckOverlay {
         [136, 56],
         [62, 28]
       ].forEach(([rx, ry]) => ctx.fillRect(rx, ry, 2, 7));
-    } else {
-      // Quiet Momentum: golden horizon sunrise + piano keys motif
-      ctx.fillStyle = '#1e1b4b';
-      ctx.fillRect(0, 0, W, 36);
-      ctx.fillStyle = '#7c2d12';
-      ctx.fillRect(0, 36, W, 24);
-      ctx.fillStyle = '#f59e0b';
-      ctx.fillRect(0, 56, W, 16);
-      ctx.fillStyle = '#fef08a';
-      ctx.fillRect(62, 42, 36, 22);
-      // Silhouette hills
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 68, W, 52);
-      // Stylized pixel piano keys along lower panel
-      for (let k = 0; k < 10; k += 1) {
-        ctx.fillStyle = '#f8fafc';
-        ctx.fillRect(10 + k * 14, 78, 12, 30);
-        if (k !== 2 && k !== 6 && k !== 9) {
-          ctx.fillStyle = '#0f172a';
-          ctx.fillRect(19 + k * 14, 78, 6, 17);
-        }
-      }
-      ctx.fillStyle = '#bae6fd';
-      ctx.fillRect(20, 14, 3, 3);
-      ctx.fillRect(132, 18, 3, 3);
-      ctx.fillRect(88, 10, 3, 3);
     }
   }
 

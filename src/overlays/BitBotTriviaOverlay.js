@@ -300,12 +300,15 @@ class BitBotTriviaOverlay {
     this.backdropDown = false;
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
+    soundManager.setTaskMusicActive(true);
     this.render();
   }
 
   close() {
+    if (!this.isOpen) return;
     this.isOpen = false;
     this.backdrop?.classList.remove('is-open');
+    soundManager.setTaskMusicActive(false);
   }
 
   startRun() {
