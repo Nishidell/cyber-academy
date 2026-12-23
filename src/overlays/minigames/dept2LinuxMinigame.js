@@ -295,22 +295,21 @@ export class Dept2LinuxMinigame {
   renderVaultLock(host) {
     host.ensureStageGuide('dept2_vault');
     const { octal, symbolic } = this.computeOctal();
-    const isSafe = octal === '644' || octal === '600' || octal === '640';
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: 9-BIT rwx PERMISSION VAULT</span>
-        <span>TARGET: SAFE CONFIG (644 OR 600)</span>
+        <span>TAP R / W / X BITS TO DIAL MODE</span>
       </div>
-      <div class="mg-vault-readout ${isSafe ? 'is-safe' : 'is-danger'}">
+      <div class="mg-vault-readout">
         <div class="mg-vault-cmd">chmod <strong>${octal}</strong> kiosk.conf</div>
         <div class="mg-vault-sym">${symbolic}</div>
       </div>
       <div class="mg-vault-grid"></div>
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-cli">&lt;- CLI</button>
-        <button type="button" class="term-submit-btn ${isSafe ? 'mg-tap-cue' : ''} js-lock">
-          APPLY chmod ${octal} &amp; LOCK VAULT${isSafe ? ' <span class="mg-tap-pill">TAP</span>' : ''}
+        <button type="button" class="term-submit-btn js-lock">
+          APPLY chmod ${octal} &amp; LOCK VAULT
         </button>
       </div>
     `;

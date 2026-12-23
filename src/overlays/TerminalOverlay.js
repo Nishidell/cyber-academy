@@ -64,25 +64,19 @@ const STAGE_GUIDES = {
   },
   dept1_switchboard: {
     title: 'HOW TO PLAY // SWITCHBOARD (STAGE 2)',
-    goal: 'Neutralize phantom_guest and rotate the weak default password without locking out real users.',
+    goal: 'Remove unauthorized access and fix weak default credentials without locking out real users.',
     steps: [
       {
         num: '1',
-        badge: 'phantom_guest',
-        badgeCls: 'is-danger',
-        text: 'Tap ACTIVE and ADMIN on phantom_guest to switch both OFF.'
+        badge: 'TAP ON / OFF',
+        badgeCls: 'is-warn',
+        text: 'Tap ACTIVE and ADMIN toggles on any account row to adjust permissions based on Least Privilege.'
       },
       {
         num: '2',
-        badge: 'REAL USERS',
+        badge: 'PASSWORD & APPLY',
         badgeCls: 'is-safe',
-        text: 'Leave dean.vera, kai.chen, and your classmate untouched!'
-      },
-      {
-        num: '3',
-        badge: 'WEAK DEFAULT!',
-        badgeCls: 'is-warn',
-        text: 'Tap the weak password toggle to rotate it to SAFE, then tap APPLY SWITCHBOARD.'
+        text: 'Check the onboarding password setting at the bottom, then tap APPLY SWITCHBOARD to verify your audit.'
       }
     ]
   },
@@ -178,13 +172,13 @@ const STAGE_GUIDES = {
   },
   dept3_defense: {
     title: 'HOW TO PLAY // ATOMIC LOCK TIMING SHIELD',
-    goal: 'Arm all 3 guards, let GREEN Legit #1 pass, then SLAM the Atomic Lock to block Red duplicates #2-#5!',
+    goal: 'Configure secure backend guards, let GREEN Legit #1 pass, then SLAM the Atomic Lock on Red duplicates #2-#5!',
     steps: [
       {
         num: '1',
-        badge: 'ARM 3 RED GUARDS',
-        badgeCls: 'is-danger',
-        text: 'Tap each red card until all 3 turn GREEN (Blocked staging, Session check, Atomic DB Row Lock), then tap LAUNCH.'
+        badge: 'CONFIGURE 3 GUARDS',
+        badgeCls: 'is-warn',
+        text: 'Tap each of the 3 Server Guard cards to cycle through options until all 3 use secure backend settings, then tap LAUNCH.'
       },
       {
         num: '2',
@@ -920,13 +914,9 @@ const TERMINAL_CSS = `
   justify-content: space-between;
   padding: 8px 12px;
   border-radius: 6px;
-  border: 2px solid #ef4444;
-  background: rgba(127, 29, 29, 0.3);
+  border: 2px solid #2b4c7e;
+  background: #0b162a;
   margin-bottom: 8px;
-}
-.mg-vault-readout.is-safe {
-  border-color: #4ade80;
-  background: rgba(6, 78, 59, 0.38);
 }
 .mg-vault-cmd {
   font-size: 13px;
@@ -1060,8 +1050,8 @@ const TERMINAL_CSS = `
 .mg-guard-btn {
   text-align: left;
   font-family: monospace;
-  background: #1a1122;
-  border: 1px solid #ef4444;
+  background: #0d1a31;
+  border: 1px solid #38bdf8;
   border-radius: 5px;
   padding: 6px 7px;
   cursor: pointer;
@@ -1069,9 +1059,9 @@ const TERMINAL_CSS = `
   flex-direction: column;
   gap: 3px;
 }
-.mg-guard-btn.is-armed {
-  background: rgba(6, 78, 59, 0.38);
-  border-color: #4ade80;
+.mg-guard-btn:hover:not(:disabled) {
+  background: #142747;
+  border-color: #7dd3fc;
 }
 .mg-guard-k {
   font-size: 8.5px;
@@ -1081,10 +1071,7 @@ const TERMINAL_CSS = `
 .mg-guard-v {
   font-size: 9.5px;
   font-weight: 900;
-  color: #fecaca;
-}
-.mg-guard-btn.is-armed .mg-guard-v {
-  color: #86efac;
+  color: #e0f2fe;
 }
 .mg-arena {
   background: #030914;

@@ -361,17 +361,17 @@ export class Dept1Minigame {
         ctx.fillRect(bx + 12, by + bh, bw - 24, H - 36 - (by + bh));
       }
 
-      const isAlertCode = ev.eventId === '4720' || ev.eventId === '4732';
+      // Uniform neutral terminal styling for ALL falling logs (no red/blue answer giveaway!)
       ctx.fillStyle = '#112240';
       ctx.fillRect(bx, by, bw, bh);
-      ctx.strokeStyle = isAlertCode ? '#f87171' : '#38bdf8';
+      ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2;
       ctx.strokeRect(bx, by, bw, bh);
 
       // Top header bar inside falling block
-      ctx.fillStyle = isAlertCode ? '#7f1d1d' : '#0f2b52';
+      ctx.fillStyle = '#0f2b52';
       ctx.fillRect(bx + 2, by + 2, bw - 4, 14);
-      ctx.fillStyle = isAlertCode ? '#fecaca' : '#7dd3fc';
+      ctx.fillStyle = '#7dd3fc';
       ctx.font = 'bold 9.5px monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`EVENT ${ev.eventId}  [${ev.time}]`, this.block.x, by + 12);
@@ -416,42 +416,35 @@ export class Dept1Minigame {
 
   renderSwitchboard(host) {
     host.ensureStageGuide('dept1_switchboard');
-    const rogue = this.sw.accounts.find((a) => a.id === 'phantom_guest');
-    const allFixed = Boolean(rogue && !rogue.active && !rogue.admin && this.sw.defaultPwdRotated);
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: ACCOUNT PERMISSION SWITCHBOARD</span>
-        <span>LEAST PRIVILEGE FIX</span>
+        <span>TAP SWITCHES TO TOGGLE</span>
       </div>
       <div class="mg-sw-list"></div>
       <div class="mg-sw-global"></div>
       <div class="term-actions">
-        <button type="button" class="term-submit-btn ${allFixed ? 'mg-tap-cue' : ''} js-apply">
-          APPLY SWITCHBOARD &amp; RESTORE KIOSK${allFixed ? ' <span class="mg-tap-pill">TAP</span>' : ''}
+        <button type="button" class="term-submit-btn js-apply">
+          APPLY SWITCHBOARD &amp; RESTORE KIOSK
         </button>
       </div>
     `;
 
     const listEl = host.bodyEl.querySelector('.mg-sw-list');
     for (const acc of this.sw.accounts) {
-      const isRogue = acc.id === 'phantom_guest';
       const row = document.createElement('div');
-      row.className = `mg-sw-row ${isRogue && (acc.active || acc.admin) ? 'is-warn' : ''}`;
+      row.className = 'mg-sw-row';
       row.innerHTML = `
         <div class="mg-sw-meta">
           <strong>${acc.id}</strong>
           <span>${acc.role}</span>
         </div>
         <div class="mg-sw-controls">
-          <button type="button" class="mg-toggle ${acc.active ? 'is-on' : 'is-off'} ${
-            isRogue && acc.active ? 'mg-tap-cue' : ''
-          } js-active">
+          <button type="button" class="mg-toggle ${acc.active ? 'is-on' : 'is-off'} js-active">
             ACTIVE: ${acc.active ? 'ON' : 'OFF'}
           </button>
-          <button type="button" class="mg-toggle ${acc.admin ? 'is-admin' : 'is-off'} ${
-            isRogue && acc.admin ? 'mg-tap-cue' : ''
-          } js-admin">
+          <button type="button" class="mg-toggle ${acc.admin ? 'is-on' : 'is-off'} js-admin">
             ADMIN: ${acc.admin ? 'ON' : 'OFF'}
           </button>
         </div>
@@ -473,13 +466,13 @@ export class Dept1Minigame {
 
     const globalEl = host.bodyEl.querySelector('.mg-sw-global');
     globalEl.innerHTML = `
-      <div class="mg-sw-row ${this.sw.defaultPwdRotated ? '' : 'is-warn'}">
+      <div class="mg-sw-row">
         <div class="mg-sw-meta">
-          <strong>kiosk_setup Default Password ("Welcome2026!")</strong>
-          <span>Onboarding credential hygiene</span>
+          <strong>kiosk_setup Password ("Welcome2026!")</strong>
+          <span>Onboarding credential setting</span>
         </div>
-        <button type="button" class="mg-toggle ${this.sw.defaultPwdRotated ? 'is-on' : 'is-admin mg-tap-cue'} js-pwd">
-          ${this.sw.defaultPwdRotated ? 'ROTATED (SAFE)' : 'WEAK DEFAULT!'}
+        <button type="button" class="mg-toggle ${this.sw.defaultPwdRotated ? 'is-on' : 'is-off'} js-pwd">
+          ${this.sw.defaultPwdRotated ? 'ROTATED' : 'DEFAULT'}
         </button>
       </div>
     `;

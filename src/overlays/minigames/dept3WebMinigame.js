@@ -153,29 +153,26 @@ export class Dept3WebMinigame {
     } else {
       pane.innerHTML = `
         <div class="browser-bar">
-          <span class="browser-badge ${rec.isLeak ? 'is-danger' : 'is-safe'}">${rec.status}</span>
+          <span class="browser-badge is-safe">${rec.status}</span>
           <span class="browser-url">GET /api/order?cadet_id=${rec.id}</span>
         </div>
         <div class="term-filters js-idor-ids"></div>
-        <div class="web-resp-box ${rec.isLeak ? 'is-leak' : ''}"></div>
+        <div class="web-resp-box"></div>
         <div class="term-actions">
-          <button type="button" class="term-submit-btn ${rec.isLeak ? 'mg-tap-cue' : ''} js-capture">
-            CAPTURE IDOR EVIDENCE (cadet_id=${rec.id})${rec.isLeak ? ' <span class="mg-tap-pill">TAP</span>' : ''}
+          <button type="button" class="term-submit-btn js-capture">
+            CAPTURE IDOR EVIDENCE (cadet_id=${rec.id})
           </button>
         </div>
       `;
 
       const idsWrap = pane.querySelector('.js-idor-ids');
       for (const item of allIdor) {
-        const pulseOtherId = !rec.isLeak && item.id !== '1042' && item.id !== rec.id;
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `term-chip ${rec.id === item.id ? 'is-active' : ''} ${
-          pulseOtherId ? 'mg-tap-cue' : ''
-        }`;
+        b.className = `term-chip ${rec.id === item.id ? 'is-active' : ''}`;
         b.textContent = item.label;
         b.addEventListener('click', () => {
-          soundManager.playSfx(item.isLeak ? 'interact' : 'tap');
+          soundManager.playSfx('tap');
           this.selectedId = item.id;
           host.setNotice(null);
           host.render();
@@ -219,7 +216,7 @@ export class Dept3WebMinigame {
       this.guards.lock === 'atomic_lock';
 
     const stagingLabel =
-      this.guards.staging === 'blocked' ? 'REMOVED / 403 (SAFE)' : 'OPEN /dev-vouchers';
+      this.guards.staging === 'blocked' ? 'REMOVED / 403' : 'OPEN /dev-vouchers';
     const authLabel =
       this.guards.auth === 'session_check' ? 'VERIFY SESSION OWNER' : 'TRUST URL cadet_id';
     const lockLabel =
@@ -232,31 +229,19 @@ export class Dept3WebMinigame {
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: ATOMIC LOCK TIMING SHIELD</span>
-        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : 'ARM 3 GUARDS -> LAUNCH'}</span>
+        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : 'TAP CARDS TO CONFIGURE -> LAUNCH'}</span>
       </div>
       <div class="mg-guards-grid">
-        <button type="button" class="mg-guard-btn ${
-          this.guards.staging === 'blocked' ? 'is-armed' : 'mg-tap-cue'
-        } js-g-staging" ${isRunning ? 'disabled' : ''}>
-          <span class="mg-guard-k">1. STAGING ROUTE${
-            this.guards.staging === 'blocked' ? '' : '<span class="mg-tap-pill">TAP</span>'
-          }</span>
+        <button type="button" class="mg-guard-btn js-g-staging" ${isRunning ? 'disabled' : ''}>
+          <span class="mg-guard-k">1. STAGING ROUTE [CYCLE]</span>
           <span class="mg-guard-v">${stagingLabel}</span>
         </button>
-        <button type="button" class="mg-guard-btn ${
-          this.guards.auth === 'session_check' ? 'is-armed' : 'mg-tap-cue'
-        } js-g-auth" ${isRunning ? 'disabled' : ''}>
-          <span class="mg-guard-k">2. API OWNERSHIP${
-            this.guards.auth === 'session_check' ? '' : '<span class="mg-tap-pill">TAP</span>'
-          }</span>
+        <button type="button" class="mg-guard-btn js-g-auth" ${isRunning ? 'disabled' : ''}>
+          <span class="mg-guard-k">2. API OWNERSHIP [CYCLE]</span>
           <span class="mg-guard-v">${authLabel}</span>
         </button>
-        <button type="button" class="mg-guard-btn ${
-          this.guards.lock === 'atomic_lock' ? 'is-armed' : 'mg-tap-cue'
-        } js-g-lock" ${isRunning ? 'disabled' : ''}>
-          <span class="mg-guard-k">3. REDEEM LOCK${
-            this.guards.lock === 'atomic_lock' ? '' : '<span class="mg-tap-pill">TAP</span>'
-          }</span>
+        <button type="button" class="mg-guard-btn js-g-lock" ${isRunning ? 'disabled' : ''}>
+          <span class="mg-guard-k">3. REDEEM LOCK [CYCLE]</span>
           <span class="mg-guard-v">${lockLabel}</span>
         </button>
       </div>
@@ -266,14 +251,12 @@ export class Dept3WebMinigame {
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-enum" ${isRunning ? 'disabled' : ''}>&lt;- ROUTES</button>
         <button type="button" class="term-submit-btn ${
-          isRunning ? 'is-slam-btn js-slam' : allArmed ? 'mg-tap-cue js-launch' : 'js-launch'
+          isRunning ? 'is-slam-btn js-slam' : 'js-launch'
         }">
           ${
             isRunning
               ? 'SLAM ATOMIC LOCK GATE! [TAP / SPACE]'
-              : allArmed
-                ? 'LAUNCH 5-PACKET BURST TEST! <span class="mg-tap-pill">TAP</span>'
-                : 'LAUNCH 5-PACKET BURST TEST!'
+              : 'LAUNCH 5-PACKET BURST TEST!'
           }
         </button>
       </div>
