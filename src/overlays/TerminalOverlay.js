@@ -45,20 +45,20 @@ const MODE_META = {
 
 const STAGE_GUIDES = {
   dept1_triage: {
-    title: 'HOW TO PLAY // LOG TRIAGE (STAGE 1)',
-    goal: 'Sort all 6 login logs into Safe vs. Threat without losing all 3 Hearts.',
+    title: 'HOW TO PLAY // FALLING LOG SORTER',
+    goal: 'Steer all 6 falling security logs into the correct chute before losing 3 Hearts.',
     steps: [
       {
         num: '1',
-        badge: 'EVENT 4624 / 1x 4625',
+        badge: '<-- APPROVE (LEFT)',
         badgeCls: 'is-safe',
-        text: 'Normal staff or cadet sign-ins (or a single typo) -> Tap APPROVE (SAFE).'
+        text: 'Normal staff/cadet logins (4624 or a single 4625 typo) -> Steer LEFT and tap DROP.'
       },
       {
         num: '2',
-        badge: '4720 / 4732 / ROGUE',
+        badge: 'QUARANTINE (RIGHT) -->',
         badgeCls: 'is-danger',
-        text: 'Unauthorized account creation, Admin escalation, or phantom_guest -> Tap QUARANTINE.'
+        text: 'Rogue account created (4720), Admin escalation (4732), or phantom_guest -> Steer RIGHT and tap DROP.'
       }
     ]
   },
@@ -87,7 +87,7 @@ const STAGE_GUIDES = {
     ]
   },
   dept2_kiosk: {
-    title: 'HOW TO PLAY // SPOT-THE-PHISH',
+    title: 'HOW TO PLAY // SPOT-THE-PHISH (STAGE 1)',
     goal: 'Find and tap 3 hidden phishing traps across Browser View (1) and HTML Source (2).',
     steps: [
       {
@@ -101,6 +101,24 @@ const STAGE_GUIDES = {
         badge: 'HTML SOURCE',
         badgeCls: 'is-danger',
         text: 'Switch to HTML SOURCE and tap the password-stealing <form> tag + leaked comment.'
+      }
+    ]
+  },
+  dept2_runner: {
+    title: 'HOW TO PLAY // URL GUARDIAN RUNNER (STAGE 2)',
+    goal: 'Guide your Cadet Packet across 3 lanes to collect 4 GREEN safe packets while dodging RED hooks!',
+    steps: [
+      {
+        num: '1',
+        badge: 'MOVE UP / DOWN',
+        badgeCls: 'is-warn',
+        text: 'Tap UP / DOWN buttons below (or tap directly on any lane of the highway, or use Arrow keys).'
+      },
+      {
+        num: '2',
+        badge: 'GRAB GREEN / DODGE RED',
+        badgeCls: 'is-safe',
+        text: 'Collect 4 green HTTPS/TLS packets and dodge red phishing hooks (acaderny, http://, steal-creds).'
       }
     ]
   },
@@ -159,20 +177,20 @@ const STAGE_GUIDES = {
     ]
   },
   dept3_defense: {
-    title: 'HOW TO PLAY // 5-PACKET RACE DEFENSE',
-    goal: 'Arm all 3 Server Guards so 5 simultaneous voucher requests only dispense 1 hoodie.',
+    title: 'HOW TO PLAY // ATOMIC LOCK TIMING SHIELD',
+    goal: 'Arm all 3 guards, let GREEN Legit #1 pass, then SLAM the Atomic Lock to block Red duplicates #2-#5!',
     steps: [
       {
         num: '1',
-        badge: '3 RED GUARDS',
+        badge: 'ARM 3 RED GUARDS',
         badgeCls: 'is-danger',
-        text: 'Tap each red Server Guard card to cycle it until all 3 turn GREEN (Block staging, Session check, Atomic Lock).'
+        text: 'Tap each red card until all 3 turn GREEN (Blocked staging, Session check, Atomic DB Row Lock), then tap LAUNCH.'
       },
       {
         num: '2',
-        badge: 'STRESS TEST',
+        badge: 'WAIT FOR GREEN #1 -> SLAM!',
         badgeCls: 'is-safe',
-        text: 'Tap LAUNCH 5-PACKET STRESS TEST and watch your Atomic Lock block duplicate packets!'
+        text: 'Let GREEN Legit #1 cross the gold Lock Gate first, then tap SLAM ATOMIC LOCK (or Space) right before Red #2-#5 arrive!'
       }
     ]
   }
@@ -539,6 +557,63 @@ const TERMINAL_CSS = `
   padding: 1px 5px;
   margin-left: 5px;
   vertical-align: middle;
+}
+/* Canvas Arcade Stage Controls */
+.arc-canvas-wrap {
+  background: #030814;
+  border: 2px solid #2b4c7e;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 7px;
+}
+.arc-canvas {
+  width: 100%;
+  height: auto;
+  max-height: 196px;
+  display: block;
+  cursor: pointer;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.arc-pad-row {
+  display: flex;
+  gap: 7px;
+}
+.arc-btn {
+  flex: 1;
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 900;
+  border-radius: 6px;
+  padding: 9px 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+.arc-btn.is-safe {
+  color: #052e16;
+  background: #4ade80;
+  border-color: #bbf7d0;
+}
+.arc-btn.is-danger {
+  color: #ffffff;
+  background: #dc2626;
+  border-color: #fca5a5;
+}
+.arc-btn.is-drop {
+  flex: 0 0 88px;
+  color: #020617;
+  background: #facc15;
+  border-color: #fef08a;
+}
+.arc-btn.is-nav {
+  color: #e0f2fe;
+  background: #0369a1;
+  border-color: #38bdf8;
+}
+.term-submit-btn.is-slam-btn {
+  color: #020617;
+  background: #facc15;
+  border-color: #fef08a;
 }
 .mg-stage-bar {
   display: flex;
@@ -1476,6 +1551,7 @@ class TerminalOverlay {
       bodyEl: this.bodyEl,
       getState: () => (this.getState ? this.getState() : {}),
       getHearts: () => this.hearts,
+      isGuideOpen: () => Boolean(this.activeGuideKey),
       ensureStageGuide: (stageKey) => {
         this.currentStageKey = stageKey;
         if (this.view === 'play' && !this.seenStages.has(stageKey)) {

@@ -1,5 +1,6 @@
-// Dept 3 Minigame: Stage 1 (Hidden /robots.txt Discovery + Live IDOR Capture)
-//                  Stage 2 (Animated 5-Packet Race-Condition Server Defense Pipeline)
+// Dept 3 Minigame:
+// Stage 1: Hidden /robots.txt Discovery + Live IDOR Evidence Capture
+// Stage 2: Active Atomic Lock Timing Shield Arcade (Arm 3 Guards -> Let Green #1 Pass -> Slam Atomic Lock on Duplicates!)
 import { DEPT3_DATA } from '../../data/chapters/dept3_arcade_merch.js';
 import { soundManager } from '../../systems/SoundManager.js';
 
@@ -12,34 +13,53 @@ const EXTRA_RECORD_1099 = {
   json: ['{', '  "error": "Order not found for cadet_id 1099"', '}']
 };
 
+const GATE_X = 204;
+const VAULT_X = 312;
+
 export class Dept3WebMinigame {
   constructor() {
+    this.rafId = null;
+    this.keyHandler = null;
+    this.simTimer = null;
     this.reset();
   }
 
   reset() {
+    this.cleanup();
     this.stage = 'enum_idor'; // 'enum_idor' -> 'defense'
     this.routePath = '/';
     this.foundDevRoute = false;
     this.selectedId = '1042';
-    // Stage 2 defense slot settings (all start insecure!)
     this.guards = {
       staging: 'open', // 'open' | 'blocked'
       auth: 'trust_url', // 'trust_url' | 'session_check'
       lock: 'none' // 'none' | 'hide_css' | 'atomic_lock'
     };
-    this.simState = 'idle'; // 'idle' | 'running' | 'breached' | 'defended'
-    this.simTimer = null;
+    this.simState = 'idle'; // 'idle' | 'live' | 'breach_anim' | 'defended'
+    this.packets = [];
+    this.particles = [];
+    this.gateLocked = false;
+    this.legitDelivered = false;
+    this.lastTs = 0;
   }
 
   cleanup() {
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = null;
+    }
     if (this.simTimer) {
       clearTimeout(this.simTimer);
       this.simTimer = null;
     }
+    if (this.keyHandler) {
+      window.removeEventListener('keydown', this.keyHandler);
+      this.keyHandler = null;
+    }
   }
 
   render(host) {
+    this.cleanup();
     if (this.stage === 'enum_idor') {
       this.renderEnumAndIdor(host);
     } else {
@@ -169,8 +189,9 @@ export class Dept3WebMinigame {
         if (rec.isLeak) {
           soundManager.playSfx('interact');
           this.stage = 'defense';
+          this.simState = 'idle';
           host.setNotice(
-            `IDOR Evidence Captured (${rec.id})! Now configure the 3 Server Guards & pass the 5-Packet Race-Condition Stress Test!`,
+            `IDOR Evidence Captured (${rec.id})! Arm the 3 Server Guards, then time your Atomic Lock during the 5-packet burst!`,
             true
           );
           host.render();
@@ -191,9 +212,7 @@ export class Dept3WebMinigame {
 
   renderDefenseArena(host) {
     host.ensureStageGuide('dept3_defense');
-    const running = this.simState === 'running';
-    const breached = this.simState === 'breached';
-    const defended = this.simState === 'defended';
+    const isRunning = this.simState === 'live' || this.simState === 'breach_anim';
     const allArmed =
       this.guards.staging === 'blocked' &&
       this.guards.auth === 'session_check' &&
@@ -210,41 +229,15 @@ export class Dept3WebMinigame {
           ? 'HIDE CSS BUTTON ONLY'
           : 'NO LOCK (FAST READ)';
 
-    const lanesHtml = [1, 2, 3, 4, 5]
-      .map((n) => {
-        let posClass = '';
-        let tag = 'READY';
-        if (running) {
-          posClass = 'is-racing';
-          tag = 'POST /redeem';
-        } else if (breached) {
-          posClass = 'is-breached';
-          tag = '200 OK (DRAIN!)';
-        } else if (defended) {
-          posClass = n === 1 ? 'is-ok-pass' : 'is-shielded';
-          tag = n === 1 ? '200 OK (1 HOODIE)' : '409 BLOCKED!';
-        }
-        return `
-          <div class="mg-lane">
-            <span class="mg-lane-lbl">REQ #${n}</span>
-            <div class="mg-lane-track">
-              <div class="mg-shield-line ${this.guards.lock === 'atomic_lock' ? 'is-armed' : ''}"></div>
-              <div class="mg-pkt ${posClass}">${tag}</div>
-            </div>
-          </div>
-        `;
-      })
-      .join('');
-
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 2 / 2: RACE-CONDITION PACKET DEFENSE</span>
-        <span>5 SIMULTANEOUS POST /api/redeem HITS</span>
+        <span>STAGE 2 / 2: ATOMIC LOCK TIMING SHIELD</span>
+        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : 'ARM 3 GUARDS -> LAUNCH'}</span>
       </div>
       <div class="mg-guards-grid">
         <button type="button" class="mg-guard-btn ${
           this.guards.staging === 'blocked' ? 'is-armed' : 'mg-tap-cue'
-        } js-g-staging" ${running ? 'disabled' : ''}>
+        } js-g-staging" ${isRunning ? 'disabled' : ''}>
           <span class="mg-guard-k">1. STAGING ROUTE${
             this.guards.staging === 'blocked' ? '' : '<span class="mg-tap-pill">TAP</span>'
           }</span>
@@ -252,7 +245,7 @@ export class Dept3WebMinigame {
         </button>
         <button type="button" class="mg-guard-btn ${
           this.guards.auth === 'session_check' ? 'is-armed' : 'mg-tap-cue'
-        } js-g-auth" ${running ? 'disabled' : ''}>
+        } js-g-auth" ${isRunning ? 'disabled' : ''}>
           <span class="mg-guard-k">2. API OWNERSHIP${
             this.guards.auth === 'session_check' ? '' : '<span class="mg-tap-pill">TAP</span>'
           }</span>
@@ -260,119 +253,315 @@ export class Dept3WebMinigame {
         </button>
         <button type="button" class="mg-guard-btn ${
           this.guards.lock === 'atomic_lock' ? 'is-armed' : 'mg-tap-cue'
-        } js-g-lock" ${running ? 'disabled' : ''}>
+        } js-g-lock" ${isRunning ? 'disabled' : ''}>
           <span class="mg-guard-k">3. REDEEM LOCK${
             this.guards.lock === 'atomic_lock' ? '' : '<span class="mg-tap-pill">TAP</span>'
           }</span>
           <span class="mg-guard-v">${lockLabel}</span>
         </button>
       </div>
-      <div class="mg-arena">
-        <div class="mg-arena-head">
-          <span>5x BURST ATTACK (+0ms..+4ms)</span>
-          <span>SERVER GUARD</span>
-          <span>MERCH DB (${breached ? 'STOCK: -4!' : defended ? 'STOCK: 4 (SAFE)' : 'USES: 1'})</span>
-        </div>
-        ${lanesHtml}
+      <div class="arc-canvas-wrap">
+        <canvas class="arc-canvas js-race-canvas" width="360" height="136"></canvas>
       </div>
       <div class="term-actions">
-        <button type="button" class="mg-mini-btn js-back-enum" ${running ? 'disabled' : ''}>&lt;- ROUTES</button>
-        <button type="button" class="term-submit-btn ${allArmed && !running ? 'mg-tap-cue' : ''} js-launch" ${
-          running ? 'disabled' : ''
-        }>
+        <button type="button" class="mg-mini-btn js-back-enum" ${isRunning ? 'disabled' : ''}>&lt;- ROUTES</button>
+        <button type="button" class="term-submit-btn ${
+          isRunning ? 'is-slam-btn js-slam' : allArmed ? 'mg-tap-cue js-launch' : 'js-launch'
+        }">
           ${
-            running
-              ? 'RUNNING 5-PACKET BURST...'
+            isRunning
+              ? 'SLAM ATOMIC LOCK GATE! [TAP / SPACE]'
               : allArmed
-                ? 'LAUNCH 5-PACKET STRESS TEST! <span class="mg-tap-pill">TAP</span>'
-                : 'LAUNCH 5-PACKET STRESS TEST!'
+                ? 'LAUNCH 5-PACKET BURST TEST! <span class="mg-tap-pill">TAP</span>'
+                : 'LAUNCH 5-PACKET BURST TEST!'
           }
         </button>
       </div>
     `;
 
-    host.bodyEl.querySelector('.js-g-staging').addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      this.guards.staging = this.guards.staging === 'open' ? 'blocked' : 'open';
-      this.simState = 'idle';
-      host.setNotice(null);
-      host.render();
-    });
-
-    host.bodyEl.querySelector('.js-g-auth').addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      this.guards.auth = this.guards.auth === 'trust_url' ? 'session_check' : 'trust_url';
-      this.simState = 'idle';
-      host.setNotice(null);
-      host.render();
-    });
-
-    host.bodyEl.querySelector('.js-g-lock').addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      const order = ['none', 'hide_css', 'atomic_lock'];
-      this.guards.lock = order[(order.indexOf(this.guards.lock) + 1) % order.length];
-      this.simState = 'idle';
-      host.setNotice(null);
-      host.render();
-    });
-
-    host.bodyEl.querySelector('.js-back-enum').addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      this.stage = 'enum_idor';
-      this.simState = 'idle';
-      host.render();
-    });
-
-    host.bodyEl.querySelector('.js-launch').addEventListener('click', () => {
-      this.launchStressTest(host);
-    });
-
     host.renderNotice();
+
+    const canvas = host.bodyEl.querySelector('.js-race-canvas');
+    const ctx = canvas.getContext('2d');
+
+    if (!isRunning) {
+      this.drawRaceFrame(ctx, canvas.width, canvas.height, 0);
+
+      host.bodyEl.querySelector('.js-g-staging').addEventListener('click', () => {
+        soundManager.playSfx('tap');
+        this.guards.staging = this.guards.staging === 'open' ? 'blocked' : 'open';
+        host.setNotice(null);
+        host.render();
+      });
+      host.bodyEl.querySelector('.js-g-auth').addEventListener('click', () => {
+        soundManager.playSfx('tap');
+        this.guards.auth = this.guards.auth === 'trust_url' ? 'session_check' : 'trust_url';
+        host.setNotice(null);
+        host.render();
+      });
+      host.bodyEl.querySelector('.js-g-lock').addEventListener('click', () => {
+        soundManager.playSfx('tap');
+        const order = ['none', 'hide_css', 'atomic_lock'];
+        this.guards.lock = order[(order.indexOf(this.guards.lock) + 1) % order.length];
+        host.setNotice(null);
+        host.render();
+      });
+      host.bodyEl.querySelector('.js-back-enum').addEventListener('click', () => {
+        soundManager.playSfx('tap');
+        this.stage = 'enum_idor';
+        this.simState = 'idle';
+        host.render();
+      });
+      host.bodyEl.querySelector('.js-launch').addEventListener('click', () => {
+        this.startBurstSimulation(host);
+      });
+      return;
+    }
+
+    // LIVE ACTIVE TIMING ARCADE LOOP!
+    const slamBtn = host.bodyEl.querySelector('.js-slam');
+    const slamLock = () => {
+      if (this.simState !== 'live' || this.gateLocked) return;
+      this.gateLocked = true;
+      soundManager.playSfx('interact');
+
+      const legitPkt = this.packets[0];
+      if (!this.legitDelivered && legitPkt && legitPkt.x < GATE_X + 6) {
+        // Slammed too early -> blocked legit Transaction #1!
+        this.cleanup();
+        this.simState = 'idle';
+        host.loseHeart(
+          'Slammed too early! Wait until GREEN Legit #1 passes the gold Lock Gate, then SLAM right before Red #2-#5 arrive!'
+        );
+        return;
+      }
+
+      // Check if any duplicate already snuck past the gate!
+      const leakedDup = this.packets.slice(1).some((p) => p.x >= GATE_X + 6);
+      if (leakedDup) {
+        this.cleanup();
+        this.simState = 'idle';
+        host.loseHeart(
+          'A duplicate packet slipped past the gate! Slam the Atomic Lock right after Green #1 crosses the gold line!'
+        );
+        return;
+      }
+
+      // PERFECT ATOMIC LOCK! Bounce duplicates #2-#5 back with 409 sparks!
+      for (const dup of this.packets.slice(1)) {
+        dup.bounced = true;
+        dup.vx = -150;
+        for (let i = 0; i < 6; i += 1) {
+          this.particles.push({
+            x: GATE_X,
+            y: dup.y,
+            vx: -(40 + Math.random() * 60),
+            vy: (Math.random() - 0.5) * 60,
+            life: 0.45,
+            color: '#4ade80'
+          });
+        }
+      }
+      if (slamBtn) {
+        slamBtn.textContent = '409 CONFLICT! ATOMIC LOCK HELD!';
+        slamBtn.disabled = true;
+      }
+      this.simTimer = setTimeout(() => {
+        this.cleanup();
+        this.simState = 'defended';
+        host.complete(host.getHearts());
+      }, 950);
+    };
+
+    slamBtn?.addEventListener('click', slamLock);
+    canvas.addEventListener('click', slamLock);
+    this.keyHandler = (e) => {
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        slamLock();
+      }
+    };
+    window.addEventListener('keydown', this.keyHandler);
+
+    this.lastTs = performance.now();
+    const loop = (ts) => {
+      const dt = Math.min(0.05, (ts - this.lastTs) / 1000);
+      this.lastTs = ts;
+
+      for (const p of this.packets) {
+        if (p.bounced) {
+          p.x += p.vx * dt;
+        } else {
+          p.x += p.vx * dt;
+          if (p.isLegit && p.x >= GATE_X + 10) {
+            this.legitDelivered = true;
+            if (slamBtn && !this.gateLocked) {
+              slamBtn.classList.add('mg-tap-cue');
+            }
+          }
+          if (!p.isLegit && !this.gateLocked && p.x >= VAULT_X - 6) {
+            this.cleanup();
+            const g = this.guards;
+            this.simState = 'idle';
+            if (g.lock !== 'atomic_lock') {
+              host.loseHeart(
+                g.lock === 'hide_css'
+                  ? 'BREACH! Hiding the CSS button never stops parallel HTTP API calls! Arm ATOMIC DB ROW LOCK.'
+                  : 'BREACH! Without an Atomic DB Lock, all 5 packets read uses_left=1 and drained 5 hoodies!'
+              );
+            } else if (g.staging !== 'blocked') {
+              host.loseHeart('Staging /dev-vouchers is still publicly open! Switch Guard 1 to REMOVED / 403.');
+            } else if (g.auth !== 'session_check') {
+              host.loseHeart('API still trusts raw URL cadet_id (IDOR)! Switch Guard 2 to VERIFY SESSION OWNER.');
+            } else {
+              host.loseHeart(
+                'Too late! Duplicate race packets reached the Merch Vault! Tap SLAM ATOMIC LOCK right after Green #1 passes the gate!'
+              );
+            }
+            return;
+          }
+        }
+      }
+
+      this.drawRaceFrame(ctx, canvas.width, canvas.height, dt);
+      this.rafId = requestAnimationFrame(loop);
+    };
+    this.rafId = requestAnimationFrame(loop);
   }
 
-  launchStressTest(host) {
-    if (this.simState === 'running') return;
+  startBurstSimulation(host) {
     soundManager.playSfx('interact');
-    this.simState = 'running';
-    host.setNotice('Firing 5 parallel POST /api/redeem packets within 4ms...', true);
+    const g = this.guards;
+    const allArmed =
+      g.staging === 'blocked' && g.auth === 'session_check' && g.lock === 'atomic_lock';
+
+    this.gateLocked = false;
+    this.legitDelivered = false;
+    this.particles = [];
+
+    // Legit Packet #1 leads nicely ahead so player has a generous, satisfying timing window (~1.0s)!
+    // Duplicates #2..#5 surge right behind it!
+    const speed = allArmed ? 102 : 165;
+    this.packets = [
+      { id: 1, label: 'LEGIT #1', isLegit: true, x: 24, y: 26, vx: speed, bounced: false },
+      { id: 2, label: 'DUP #2', isLegit: false, x: -78, y: 48, vx: speed, bounced: false },
+      { id: 3, label: 'DUP #3', isLegit: false, x: -88, y: 70, vx: speed, bounced: false },
+      { id: 4, label: 'DUP #4', isLegit: false, x: -96, y: 92, vx: speed, bounced: false },
+      { id: 5, label: 'DUP #5', isLegit: false, x: -106, y: 114, vx: speed, bounced: false }
+    ];
+
+    this.simState = allArmed ? 'live' : 'breach_anim';
+    host.setNotice(
+      allArmed
+        ? 'HOLD! Wait for GREEN Legit #1 to pass the gold gate, then tap SLAM ATOMIC LOCK to block Red #2-#5!'
+        : 'Guards incomplete! Watch what happens when 5 parallel POST /api/redeem hits rush an unprotected server...',
+      allArmed
+    );
     host.render();
+  }
 
-    this.cleanup();
-    this.simTimer = setTimeout(() => {
-      this.simTimer = null;
-      const g = this.guards;
-      if (g.lock !== 'atomic_lock') {
-        this.simState = 'breached';
-        const why =
-          g.lock === 'hide_css'
-            ? 'BREACH! Hiding the button in CSS never stops parallel HTTP API packets! Enable ATOMIC DB ROW LOCK on the server!'
-            : 'BREACH! Without a lock, all 5 packets read uses_left=1 at once and drained 5 hoodies! Enable ATOMIC DB ROW LOCK!';
-        host.loseHeart(why);
-        return;
+  drawRaceFrame(ctx, W, H, dt) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#040a16';
+    ctx.fillRect(0, 0, W, H);
+
+    // 5 horizontal pipeline tracks
+    for (let i = 0; i < 5; i += 1) {
+      const ly = 26 + i * 22;
+      ctx.fillStyle = '#0a1529';
+      ctx.fillRect(8, ly - 8, W - 56, 16);
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 8px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`#${i + 1}`, 12, ly + 3);
+    }
+
+    // Merch Vault DB box on far right
+    ctx.fillStyle = '#0e243d';
+    ctx.fillRect(VAULT_X, 10, 42, H - 20);
+    ctx.strokeStyle = this.legitDelivered ? '#4ade80' : '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(VAULT_X, 10, 42, H - 20);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 8.5px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('MERCH', VAULT_X + 21, 56);
+    ctx.fillText('VAULT', VAULT_X + 21, 68);
+    ctx.fillStyle = this.legitDelivered ? '#4ade80' : '#fde047';
+    ctx.fillText(this.legitDelivered ? '1 / 1' : '0 / 1', VAULT_X + 21, 84);
+
+    // Atomic Lock Gate line at GATE_X
+    if (this.gateLocked) {
+      ctx.fillStyle = 'rgba(74, 222, 128, 0.25)';
+      ctx.fillRect(GATE_X - 5, 8, 10, H - 16);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(GATE_X - 2, 8, 4, H - 16);
+    } else {
+      ctx.strokeStyle = this.legitDelivered ? '#facc15' : '#475569';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(GATE_X, 10);
+      ctx.lineTo(GATE_X, H - 10);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.fillStyle = this.gateLocked ? '#4ade80' : this.legitDelivered ? '#fde047' : '#94a3b8';
+    ctx.font = 'bold 8px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      this.gateLocked ? 'LOCKED!' : this.legitDelivered ? 'SLAM NOW!' : 'LOCK GATE',
+      GATE_X,
+      H - 2
+    );
+
+    // Draw idle preview or live moving packets
+    if (this.simState === 'idle') {
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 9.5px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('ARM ALL 3 GUARDS ABOVE -> LAUNCH TEST', 150, H / 2 + 3);
+    } else {
+      for (const p of this.packets) {
+        if (p.x < -52 || p.x > W) continue;
+        const pw = 54;
+        const ph = 14;
+        const px = Math.round(p.x - pw / 2);
+        const py = Math.round(p.y - ph / 2);
+        if (p.isLegit) {
+          ctx.fillStyle = '#16a34a';
+          ctx.fillRect(px, py, pw, ph);
+          ctx.fillStyle = '#ffffff';
+        } else if (p.bounced) {
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(px, py, pw, ph);
+          ctx.strokeStyle = '#4ade80';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(px, py, pw, ph);
+          ctx.fillStyle = '#86efac';
+        } else {
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(px, py, pw, ph);
+          ctx.fillStyle = '#ffffff';
+        }
+        ctx.font = 'bold 8px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.bounced ? '409 BLK' : p.label, p.x, p.y + 3);
       }
+    }
 
-      if (g.staging !== 'blocked') {
-        this.simState = 'breached';
-        host.loseHeart(
-          'Atomic lock held, BUT /dev-vouchers is still publicly exposed! Switch Slot 1 to REMOVED / 403!'
-        );
-        return;
+    // Sparks
+    for (let i = this.particles.length - 1; i >= 0; i -= 1) {
+      const sp = this.particles[i];
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      sp.life -= dt;
+      if (sp.life <= 0) this.particles.splice(i, 1);
+      else {
+        ctx.fillStyle = sp.color;
+        ctx.fillRect(sp.x, sp.y, 3, 3);
       }
-
-      if (g.auth !== 'session_check') {
-        this.simState = 'breached';
-        host.loseHeart(
-          'Atomic lock held, BUT the API still trusts raw URL cadet_id (IDOR)! Switch Slot 2 to VERIFY SESSION OWNER!'
-        );
-        return;
-      }
-
-      this.simState = 'defended';
-      host.render();
-      this.simTimer = setTimeout(() => {
-        this.simTimer = null;
-        host.complete(host.getHearts());
-      }, 850);
-    }, 850);
+    }
   }
 }
