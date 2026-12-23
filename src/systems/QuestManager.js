@@ -1,6 +1,10 @@
 // Incremental Story Quest Manager for Chapters 1, 2, & 3
 // Keeps progression linear and guided so players follow the story step by step
 
+// Temporary testing toggle: lets you walk into or fast-travel to South Campus Plaza immediately
+// without re-clearing Chapters 1 & 2 after a fresh save. Set to false to re-lock for release.
+export const FREE_ACCESS_SOUTH_PLAZA = true;
+
 export function getActiveQuest(flags = {}, earnedSeals = []) {
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
@@ -334,7 +338,7 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
     ];
   }
 
-  if (targetName === 'south_gate') {
+  if (targetName === 'south_gate' && !FREE_ACCESS_SOUTH_PLAZA) {
     if (!hasShellSeal) {
       return [
         {

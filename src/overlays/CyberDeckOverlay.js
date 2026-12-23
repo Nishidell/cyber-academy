@@ -4,6 +4,7 @@
 import { soundManager } from '../systems/SoundManager.js';
 import { touchControls } from './TouchControls.js';
 import { getCrushProfile, normalizePlayerName } from '../systems/PlayerProfile.js';
+import { FREE_ACCESS_SOUTH_PLAZA } from '../systems/QuestManager.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -125,10 +126,12 @@ const WORLD_SECTORS = [
         mapKey: 'arcade_merch_wing',
         spawn: 'from_south',
         label: 'DEPT 3',
-        isUnlocked: (f, s) => Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
+        isUnlocked: (f, s) =>
+          FREE_ACCESS_SOUTH_PLAZA || Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
       }
     ],
-    isUnlocked: (f, s) => Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
+    isUnlocked: (f, s) =>
+      FREE_ACCESS_SOUTH_PLAZA || Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
   },
   {
     id: 6,
