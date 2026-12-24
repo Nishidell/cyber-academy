@@ -1,5 +1,6 @@
 // Authentic Workstation Monitor Shell hosting Pre-Mission Visual Lessons (0. LEARN + Skip),
 // 3-Heart Accuracy Meter (Try Again / Review Lesson), Mastery Stars, & Playable Minigames
+import { CYBER101_A_DATA, CYBER101_B_DATA } from '../data/chapters/cyber101_fundamentals.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
@@ -9,6 +10,8 @@ import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
+import { Cyber101AccessMinigame } from './minigames/cyber101AccessMinigame.js';
+import { Cyber101ThreatsMinigame } from './minigames/cyber101ThreatsMinigame.js';
 import { Dept1Minigame } from './minigames/dept1Minigame.js';
 import { Dept2KioskMinigame } from './minigames/dept2KioskMinigame.js';
 import { Dept2LinuxMinigame } from './minigames/dept2LinuxMinigame.js';
@@ -18,6 +21,24 @@ import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
 import { Dept6SocMinigame } from './minigames/dept6SocMinigame.js';
 
 const MODE_META = {
+  cyber101_access: {
+    title: 'Cyber 101-A // Passwords, MFA & Least Privilege',
+    chin: 'FRESHMAN BOOTCAMP // DORM DESK PC',
+    sealId: null,
+    flagKey: CYBER101_A_DATA.flagKey,
+    isBootcamp: true,
+    victoryMsg:
+      'Cyber 101-A Stamp earned! Passphrases, MFA, & Least Privilege unlocked in your Field Guide. Head into Academic Hall 2F Study Desk for Cyber 101-B!'
+  },
+  cyber101_threats: {
+    title: 'Cyber 101-B // CIA Triad, Scams & Public Wi-Fi',
+    chin: 'FRESHMAN BOOTCAMP // ACADEMIC HALL 2F',
+    sealId: null,
+    flagKey: CYBER101_B_DATA.flagKey,
+    isBootcamp: true,
+    victoryMsg:
+      'Cyber 101-B Stamp earned! CIA Triad, Scam Spotting, & Public Wi-Fi Safety unlocked in your Field Guide. You are now ready for Act 2: The Badge Trial in Orientation Hall 1F!'
+  },
   dept1_terminal: {
     title: 'AcademyOS // Orientation Event Viewer',
     chin: 'CYBER ACADEMY WORKSTATION // NODE-01',
@@ -71,6 +92,78 @@ const MODE_META = {
 };
 
 const STAGE_GUIDES = {
+  c101_pwd: {
+    title: 'HOW TO PLAY // PASSWORD & MFA FORGE (101-A)',
+    goal: 'Turn ON all 4 security upgrades to transform weak "123456" into an MFA-protected stronghold!',
+    steps: [
+      {
+        num: '1',
+        badge: 'FLIP UPGRADES ON',
+        badgeCls: 'is-warn',
+        text: 'Tap each OFF switch to enable Length, Mixed Characters, Unique Password, and MFA (2FA).'
+      },
+      {
+        num: '2',
+        badge: 'LOCK ACCOUNT',
+        badgeCls: 'is-safe',
+        text: 'Watch the crack-time meter climb to CENTURIES, then tap LOCK DORM ACCOUNT at the bottom!'
+      }
+    ]
+  },
+  c101_priv: {
+    title: 'HOW TO PLAY // GUEST PASS VS. MASTER KEY',
+    goal: 'Apply Least Privilege to 4 campus roles: give Standard passes for everyday work and Admin only when truly needed!',
+    steps: [
+      {
+        num: '1',
+        badge: 'STANDARD USER',
+        badgeCls: 'is-safe',
+        text: 'Visitors, library helpers, and dorm printers only need a Standard Guest Pass.'
+      },
+      {
+        num: '2',
+        badge: 'ADMIN (MASTER KEY)',
+        badgeCls: 'is-warn',
+        text: 'Only system directors who install patches and manage security accounts need full Admin rights.'
+      }
+    ]
+  },
+  c101_cia: {
+    title: 'HOW TO PLAY // CIA TRIAD 3-SHIELD SORTER',
+    goal: 'Sort 6 everyday campus examples into Confidentiality (C), Integrity (I), or Availability (A)!',
+    steps: [
+      {
+        num: '1',
+        badge: 'C / I / A SHIELDS',
+        badgeCls: 'is-warn',
+        text: 'C = Keep secrets private | I = Stop sneaky edits/tampering | A = Keep systems online & backed up!'
+      },
+      {
+        num: '2',
+        badge: 'TAP THE SHIELD',
+        badgeCls: 'is-safe',
+        text: 'Read the campus scenario and tap the matching shield button pinned at the bottom.'
+      }
+    ]
+  },
+  c101_scams: {
+    title: 'HOW TO PLAY // SCAMS & PUBLIC WI-FI DECK',
+    goal: 'Inspect 6 real-world alerts (Phishing, Smishing, Vishing, Scareware, & Wi-Fi) and tap SAFE or SCAM!',
+    steps: [
+      {
+        num: '1',
+        badge: 'CHECK RED FLAGS',
+        badgeCls: 'is-danger',
+        text: 'Panic urgency, fake virus alarms, asking for 6-digit MFA codes, or open public Wi-Fi = SCAM / UNSAFE!'
+      },
+      {
+        num: '2',
+        badge: 'VERIFY OFFICIAL SIGNS',
+        badgeCls: 'is-safe',
+        text: 'Official WPA3 Wi-Fi + exact HTTPS domain padlock = SAFE / LEGITIMATE!'
+      }
+    ]
+  },
   dept1_triage: {
     title: 'HOW TO PLAY // FALLING LOG SORTER',
     goal: 'Steer all 6 falling security logs into the correct chute before losing 3 Hearts.',
@@ -399,6 +492,10 @@ const STAGE_GUIDES = {
 
 // Clutch concept hints unlocked ONLY when the player drops to 1 Heart remaining (never spoils direct answer buttons!)
 const STAGE_HINTS = {
+  c101_pwd: 'CONCEPT HINT (1♥): Strong login hygiene needs ALL 4 pillars: 12+ character length, mixed chars, unique password, AND MFA (2FA)!',
+  c101_priv: 'CONCEPT HINT (1♥): Least Privilege = Standard Guest Pass for visitors/helpers/printers; Admin Master Key ONLY for System Director Dean Vera!',
+  c101_cia: 'CONCEPT HINT (1♥): Private/Encryption = C (Confidentiality) | Checksum/Hash/Untampered = I (Integrity) | Backups/Online Uptime = A (Availability)!',
+  c101_scams: 'CONCEPT HINT (1♥): Only the official CyberAcademy-WPA3 + exact https:// portal is SAFE! Fake urgency, delivery texts, virus pop-ups, open Wi-Fi, & MFA phone calls are scams!',
   dept1_triage: 'CONCEPT HINT (1♥): Event 4624 = normal login; 4720 = new account created; 4732 = added to Administrators!',
   dept1_switchboard: 'CONCEPT HINT (1♥): Apply Least Privilege - remove rogue accounts, keep staff active, give Admin ONLY to Dean Vera, and rotate weak default passwords.',
   dept2_kiosk: 'CONCEPT HINT (1♥): Check the URL spelling ("rn" vs "m") in Browser View, then inspect <form action> and hidden <!-- comments --> in HTML Source!',
@@ -1732,6 +1829,9 @@ class TerminalOverlay {
     this.activeGuideKey = null;
 
     this.getState = null;
+    this.onCyber101ASolved = null;
+    this.onCyber101BSolved = null;
+    this.onSkipBootcamp = null;
     this.onDept1Solved = null;
     this.onDept2KioskVerified = null;
     this.onDept2CliSolved = null;
@@ -1741,6 +1841,8 @@ class TerminalOverlay {
     this.onDept6Solved = null;
 
     this.games = {
+      cyber101_access: new Cyber101AccessMinigame(),
+      cyber101_threats: new Cyber101ThreatsMinigame(),
       dept1_terminal: new Dept1Minigame(),
       dept2_cafe_kiosk: new Dept2KioskMinigame(),
       dept2_linux_cli: new Dept2LinuxMinigame(),
@@ -1848,7 +1950,9 @@ class TerminalOverlay {
     if (meta.sealId) return (state.earnedSeals || []).includes(meta.sealId);
     if (meta.flagKey) {
       return Boolean(
-        state.storyFlags?.[meta.flagKey] || (state.earnedSeals || []).includes(DEPT2_DATA.sealId)
+        state.storyFlags?.[meta.flagKey] ||
+          (meta.flagKey === 'inspectedCafePhishing' &&
+            (state.earnedSeals || []).includes(DEPT2_DATA.sealId))
       );
     }
     return false;
@@ -1864,6 +1968,9 @@ class TerminalOverlay {
   open({
     mode = 'dept1_terminal',
     getState,
+    onCyber101ASolved,
+    onCyber101BSolved,
+    onSkipBootcamp,
     onDept1Solved,
     onDept2KioskVerified,
     onDept2CliSolved,
@@ -1878,6 +1985,9 @@ class TerminalOverlay {
 
     this.mode = mode;
     this.getState = getState;
+    this.onCyber101ASolved = onCyber101ASolved;
+    this.onCyber101BSolved = onCyber101BSolved;
+    this.onSkipBootcamp = onSkipBootcamp;
     this.onDept1Solved = onDept1Solved;
     this.onDept2KioskVerified = onDept2KioskVerified;
     this.onDept2CliSolved = onDept2CliSolved;
@@ -2077,7 +2187,11 @@ class TerminalOverlay {
         this.earnedStars = Math.max(1, Math.min(3, stars));
         const meta = MODE_META[this.mode];
         soundManager.playSfx(meta?.sealId ? 'seal' : 'save');
-        if (this.mode === 'dept1_terminal' && typeof this.onDept1Solved === 'function') {
+        if (this.mode === 'cyber101_access' && typeof this.onCyber101ASolved === 'function') {
+          this.onCyber101ASolved();
+        } else if (this.mode === 'cyber101_threats' && typeof this.onCyber101BSolved === 'function') {
+          this.onCyber101BSolved();
+        } else if (this.mode === 'dept1_terminal' && typeof this.onDept1Solved === 'function') {
           this.onDept1Solved(this.earnedStars);
         } else if (this.mode === 'dept2_cafe_kiosk' && typeof this.onDept2KioskVerified === 'function') {
           this.onDept2KioskVerified();
@@ -2187,6 +2301,17 @@ class TerminalOverlay {
         this.render();
       });
       this.navEl.appendChild(skipBtn);
+    } else if (meta.isBootcamp && typeof this.onSkipBootcamp === 'function') {
+      const skipBootBtn = document.createElement('button');
+      skipBootBtn.type = 'button';
+      skipBootBtn.className = 'term-skip-btn';
+      skipBootBtn.textContent = 'SKIP BOOTCAMP -> ACT 2';
+      skipBootBtn.addEventListener('click', () => {
+        soundManager.playSfx('interact');
+        this.onSkipBootcamp();
+        this.close();
+      });
+      this.navEl.appendChild(skipBootBtn);
     }
 
     if (this.view === 'learn') {

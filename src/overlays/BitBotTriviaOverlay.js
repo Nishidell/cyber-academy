@@ -455,6 +455,7 @@ class BitBotTriviaOverlay {
   renderLobby(state) {
     const topics = [
       { id: 'ALL', label: 'ALL TOPICS (MIX)' },
+      { id: '0', label: '101: BASICS' },
       { id: '1', label: 'CH 1: EVENT LOGS' },
       { id: '2', label: 'CH 2: PHISH & LINUX' },
       { id: '3', label: 'CH 3: WEB & IDOR' },

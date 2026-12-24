@@ -53,6 +53,54 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
     };
   }
 
+  // --- ACT 1: FRESHMAN BOOTCAMP (CYBER 101 BEGINNER FUNDAMENTALS!) ---
+  const bootcampDone = Boolean(
+    flags.skippedBootcamp ||
+      (flags.cleared101A && flags.cleared101B) ||
+      earnedSeals.length > 0
+  );
+
+  if (!bootcampDone && !flags.cleared101A) {
+    return {
+      id: 'q2b_101a_access',
+      title: 'Act 1 (1/2): Dorm Cyber 101-A',
+      detail:
+        'Freshman Bootcamp! Open your Dorm Desk PC to master Strong Passwords, MFA, & Least Privilege (or Skip to Act 2 inside).',
+      targetsByMap: {
+        dorm_room: 'desk_pc',
+        campus_quad: 'door_to_dorm',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
+      }
+    };
+  }
+
+  if (!bootcampDone && !flags.cleared101B) {
+    return {
+      id: 'q2c_101b_threats',
+      title: 'Act 1 (2/2): Academic 2F 101-B',
+      detail:
+        'Enter Academic Hall 1F -> go upstairs to 2F -> open the Study Desk for CIA Triad, Internet Scams, & Public Wi-Fi Safety!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'door_to_dept1',
+        orientation_hall: 'stairs_to_2f',
+        academic_2f: 'study_desk_2f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_quad',
+        arcade_merch_wing: 'door_to_south'
+      }
+    };
+  }
+
+  // --- ACT 2: THE BADGE TRIAL (CHAPTER 1: DEPT 1 ORIENTATION HALL) ---
   const clueCount =
     (flags.inspectedOsintBoard ? 1 : 0) + (flags.inspectedRosterBook ? 1 : 0);
 
@@ -604,6 +652,21 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
       {
         speaker: 'CADET',
         text: 'Dean Vera is waiting in the central courtyard. I should check in for my Trial briefing first!'
+      }
+    ];
+  }
+
+  const bootcampDone = Boolean(
+    flags.skippedBootcamp ||
+      (flags.cleared101A && flags.cleared101B) ||
+      earnedSeals.length > 0
+  );
+
+  if (targetName === 'admin_terminal' && !hasIdentitySeal && !bootcampDone) {
+    return [
+      {
+        speaker: 'CADET',
+        text: 'Let me finish Act 1: Freshman Bootcamp (Cyber 101-A at my Dorm Desk & 101-B on Academic 2F) first - or tap SKIP BOOTCAMP inside the Cyber 101 monitor!'
       }
     ];
   }

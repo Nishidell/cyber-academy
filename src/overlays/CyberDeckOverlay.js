@@ -2692,6 +2692,7 @@ class CyberDeckOverlay {
                </div>
                <div class="ph-qa-sub">Sets Seals &amp; story flags and warps straight to a chapter while keeping your Cadet look!</div>
                <div class="ph-qa-grid">
+                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="act1">ACT 1: CYBER 101 BOOTCAMP (DORM)</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch1">CH 1: DEPT 1</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch2">CH 2: DEPT 2</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch3">CH 3: DEPT 3</button>

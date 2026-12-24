@@ -2,6 +2,85 @@
 // Shown in Tab "0. LEARN" before each workstation challenge for personal review & casual friends
 
 export const PRE_LESSONS = {
+  cyber101_access: {
+    heading: 'CYBER 101-A // PASSWORDS, MFA & LEAST PRIVILEGE',
+    slides: [
+      {
+        badge: 'BASICS 1 OF 3 - PASSWORDS',
+        title: 'Long Passphrases Crush Short Passwords',
+        analogy:
+          'A short password like "123456" or "Welcome2026!" is like a cheap 3-digit suitcase lock - an automated computer guesses it in less than a second! A long 12+ character passphrase with mixed characters takes centuries to guess.',
+        visual: [
+          '  WEAK:   "123456"             -> Cracked in 0.01 SECONDS!',
+          '  STRONG: "Blue-Owl-Campus-84!" -> Cracked in CENTURIES!'
+        ],
+        takeaway: 'Use long, unique passphrases (12+ characters) and never reuse the same password across sites!'
+      },
+      {
+        badge: 'BASICS 2 OF 3 - MFA (2FA)',
+        title: 'MFA = A Lock PLUS a Secret Handshake',
+        analogy:
+          'Multi-Factor Authentication (MFA) requires TWO proofs: something you KNOW (your password) + something you HAVE (a 6-digit authenticator app or hardware key). Even if a hacker steals your password, they still cannot get past your door!',
+        visual: [
+          '  Password Only:   Stolen password = Instant break-in!',
+          '  Password + MFA:  Stolen password = BLOCKED at 2nd check!'
+        ],
+        takeaway: 'Turning on MFA (2FA) blocks over 99% of automated account takeovers!'
+      },
+      {
+        badge: 'BASICS 3 OF 3 - LEAST PRIVILEGE',
+        title: 'Standard User (Guest Pass) vs. Admin (Master Key)',
+        analogy:
+          'Imagine giving a guest visiting the lobby the Master Key to every dorm room and server closet! Least Privilege means giving each person ONLY the access needed for their job - Standard User for everyday work, Admin only for system directors.',
+        visual: [
+          '  STAGE 1: Upgrade a weak Dorm login into an MFA-protected stronghold!',
+          '  STAGE 2: Hand out Standard Guest Passes vs. Admin Master Keys to 4 campus roles.'
+        ],
+        takeaway: 'Guest Pass (Standard) by default; Master Key (Admin) ONLY when truly needed!'
+      }
+    ]
+  },
+
+  cyber101_threats: {
+    heading: 'CYBER 101-B // CIA TRIAD, SCAMS & PUBLIC WI-FI',
+    slides: [
+      {
+        badge: 'BASICS 1 OF 3 - CIA TRIAD',
+        title: 'The 3 Golden Shields of Cybersecurity (C - I - A)',
+        analogy:
+          'Every security rule in the world protects at least one of 3 pillars: Confidentiality (keep secrets private), Integrity (keep data accurate and untampered), and Availability (keep websites and files online when needed).',
+        visual: [
+          '  [C] CONFIDENTIALITY = Locked diary (no snooping!)',
+          '  [I] INTEGRITY       = Tamper-proof wax seal (no sneaky edits!)',
+          '  [A] AVAILABILITY    = Backup power & servers (stays online!)'
+        ],
+        takeaway: 'C = Private, I = Untampered, A = Online & Accessible!'
+      },
+      {
+        badge: 'BASICS 2 OF 3 - INTERNET SCAMS',
+        title: 'Meet the 4 Most Common Everyday Scams',
+        analogy:
+          'Scammers try to make you panic so you click without thinking! Whether it arrives by email (Phishing), SMS text (Smishing), phone call (Vishing), or a flashing fake virus pop-up (Scareware), they all want your password, card, or 6-digit MFA code.',
+        visual: [
+          '  PHISHING  = Fake email   | SMISHING  = Fake SMS delivery text',
+          '  VISHING   = Fake IT call | SCAREWARE = Flashing "47 VIRUSES!" popup'
+        ],
+        takeaway: 'Pause whenever a message creates panic or asks for a password or 6-digit MFA code!'
+      },
+      {
+        badge: 'BASICS 3 OF 3 - PUBLIC WI-FI',
+        title: 'Public Wi-Fi Safety & "Evil Twin" Hotspots',
+        analogy:
+          'Connecting to an open "Free_Cafe_WiFi" with no password is like shouting your secrets in a crowded room! Attackers can even set up fake lookalike hotspots ("Evil Twins") to spy on logins. Always verify official WPA3 Wi-Fi and the HTTPS padlock.',
+        visual: [
+          '  STAGE 1: Sort 6 everyday campus scenarios into C, I, or A shields.',
+          '  STAGE 2: Spot Phishing, Smishing, Vishing, Scareware, & Unsafe Public Wi-Fi!'
+        ],
+        takeaway: 'Avoid logging into sensitive accounts on unknown open public Wi-Fi - verify WPA3 & HTTPS!'
+      }
+    ]
+  },
+
   dept1_terminal: {
     heading: 'ACADEMY BRIEFING: EVENT LOGS & LEAST PRIVILEGE',
     slides: [

@@ -5,6 +5,7 @@ import { saveManager } from '../systems/SaveManager.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js';
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
+import { CYBER101_A_DATA, CYBER101_B_DATA } from '../data/chapters/cyber101_fundamentals.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
@@ -1661,6 +1662,57 @@ export class WorldScene extends Phaser.Scene {
       this.registry.set('masteryStars', map);
     };
 
+    const skipBootcamp = () => {
+      const flags = { ...(this.registry.get('storyFlags') || {}), skippedBootcamp: true };
+      this.registry.set('storyFlags', flags);
+      this.refreshQuestHud();
+      this.persistSave(true);
+    };
+
+    if (terminalId === 'cyber101_access') {
+      terminalOverlay.open({
+        mode: 'cyber101_access',
+        getState: readState,
+        onSkipBootcamp: skipBootcamp,
+        onCyber101ASolved: () => {
+          const flags = { ...(this.registry.get('storyFlags') || {}), cleared101A: true };
+          this.registry.set('storyFlags', flags);
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(CYBER101_A_DATA.guideCard.id)) {
+            cardIds.push(CYBER101_A_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(CYBER101_A_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+      return;
+    }
+
+    if (terminalId === 'cyber101_threats') {
+      terminalOverlay.open({
+        mode: 'cyber101_threats',
+        getState: readState,
+        onSkipBootcamp: skipBootcamp,
+        onCyber101BSolved: () => {
+          const flags = { ...(this.registry.get('storyFlags') || {}), cleared101B: true };
+          this.registry.set('storyFlags', flags);
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(CYBER101_B_DATA.guideCard.id)) {
+            cardIds.push(CYBER101_B_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(CYBER101_B_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+      return;
+    }
+
     if (terminalId === 'dept1_terminal') {
       terminalOverlay.open({
         mode: 'dept1_terminal',
@@ -1999,6 +2051,9 @@ export class WorldScene extends Phaser.Scene {
       readRejectionText: true,
       metDeanVera: true,
       gotCyberDeck: true,
+      cleared101A: presetId !== 'act1',
+      cleared101B: presetId !== 'act1',
+      skippedBootcamp: false,
       inspectedOsintBoard: false,
       inspectedRosterBook: false,
       reportedDept1Complete: false,
@@ -2114,7 +2169,10 @@ export class WorldScene extends Phaser.Scene {
       );
     };
 
-    if (presetId === 'ch2') {
+    if (presetId === 'act1') {
+      targetMap = 'dorm_room';
+      targetSpawn = 'player_spawn';
+    } else if (presetId === 'ch2') {
       clearCh1();
       targetMap = 'cafe_linux_lab';
       targetSpawn = 'from_quad';

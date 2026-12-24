@@ -2,6 +2,92 @@
 // Designed for fast solo study sessions AND casual play with friends!
 
 export const TRIVIA_BANK = [
+  // --- ACT 1: CYBER 101 BEGINNER FUNDAMENTALS ---
+  {
+    chapter: 0,
+    tag: '101 - PASSWORDS',
+    q: 'Which of these is the strongest, safest password for a student account?',
+    options: [
+      '12345678',
+      'Welcome2026!',
+      'Blue-Owl-Campus-84! (unique 19-char passphrase)'
+    ],
+    answer: 2,
+    why: 'Long, unique passphrases (12+ characters with mixed symbols) take centuries to guess, while common words crack in seconds!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - MFA (2FA)',
+    q: 'How does Multi-Factor Authentication (MFA / 2FA) protect your account?',
+    options: [
+      'It requires a second proof (like an authenticator app or key) in addition to your password',
+      'It makes your Wi-Fi download speed twice as fast',
+      'It automatically shares your password with classmates'
+    ],
+    answer: 0,
+    why: 'Even if a hacker steals your password, MFA stops them because they do not have your second factor (phone app or hardware key)!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - PRIVILEGE',
+    q: 'What does "Least Privilege" mean in plain English?',
+    options: [
+      'Give every user full Admin master keys so nobody asks for help',
+      'Give each person or device only the minimum permissions needed for their task',
+      'Delete all user accounts every Friday'
+    ],
+    answer: 1,
+    why: 'Think Guest Pass vs. Master Key: limiting accounts to what they truly need keeps damage tiny if an account is ever compromised!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - CIA TRIAD',
+    q: 'Encrypting a private chat so strangers on the Wi-Fi cannot read it protects which pillar of the CIA Triad?',
+    options: ['Confidentiality (C)', 'Availability (A)', 'Printer Speed (P)'],
+    answer: 0,
+    why: 'Confidentiality keeps secrets private; Integrity prevents tampering; Availability keeps systems online!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - CIA TRIAD',
+    q: 'Keeping backup servers online so students can still register for classes during a traffic spike protects:',
+    options: ['Confidentiality (C)', 'Integrity (I)', 'Availability (A)'],
+    answer: 2,
+    why: 'Availability ensures systems and files stay up and usable whenever legitimate people need them!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - SCAMS',
+    q: 'A fake SMS text claims "Your package is held - tap here and pay $1.99." What type of scam is this?',
+    options: ['Smishing (SMS Phishing)', 'Encryption', 'Backup Sync'],
+    answer: 0,
+    why: 'Smishing = SMS Phishing! (Phishing = Email, Smishing = SMS text, Vishing = Voice call, Scareware = fake virus pop-up!)'
+  },
+  {
+    chapter: 0,
+    tag: '101 - SCAMS',
+    q: 'Someone calls claiming to be "Campus IT" and asks you to read out the 6-digit SMS code just sent to your phone. You should:',
+    options: [
+      'Read them the code quickly so they finish faster',
+      'Hang up immediately - real IT NEVER asks for your password or 6-digit MFA code (Vishing scam!)',
+      'Post the code on the bulletin board'
+    ],
+    answer: 1,
+    why: 'Never share a 6-digit MFA code with anyone over the phone or text - that is a classic Vishing takeover trick!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - WI-FI',
+    q: 'Why is logging into a bank or admin account on an unknown open "Free_Cafe_WiFi" risky?',
+    options: [
+      'Open networks can be fake "Evil Twin" hotspots or allow snooping on unencrypted traffic',
+      'Open Wi-Fi makes laptop screens turn upside down',
+      'Wi-Fi only works indoors during rainy days'
+    ],
+    answer: 0,
+    why: 'Stick to verified WPA3 networks, mobile data, or a trusted VPN, and always check for the HTTPS padlock!'
+  },
+
   // --- CHAPTER 1: IDENTITY, WINDOWS EVENT LOGS & OSINT ---
   {
     chapter: 1,

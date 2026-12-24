@@ -90,6 +90,18 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         ]
       };
     }
+    if (flags.metDeanVera) {
+      return {
+        triggerSave: true,
+        openTerminal: 'cyber101_access',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'Desk PC synced! Offline progress saved. Launching Act 1: Cyber 101-A (Passwords, MFA & Least Privilege)...'
+          }
+        ]
+      };
+    }
     return {
       triggerSave: true,
       pages: [
@@ -99,7 +111,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'CADET',
-          text: 'Phone is staying face down. Time to earn those Department Seals.'
+          text: 'Phone is staying face down. Let me head outside and check in with Dean Vera first!'
         }
       ]
     };
@@ -209,19 +221,35 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'DEAN VERA',
-            text: 'Welcome to the annual Junior Defender Trial, Cadet! Ready to earn your Blue Shield License?'
+            text: 'Welcome to Cyber Academy, Cadet! Ready to work your way up to a Certified Blue Shield License?'
           },
           {
             speaker: 'DEAN VERA',
-            text: 'Rule number one at Cyber Academy: prove what happened with real evidence, never guesses.'
+            text: 'We start with Act 1: Freshman Bootcamp (Cyber 101) so every cadet masters the fundamentals first: Passwords, MFA, CIA Triad, Scams, and Public Wi-Fi Safety!'
           },
           {
             speaker: 'DEAN VERA',
-            text: 'Head into Orientation Hall right behind me. Someone locked the welcome screen with a rogue admin account!'
+            text: 'Start on your Dorm Desk PC for Cyber 101-A, then head upstairs to Academic Hall 2F Study Desk for Cyber 101-B. (Already know the basics? Tap SKIP BOOTCAMP inside anytime!)'
           },
           {
             speaker: 'CADET',
-            text: 'On it, Dean Vera! Checking Orientation Hall now.'
+            text: 'Awesome, starting from the fundamentals makes way more sense! Checking my Dorm Desk PC for Cyber 101-A now.'
+          }
+        ]
+      };
+    }
+
+    const bootcampReady = Boolean(
+      flags.skippedBootcamp || (flags.cleared101A && flags.cleared101B)
+    );
+    if (!bootcampReady) {
+      return {
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: !flags.cleared101A
+              ? 'Head back to your Dorm Desk PC to complete Cyber 101-A (Passwords, MFA & Least Privilege)!'
+              : 'Great job on 101-A! Head into Academic Hall 1F -> take the stairs or elevator up to 2F -> open the Study Desk for Cyber 101-B (CIA Triad, Scams & Wi-Fi)!'
           }
         ]
       };
@@ -231,7 +259,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'DEAN VERA',
-          text: 'Check the notice board and roster inside Orientation Hall, then audit the Event Viewer terminal.'
+          text: 'Act 1 Bootcamp cleared! Now you are ready for Act 2: Check the notice board and roster inside Orientation Hall 1F, then audit the Event Viewer terminal.'
         }
       ]
     };
@@ -1089,10 +1117,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'study_desk_2f') {
     return {
+      openTerminal: 'cyber101_threats',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[STUDY FLASHCARDS] CIA Triad: Confidentiality (keep secrets private), Integrity (prevent tampering), Availability (keep systems online).'
+          text: '[ACADEMIC 2F STUDY DESK] Launching Act 1: Cyber 101-B (CIA Triad, Internet Scams & Public Wi-Fi Safety)...'
         }
       ]
     };
