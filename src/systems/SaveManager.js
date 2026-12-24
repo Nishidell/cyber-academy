@@ -6,6 +6,7 @@ const SCHEMA_VERSION = 1;
 
 const VALID_MAPS = new Set([
   'dorm_room',
+  'dorm_hallway',
   'campus_quad',
   'orientation_hall',
   'academic_2f',
@@ -19,7 +20,11 @@ const VALID_MAPS = new Set([
   'forensics_tower',
   'forensics_2f',
   'soc_command',
-  'soc_2f'
+  'soc_2f',
+  'west_street',
+  'west_gymnasium',
+  'west_archives',
+  'west_annex'
 ]);
 
 export function createDefaultSave() {
@@ -30,8 +35,8 @@ export function createDefaultSave() {
       name: 'Cadet',
       gender: 'male',
       currentMap: 'dorm_room',
-      tileX: 5.5,
-      tileY: 3.94,
+      tileX: 7.5,
+      tileY: 5.125,
       facing: 'right',
       appearance: {
         base: 'player',

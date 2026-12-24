@@ -22,6 +22,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail: 'Your phone is buzzing on your dorm desk. Walk up to Desk PC and press A / E.',
       targetsByMap: {
         dorm_room: 'desk_pc',
+        dorm_hallway: 'door_to_mc_room',
         campus_quad: 'door_to_dorm',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -40,7 +41,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       title: 'Meet Dean Vera in Quad',
       detail: 'Exit your Dorm into the Campus Quad and check in with Dean Vera in the central courtyard.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -69,6 +71,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
           'Freshman Bootcamp! Open your Dorm Desk PC to master Strong Passwords, MFA, & Least Privilege.',
         targetsByMap: {
           dorm_room: 'desk_pc',
+          dorm_hallway: 'door_to_mc_room',
           campus_quad: 'door_to_dorm',
           orientation_hall: 'door_to_quad',
           academic_2f: 'stairs_to_1f',
@@ -94,7 +97,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         detail:
           'Enter Academic Hall 1F -> go upstairs to 2F (Stairs or Elevator) -> open the Study Desk for Cyber 101-B!',
         targetsByMap: {
-          dorm_room: 'door_to_quad',
+          dorm_room: 'door_to_hallway',
+          dorm_hallway: 'door_to_quad',
           campus_quad: 'door_to_dept1',
           orientation_hall: 'stairs_to_2f',
           academic_2f: 'study_desk_2f',
@@ -120,7 +124,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         detail:
           'Right on Academic Hall 2F! Open the Port Whiteboard for Cyber 101-C: How the Internet Works (IP, MAC, DNS, HTTPS, & Ports)!',
         targetsByMap: {
-          dorm_room: 'door_to_quad',
+          dorm_room: 'door_to_hallway',
+          dorm_hallway: 'door_to_quad',
           campus_quad: 'door_to_dept1',
           orientation_hall: 'stairs_to_2f',
           academic_2f: 'office_whiteboard',
@@ -146,7 +151,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
         detail:
           'Head up to Academic Hall 3F (Stairs or Elevator) and use the Campus Radar Console for Cyber 101-D: Malware Zoo & 3-Box Decoder!',
         targetsByMap: {
-          dorm_room: 'door_to_quad',
+          dorm_room: 'door_to_hallway',
+          dorm_hallway: 'door_to_quad',
           campus_quad: 'door_to_dept1',
           orientation_hall: 'stairs_to_2f',
           academic_2f: 'stairs_to_3f',
@@ -178,7 +184,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Enter Dept 1: Orientation Hall and inspect both the Notice Board and Roster Book for OSINT clues.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'door_to_dept1',
         orientation_hall: nextClue,
         academic_2f: 'stairs_to_1f',
@@ -198,7 +205,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Use the center Event Terminal in Orientation Hall to filter logs and earn the Identity Seal.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'door_to_dept1',
         orientation_hall: 'admin_terminal',
         academic_2f: 'stairs_to_1f',
@@ -217,7 +225,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       title: 'Report to Dean Vera',
       detail: 'Return to the Campus Quad and show Dean Vera your newly earned Identity Seal!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -238,7 +247,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Dean Vera cleared you for Chapter 2! Enter Dept 2: Cafe & Linux Lab (East Wing) and talk to Kai.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
         cafe_linux_lab: 'npc_kai_cafe',
@@ -256,7 +266,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Check the Cafe Kiosk PC browser URL and HTML Page Source to expose the phishing trap and find the Linux path.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
         cafe_linux_lab: 'cafe_kiosk_pc',
@@ -274,7 +285,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Use the green Linux Lab Terminal (ls -la, cat, grep, chmod) to secure /opt/cafe-kiosk and earn the Shell Seal.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'door_to_dept2',
         orientation_hall: 'door_to_quad',
         cafe_linux_lab: 'linux_lab_terminal',
@@ -291,7 +303,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       title: 'Report Shell Seal to Dean',
       detail: 'Return to the Campus Quad and report your Chapter 2 Linux audit to Dean Vera!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'npc_dean_vera',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -312,7 +325,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Walk through the South Gate at the bottom of Main Quad into South Plaza, enter Dept 3: Arcade & Merch Wing, and meet Mentor Leo!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -331,7 +345,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Inspect the Prize Rules & Leaderboard on the north wall of Arcade & Merch Wing to verify voucher limits.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -350,7 +365,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Use the Merch Kiosk monitor to inspect /robots.txt, catch the IDOR parameter bug, spot the 5-hit race condition, and earn the Web Seal!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -369,7 +385,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'You earned the Web Seal! Talk to Mentor Leo inside Arcade & Merch Wing to log your Chapter 3 completion.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -389,7 +406,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Enter Dept 4: AI & Robotics Studio (NE South Plaza) and talk to Dr. Solis about pirate-speaking bot A.D.A.!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -415,7 +433,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Inspect the AI Policy Board on the north wall and project_notes.txt on the researcher desk to trace the injection!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -437,7 +456,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Use the Guardrail Console beside A.D.A. to filter prompt injections, lock down 3 AI guardrails, and earn the Guardrail Seal!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -459,7 +479,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'A.D.A. is restored! Report your Guardrail Seal to Dr. Solis inside Dept 4: AI & Robotics Studio.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -482,7 +503,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Enter Dept 5: Forensics & Signals Tower (SW South Plaza) and talk to Prof. Kael about the corrupted banner & DNS signals!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -512,7 +534,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Inspect showcase_banner.png on the north wall and the DNS Packet Capture Rack beside the workstation!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -536,7 +559,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Use the Forensics Console to repair PNG magic bytes (89 50), Binwalk carve past IEND, intercept DNS tunneling, and earn the Forensics Seal!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -560,7 +584,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Forensics Seal earned! Report your findings to Prof. Kael inside Dept 5: Forensics & Signals Tower.',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -585,7 +610,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Final Trial! Enter Dept 6: SOC Command (SE South Plaza) and check in with Dean Vera for the SIEM Finale!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -615,7 +641,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Inspect the 5-Wing Case Wall on the north wall and the Campus Badge & DHCP Log Rack beside the SIEM Console!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -641,7 +668,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Use the SOC SIEM Console to triage alerts, link the Red-String Evidence Board, and unmask the Phantom Packet leader!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -667,7 +695,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       detail:
         'Phantom Packet is unmasked! Talk to Dean Vera (and your childhood friend!) inside SOC Command to receive your Blue Shield License!',
       targetsByMap: {
-        dorm_room: 'door_to_quad',
+        dorm_room: 'door_to_hallway',
+        dorm_hallway: 'door_to_quad',
         campus_quad: 'south_gate',
         orientation_hall: 'door_to_quad',
         academic_2f: 'stairs_to_1f',
@@ -704,7 +733,7 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
   const hasForensicsSeal = earnedSeals.includes('forensics_seal');
   const hasSocSeal = earnedSeals.includes('soc_seal');
 
-  if (targetName === 'door_to_quad' && !flags.readRejectionText) {
+  if ((targetName === 'door_to_quad' || targetName === 'door_to_hallway') && !flags.readRejectionText) {
     return [
       {
         speaker: 'CADET',

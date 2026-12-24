@@ -10342,7 +10342,7 @@
           "rotation": 0,
           "visible": true,
           "name": "west_expansion_gate",
-          "type": "interactable",
+          "type": "door",
           "x": 32,
           "y": 208,
           "width": 24,
@@ -10351,12 +10351,17 @@
             {
               "name": "label",
               "type": "string",
-              "value": "WEST GATE"
+              "value": "WEST STREET"
             },
             {
-              "name": "promptText",
+              "name": "targetMap",
               "type": "string",
-              "value": "[WEST EXPANSION PLAZA] Under construction for Post-Game Labs! Future home for Cloud Security, Azure & Networking challenges."
+              "value": "west_street"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_south"
             }
           ]
         },
@@ -10815,6 +10820,25 @@
           "width": 0,
           "x": 384,
           "y": 352
+        },
+        {
+          "height": 0,
+          "id": 227,
+          "name": "from_west",
+          "point": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 72,
+          "y": 212
         }
       ],
       "opacity": 1,

@@ -8,6 +8,7 @@ export class BootScene extends Phaser.Scene {
   preload() {
     // Tiled JSON maps
     this.load.tilemapTiledJSON('dorm_room', 'assets/maps/dorm_room.json');
+    this.load.tilemapTiledJSON('dorm_hallway', 'assets/maps/dorm_hallway.json');
     this.load.tilemapTiledJSON('campus_quad', 'assets/maps/campus_quad.json');
     this.load.tilemapTiledJSON('orientation_hall', 'assets/maps/orientation_hall.json');
     this.load.tilemapTiledJSON('academic_2f', 'assets/maps/academic_2f.json');
@@ -22,6 +23,11 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('forensics_2f', 'assets/maps/forensics_2f.json');
     this.load.tilemapTiledJSON('soc_command', 'assets/maps/soc_command.json');
     this.load.tilemapTiledJSON('soc_2f', 'assets/maps/soc_2f.json');
+    // Box 4: University West Street & Non-Rectangular Landmarks
+    this.load.tilemapTiledJSON('west_street', 'assets/maps/west_street.json');
+    this.load.tilemapTiledJSON('west_gymnasium', 'assets/maps/west_gymnasium.json');
+    this.load.tilemapTiledJSON('west_archives', 'assets/maps/west_archives.json');
+    this.load.tilemapTiledJSON('west_annex', 'assets/maps/west_annex.json');
 
     // Unified 16x16 3/4 top-down tilesets
     this.load.image('dorm_tiles', 'assets/tilesets/dorm_tiles.png');
@@ -30,6 +36,20 @@ export class BootScene extends Phaser.Scene {
     this.load.image('dorm_bed', 'assets/tilesets/dorm_bed.png');
     this.load.image('serene_village', 'assets/tilesets/Serene_Village_16x16.png');
     this.load.image('campus_cobble', 'assets/tilesets/campus_cobble.png');
+    this.load.image('kitchen_more', 'assets/tilesets/kitchen_more_16x16.png');
+    this.load.image('west_street_tiles', 'assets/tilesets/west_street_16x16.png');
+
+    // Box 4 Bespoke Landmark Building Facades & Urban Street Props
+    this.load.image('bldg_gymnasium', 'assets/buildings/bldg_gymnasium.png');
+    this.load.image('bldg_archives', 'assets/buildings/bldg_archives.png');
+    this.load.image('bldg_annex', 'assets/buildings/bldg_annex.png');
+    this.load.image('bldg_konbini', 'assets/buildings/bldg_konbini.png');
+    this.load.image('prop_bus_shelter', 'assets/props/prop_bus_shelter.png');
+    this.load.image('prop_vending_duo', 'assets/props/prop_vending_duo.png');
+    this.load.image('prop_bike_rack', 'assets/props/prop_bike_rack.png');
+    this.load.image('prop_street_lamp', 'assets/props/prop_street_lamp.png');
+    this.load.image('prop_city_tree', 'assets/props/prop_city_tree.png');
+    this.load.image('prop_crosswalk_signal', 'assets/props/prop_crosswalk_signal.png');
 
     // Honeyfield Core Nature (CC0) terrain tilesets
     this.load.image('honey_grass', 'assets/nature/tilesets/fill_detailed_grass.png');

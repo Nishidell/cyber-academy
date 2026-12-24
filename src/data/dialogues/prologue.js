@@ -1,6 +1,9 @@
 // Structured dialogue scripts for Prologue, Cadet Dorm, Campus Quad, Orientation Hall, Cafe & Linux Lab, South Plaza, and Arcade Wing
 
+import { WEST_SPEAKER_COLORS, getWestStreetDialogue } from './westStreet.js';
+
 export const SPEAKER_COLORS = {
+  ...WEST_SPEAKER_COLORS,
   CADET: '#38bdf8',
   'MIKA [TEXT]': '#f472b6',
   MIKA: '#f472b6',
@@ -34,6 +37,9 @@ export const SPEAKER_COLORS = {
   'A.D.A.': '#38bdf8',
   PRIYA: '#c084fc',
   MARA: '#2dd4bf',
+  TOBY: '#fbbf24',
+  'ACADEMY TV': '#38bdf8',
+  'DORM MAIL': '#facc15',
   JOURNAL: '#c084fc',
   PHONE: '#94a3b8',
   SYSTEM: '#38bdf8'
@@ -61,6 +67,9 @@ const VENDING_FLAVORS = [
 ];
 
 export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', earnedSeals = []) {
+  const westDialogue = getWestStreetDialogue(targetName, flags, earnedSeals);
+  if (westDialogue) return westDialogue;
+
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
@@ -124,6 +133,191 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'CADET',
           text: 'Checking my Dorm Wardrobe mirror! Time to customize my hairstyle, outfit, or accessories.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'door_kai_room') {
+    const hasSocSeal = earnedSeals.includes('soc_seal');
+    if (hasSocSeal) {
+      return {
+        playSfx: 'knock',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '*Knock knock!* A proud handwritten sign is taped to RM 102: "BLUE SHIELD STUDY HQ - FREE CHIPS INSIDE!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Kai finally learned to lock his screen AND label his snack shelf. Growth!'
+          }
+        ]
+      };
+    }
+    if (hasIdentitySeal && !hasShellSeal) {
+      return {
+        playSfx: 'knock',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '*Knock knock!* Nobody answers. A neon sticky note is slapped on RM 102.'
+          },
+          {
+            speaker: 'KAI',
+            text: '"BRB! Found a 100% legit FREE ICED LATTE QR code for Dept 2 Cafe!! Catch me if you can! - Kai"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Oh no... a "free iced latte" link? I really need to check Dept 2 before Kai gets phished!'
+          }
+        ]
+      };
+    }
+    if (hasShellSeal) {
+      return {
+        playSfx: 'knock',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '*Knock knock!* Muffled keyboard clacking echoes behind RM 102.'
+          },
+          {
+            speaker: 'KAI',
+            text: '"Wait, chmod 600 means ONLY the owner can read and write?! Okay, writing that down ten times!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Better leave him to his Linux flash cards. He is actually taking notes now!'
+          }
+        ]
+      };
+    }
+    return {
+      playSfx: 'knock',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '*Knock knock!* A messy post-it note is stuck on RM 102.'
+        },
+        {
+          speaker: 'KAI',
+          text: '"Already headed out to the Campus Quad to grab the #1 spot on the Badge Trial! See ya! - Kai"'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Classic Kai. Sprinting ahead before reading the briefing.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'dorm_stairs_2f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'CADET DORM HALL 2F: Upperclassmen Suites & Rooftop Study Terrace (Keycard Restricted).'
+        },
+        {
+          speaker: 'CADET',
+          text: '{CRUSH} lives upstairs on 2F with the senior cadets. Maybe once we earn higher clearance we can explore the upper dorm floor!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'dorm_board') {
+    const sealCount = earnedSeals.length;
+    return {
+      playSfx: 'page',
+      pages: [
+        {
+          speaker: 'DORM MAIL',
+          text: 'CADET DORM 1F ROSTER: RM 101 ({PLAYER}) | RM 102 (Kai) | Common Bay Lounge & Shared Kitchenette.'
+        },
+        {
+          speaker: 'DORM MAIL',
+          text:
+            sealCount >= 6
+              ? 'NOTICE: Congratulations to RM 101 for earning the Blue Shield License! West Street Expansion opening soon!'
+              : `CAMPUS FLYER: Junior Defender Trial in progress (${sealCount}/6 Seals). Remember: lock your screen before grabbing midnight ramen!`
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'dorm_tv') {
+    const sealCount = earnedSeals.length;
+    if (sealCount >= 6) {
+      return {
+        pages: [
+          {
+            speaker: 'ACADEMY TV',
+            text: 'BREAKING NEWS: Rookie Cadet {PLAYER} unmasks the Phantom Packet crew and earns the Blue Shield License!'
+          },
+          {
+            speaker: 'ACADEMY TV',
+            text: 'COMING NEXT: Rumors say a legendary strict professor over in West Street is recruiting top graduates...'
+          }
+        ]
+      };
+    }
+    if (sealCount >= 3) {
+      return {
+        pages: [
+          {
+            speaker: 'ACADEMY TV',
+            text: 'CAMPUS UPDATE: South Plaza wings report playful Phantom Packet signatures. Dean Vera urges cadets to verify every log!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'ACADEMY TV',
+          text: 'CYBER ACADEMY MORNING SHOW: Welcome Freshmen! Finish your Desk PC Bootcamp and check in with Dean Vera in the Campus Quad!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_dorm_toby') {
+    const sealCount = earnedSeals.length;
+    if (sealCount >= 6) {
+      return {
+        pages: [
+          {
+            speaker: 'TOBY',
+            text: 'No way! A real Blue Shield Licensee right here in our 1F Kitchenette! Can I get your autograph on my cheat sheet?'
+          }
+        ]
+      };
+    }
+    if (sealCount >= 1) {
+      return {
+        pages: [
+          {
+            speaker: 'TOBY',
+            text: `Nice work snagging ${sealCount} Department Seal${sealCount === 1 ? '' : 's'}, {PLAYER}! Help yourself to the shared fridge anytime.`
+          },
+          {
+            speaker: 'TOBY',
+            text: 'Just watch out for Kai\'s pudding on the top shelf. He actually put a tamper-evident tape seal on the lid.'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'TOBY',
+          text: 'Morning, neighbor! Welcome to Cadet Dorm 1F. The Bay Lounge and Shared Kitchenette are open 24/7 for late-night studying!'
+        },
+        {
+          speaker: 'TOBY',
+          text: 'Oh, and Kai ran out of RM 102 ten minutes ago without tying his shoes. Classic Day 1 energy.'
         }
       ]
     };

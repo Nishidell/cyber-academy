@@ -661,7 +661,8 @@ export class TitleScene extends Phaser.Scene {
     this.confirmNewGame = false;
 
     const mapLabels = {
-      dorm_room: 'CADET DORM',
+      dorm_room: 'DORM RM 101',
+      dorm_hallway: 'DORM HALL 1F',
       campus_quad: 'CAMPUS QUAD',
       orientation_hall: 'ACADEMIC 1F',
       academic_2f: 'ACADEMIC 2F',
@@ -675,7 +676,11 @@ export class TitleScene extends Phaser.Scene {
       forensics_tower: 'DEPT 5 TOWER',
       forensics_2f: 'DEPT 5 2F',
       soc_command: 'DEPT 6 SOC',
-      soc_2f: 'SOC HALL 2F'
+      soc_2f: 'SOC HALL 2F',
+      west_street: 'WEST STREET',
+      west_gymnasium: 'GYM & EXPO',
+      west_archives: 'ARCHIVES',
+      west_annex: 'DEFENSE ANNEX'
     };
     const locLabel = mapLabels[data.player.currentMap] || 'CADET DORM';
     const sealsCount = data.progress.earnedSeals.length;

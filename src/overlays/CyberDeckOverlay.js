@@ -79,10 +79,10 @@ const WORLD_SECTORS = [
     short: 'QUAD',
     name: 'Main Campus Quad',
     desc: 'North Hub: Cadet Dorm, Dept 1 (Orientation Hall), & Dept 2 (Cafe & Linux Lab).',
-    maps: ['dorm_room', 'campus_quad', 'orientation_hall', 'academic_2f', 'academic_3f', 'cafe_linux_lab', 'cafe_2f'],
+    maps: ['dorm_room', 'dorm_hallway', 'campus_quad', 'orientation_hall', 'academic_2f', 'academic_3f', 'cafe_linux_lab', 'cafe_2f'],
     mainTarget: { mapKey: 'campus_quad', spawn: 'player_spawn', label: 'MAIN QUAD' },
     subTargets: [
-      { mapKey: 'dorm_room', spawn: 'from_quad', label: 'DORM', isUnlocked: () => true },
+      { mapKey: 'dorm_room', spawn: 'from_hallway', label: 'DORM', isUnlocked: () => true },
       { mapKey: 'orientation_hall', spawn: 'from_quad', label: 'DEPT 1', isUnlocked: (f) => Boolean(f.metDeanVera) },
       {
         mapKey: 'cafe_linux_lab',
@@ -107,11 +107,18 @@ const WORLD_SECTORS = [
     id: 4,
     gridCol: 0,
     gridRow: 1,
-    short: 'WEST',
-    name: 'West Expansion Plaza',
-    desc: 'Post-Game Expansion Zone: Future home for Cloud, Azure & Networking labs!',
-    maps: [],
-    isUnlocked: () => false
+    short: 'WEST ST',
+    name: 'University West Street',
+    desc: 'Off-Campus District: Gymnasium & Cyber Expo, Metro Archives (SQL Detective), Defense Annex, & Byte Mart.',
+    maps: ['west_street', 'west_gymnasium', 'west_archives', 'west_annex'],
+    mainTarget: { mapKey: 'west_street', spawn: 'from_south', label: 'WEST STREET' },
+    subTargets: [
+      { mapKey: 'west_gymnasium', spawn: 'from_street', label: 'GYM EXPO', isUnlocked: () => true },
+      { mapKey: 'west_archives', spawn: 'from_street', label: 'ARCHIVES', isUnlocked: () => true },
+      { mapKey: 'west_annex', spawn: 'from_street', label: 'ANNEX', isUnlocked: () => true }
+    ],
+    isUnlocked: (f, s) =>
+      FREE_ACCESS_SOUTH_PLAZA || Boolean(f.reportedDept2Complete && s.includes('shell_seal'))
   },
   {
     id: 5,
@@ -1882,11 +1889,18 @@ class CyberDeckOverlay {
           Boolean(tgt) &&
           ![
             'door_to_quad',
+            'door_to_hallway',
+            'door_to_mc_room',
             'door_to_south',
             'door_to_dorm',
             'door_to_dept1',
             'door_to_dept2',
             'door_to_dept3',
+            'door_to_west_street',
+            'door_to_archives',
+            'door_to_gymnasium',
+            'door_to_annex',
+            'west_expansion_gate',
             'south_gate',
             'stairs_to_1f',
             'stairs_to_2f'
@@ -1986,6 +2000,55 @@ class CyberDeckOverlay {
         ctx.font = 'bold 8px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('2: QUAD', bx + cellW / 2, by + cellH - 7);
+      } else if (s.id === 4) {
+        // BOX 4: UNIVERSITY WEST STREET (Off-Campus Urban Asphalt Avenue + 4 Architectural Landmarks!)
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(bx, by, cellW, cellH);
+        // Sidewalk concrete pavers
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(bx + 3, by + 10, cellW - 6, cellH - 24);
+        // Civic brick plaza NW
+        ctx.fillStyle = '#b87966';
+        ctx.fillRect(bx + 4, by + 10, 34, 42);
+        // Dark slate tech patio SW
+        ctx.fillStyle = '#475569';
+        ctx.fillRect(bx + 4, by + 78, 28, 42);
+        // Pocket park lawn center-south
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(bx + 34, by + 84, 14, 24);
+        // North stone overpass stub -> Sector 1
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillRect(bx + 32, by, 12, 16);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(bx + 33, by + 8, 10, 3);
+        // Urban East-West Asphalt Avenue + yellow center dashes + zebra crosswalks!
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(bx, by + 56, cellW, 18);
+        ctx.fillStyle = '#facc15';
+        for (let rx = bx + 4; rx < bx + cellW - 4; rx += 10) {
+          ctx.fillRect(rx, by + 64, 5, 2);
+        }
+        ctx.fillStyle = '#f8fafc';
+        for (let cy = by + 58; cy <= by + 70; cy += 4) {
+          ctx.fillRect(bx + 18, cy, 7, 2);
+          ctx.fillRect(bx + 50, cy, 7, 2);
+        }
+        // 4 Distinct Architectural Landmarks:
+        // NW: Terracotta-Roof Metro Archives Library
+        drawPixelBuilding(bx + 6, by + 18, 22, 22, '#dc2626', '#fef3c7');
+        // NE: Domed Blue-Steel Gymnasium & Expo
+        drawPixelBuilding(bx + 44, by + 18, 26, 22, '#475569', '#38bdf8');
+        // SW: Dark Glass Security Defense Annex
+        drawPixelBuilding(bx + 6, by + 82, 22, 24, '#0f172a', '#14b8a6');
+        // SE: Green-Roof Byte Mart 24H Konbini
+        drawPixelBuilding(bx + 50, by + 84, 20, 20, '#4d7c0f', '#ef4444');
+        // Label tag
+        ctx.fillStyle = 'rgba(7, 13, 28, 0.86)';
+        ctx.fillRect(bx + 5, by + cellH - 16, cellW - 10, 12);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 8px "Pixelify Sans", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('4: WEST ST', bx + cellW / 2, by + cellH - 7);
       } else if (s.id === 5) {
         // BOX 5: SOUTH CAMPUS PLAZA (2x2 wings + reflecting pond bridge + E/W promenade!)
         ctx.fillStyle = '#2d8a4e';
@@ -2084,10 +2147,14 @@ class CyberDeckOverlay {
 
     for (const s of WORLD_SECTORS) drawBox(s);
 
-    // Connecting road highlight bridging Box 2 -> Box 5
+    // Connecting road highlights bridging Box 2 -> Box 5 AND Box 5 -> Box 4!
     const s5Unlocked = WORLD_SECTORS[4].isUnlocked(flags, seals);
+    const s4Unlocked = WORLD_SECTORS[3].isUnlocked(flags, seals);
     ctx.fillStyle = s5Unlocked ? '#facc15' : '#475569';
     ctx.fillRect(padX + cellW + gap + 32, padY + cellH - 1, 12, gap + 2);
+    // Horizontal avenue bridge linking Box 4 (West Street) <-> Box 5 (South Plaza)
+    ctx.fillStyle = s4Unlocked ? '#facc15' : '#475569';
+    ctx.fillRect(padX + cellW - 1, padY + cellH + gap + 58, gap + 2, 12);
   }
 
   renderSeals(state) {

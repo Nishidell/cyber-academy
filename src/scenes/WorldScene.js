@@ -41,7 +41,8 @@ const MOVE_SPEED = 80;
 const INTERACT_REACH = 9;
 
 const MAP_TITLES = {
-  dorm_room: 'CADET DORM',
+  dorm_room: 'RM 101: YOUR SUITE',
+  dorm_hallway: 'CADET DORM HALL 1F',
   campus_quad: 'CAMPUS QUAD',
   orientation_hall: 'ACADEMIC HALL 1F: ORIENTATION',
   academic_2f: 'ACADEMIC HALL 2F: CYBER OFFICE',
@@ -55,7 +56,11 @@ const MAP_TITLES = {
   forensics_tower: 'DEPT 5: FORENSICS & SIGNALS TOWER (1F)',
   forensics_2f: 'DEPT 5 2F: SIGNALS OBSERVATORY',
   soc_command: 'DEPT 6: SOC COMMAND (1F)',
-  soc_2f: 'DEPT 6 2F: BLUE SHIELD CEREMONY HALL'
+  soc_2f: 'DEPT 6 2F: BLUE SHIELD CEREMONY HALL',
+  west_street: 'UNIVERSITY WEST STREET',
+  west_gymnasium: 'GYMNASIUM & CYBER EXPO',
+  west_archives: 'METRO ARCHIVES & LIBRARY',
+  west_annex: 'SECURITY DEFENSE ANNEX'
 };
 
 const CHARACTER_KEYS = [
@@ -170,9 +175,18 @@ export class WorldScene extends Phaser.Scene {
     touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
 
     // Play selected Campus Radio track + subtle sunlit outdoor birdsong on open plazas
-    const isOutdoor = this.mapKey === 'campus_quad' || this.mapKey === 'south_campus';
+    const isOutdoor =
+      this.mapKey === 'campus_quad' ||
+      this.mapKey === 'south_campus' ||
+      this.mapKey === 'west_street';
     soundManager.playBgm();
     soundManager.setOutdoorAmbience(isOutdoor);
+
+    if (!this.cache.tilemap.exists(this.mapKey)) {
+      console.warn(`[WorldScene] Map "${this.mapKey}" not yet cached; reloading BootScene.`);
+      this.scene.start('BootScene');
+      return;
+    }
 
     const map = this.make.tilemap({ key: this.mapKey });
     this.physics.world.setBounds(0, 0, map.widthInPixels, map.heightInPixels);
@@ -247,7 +261,10 @@ export class WorldScene extends Phaser.Scene {
     const vh = this.scale.height;
     const mapW = this.currentMap.widthInPixels;
     const mapH = this.currentMap.heightInPixels;
-    const isOutdoor = this.mapKey === 'campus_quad' || this.mapKey === 'south_campus';
+    const isOutdoor =
+      this.mapKey === 'campus_quad' ||
+      this.mapKey === 'south_campus' ||
+      this.mapKey === 'west_street';
 
     // Reserve clean clearance beneath the top-left HUD so upper-left room furniture & "!" markers are NEVER covered!
     const topHudReserve = isOutdoor ? 0 : 28;
@@ -635,9 +652,35 @@ export class WorldScene extends Phaser.Scene {
     this.facing = 'down';
 
     if (this.savedPosition) {
-      spawnX = Phaser.Math.Clamp(this.savedPosition.x, 24, map.widthInPixels - 24);
-      spawnY = Phaser.Math.Clamp(this.savedPosition.y, 32, map.heightInPixels - 24);
-      this.facing = this.savedPosition.facing || 'down';
+      const clampedX = Phaser.Math.Clamp(this.savedPosition.x, 24, map.widthInPixels - 24);
+      const clampedY = Phaser.Math.Clamp(this.savedPosition.y, 32, map.heightInPixels - 24);
+      // Save-safety check: if a map layout expanded/remodeled and old saved coords sit on a blocked tile,
+      // gracefully snap to the map's clean player_spawn so players never load stuck inside a wall!
+      const colLayer = map.getLayer('collisions');
+      const tileX = Math.floor(clampedX / 16);
+      const tileY = Math.floor((clampedY + 9) / 16);
+      const isBlocked =
+        !colLayer ||
+        tileX < 0 ||
+        tileX >= colLayer.width ||
+        tileY < 0 ||
+        tileY >= colLayer.height ||
+        (colLayer.data[tileY]?.[tileX]?.index || 0) > 0;
+
+      if (!isBlocked) {
+        spawnX = clampedX;
+        spawnY = clampedY;
+        this.facing = this.savedPosition.facing || 'down';
+      } else {
+        const objectLayer = map.getObjectLayer('objects');
+        const fallback = objectLayer?.objects.find((obj) => obj.name === 'player_spawn');
+        const fProps = extractProperties(fallback?.properties);
+        this.facing = fProps.facing || 'down';
+        if (fallback) {
+          spawnX = fallback.x;
+          spawnY = fallback.y;
+        }
+      }
     } else {
       const objectLayer = map.getObjectLayer('objects');
       const spawn =
@@ -2418,8 +2461,8 @@ export class WorldScene extends Phaser.Scene {
   transitionToMap(targetMap, targetSpawn) {
     if (this.isTransitioning) return;
     this.isTransitioning = true;
-    this.player.setVelocity(0, 0);
-    this.nearHint.setVisible(false);
+    this.player?.setVelocity(0, 0);
+    this.nearHint?.setVisible(false);
     touchControls.reset();
 
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {

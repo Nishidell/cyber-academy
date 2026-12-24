@@ -26,6 +26,9 @@ dist-ssr
 # Local AI agent skills and blueprint (keep local only)
 .agents/
 
+# Local raw/staging asset packs (extract only used 16x16 PNGs into public/assets/)
+raw_assets/
+
 # Android generated build outputs (rebuilt automatically in GitHub Actions)
 android/.gradle/
 android/build/
