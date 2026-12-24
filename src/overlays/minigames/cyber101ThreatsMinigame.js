@@ -53,7 +53,7 @@ export class Cyber101ThreatsMinigame {
               <span class="mg-time">PICK C, I, OR A</span>
             </div>
             <div class="mg-ticket-sum" style="font-size:12px;">${cur.title}</div>
-            <div class="mg-ticket-det" style="color:#cbd5e1;">${cur.desc}</div>
+            <div class="mg-ticket-det" style="color:#ffffff;">${cur.desc}</div>
           </div>
         </div>
       </div>
@@ -115,16 +115,16 @@ export class Cyber101ThreatsMinigame {
       ctx.fillStyle = s.accent;
       ctx.fillRect(s.x + 10, 24, 20, 22);
       ctx.fillStyle = '#060d19';
-      ctx.font = 'bold 12px monospace';
+      ctx.font = 'bold 12px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(s.key, s.x + 20, 39);
 
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 9px "Pixelify Sans", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(s.title, s.x + 36, 35);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 7.5px monospace';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
       ctx.fillText(s.sub, s.x + 36, 50);
     }
   }
@@ -159,7 +159,7 @@ export class Cyber101ThreatsMinigame {
               <span class="mg-time">${card.sender}</span>
             </div>
             <div class="mg-ticket-sum" style="font-size:11.5px;">${card.headline}</div>
-            <div class="mg-ticket-det" style="color:#cbd5e1;">${card.body}</div>
+            <div class="mg-ticket-det" style="color:#ffffff;">${card.body}</div>
           </div>
         </div>
       </div>
@@ -238,14 +238,14 @@ export class Cyber101ThreatsMinigame {
     }
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 9px monospace';
+    ctx.font = 'bold 9px "Pixelify Sans", monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`INCOMING // ${card.channel}`, 90, 32);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 11px monospace';
+    ctx.font = 'bold 11px "Pixelify Sans", monospace';
     ctx.fillText(card.headline.slice(0, 34), 90, 50);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 8.5px monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
     ctx.fillText(`FROM: ${card.sender.slice(0, 36)}`, 90, 64);
   }
 }

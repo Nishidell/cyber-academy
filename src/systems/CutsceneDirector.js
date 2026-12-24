@@ -88,7 +88,7 @@ export class CutsceneDirector {
 
       const txt = this.scene.add
         .text(0, -1, symbol, {
-          fontFamily: 'monospace',
+          fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
           fontSize: '8px',
           fontStyle: 'bold',
           color

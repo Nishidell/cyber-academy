@@ -169,8 +169,8 @@ const PHONE_CSS = `
   align-items: center;
   justify-content: center;
   padding: 10px;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .ph-backdrop.is-open {
   display: flex;
@@ -275,9 +275,10 @@ const PHONE_CSS = `
   padding: 5px 10px;
   background: #0f172a;
   border-bottom: 1px solid #2b4c7e;
-  font-size: 9px;
-  font-weight: 800;
-  color: #f8fafc;
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #ffffff;
   flex-shrink: 0;
 }
 .ph-status-left,
@@ -302,7 +303,7 @@ const PHONE_CSS = `
   flex-shrink: 0;
 }
 .ph-back-pill {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
   color: #e0f2fe;
@@ -313,10 +314,11 @@ const PHONE_CSS = `
   cursor: pointer;
 }
 .ph-app-title {
-  font-size: 10.5px;
-  font-weight: 900;
-  color: #38bdf8;
-  letter-spacing: 0.5px;
+  font-family: var(--font-pixel-head);
+  font-size: 10px;
+  font-weight: 700;
+  color: #7dd3fc;
+  letter-spacing: 0.4px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -326,8 +328,9 @@ const PHONE_CSS = `
   min-height: 0;
   padding: 10px;
   overflow-y: auto;
-  font-size: 11px;
-  line-height: 1.42;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #ffffff;
 }
 .ph-content.is-map-mode {
   padding: 6px;
@@ -339,7 +342,7 @@ const PHONE_CSS = `
 .ph-widget {
   width: 100%;
   text-align: left;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   background: #13223b;
   border: 2px solid #2b4c7e;
   border-radius: 12px;
@@ -374,8 +377,8 @@ const PHONE_CSS = `
   color: #38bdf8;
   letter-spacing: 0.5px;
 }
-.ph-widget-val { font-size: 11.5px; font-weight: 900; color: #f8fafc; }
-.ph-widget-sub { font-size: 9.5px; color: #cbd5e1; line-height: 1.35; }
+.ph-widget-val { font-size: 13px; font-weight: 700; color: #ffffff; }
+.ph-widget-sub { font-size: 11px; color: #ffffff; line-height: 1.38; }
 .ph-app-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -390,7 +393,7 @@ const PHONE_CSS = `
   border: none;
   cursor: pointer;
   padding: 2px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   color: #f8fafc;
 }
 .ph-launcher-item:hover .ph-app-icon { border-color: #38bdf8; }
@@ -445,7 +448,7 @@ const PHONE_CSS = `
   font-size: 8px;
   font-weight: 900;
   letter-spacing: 0.7px;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 .ph-sp-art-box {
@@ -523,7 +526,7 @@ const PHONE_CSS = `
 }
 .ph-sp-desc {
   font-size: 9px;
-  color: #94a3b8;
+  color: #f1f5f9;
   line-height: 1.3;
   white-space: nowrap;
   overflow: hidden;
@@ -554,7 +557,7 @@ const PHONE_CSS = `
   display: flex;
   justify-content: space-between;
   font-size: 8px;
-  color: #64748b;
+  color: #e2e8f0;
   font-weight: 800;
 }
 .ph-sp-controls {
@@ -571,8 +574,8 @@ const PHONE_CSS = `
   border-radius: 50%;
   background: #13223b;
   border: 1px solid #334155;
-  color: #e2e8f0;
-  font-family: monospace;
+  color: #ffffff;
+  font-family: var(--font-pixel);
   font-size: 13px;
   font-weight: 900;
   cursor: pointer;
@@ -593,7 +596,7 @@ const PHONE_CSS = `
   background: #22c55e;
   border: 2px solid #86efac;
   color: #052e16;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 16px;
   font-weight: 900;
   cursor: pointer;
@@ -641,7 +644,7 @@ const PHONE_CSS = `
   background: #4ade80;
 }
 .ph-sp-sfx {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 8.5px;
   font-weight: 900;
   color: #93c5fd;
@@ -652,7 +655,7 @@ const PHONE_CSS = `
   cursor: pointer;
 }
 .ph-sp-sfx.is-off {
-  color: #94a3b8;
+  color: #f1f5f9;
   border-color: #334155;
 }
 /* Controller Sliders in Settings */
@@ -682,7 +685,7 @@ const PHONE_CSS = `
   display: flex;
   justify-content: space-between;
   font-size: 9px;
-  color: #cbd5e1;
+  color: #ffffff;
   margin-bottom: 3px;
 }
 .ph-slider-lbl strong { color: #38bdf8; }
@@ -692,7 +695,7 @@ const PHONE_CSS = `
   cursor: pointer;
 }
 .ph-mini-reset {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 8.5px;
   font-weight: 900;
   color: #93c5fd;
@@ -736,8 +739,8 @@ const PHONE_CSS = `
   height: 100%;
   background: transparent;
   border: none;
-  color: #94a3b8;
-  font-family: monospace;
+  color: #f1f5f9;
+  font-family: var(--font-pixel);
   font-size: 13px;
   font-weight: 900;
   cursor: pointer;
@@ -759,7 +762,7 @@ const PHONE_CSS = `
   align-items: center;
   gap: 9px;
   text-align: left;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   background: rgba(19, 31, 54, 0.92);
   border: 1px solid #243656;
   border-radius: 10px;
@@ -817,12 +820,12 @@ const PHONE_CSS = `
 }
 .ph-dm-time {
   font-size: 8.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 .ph-dm-preview {
   font-size: 9.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -864,7 +867,7 @@ const PHONE_CSS = `
   background: #172540;
   border: 1px solid #2b426a;
   border-bottom-left-radius: 3px;
-  color: #f1f5f9;
+  color: #ffffff;
 }
 .ph-bubble-wrap.is-me .ph-bubble {
   background: #2563eb;
@@ -874,7 +877,7 @@ const PHONE_CSS = `
 }
 .ph-bubble-time {
   font-size: 8px;
-  color: #64748b;
+  color: #e2e8f0;
   margin-top: 2px;
   padding: 0 3px;
 }
@@ -932,13 +935,13 @@ const PHONE_CSS = `
 }
 .ph-pkmn-keys {
   font-size: 8px;
-  color: #94a3b8;
+  color: #f1f5f9;
   display: flex;
   gap: 6px;
 }
 .ph-pkmn-tp-btn {
   flex-shrink: 0;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
   letter-spacing: 0.4px;
@@ -960,7 +963,7 @@ const PHONE_CSS = `
 .ph-pkmn-tp-btn:disabled:not(.is-here) {
   background: #1e293b;
   border-color: #334155;
-  color: #64748b;
+  color: #e2e8f0;
   cursor: not-allowed;
 }
 /* Cards, Seals, Notes, Guide, Settings */
@@ -970,7 +973,7 @@ const PHONE_CSS = `
   border-radius: 8px;
   padding: 8px 10px;
   margin-bottom: 7px;
-  color: #e2e8f0;
+  color: #ffffff;
 }
 .ph-card.is-quest { border-color: #4ade80; background: #112a24; }
 .ph-card h4 { color: #4ade80; font-size: 10.5px; margin-bottom: 4px; }
@@ -998,8 +1001,8 @@ const PHONE_CSS = `
 }
 .ph-seal-card.is-earned .ph-seal-star { background-image: url('${UI_BASE}/Buttons/CheckboxStarFill.png'); }
 .ph-seal-name { font-weight: 900; font-size: 11px; color: #f8fafc; }
-.ph-seal-dept { font-size: 9px; color: #94a3b8; }
-.ph-seal-status { font-size: 9px; font-weight: 900; margin-top: 1px; color: #64748b; }
+.ph-seal-dept { font-size: 9px; color: #f1f5f9; }
+.ph-seal-status { font-size: 9px; font-weight: 900; margin-top: 1px; color: #e2e8f0; }
 .ph-seal-card.is-earned .ph-seal-status { color: #4ade80; }
 .ph-seal-stars { color: #facc15; letter-spacing: 1px; margin-left: 5px; }
 .ph-setting-row {
@@ -1014,7 +1017,7 @@ const PHONE_CSS = `
   margin-bottom: 7px;
 }
 .ph-switch {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   padding: 4px 10px;
@@ -1028,7 +1031,7 @@ const PHONE_CSS = `
 .ph-save-row { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 4px; font-size: 10px; }
 .ph-btn {
   width: 100%;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
   border-radius: 6px;
@@ -1038,7 +1041,7 @@ const PHONE_CSS = `
   border: 2px solid transparent;
 }
 .ph-btn.is-blue { color: #ffffff; background: #2563eb; border-color: #60a5fa; }
-.ph-btn.is-slate { color: #e2e8f0; background: #1e293b; border-color: #475569; }
+.ph-btn.is-slate { color: #ffffff; background: #1e293b; border-color: #475569; }
 .ph-btn.is-red { color: #ffffff; background: #b91c1c; border-color: #f87171; margin-bottom: 0; }
 .ph-btn-row { display: flex; gap: 6px; }
 .ph-qa-card {
@@ -1059,7 +1062,7 @@ const PHONE_CSS = `
 }
 .ph-qa-sub {
   font-size: 8.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
   margin-bottom: 7px;
   line-height: 1.3;
 }
@@ -1069,7 +1072,7 @@ const PHONE_CSS = `
   gap: 5px;
 }
 .ph-qa-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9px;
   font-weight: 900;
   color: #e0f2fe;
@@ -1914,12 +1917,12 @@ class CyberDeckOverlay {
           }
         }
         drawPadlock(bx + Math.floor(cellW / 2), by + Math.floor(cellH / 2) - 8);
-        ctx.fillStyle = '#64748b';
-        ctx.font = 'bold 9px monospace';
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = 'bold 9px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(`[${s.id}] ${s.short}`, bx + cellW / 2, by + Math.floor(cellH / 2) + 14);
         ctx.fillStyle = '#475569';
-        ctx.font = 'bold 8px monospace';
+        ctx.font = 'bold 8px "Pixelify Sans", monospace';
         ctx.fillText('LOCKED', bx + cellW / 2, by + Math.floor(cellH / 2) + 26);
       } else if (s.id === 2) {
         // BOX 2: MAIN CAMPUS QUAD (Rich top-down Pokemon pixel art!)
@@ -1980,7 +1983,7 @@ class CyberDeckOverlay {
         ctx.fillStyle = 'rgba(7, 13, 28, 0.86)';
         ctx.fillRect(bx + 5, by + cellH - 16, cellW - 10, 12);
         ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 8px monospace';
+        ctx.font = 'bold 8px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('2: QUAD', bx + cellW / 2, by + cellH - 7);
       } else if (s.id === 5) {
@@ -2032,7 +2035,7 @@ class CyberDeckOverlay {
         ctx.fillStyle = 'rgba(7, 13, 28, 0.86)';
         ctx.fillRect(bx + 5, by + cellH - 16, cellW - 10, 12);
         ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 8px monospace';
+        ctx.font = 'bold 8px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('5: SOUTH', bx + cellW / 2, by + cellH - 7);
       }
@@ -2060,7 +2063,7 @@ class CyberDeckOverlay {
         ctx.fillStyle = '#38bdf8';
         ctx.fillRect(bx + 6, by + 6, 20, 9);
         ctx.fillStyle = '#020617';
-        ctx.font = 'bold 7px monospace';
+        ctx.font = 'bold 7px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('YOU', bx + 16, by + 13);
       }
@@ -2073,7 +2076,7 @@ class CyberDeckOverlay {
         ctx.lineWidth = 1;
         ctx.strokeRect(bx + cellW - 15.5, by + 5.5, 10, 11);
         ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 9px monospace';
+        ctx.font = 'bold 9px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('!', bx + cellW - 10.5, by + 14);
       }
@@ -2651,7 +2654,7 @@ class CyberDeckOverlay {
       <div class="ph-setting-row">
         <div>
           <div style="font-weight:900;font-size:10.5px;">Vibration (Interact)</div>
-          <div style="font-size:9px;color:#94a3b8;">Only pulses on talk/use (never walking)</div>
+          <div style="font-size:9px;color:#f1f5f9;">Only pulses on talk/use (never walking)</div>
         </div>
         <button type="button" class="ph-switch ${soundManager.hapticsEnabled ? '' : 'is-off'} js-hap-toggle">
           ${soundManager.hapticsEnabled ? 'ON' : 'OFF'}

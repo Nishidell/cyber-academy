@@ -349,11 +349,11 @@ export class Dept2LinuxMinigame {
       ctx.fillRect(dx + 3, 19, 24, 3);
       ctx.fillRect(dx + 3, 48, 24, 3);
       ctx.fillStyle = '#facc15';
-      ctx.font = 'bold 17px monospace';
+      ctx.font = 'bold 17px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(digits[i], dx + 15, 41);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 7.5px monospace';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
       ctx.fillText(labels[i], dx + 15, 62);
     }
 
@@ -364,11 +364,11 @@ export class Dept2LinuxMinigame {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(168, 17, 150, 44);
     ctx.fillStyle = '#7dd3fc';
-    ctx.font = 'bold 11px monospace';
+    ctx.font = 'bold 11px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(`chmod ${octal} kiosk.conf`, 243, 34);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 11px monospace';
+    ctx.font = 'bold 11px "Pixelify Sans", monospace';
     ctx.fillText(symbolic, 243, 52);
   }
 

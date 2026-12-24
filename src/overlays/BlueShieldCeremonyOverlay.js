@@ -27,8 +27,8 @@ const CEREMONY_CSS = `
   align-items: center;
   justify-content: center;
   padding: 10px 12px;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .bsl-backdrop.is-open {
   display: flex;
@@ -74,7 +74,7 @@ const CEREMONY_CSS = `
 }
 .bsl-close {
   height: 26px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #f8fafc;
@@ -192,7 +192,7 @@ const CEREMONY_CSS = `
   padding: 7px;
   text-align: center;
 }
-.bsl-stat-k { font-size: 8.5px; color: #94a3b8; font-weight: 800; }
+.bsl-stat-k { font-size: 8.5px; color: #f1f5f9; font-weight: 800; }
 .bsl-stat-v { font-size: 13px; color: #facc15; font-weight: 900; margin-top: 2px; }
 .bsl-quote {
   background: #0b1426;
@@ -200,7 +200,7 @@ const CEREMONY_CSS = `
   border-radius: 7px;
   padding: 8px 10px;
   font-size: 10px;
-  color: #cbd5e1;
+  color: #ffffff;
   line-height: 1.45;
 }
 .bsl-footer {
@@ -213,7 +213,7 @@ const CEREMONY_CSS = `
 }
 .bsl-go-btn {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #052e16;
@@ -230,7 +230,7 @@ const CEREMONY_CSS = `
   padding: 5px 8px 0;
   font-size: 9px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 @media (max-width: 480px) {

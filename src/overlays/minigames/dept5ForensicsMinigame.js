@@ -96,7 +96,7 @@ export class Dept5ForensicsMinigame {
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <button type="button" class="mg-toggle is-on mg-editable-cue js-b0" style="min-width:54px;font-size:13px;">${b0}</button>
               <button type="button" class="mg-toggle is-on mg-editable-cue js-b1" style="min-width:54px;font-size:13px;">${b1}</button>
-              <span style="font-size:12px;font-weight:900;color:#cbd5e1;letter-spacing:1.2px;">4E  47  0D  0A  1A  0A</span>
+              <span style="font-size:12px;font-weight:900;color:#ffffff;letter-spacing:1.2px;">4E  47  0D  0A  1A  0A</span>
             </div>
           </div>
         </div>
@@ -179,11 +179,11 @@ export class Dept5ForensicsMinigame {
       ctx.lineWidth = 2;
       ctx.strokeRect(66, 28, W - 132, 50);
       ctx.fillStyle = '#f87171';
-      ctx.font = 'bold 11px monospace';
+      ctx.font = 'bold 11px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('IMAGE CORRUPTED // ERR_MAGIC', W / 2, 49);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 9px monospace';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 9px "Pixelify Sans", monospace';
       ctx.fillText('Fix bytes 0 & 1 to rebuild showcase_banner.png', W / 2, 66);
     } else {
       // Crisp full-color pixel-art GRAND SHOWCASE BANNER restored!
@@ -211,14 +211,14 @@ export class Dept5ForensicsMinigame {
       ctx.lineWidth = 2;
       ctx.strokeRect(72, 22, 236, 62);
       ctx.fillStyle = '#4ade80';
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 9px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('HEADER VERIFIED: 89 50 4E 47', W / 2, 40);
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 13px monospace';
+      ctx.font = 'bold 13px "Pixelify Sans", monospace';
       ctx.fillText('CYBER ACADEMY SHOWCASE', W / 2, 59);
       ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 9px "Pixelify Sans", monospace';
       ctx.fillText('BLUE SHIELD FINALS - THIS WEEKEND!', W / 2, 74);
     }
 
@@ -291,7 +291,7 @@ export class Dept5ForensicsMinigame {
     ctx.fillStyle = '#060d19';
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 8.5px monospace';
+    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('X-RAY FILE CUTAWAY: showcase_banner.png (184 KB TOTAL)', W / 2, 16);
 
@@ -309,9 +309,9 @@ export class Dept5ForensicsMinigame {
     ctx.fillStyle = '#facc15';
     ctx.fillRect(96, 42, 8, 8);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 8.5px monospace';
+    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
     ctx.fillText('0x0000: PNG PIXELS', 74, 82);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#f1f5f9';
     ctx.fillText('(12 KB Visible)', 74, 94);
 
     // Block 2: Solid Brick Wall IEND Marker (0x2E80)
@@ -329,7 +329,7 @@ export class Dept5ForensicsMinigame {
     }
     ctx.fillStyle = '#f8fafc';
     ctx.fillText('0x2E80: IEND', 186, 82);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#f1f5f9';
     ctx.fillText('(End Marker)', 186, 94);
 
     // Block 3: Taped Parcel Glued Past IEND (0x2E8C) - neutral cyan styling (zero spoilers!)
@@ -347,11 +347,11 @@ export class Dept5ForensicsMinigame {
     ctx.fillRect(298, 38, 8, 30);
     ctx.fillStyle = '#f8fafc';
     ctx.fillText('0x2E8C: TRAILING', 302, 82);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#f1f5f9';
     ctx.fillText('(172 KB Unindexed)', 302, 94);
 
-    ctx.fillStyle = '#64748b';
-    ctx.font = 'bold 8px monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 8px "Pixelify Sans", monospace';
     ctx.fillText('TAP ANY COMPARTMENT ABOVE OR BUTTON BELOW TO SCAN', W / 2, 114);
   }
 
@@ -537,7 +537,7 @@ export class Dept5ForensicsMinigame {
       ctx.strokeRect(58, cy - 17, W - 66, 34);
 
       ctx.fillStyle = l === this.reticleLane ? '#38bdf8' : '#64748b';
-      ctx.font = 'bold 8.5px monospace';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(laneNames[l], 63, cy + 3);
     }
@@ -586,7 +586,7 @@ export class Dept5ForensicsMinigame {
       ctx.fillRect(px + 4, py - 5, 3, 10);
       ctx.fillRect(px + 8, py - 2, 3, 7);
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 8.5px monospace';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(p.label, px + 62, py + 3);
     }
@@ -603,7 +603,7 @@ export class Dept5ForensicsMinigame {
     if (this.flashTimer > 0) {
       this.flashTimer = Math.max(0, this.flashTimer - dt);
       ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 8.5px monospace';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'right';
       ctx.fillText(this.flashMsg, W - 12, 13);
     }
@@ -625,7 +625,7 @@ export class Dept5ForensicsMinigame {
         </div>
         <div class="mg-chef-pane">
           <div class="mg-chef-lbl">OUTPUT (PREVIEW)</div>
-          <div class="mg-chef-val" style="color:#94a3b8;">Waiting for recipe... (No key needed!)</div>
+          <div class="mg-chef-val" style="color:#f1f5f9;">Waiting for recipe... (No key needed!)</div>
         </div>
       </div>
       <div class="mg-sw-list js-dec-opts"></div>

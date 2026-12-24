@@ -179,7 +179,7 @@ export class Cyber101AccessMinigame {
       ctx.fillStyle = '#facc15';
       ctx.fillRect(sx + 40, sy + 42, 18, 18);
       ctx.fillStyle = '#060d19';
-      ctx.font = 'bold 8px monospace';
+      ctx.font = 'bold 8px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('2FA', sx + 49, sy + 54);
     }
@@ -191,13 +191,13 @@ export class Cyber101AccessMinigame {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(94, 14, W - 110, 68);
 
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 8px monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 8px "Pixelify Sans", monospace';
     ctx.textAlign = 'left';
     ctx.fillText('LIVE DORM PASSWORD PREVIEW:', 106, 28);
 
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 13px monospace';
+    ctx.font = 'bold 13px "Pixelify Sans", monospace';
     ctx.fillText(prev.pwd, 106, 46);
 
     // 4-Segment Strength Bar
@@ -208,7 +208,7 @@ export class Cyber101AccessMinigame {
       ctx.fillRect(106 + i * 62, 54, 56, 8);
     }
     ctx.fillStyle = barCol;
-    ctx.font = 'bold 9px monospace';
+    ctx.font = 'bold 9px "Pixelify Sans", monospace';
     ctx.fillText(prev.timeText, 106, 75);
   }
 
@@ -242,7 +242,7 @@ export class Cyber101AccessMinigame {
               <span class="mg-time">LEAST PRIVILEGE CHECK</span>
             </div>
             <div class="mg-ticket-sum" style="font-size:12px;">${item.role}</div>
-            <div class="mg-ticket-det" style="color:#cbd5e1;">Task: ${item.task}</div>
+            <div class="mg-ticket-det" style="color:#ffffff;">Task: ${item.task}</div>
           </div>
         </div>
       </div>
@@ -293,11 +293,11 @@ export class Cyber101AccessMinigame {
     ctx.fillRect(33, 28, 8, 8);
     ctx.fillRect(30, 39, 14, 9);
     ctx.fillStyle = '#bbf7d0';
-    ctx.font = 'bold 9.5px monospace';
+    ctx.font = 'bold 9.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'left';
     ctx.fillText('GUEST PASS', 58, 34);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 8px monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 8px "Pixelify Sans", monospace';
     ctx.fillText('Normal daily tasks', 58, 49);
 
     // Right: Admin Master Key visual
@@ -316,15 +316,15 @@ export class Cyber101AccessMinigame {
     ctx.fillRect(240, 36, 3, 5);
     ctx.fillRect(244, 36, 3, 4);
     ctx.fillStyle = '#e0f2fe';
-    ctx.font = 'bold 9.5px monospace';
+    ctx.font = 'bold 9.5px "Pixelify Sans", monospace';
     ctx.fillText('MASTER KEY', 256, 34);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 8px monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 8px "Pixelify Sans", monospace';
     ctx.fillText('System Admin only', 256, 49);
 
     // Center "VS" pill
     ctx.fillStyle = '#facc15';
-    ctx.font = 'bold 11px monospace';
+    ctx.font = 'bold 11px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('OR', W / 2, 44);
   }

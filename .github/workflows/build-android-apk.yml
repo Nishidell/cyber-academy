@@ -72,6 +72,19 @@ jobs:
       - name: Build Vite web bundle
         run: npm run build
 
+      - name: Optimize mobile BGM audio for compact APK
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            BEFORE=$(du -sh dist/assets/audio/bgm | cut -f1)
+            for f in dist/assets/audio/bgm/*.mp3; do
+              ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 80k -ar 44100 "${f}.opt.mp3" && mv "${f}.opt.mp3" "$f"
+            done
+            AFTER=$(du -sh dist/assets/audio/bgm | cut -f1)
+            echo "Compressed APK BGM audio: ${BEFORE} -> ${AFTER}"
+          else
+            echo "ffmpeg not available; keeping original BGM bitrates."
+          fi
+
       - name: Sync Capacitor Android project
         run: npx cap sync android
 

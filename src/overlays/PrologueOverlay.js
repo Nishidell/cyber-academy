@@ -25,8 +25,8 @@ const PROLOGUE_CSS = `
   z-index: 155;
   background: #040810;
   display: none;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
   overflow: hidden;
   user-select: none;
 }
@@ -88,7 +88,7 @@ const PROLOGUE_CSS = `
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
 }
 .pro-skip-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #fde68a;
@@ -157,9 +157,10 @@ const PROLOGUE_CSS = `
   border: 1.5px solid #38bdf8;
   border-radius: 5px;
   padding: 2px 9px;
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 0.6px;
+  font-family: var(--font-pixel-head);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
   color: #38bdf8;
 }
 .pro-dlg-dot {
@@ -170,9 +171,9 @@ const PROLOGUE_CSS = `
 }
 .pro-dlg-text {
   min-height: 46px;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.5;
-  color: #f8fafc;
+  color: #ffffff;
   white-space: pre-wrap;
 }
 .pro-dlg-foot {
@@ -183,10 +184,10 @@ const PROLOGUE_CSS = `
   gap: 8px;
 }
 .pro-dlg-back {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
-  color: #94a3b8;
+  color: #f1f5f9;
   background: #0f172a;
   border: 1px solid #2b4c7e;
   border-radius: 5px;
@@ -288,11 +289,11 @@ const PROLOGUE_CSS = `
 }
 .pro-id-sub {
   font-size: 8.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
 }
 .pro-name-input {
   width: 100%;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 800;
   color: #f8fafc;
@@ -312,7 +313,7 @@ const PROLOGUE_CSS = `
   gap: 4px;
 }
 .pro-preset-chip {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 8.5px;
   font-weight: 800;
   color: #93c5fd;
@@ -349,10 +350,10 @@ const PROLOGUE_CSS = `
   gap: 6px;
 }
 .pro-pick-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
-  color: #cbd5e1;
+  color: #ffffff;
   background: #0f1c33;
   border: 1px solid #334155;
   border-radius: 6px;
@@ -373,10 +374,10 @@ const PROLOGUE_CSS = `
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 8.8px;
   font-weight: 800;
-  color: #cbd5e1;
+  color: #ffffff;
   background: #0f1c33;
   border: 1px solid #334155;
   border-radius: 5px;
@@ -410,10 +411,10 @@ const PROLOGUE_CSS = `
   gap: 8px;
 }
 .pro-btn-sec {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
-  color: #cbd5e1;
+  color: #ffffff;
   background: #0f172a;
   border: 1px solid #2b4c7e;
   border-radius: 7px;
@@ -422,7 +423,7 @@ const PROLOGUE_CSS = `
 }
 .pro-btn-go {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #052e16;
@@ -436,7 +437,7 @@ const PROLOGUE_CSS = `
 @media (max-height: 440px) {
   .pro-dlg-wrap { bottom: 8px; }
   .pro-dlg-frame { padding: 12px 13px 8px; }
-  .pro-dlg-text { min-height: 36px; font-size: 11px; line-height: 1.42; }
+  .pro-dlg-text { min-height: 36px; font-size: 12px; line-height: 1.44; }
   .pro-float-msg { bottom: 104px; font-size: 9.5px; padding: 6px 9px; }
   .pro-id-canvas { width: 58px; height: 74px; }
   .pro-reg-main { padding: 6px 10px; gap: 9px; grid-template-columns: 168px 1fr; }
@@ -1207,7 +1208,7 @@ class PrologueOverlay {
     ctx.fillStyle = '#ef4444';
     ctx.fillRect(318, 60, 12, 12);
     ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 9px monospace';
+    ctx.font = 'bold 9px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('1', 324, 69);
     // Golden buzz lines on both sides!

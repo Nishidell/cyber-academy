@@ -26,6 +26,8 @@ import { Dept3WebMinigame } from './minigames/dept3WebMinigame.js';
 import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
 import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
 import { Dept6SocMinigame } from './minigames/dept6SocMinigame.js';
+import { spotlightTour } from './SpotlightTour.js';
+import { STAGE_TOURS } from '../data/stageTours.js';
 
 const MODE_META = {
   cyber101_access: {
@@ -631,8 +633,8 @@ const TERMINAL_CSS = `
   align-items: center;
   justify-content: center;
   padding: 10px 12px;
-  font-family: monospace;
-  color: #e2e8f0;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .term-backdrop.is-open {
   display: flex;
@@ -711,9 +713,10 @@ const TERMINAL_CSS = `
 .term-os-dot.y { background: #facc15; }
 .term-os-dot.g { background: #4ade80; }
 .term-os-title {
-  font-size: 11px;
-  font-weight: 800;
-  color: #f8fafc;
+  font-family: var(--font-pixel-head);
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
   letter-spacing: 0.4px;
   white-space: nowrap;
   overflow: hidden;
@@ -736,7 +739,7 @@ const TERMINAL_CSS = `
 .term-help-btn {
   min-width: 26px;
   height: 26px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #facc15;
@@ -749,10 +752,11 @@ const TERMINAL_CSS = `
 .term-help-btn:hover { background: #1e293b; }
 .term-hint-btn {
   height: 26px;
-  font-family: monospace;
-  font-size: 9.5px;
-  font-weight: 900;
-  color: #64748b;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  color: #e2e8f0;
+  opacity: 0.55;
   background: #0b1426;
   border: 1px solid #334155;
   border-radius: 6px;
@@ -761,6 +765,7 @@ const TERMINAL_CSS = `
 }
 .term-hint-btn.is-unlocked {
   color: #060d19;
+  opacity: 1;
   background: #facc15;
   border-color: #fef08a;
   cursor: pointer;
@@ -779,7 +784,7 @@ const TERMINAL_CSS = `
 .mg-step-btn {
   width: 28px;
   height: 28px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 12px;
   font-weight: 900;
   color: #38bdf8;
@@ -795,7 +800,7 @@ const TERMINAL_CSS = `
 .mg-step-idx {
   font-size: 9.5px;
   font-weight: 900;
-  color: #94a3b8;
+  color: #f1f5f9;
   min-width: 24px;
   text-align: center;
 }
@@ -832,7 +837,7 @@ const TERMINAL_CSS = `
 }
 .term-close-btn {
   height: 26px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #f8fafc;
@@ -862,10 +867,10 @@ const TERMINAL_CSS = `
   flex-wrap: wrap;
 }
 .term-tab {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #f1f5f9;
   background: #060d19;
   border: 1px solid #2b4c7e;
   border-radius: 6px;
@@ -879,7 +884,7 @@ const TERMINAL_CSS = `
   border: 2px solid #38bdf8;
 }
 .term-skip-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 800;
   color: #fde68a;
@@ -894,8 +899,9 @@ const TERMINAL_CSS = `
   overflow-y: auto;
   flex: 1;
   min-height: 0;
-  font-size: 11px;
+  font-size: 12.5px;
   line-height: 1.45;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
 }
@@ -924,7 +930,7 @@ const TERMINAL_CSS = `
   border-radius: 5px;
   padding: 7px 10px;
   margin-bottom: 8px;
-  color: #cbd5e1;
+  color: #ffffff;
 }
 .term-banner.is-ok {
   border-color: #22c55e;
@@ -956,7 +962,7 @@ const TERMINAL_CSS = `
   margin-bottom: 6px;
 }
 .les-analogy {
-  color: #cbd5e1;
+  color: #ffffff;
   margin-bottom: 8px;
 }
 .les-visual {
@@ -1050,7 +1056,7 @@ const TERMINAL_CSS = `
   border-radius: 6px;
   padding: 7px 9px;
   font-size: 10px;
-  color: #cbd5e1;
+  color: #ffffff;
   line-height: 1.4;
 }
 .htp-num {
@@ -1079,7 +1085,7 @@ const TERMINAL_CSS = `
 .htp-badge.is-danger { background: #7f1d1d; color: #fecaca; border: 1px solid #f87171; }
 .htp-badge.is-warn { background: #713f12; color: #fef08a; border: 1px solid #facc15; }
 .htp-go-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11.5px;
   font-weight: 900;
   color: #052e16;
@@ -1131,7 +1137,7 @@ const TERMINAL_CSS = `
 }
 .arc-btn {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
   border-radius: 6px;
@@ -1216,7 +1222,7 @@ const TERMINAL_CSS = `
   background: rgba(127, 29, 29, 0.35);
 }
 .mg-time {
-  color: #94a3b8;
+  color: #f1f5f9;
   font-size: 10px;
 }
 .mg-ticket-acct {
@@ -1229,7 +1235,7 @@ const TERMINAL_CSS = `
   margin-bottom: 4px;
 }
 .mg-ticket-det {
-  color: #94a3b8;
+  color: #f1f5f9;
   font-size: 10.5px;
 }
 .mg-stamp-row {
@@ -1238,7 +1244,7 @@ const TERMINAL_CSS = `
   gap: 9px;
 }
 .mg-stamp {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 12px;
   font-weight: 900;
   border-radius: 6px;
@@ -1294,7 +1300,7 @@ const TERMINAL_CSS = `
 }
 .mg-sw-meta span {
   font-size: 9.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
 }
 .mg-sw-controls {
   display: flex;
@@ -1303,7 +1309,7 @@ const TERMINAL_CSS = `
 }
 .mg-toggle {
   min-width: 78px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
   padding: 6px 9px;
@@ -1318,7 +1324,7 @@ const TERMINAL_CSS = `
 }
 .mg-toggle.is-off {
   background: #0f172a;
-  color: #94a3b8;
+  color: #f1f5f9;
   border: 1px solid #2b4c7e;
 }
 .mg-toggle.is-off:hover {
@@ -1343,9 +1349,9 @@ const TERMINAL_CSS = `
   gap: 8px;
   width: 100%;
   text-align: left;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
-  color: #e2e8f0;
+  color: #ffffff;
   background: #0c1729;
   border: 1px dashed #475569;
   border-radius: 5px;
@@ -1379,7 +1385,7 @@ const TERMINAL_CSS = `
 }
 .mg-static-line {
   font-size: 10px;
-  color: #64748b;
+  color: #e2e8f0;
   padding: 3px 8px;
 }
 /* Dept 2 Linux CLI + Visual 9-bit rwx Permission Vault */
@@ -1395,7 +1401,7 @@ const TERMINAL_CSS = `
   border-radius: 4px;
   padding: 4px 8px;
   font-size: 9.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
 }
 .cli-goal.is-done {
   background: rgba(6, 78, 59, 0.38);
@@ -1438,11 +1444,11 @@ const TERMINAL_CSS = `
   border: none;
   outline: none;
   color: #f8fafc;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
 }
 .cli-run-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #052e16;
@@ -1459,7 +1465,7 @@ const TERMINAL_CSS = `
   margin-bottom: 7px;
 }
 .cli-chip {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 700;
   color: #a7f3d0;
@@ -1523,7 +1529,7 @@ const TERMINAL_CSS = `
 }
 .mg-vault-sub {
   font-size: 8.5px;
-  color: #94a3b8;
+  color: #f1f5f9;
   margin-bottom: 6px;
 }
 .mg-bit-btns {
@@ -1532,10 +1538,10 @@ const TERMINAL_CSS = `
   gap: 4px;
 }
 .mg-bit {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
-  color: #64748b;
+  color: #e2e8f0;
   background: #0f172a;
   border: 1px solid #334155;
   border-radius: 4px;
@@ -1555,10 +1561,10 @@ const TERMINAL_CSS = `
   margin-bottom: 7px;
 }
 .term-chip {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #f1f5f9;
   background: #0f172a;
   border: 1px solid #334155;
   border-radius: 3px;
@@ -1590,7 +1596,7 @@ const TERMINAL_CSS = `
 .browser-badge.is-danger { background: #7f1d1d; color: #fecaca; border: 1px solid #f87171; }
 .browser-badge.is-safe { background: #064e3b; color: #bbf7d0; border: 1px solid #4ade80; }
 .browser-url { font-size: 10.5px; color: #fef08a; overflow-x: auto; white-space: nowrap; }
-.source-ln { color: #475569; width: 32px; flex-shrink: 0; }
+.source-ln { color: #e2e8f0; width: 32px; flex-shrink: 0; }
 .web-resp-box {
   background: #020812;
   border: 1px solid #1e3a5f;
@@ -1599,7 +1605,7 @@ const TERMINAL_CSS = `
   font-size: 10px;
   line-height: 1.45;
   white-space: pre-wrap;
-  color: #cbd5e1;
+  color: #ffffff;
   margin-bottom: 7px;
 }
 .web-resp-box.is-leak {
@@ -1615,7 +1621,7 @@ const TERMINAL_CSS = `
 }
 .mg-guard-btn {
   text-align: left;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   background: #0d1a31;
   border: 1px solid #38bdf8;
   border-radius: 5px;
@@ -1632,7 +1638,7 @@ const TERMINAL_CSS = `
 .mg-guard-k {
   font-size: 8.5px;
   font-weight: 900;
-  color: #94a3b8;
+  color: #f1f5f9;
 }
 .mg-guard-v {
   font-size: 9.5px;
@@ -1662,7 +1668,7 @@ const TERMINAL_CSS = `
 }
 .mg-lane-lbl {
   font-size: 9px;
-  color: #94a3b8;
+  color: #f1f5f9;
   width: 40px;
   flex-shrink: 0;
 }
@@ -1715,7 +1721,7 @@ const TERMINAL_CSS = `
   font-size: 8.5px;
   font-weight: 900;
   background: #334155;
-  color: #e2e8f0;
+  color: #ffffff;
 }
 .mg-pkt.is-racing {
   left: 44%;
@@ -1750,7 +1756,7 @@ const TERMINAL_CSS = `
 }
 .term-submit-btn {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #060d19;
@@ -1773,7 +1779,7 @@ const TERMINAL_CSS = `
   opacity: 0.78;
 }
 .term-done-close-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #f8fafc;
@@ -1784,10 +1790,10 @@ const TERMINAL_CSS = `
   cursor: pointer;
 }
 .mg-mini-btn {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
-  color: #e2e8f0;
+  color: #ffffff;
   background: #1e293b;
   border: 1px solid #475569;
   border-radius: 4px;
@@ -1846,7 +1852,7 @@ const TERMINAL_CSS = `
 }
 .term-feedback-dismiss {
   flex-shrink: 0;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9px;
   font-weight: 900;
   color: inherit;
@@ -1887,7 +1893,7 @@ const TERMINAL_CSS = `
   margin: 4px 0 8px;
 }
 .mg-end-msg {
-  color: #e2e8f0;
+  color: #ffffff;
   margin-bottom: 11px;
 }
 .term-chin {
@@ -1898,7 +1904,7 @@ const TERMINAL_CSS = `
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 .term-led-wrap {
@@ -1987,7 +1993,7 @@ const TERMINAL_CSS = `
   }
   .term-body {
     padding: 5px 8px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .term-body.is-play-mode {
     overflow: hidden;
@@ -2210,6 +2216,7 @@ class TerminalOverlay {
     this.seenStages = new Set();
     this.currentStageKey = null;
     this.activeGuideKey = null;
+    this.pendingTourKey = null;
 
     this.getState = null;
     this.onCyber101ASolved = null;
@@ -2318,6 +2325,7 @@ class TerminalOverlay {
 
     window.addEventListener('keydown', (e) => {
       if (this.isOpen && e.key === 'Escape') {
+        if (spotlightTour.isOpen) return; // SpotlightTour handles its own Escape cleanly
         e.preventDefault();
         if (this.activeGuideKey) {
           this.activeGuideKey = null;
@@ -2401,6 +2409,8 @@ class TerminalOverlay {
     this.seenStages.clear();
     this.currentStageKey = null;
     this.activeGuideKey = null;
+    this.pendingTourKey = null;
+    spotlightTour.close();
     this.htpEl?.classList.remove('is-open');
     this.games[mode]?.reset();
 
@@ -2425,6 +2435,10 @@ class TerminalOverlay {
   close() {
     if (!this.isOpen) return;
     this.cleanupActiveGame();
+    this.pendingTourKey = null;
+    this.activeGuideKey = null;
+    spotlightTour.close();
+    this.htpEl?.classList.remove('is-open');
     this.isOpen = false;
     this.backdrop?.classList.remove('is-open');
     soundManager.setTaskMusicActive(false);
@@ -2440,6 +2454,8 @@ class TerminalOverlay {
     this.lastFailReason = '';
     this.seenStages.clear();
     this.activeGuideKey = null;
+    this.pendingTourKey = null;
+    spotlightTour.close();
     this.htpEl?.classList.remove('is-open');
     this.games[this.mode]?.reset();
     this.view = 'play';
@@ -2447,8 +2463,28 @@ class TerminalOverlay {
   }
 
   openStageGuide(stageKey) {
+    const tourSteps = STAGE_TOURS[stageKey];
+    if (Array.isArray(tourSteps) && tourSteps.length > 0) {
+      this.activeGuideKey = stageKey;
+      this.htpEl?.classList.remove('is-open');
+      const launched = spotlightTour.start({
+        steps: tourSteps,
+        scopeEl: this.backdrop,
+        onDone: () => {
+          if (this.activeGuideKey === stageKey) {
+            this.activeGuideKey = null;
+          }
+        }
+      });
+      if (launched) return;
+    }
+
+    // Fallback to static box only if a stage has no Spotlight Tour defined
     const guide = STAGE_GUIDES[stageKey];
-    if (!guide || !this.htpEl) return;
+    if (!guide || !this.htpEl) {
+      this.activeGuideKey = null;
+      return;
+    }
     this.activeGuideKey = stageKey;
     const stepsHtml = guide.steps
       .map(
@@ -2482,6 +2518,7 @@ class TerminalOverlay {
 
   openHintModal() {
     if (!this.htpEl) return;
+    spotlightTour.close();
     const hintText =
       STAGE_HINTS[this.currentStageKey] ||
       'CONCEPT HINT (1♥): Review Tab 0 (LEARN BRIEFING) to double-check the security rule!';
@@ -2559,12 +2596,12 @@ class TerminalOverlay {
       bodyEl: this.bodyEl,
       getState: () => (this.getState ? this.getState() : {}),
       getHearts: () => this.hearts,
-      isGuideOpen: () => Boolean(this.activeGuideKey),
+      isGuideOpen: () => Boolean(this.activeGuideKey || this.pendingTourKey || spotlightTour.isOpen),
       ensureStageGuide: (stageKey) => {
         this.currentStageKey = stageKey;
         if (this.view === 'play' && !this.seenStages.has(stageKey)) {
           this.seenStages.add(stageKey);
-          this.openStageGuide(stageKey);
+          this.pendingTourKey = stageKey;
         }
       },
       setNotice: (text, ok = false) => {
@@ -2656,6 +2693,8 @@ class TerminalOverlay {
     }
     if (this.view !== 'play') {
       this.activeGuideKey = null;
+      this.pendingTourKey = null;
+      spotlightTour.close();
       this.htpEl?.classList.remove('is-open');
     }
     this.heartsEl.innerHTML = [1, 2, 3]
@@ -2712,7 +2751,7 @@ class TerminalOverlay {
         skipBootBtn.type = 'button';
         skipBootBtn.className = 'term-skip-btn';
         skipBootBtn.style.borderColor = '#64748b';
-        skipBootBtn.style.color = '#cbd5e1';
+        skipBootBtn.style.color = '#ffffff';
         skipBootBtn.textContent = this.confirmSkipBootcamp
           ? 'CONFIRM: SKIP TO ACT 2'
           : 'SKIP ACT 1?';
@@ -2770,6 +2809,18 @@ class TerminalOverlay {
       const game = this.games[this.mode];
       if (game) game.render(this.makeHost());
       this.syncPinnedFooter();
+      if (this.pendingTourKey) {
+        const keyToLaunch = this.pendingTourKey;
+        this.pendingTourKey = null;
+        this.activeGuideKey = keyToLaunch;
+        requestAnimationFrame(() => {
+          if (this.isOpen && this.view === 'play') {
+            this.openStageGuide(keyToLaunch);
+          } else {
+            this.activeGuideKey = null;
+          }
+        });
+      }
     }
   }
 

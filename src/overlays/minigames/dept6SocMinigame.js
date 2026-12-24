@@ -102,7 +102,7 @@ export class Dept6SocMinigame {
               <span class="mg-time">TIME: ${al.time}</span>
             </div>
             <div class="mg-ticket-sum" style="margin-bottom:3px;font-size:11.5px;">${al.title}</div>
-            <div class="mg-ticket-det" style="font-size:10.5px;color:#cbd5e1;">${al.detail}</div>
+            <div class="mg-ticket-det" style="font-size:10.5px;color:#ffffff;">${al.detail}</div>
           </div>
         </div>
       </div>
@@ -190,7 +190,7 @@ export class Dept6SocMinigame {
     ctx.strokeRect(112, 10, W - 122, H - 20);
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 8.5px monospace';
+    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`SIEM QUEUE // ${al.host} [${al.time}]`, 122, 24);
 
@@ -368,16 +368,16 @@ export class Dept6SocMinigame {
       const sub = subCrush(side === 'left' ? c.pair.leftSub : c.pair.rightSub, crush);
 
       ctx.fillStyle = linked ? '#86efac' : '#38bdf8';
-      ctx.font = 'bold 7.5px monospace';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(code, c.x + 7, c.y + 11);
 
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 9px "Pixelify Sans", monospace';
       ctx.fillText(title, c.x + 7, c.y + 24);
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 7.5px monospace';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
       ctx.fillText(sub, c.x + 7, c.y + 35);
 
       // Brass push-pin dot

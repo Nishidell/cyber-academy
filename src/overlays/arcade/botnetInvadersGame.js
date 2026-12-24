@@ -275,7 +275,7 @@ export class BotnetInvadersGame {
         ctx.fillRect(ix + 4, iy - 3, 3, 3);
         ctx.fillRect(ix + inv.w - 7, iy - 3, 3, 3);
         ctx.fillStyle = '#f8fafc';
-        ctx.font = 'bold 8px monospace';
+        ctx.font = 'bold 8px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(inv.label, ix + inv.w / 2, iy + 11);
       }

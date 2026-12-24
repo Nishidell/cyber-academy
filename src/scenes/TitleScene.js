@@ -135,7 +135,7 @@ const TITLE_SCREEN_CSS = `
     rgba(4, 10, 24, 0.14) 44%,
     rgba(4, 10, 24, 0.68) 100%
   );
-  font-family: monospace;
+  font-family: var(--font-pixel);
   text-align: center;
   user-select: none;
 }
@@ -337,7 +337,7 @@ const TITLE_SCREEN_CSS = `
   align-items: center;
   justify-content: center;
   padding: 12px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
 }
 .title-upd-modal.is-open {
   display: flex;
@@ -351,7 +351,7 @@ const TITLE_SCREEN_CSS = `
     0 18px 40px rgba(0, 0, 0, 0.9);
   padding: 14px 16px;
   text-align: left;
-  color: #e2e8f0;
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -378,7 +378,7 @@ const TITLE_SCREEN_CSS = `
   padding: 8px 10px;
   font-size: 10px;
   line-height: 1.45;
-  color: #cbd5e1;
+  color: #ffffff;
   white-space: pre-wrap;
   max-height: 110px;
   overflow-y: auto;
@@ -394,7 +394,7 @@ const TITLE_SCREEN_CSS = `
 }
 .title-upd-dl {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #052e16;
@@ -405,10 +405,10 @@ const TITLE_SCREEN_CSS = `
   cursor: pointer;
 }
 .title-upd-close {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
-  color: #cbd5e1;
+  color: #ffffff;
   background: #0f172a;
   border: 2px solid #2b4c7e;
   padding: 8px 12px;
@@ -739,7 +739,7 @@ export class TitleScene extends Phaser.Scene {
         <div class="title-upd-box">
           <div class="title-upd-head">NEW UPDATE AVAILABLE!</div>
           <div class="title-upd-vers">
-            <span style="color:#94a3b8;">INSTALLED: v${APP_VERSION}</span>
+            <span style="color:#f1f5f9;">INSTALLED: v${APP_VERSION}</span>
             <span class="js-upd-latest" style="color:#4ade80;">LATEST: v${APP_VERSION}</span>
           </div>
           <div class="title-upd-notes js-upd-notes"></div>

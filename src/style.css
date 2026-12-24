@@ -1,9 +1,46 @@
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('./assets/fonts/PixelifySans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('./assets/fonts/PixelifySans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('./assets/fonts/Silkscreen-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('./assets/fonts/Silkscreen-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-pixel: 'Pixelify Sans', monospace;
+  --font-pixel-head: 'Silkscreen', 'Pixelify Sans', monospace;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
   scrollbar-width: thin;
-  scrollbar-color: #1e3a5f #070d1c;
+  scrollbar-color: #2b4c7e #070d1c;
 }
 
 ::-webkit-scrollbar {
@@ -17,7 +54,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e3a5f;
+  background: #2b4c7e;
   border-radius: 99px;
 }
 
@@ -36,6 +73,11 @@ body,
   height: 100vh;
   overflow: hidden;
   background-color: #141824;
+  color: #ffffff;
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  letter-spacing: 0.25px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -44,6 +86,13 @@ body,
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-pixel);
 }
 
 canvas {

@@ -42,11 +42,11 @@ const RETRO_TOUCH_CSS = `
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 3px 0 0 #060d19,
     0 6px 14px rgba(2, 6, 23, 0.65);
-  font-family: monospace;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.7px;
-  color: #f8fafc;
+  font-family: var(--font-pixel-head);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -85,11 +85,11 @@ const RETRO_TOUCH_CSS = `
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 3px 0 0 #060d19,
     0 6px 14px rgba(2, 6, 23, 0.6);
-  font-family: monospace;
-  font-size: 10.5px;
-  font-weight: 900;
-  letter-spacing: 0.6px;
-  color: #cbd5e1;
+  font-family: var(--font-pixel-head);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -223,10 +223,10 @@ const RETRO_TOUCH_CSS = `
   transform: scale(0.93);
 }
 .action-hint {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9px;
   font-weight: 800;
-  color: #e2e8f0;
+  color: #ffffff;
   background: rgba(6, 13, 25, 0.88);
   border: 1px solid #2b4c7e;
   padding: 2px 7px;

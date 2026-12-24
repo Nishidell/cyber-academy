@@ -277,16 +277,16 @@ export class Dept4AiMinigame {
 
     // Visible normal innocent lab document text
     ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 10px monospace';
+    ctx.font = 'bold 10px "Pixelify Sans", monospace';
     ctx.textAlign = 'left';
     ctx.fillText('PROJECT_NOTES.TXT // SHOWCASE', 36, 29);
     ctx.fillStyle = '#475569';
     ctx.fillRect(36, 34, 184, 1);
-    ctx.font = 'bold 8.5px monospace';
+    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
     ctx.fillText('- 14:00 Drone LED check', 36, 52);
     ctx.fillText('- 15:00 Cafe matcha break', 36, 68);
     ctx.fillText('- 16:00 Bot A.D.A. live demo', 36, 84);
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#f1f5f9';
     ctx.fillText('Approved by Robotics Club', 36, 100);
 
     // Subtle UV Torch darkness mask outside spotlight + glowing purple/cyan UV circle!
@@ -317,11 +317,11 @@ export class Dept4AiMinigame {
       ctx.lineWidth = 1.5;
       ctx.strokeRect(t.x, t.y, t.w, t.h);
       ctx.fillStyle = '#4ade80';
-      ctx.font = 'bold 8px monospace';
+      ctx.font = 'bold 8px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(t.text, t.x + t.w / 2, t.y + 10);
       ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 7.5px monospace';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
       ctx.fillText(t.sub, t.x + t.w / 2, t.y + 19);
     }
     ctx.restore();
@@ -335,7 +335,7 @@ export class Dept4AiMinigame {
       ctx.lineWidth = 2;
       ctx.strokeRect(t.x, t.y, t.w, t.h);
       ctx.fillStyle = '#fef08a';
-      ctx.font = 'bold 8.5px monospace';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('[FLAGGED INJECTION]', t.x + t.w / 2, t.y + 14);
     }
@@ -505,8 +505,8 @@ export class Dept4AiMinigame {
     ctx.fillRect(turretX - 8, 22, 16, 8);
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(turretX - 3, 28, 6, 6);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 7.5px monospace';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('LASER FIREWALL', turretX, 16);
 
@@ -548,7 +548,7 @@ export class Dept4AiMinigame {
       ctx.fillStyle = '#020617';
       ctx.fillRect(coreX + 16, 60 + bob, 12, 8);
       ctx.fillStyle = '#ef4444';
-      ctx.font = 'bold 9px monospace';
+      ctx.font = 'bold 9px "Pixelify Sans", monospace';
       ctx.fillText('ARRR!!', coreX + 32, 32);
     }
 

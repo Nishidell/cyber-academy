@@ -184,7 +184,7 @@ export class Dept2KioskMinigame {
         btn.innerHTML = `
           ${item.badge ? `<span class="browser-badge is-danger">${item.badge}</span>` : ''}
           <span style="flex:1">${item.text}</span>
-          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#64748b;flex-shrink:0;">[TAP?]</span>'}
+          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#e2e8f0;flex-shrink:0;">[TAP?]</span>'}
         `;
         btn.addEventListener('click', () => this.handleTap(host, item));
         scanArea.appendChild(btn);
@@ -205,7 +205,7 @@ export class Dept2KioskMinigame {
         btn.innerHTML = `
           <span class="source-ln">${item.ln}</span>
           <span class="mg-code-txt"></span>
-          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#64748b;flex-shrink:0;">[TAP?]</span>'}
+          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#e2e8f0;flex-shrink:0;">[TAP?]</span>'}
         `;
         btn.querySelector('.mg-code-txt').textContent = item.code;
         btn.addEventListener('click', () => this.handleTap(host, item));
@@ -457,7 +457,7 @@ export class Dept2KioskMinigame {
         ctx.arc(ex + 9, ent.y - 3, 3, Math.PI, 0);
         ctx.stroke();
         ctx.fillStyle = '#bbf7d0';
-        ctx.font = 'bold 8.5px monospace';
+        ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(ent.label, ent.x + 6, ent.y + 3);
       } else {
@@ -485,7 +485,7 @@ export class Dept2KioskMinigame {
         ctx.lineWidth = 2;
         ctx.strokeRect(ex, ey + bob, ent.w, ent.h);
         ctx.fillStyle = '#fecaca';
-        ctx.font = 'bold 8.5px monospace';
+        ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(ent.label, ent.x, ent.y + bob + 3);
       }

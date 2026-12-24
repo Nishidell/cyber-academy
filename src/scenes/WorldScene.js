@@ -323,9 +323,9 @@ export class WorldScene extends Phaser.Scene {
       if (obj.type === 'sign') {
         this.add
           .text(obj.x, obj.y, props.text || obj.name, {
-            fontFamily: 'monospace',
-            fontSize: '7px',
-            color: '#f8fafc',
+            fontFamily: "'Pixelify Sans', monospace",
+            fontSize: '7.5px',
+            color: '#ffffff',
             backgroundColor: '#1e293b',
             padding: { x: 3, y: 1 }
           })
@@ -698,11 +698,11 @@ export class WorldScene extends Phaser.Scene {
       .setDepth(DEPTH_HUD - 1);
 
     this.locationBadge = this.add
-      .text(10, 5.5, title, {
-        fontFamily: 'monospace',
-        fontSize: '6.5px',
+      .text(10, 5, title, {
+        fontFamily: "'Pixelify Sans', monospace",
+        fontSize: '7.5px',
         fontStyle: 'bold',
-        color: '#38bdf8'
+        color: '#7dd3fc'
       })
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD);
@@ -719,10 +719,10 @@ export class WorldScene extends Phaser.Scene {
 
     this.zoneBannerText = this.add
       .text(centerX, 13, '', {
-        fontFamily: 'monospace',
-        fontSize: '7px',
+        fontFamily: "'Pixelify Sans', monospace",
+        fontSize: '8px',
         fontStyle: 'bold',
-        color: '#f8fafc'
+        color: '#ffffff'
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -732,12 +732,12 @@ export class WorldScene extends Phaser.Scene {
     // Bottom-center interaction prompt (plain outlined text, opposite the top-center zone banner)
     this.nearHint = this.add
       .text(centerX, Math.round(this.scale.height - 12), '[E] INTERACT', {
-        fontFamily: 'monospace',
-        fontSize: '8px',
+        fontFamily: "'Pixelify Sans', monospace",
+        fontSize: '9px',
         fontStyle: 'bold',
         color: '#ffffff',
         stroke: '#060d19',
-        strokeThickness: 2
+        strokeThickness: 2.5
       })
       .setOrigin(0.5)
       .setScrollFactor(0)
@@ -746,16 +746,16 @@ export class WorldScene extends Phaser.Scene {
 
     // Ultra-compact Current Quest tracker pill right beneath the location badge (total HUD height = 26px)
     this.questBg = this.add
-      .rectangle(6, 15, 100, 10, 0x0f172a, 0.84)
+      .rectangle(6, 15, 100, 10, 0x0f172a, 0.88)
       .setOrigin(0, 0)
       .setStrokeStyle(1, 0x2b4c7e)
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD - 1);
 
     this.questBadge = this.add
-      .text(10, 16.5, '', {
-        fontFamily: 'monospace',
-        fontSize: '6.5px',
+      .text(10, 16, '', {
+        fontFamily: "'Pixelify Sans', monospace",
+        fontSize: '7.5px',
         color: '#fef08a'
       })
       .setScrollFactor(0)
@@ -764,7 +764,7 @@ export class WorldScene extends Phaser.Scene {
     // Brief offline save toast badge neatly beneath the quest pill
     this.saveToast = this.add
       .text(6, 27, 'SAVED', {
-        fontFamily: 'monospace',
+        fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
         fontSize: '6.5px',
         fontStyle: 'bold',
         color: '#052e16',
@@ -788,7 +788,7 @@ export class WorldScene extends Phaser.Scene {
 
     const bang = this.add
       .text(0, 0, '!', {
-        fontFamily: 'monospace',
+        fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
         fontSize: '9px',
         fontStyle: 'bold',
         color: '#ffffff'

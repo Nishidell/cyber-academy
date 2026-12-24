@@ -1,0 +1,478 @@
+// Interactive Spotlight Tour Scripts for All 26 Minigame Stages (Act 1 Bootcamp + Act 2 Chapters 1-6)
+// 100% spoiler-free: highlights exact controls & visuals on screen without giving away security answers!
+
+export const STAGE_TOURS = {
+  // --- ACT 1: FRESHMAN BOOTCAMP (CYBER 101) ---
+  c101_pwd: [
+    {
+      selector: '.js-pwd-cv',
+      prefer: 'right',
+      title: 'LIVE PASSWORD VAULT',
+      text: 'Watch your padlock, live password preview, and crack-time meter upgrade in real time as you enable protections.'
+    },
+    {
+      selector: '.mg-sw-list',
+      prefer: 'left',
+      title: 'SECURITY UPGRADE SWITCHES',
+      text: 'Tap each OFF switch to toggle Length, Character Mix, Unique Passwords, and MFA (2FA).'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK YOUR ACCOUNT',
+      text: 'Once your dorm account is hardened, tap LOCK DORM ACCOUNT down here to verify and continue!'
+    }
+  ],
+  c101_priv: [
+    {
+      selector: '.js-priv-cv',
+      prefer: 'right',
+      title: 'GUEST PASS VS. MASTER KEY',
+      text: 'Least Privilege means giving Standard access for daily work and Admin Master Keys only when truly needed.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'CAMPUS ACCESS REQUEST',
+      text: 'Read who is requesting access and what task they need to perform.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'ASSIGN PERMISSION LEVEL',
+      text: 'Tap STANDARD USER or ADMIN down here to approve the safest level of access for all 4 roles.'
+    }
+  ],
+  c101_cia: [
+    {
+      selector: '.js-cia-cv',
+      prefer: 'right',
+      title: 'THE 3 CIA SHIELDS',
+      text: 'C = Keep secrets private, I = Stop tampering/edits, A = Keep systems online and backed up.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'REAL-WORLD SCENARIO',
+      text: 'Read this campus example and decide which of the 3 shields it protects.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'TAP THE MATCHING SHIELD',
+      text: 'Pick [C] Confidential, [I] Integrity, or [A] Availability down here to sort all 6 scenarios!'
+    }
+  ],
+  c101_scams: [
+    {
+      selector: '.js-scam-cv',
+      prefer: 'right',
+      title: 'INCOMING ALERT PREVIEW',
+      text: 'Check the channel, sender address, and Wi-Fi or portal details carefully for red flags.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'MESSAGE & WI-FI DETAILS',
+      text: 'Inspect urgency claims, misspelled domains, MFA code requests, or open public Wi-Fi warnings.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'CHOOSE YOUR VERDICT',
+      text: 'Tap SAFE / LEGITIMATE or SCAM / UNSAFE WI-FI down here to clear all 6 alerts!'
+    }
+  ],
+  c101_net: [
+    {
+      selector: '.js-street-cv',
+      prefer: 'right',
+      title: 'INTERNET STREET MAP',
+      text: 'Each landmark lights up green as you match IP, MAC, DNS, and HTTPS to its real-world role.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'CONCEPT CLUE & ANALOGY',
+      text: 'Read the clue and real-life analogy to figure out which networking building block fits.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'PICK THE BUILDING BLOCK',
+      text: 'Tap the matching button down here to complete all 4 Internet fundamentals!'
+    }
+  ],
+  c101_ports: [
+    {
+      selector: '.js-port-cv',
+      prefer: 'right',
+      title: 'NUMBERED PORT DOORS',
+      text: 'Servers use numbered doors for each service! You can tap directly on any numbered steel door right here.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'INCOMING NETWORK VISITOR',
+      text: 'Read what kind of traffic is knocking (encrypted web, DNS lookup, SSH shell, or plain HTTP).'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'OR TAP PORT BUTTONS',
+      text: 'You can also tap PORT 22, 53, 80, or 443 down here to route all 4 visitors!'
+    }
+  ],
+  c101_malware: [
+    {
+      selector: '.js-mal-cv',
+      prefer: 'right',
+      title: 'MALWARE SANDBOX TANK',
+      text: 'Each specimen is safely isolated inside glass so you can inspect how it behaves.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'OBSERVED BEHAVIOR',
+      text: 'Read how the threat enters or acts (disguised gift, locking files, spying, self-spreading, or waiting for a trigger).'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'CLASSIFY THE THREAT',
+      text: 'Tap the matching malware type down here to seal all 5 specimens!'
+    }
+  ],
+  c101_crypto: [
+    {
+      selector: '.js-box-cv',
+      prefer: 'right',
+      title: '3 SECRET BOXES',
+      text: 'Tap directly on ENCODING (no key), HASHING (one-way fingerprint), or ENCRYPTION (secret key) right here!'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'SAMPLE CASE',
+      text: 'Read whether the data needs a secret key and whether it can be reversed back to original text.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'OR TAP BOX BUTTONS',
+      text: 'Tap the matching button down here to clear all 4 cases and earn your Freshman Rookie Pass!'
+    }
+  ],
+
+  // --- ACT 2: CHAPTER 1 (DEPT 1: ORIENTATION HALL) ---
+  dept1_triage: [
+    {
+      selector: '.js-sorter-canvas',
+      prefer: 'bottom',
+      title: 'FALLING SECURITY LOGS',
+      text: 'Read each falling Event ID and account name! Tap the left or right half of the mailroom to steer it into a chute.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'STEER & DROP CONTROLS',
+      text: 'Steer normal logins LEFT (APPROVE), rogue accounts RIGHT (QUARANTINE), and tap DROP to send it fast!'
+    },
+    {
+      selector: '.term-hearts',
+      prefer: 'bottom',
+      title: 'ACCURACY HEARTS & HINT',
+      text: 'Watch your 3 Hearts! If you ever drop to 1 Heart, the HINT button right beside them unlocks a concept clue.'
+    }
+  ],
+  dept1_switchboard: [
+    {
+      selector: '.js-rack-canvas',
+      prefer: 'right',
+      title: 'LIVE SERVER BLADE RACK',
+      text: 'Each server blade updates live as you adjust account status, admin privileges, and the onboarding password padlock.'
+    },
+    {
+      selector: '.mg-split-ctrl',
+      prefer: 'left',
+      title: 'ACCOUNT & PASSWORD SWITCHES',
+      text: 'Tap ACTIVE, ADMIN, and DEFAULT buttons to enforce Least Privilege without disabling real users.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'APPLY & VERIFY AUDIT',
+      text: 'When every switch matches campus security policy, tap APPLY SWITCHBOARD down here!'
+    }
+  ],
+
+  // --- ACT 2: CHAPTER 2 (DEPT 2: CAFE & LINUX LAB) ---
+  dept2_kiosk: [
+    {
+      selector: '.mg-subtabs',
+      prefer: 'bottom',
+      title: 'BROWSER & HTML SOURCE TABS',
+      text: 'Switch between BROWSER VIEW and HTML SOURCE to uncover all 3 hidden phishing traps.'
+    },
+    {
+      selector: '.mg-scan-area',
+      prefer: 'top',
+      title: 'TAP SUSPICIOUS EVIDENCE',
+      text: 'Tap directly on the fake URL bar or dangerous HTML tags! Avoid tapping normal harmless lines.'
+    }
+  ],
+  dept2_runner: [
+    {
+      selector: '.js-runner-canvas',
+      prefer: 'bottom',
+      title: '3-LANE PACKET HIGHWAY',
+      text: 'Steer your drone across 3 lanes (tap any lane directly!) to collect 4 GREEN safe packets and dodge RED hooks!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'MOVE UP / DOWN CONTROLS',
+      text: 'Tap MOVE UP or MOVE DOWN down here (or use Arrow keys) to dodge phishing hooks in time!'
+    }
+  ],
+  dept2_cli: [
+    {
+      selector: '.mg-split-vis',
+      prefer: 'right',
+      title: 'LINUX GOALS & LIVE CONSOLE',
+      text: 'Complete the 3 safe inspection goals listed at the top and read command outputs right in the console below.'
+    },
+    {
+      selector: '.mg-split-ctrl',
+      prefer: 'left',
+      title: 'COMMAND TOKEN BUILDER',
+      text: 'Tap green words below (or type) to build a Linux command, then tap RUN! Use CLR/DEL anytime (never run rm!).'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'UNLOCK PERMISSION VAULT',
+      text: 'Once all 3 Linux clues turn green, tap here to open the 9-Bit chmod Permission Vault!'
+    }
+  ],
+  dept2_vault: [
+    {
+      selector: '.js-vault-canvas',
+      prefer: 'right',
+      title: 'LIVE OCTAL VAULT DOOR',
+      text: 'Watch the 3 octal tumbler digits and sliding steel locking bolts update live as you harden kiosk.conf.'
+    },
+    {
+      selector: '.mg-vault-grid',
+      prefer: 'left',
+      title: '9-BIT rwx PERMISSION SWITCHES',
+      text: 'Tap R (+4), W (+2), and X (+1) for Owner, Group, and Others to remove unsafe write and execute access.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK THE VAULT',
+      text: 'When your octal code is safe for a text config file, tap APPLY chmod down here!'
+    }
+  ],
+
+  // --- ACT 2: CHAPTER 3 (DEPT 3: ARCADE & MERCH WING) ---
+  dept3_enum: [
+    {
+      selector: '.js-routes',
+      prefer: 'bottom',
+      title: 'WEB ROUTE EXPLORER',
+      text: 'Tap GET /robots.txt up here first to inspect public crawler rules and uncover hidden staging routes.'
+    },
+    {
+      selector: '.mg-route-pane',
+      prefer: 'top',
+      title: 'INSPECT RESPONSE & IDOR',
+      text: 'Tap any leaked route line inside /robots.txt, then test cadet_id values to capture an IDOR leak!'
+    }
+  ],
+  dept3_defense: [
+    {
+      selector: '.mg-guards-grid',
+      prefer: 'bottom',
+      title: 'CONFIGURE 3 SERVER GUARDS',
+      text: 'Tap each card up here to cycle options until Staging, Ownership Auth, and Redeem Lock all use safe backend rules.'
+    },
+    {
+      selector: '.js-race-canvas',
+      prefer: 'top',
+      title: '5-PACKET BURST ARENA',
+      text: 'During the burst test, let GREEN Legit #1 cross the gold gate first, then slam the lock before Red #2-#5 arrive!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LAUNCH & SLAM ATOMIC LOCK',
+      text: 'Tap LAUNCH to start the burst, then tap SLAM ATOMIC LOCK (or Space) right after Legit #1 passes!'
+    }
+  ],
+
+  // --- ACT 2: CHAPTER 4 (DEPT 4: AI & ROBOTICS STUDIO) ---
+  dept4_uv: [
+    {
+      selector: '.js-uv-canvas',
+      prefer: 'bottom',
+      title: 'UV FLASHLIGHT SCANNER',
+      text: 'Drag your finger or mouse slowly across blank areas of project_notes.txt to reveal invisible white-on-white injections!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'TAG EXPOSED INJECTIONS',
+      text: 'When hidden text glows under your UV beam, tap directly on it (or tap this glowing button) until you find all 3!'
+    }
+  ],
+  dept4_firewall: [
+    {
+      selector: '.js-ai-canvas',
+      prefer: 'right',
+      title: 'A.D.A. PROMPT FIREWALL',
+      text: 'Watch incoming chat bubbles and document scrolls flying toward A.D.A.\'s AI Core.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'INSPECT INCOMING PROMPT',
+      text: 'Read the text carefully to spot Direct or Indirect Prompt Injections versus harmless study questions.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'QUARANTINE OR ALLOW',
+      text: 'Fire the QUARANTINE laser at prompt attacks and ALLOW genuine student messages safely through!'
+    }
+  ],
+  dept4_guardrails: [
+    {
+      selector: '.js-guard-list',
+      prefer: 'bottom',
+      title: 'AI GUARDRAIL STEPPERS',
+      text: 'Tap the < and > arrow buttons on each of the 3 rows to choose secure AI policies for Secrets, Files, and Tools.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'RUN RED-TEAM TEST',
+      text: 'Once all 3 guardrails are configured, tap RUN RED-TEAM TEST down here to verify and restore A.D.A.!'
+    }
+  ],
+
+  // --- ACT 2: CHAPTER 5 (DEPT 5: FORENSICS & SIGNALS TOWER) ---
+  dept5_hex: [
+    {
+      selector: '.js-png-canvas',
+      prefer: 'right',
+      title: 'CORRUPTED IMAGE PREVIEW',
+      text: 'showcase_banner.png is scrambled because its first 2 file signature bytes were overwritten!'
+    },
+    {
+      selector: '.mg-split-ctrl',
+      prefer: 'left',
+      title: 'CYCLE MAGIC HEX BYTES',
+      text: 'Tap the 2 pulsing hex buttons to cycle values until they match a valid PNG header signature.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK & REPAIR HEADER',
+      text: 'Tap LOCK PNG MAGIC BYTES down here to repair the file and snap the Showcase Banner back into focus!'
+    }
+  ],
+  dept5_polyglot: [
+    {
+      selector: '.js-xray-canvas',
+      prefer: 'bottom',
+      title: 'X-RAY FILE CUTAWAY',
+      text: 'Inspect all 3 compartments inside the PNG! Remember where normal image viewers stop reading, and tap a section to carve it.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'OR TAP COMPARTMENT BUTTONS',
+      text: 'You can also tap the matching hex offset button down here to run Binwalk on that section!'
+    }
+  ],
+  dept5_dns: [
+    {
+      selector: '.js-dns-canvas',
+      prefer: 'bottom',
+      title: 'SATELLITE DNS RADAR',
+      text: 'Move the gold capture box across 3 protocol lanes (or tap any lane directly). Wait for suspicious DNS packets to enter the gold box!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'MOVE & CAPTURE IN ZONE',
+      text: 'When a packet enters the gold box, the middle button lights up! Capture all 4 tunnel chunks while ignoring normal traffic.'
+    }
+  ],
+  dept5_chef: [
+    {
+      selector: '.mg-chef-grid',
+      prefer: 'bottom',
+      title: 'CAPTURED DNS PAYLOAD',
+      text: 'Inspect the encoded string on the left (notice its trailing padding and that zero secret key was needed!).'
+    },
+    {
+      selector: '.js-dec-opts',
+      prefer: 'top',
+      title: 'BAKE A CYBERCHEF RECIPE',
+      text: 'Tap BAKE on the right decoding operation to turn the payload into readable plaintext!'
+    }
+  ],
+
+  // --- ACT 2: CHAPTER 6 FINALE (DEPT 6: SOC COMMAND) ---
+  dept6_siem: [
+    {
+      selector: '.js-siem-cv',
+      prefer: 'right',
+      title: 'SOC TELEMETRY RADAR',
+      text: 'Track incoming campus alerts through the SOC queue across all 4 incidents.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'ALERT HOST, TIME & DETAIL',
+      text: 'Check whether the activity matches an approved ticket/backup or shows unapproved Phantom Packet signatures.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'CLOSE OR ESCALATE',
+      text: 'Tap CLOSE (BENIGN) for harmless noise and ESCALATE (TRUE LEAD) for the real attack!'
+    }
+  ],
+  dept6_board: [
+    {
+      selector: '.js-board-cv',
+      prefer: 'bottom',
+      title: 'RED-STRING EVIDENCE BOARD',
+      text: 'Tap an unlinked evidence card on the LEFT column, then tap its matching record on the RIGHT to link them with crimson yarn!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LIVE STEP STATUS',
+      text: 'Watch this status bar as you correlate all 3 pairs (MAC Address, Badge Swipe, and User-Agent)!'
+    }
+  ],
+  dept6_report: [
+    {
+      selector: '.js-rep-list',
+      prefer: 'bottom',
+      title: 'EVIDENCE ATTRIBUTION STEPPERS',
+      text: 'Tap < and > on each row to select the True Lead, verified leader, and proper SOC response based strictly on your linked evidence.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'UNMASK PHANTOM PACKET',
+      text: 'Tap SUBMIT FINAL SOC REPORT down here to earn your 6th Seal and trigger the finale reveal!'
+    }
+  ]
+};

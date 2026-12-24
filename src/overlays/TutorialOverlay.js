@@ -45,8 +45,8 @@ const TUTORIAL_CSS = `
   align-items: center;
   justify-content: center;
   padding: 12px;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .tut-backdrop.is-open {
   display: flex;
@@ -124,7 +124,7 @@ const TUTORIAL_CSS = `
 }
 .tut-close-btn {
   height: 26px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #f8fafc;
@@ -176,7 +176,7 @@ const TUTORIAL_CSS = `
   margin: 0;
   font-size: 11px;
   line-height: 1.55;
-  color: #cbd5e1;
+  color: #ffffff;
 }
 .tut-list li {
   margin-bottom: 7px;
@@ -214,10 +214,10 @@ const TUTORIAL_CSS = `
   border: 1px solid #2b4c7e;
   border-radius: 7px;
   background: #0f172a;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
-  color: #cbd5e1;
+  color: #ffffff;
   cursor: pointer;
 }
 .tut-nav-btn:hover:not(:disabled) {
@@ -242,7 +242,7 @@ const TUTORIAL_CSS = `
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 .tut-led-wrap {

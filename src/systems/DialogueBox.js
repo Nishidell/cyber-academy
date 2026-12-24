@@ -52,7 +52,7 @@ export class DialogueBox {
 
     this.speakerText = scene.add
       .text(0, 0, '', {
-        fontFamily: 'monospace',
+        fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
         fontSize: '7px',
         fontStyle: 'bold',
         color: '#38bdf8'
@@ -64,10 +64,10 @@ export class DialogueBox {
 
     this.bodyText = scene.add
       .text(0, 0, '', {
-        fontFamily: 'monospace',
-        fontSize: '7px',
-        color: '#f8fafc',
-        lineSpacing: 3,
+        fontFamily: "'Pixelify Sans', monospace",
+        fontSize: '8.5px',
+        color: '#ffffff',
+        lineSpacing: 2.5,
         wordWrap: { width: 280 }
       })
       .setScrollFactor(0)
@@ -76,9 +76,9 @@ export class DialogueBox {
 
     this.pageText = scene.add
       .text(0, 0, '', {
-        fontFamily: 'monospace',
+        fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
         fontSize: '6px',
-        color: '#64748b'
+        color: '#f1f5f9'
       })
       .setOrigin(1, 0.5)
       .setScrollFactor(0)
@@ -87,7 +87,7 @@ export class DialogueBox {
 
     this.nextIndicator = scene.add
       .text(0, 0, 'v', {
-        fontFamily: 'monospace',
+        fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
         fontSize: '7px',
         fontStyle: 'bold',
         color: '#facc15'

@@ -16,8 +16,8 @@ const ELEVATOR_CSS = `
   align-items: center;
   justify-content: center;
   padding: 12px;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .elv-backdrop.is-open {
   display: flex;
@@ -59,7 +59,7 @@ const ELEVATOR_CSS = `
 }
 .elv-close {
   height: 24px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
   color: #f8fafc;
@@ -90,7 +90,7 @@ const ELEVATOR_CSS = `
 }
 .elv-led-lbl {
   font-size: 9px;
-  color: #94a3b8;
+  color: #f1f5f9;
   font-weight: 900;
 }
 .elv-led-num {
@@ -111,7 +111,7 @@ const ELEVATOR_CSS = `
   align-items: center;
   gap: 10px;
   text-align: left;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   background: #13223b;
   border: 1px solid #2b4c7e;
   border-radius: 8px;
@@ -154,7 +154,7 @@ const ELEVATOR_CSS = `
 }
 .elv-f-desc {
   font-size: 9px;
-  color: #94a3b8;
+  color: #f1f5f9;
   margin-top: 2px;
 }
 .elv-here-tag {
@@ -170,7 +170,7 @@ const ELEVATOR_CSS = `
   padding: 5px 6px 0;
   font-size: 8.5px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #f1f5f9;
   letter-spacing: 0.8px;
 }
 `;

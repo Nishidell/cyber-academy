@@ -466,7 +466,7 @@ export class Dept3WebMinigame {
       ctx.lineWidth = 1;
       ctx.strokeRect(8, ly - 8, VAULT_X - 14, 16);
       ctx.fillStyle = '#475569';
-      ctx.font = 'bold 8px monospace';
+      ctx.font = 'bold 8px "Pixelify Sans", monospace';
       ctx.textAlign = 'left';
       ctx.fillText(`#${i + 1}`, 12, ly + 3);
     }
@@ -492,7 +492,7 @@ export class Dept3WebMinigame {
     ctx.fillStyle = '#facc15';
     ctx.fillRect(hx + 10, hy + 11, 4, 5); // tiny gold shield logo on hoodie
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 7.5px monospace';
+    ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('HOODIE', VAULT_X + 20, 24);
     ctx.fillStyle = this.legitDelivered ? '#4ade80' : '#fde047';
@@ -529,7 +529,7 @@ export class Dept3WebMinigame {
     }
 
     ctx.fillStyle = this.gateLocked ? '#4ade80' : this.legitDelivered ? '#fde047' : '#94a3b8';
-    ctx.font = 'bold 8px monospace';
+    ctx.font = 'bold 8px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(
       this.gateLocked ? 'BLAST DOOR LOCKED!' : this.legitDelivered ? 'SLAM NOW!' : 'BLAST DOOR',
@@ -539,8 +539,8 @@ export class Dept3WebMinigame {
 
     // Draw idle preview or live moving pixel HTTP Request Parcels
     if (this.simState === 'idle') {
-      ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 9.5px monospace';
+      ctx.fillStyle = '#f1f5f9';
+      ctx.font = 'bold 9.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('CONFIGURE 3 GUARDS ABOVE -> LAUNCH BURST', 152, H / 2 + 3);
     } else {
@@ -577,7 +577,7 @@ export class Dept3WebMinigame {
           ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#ffffff';
         }
-        ctx.font = 'bold 8px monospace';
+        ctx.font = 'bold 8px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(p.bounced ? '409 BLK' : p.label, p.x, p.y + 3);
       }

@@ -350,7 +350,7 @@ export class Dept1Minigame {
     ctx.fillRect(15, H - 22, 10, 3);
     ctx.fillRect(15, H - 16, 6, 3);
     ctx.fillStyle = '#bbf7d0';
-    ctx.font = 'bold 9.5px monospace';
+    ctx.font = 'bold 9.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('APPROVE (SERVER)', W / 4 + 8, H - 18);
 
@@ -403,16 +403,16 @@ export class Dept1Minigame {
       ctx.fillStyle = '#0f2b52';
       ctx.fillRect(bx + 10, by + 2, bw - 20, 14);
       ctx.fillStyle = '#7dd3fc';
-      ctx.font = 'bold 9.5px monospace';
+      ctx.font = 'bold 9.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`EVENT ${ev.eventId} [${ev.time}]`, this.block.x, by + 12);
 
       // Account + Short event summary
       ctx.fillStyle = '#fde047';
-      ctx.font = 'bold 10px monospace';
+      ctx.font = 'bold 10px "Pixelify Sans", monospace';
       ctx.fillText(ev.account, this.block.x, by + 28);
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '9px monospace';
+      ctx.font = '9px "Pixelify Sans", monospace';
       ctx.fillText(ev.short, this.block.x, by + 41);
 
       // Subtle directional thruster flares when steered!
@@ -424,7 +424,7 @@ export class Dept1Minigame {
         ctx.fillRect(bx - 8, by + 18, 6, 10);
       } else {
         ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 11px monospace';
+        ctx.font = 'bold 11px "Pixelify Sans", monospace';
         ctx.fillText('<<', bx - 14, by + 28);
         ctx.fillText('>>', bx + bw + 14, by + 28);
       }
@@ -486,11 +486,11 @@ export class Dept1Minigame {
       ctx.fillRect(bx + 32, 21, 24, 2);
 
       ctx.fillStyle = acc.active ? '#f8fafc' : '#64748b';
-      ctx.font = 'bold 8.5px monospace';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(shortLabels[i], bx + 31, 37);
       ctx.fillStyle = acc.admin ? '#fde047' : '#94a3b8';
-      ctx.font = 'bold 7.5px monospace';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
       ctx.fillText(acc.admin ? 'ADMIN' : acc.active ? 'USER' : 'OFF', bx + 31, 48);
     }
 
@@ -513,8 +513,8 @@ export class Dept1Minigame {
     ctx.fillRect(lx + 21, 24, 16, 13);
     ctx.fillStyle = '#060d19';
     ctx.fillRect(lx + 27, 28, 4, 6);
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = 'bold 7.5px monospace';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
     ctx.textAlign = 'center';
     ctx.fillText(rotated ? 'ROTATED' : 'DEFAULT', lx + 29, 48);
   }

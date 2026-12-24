@@ -67,7 +67,7 @@ export class Cyber101NetworkMinigame {
               <span class="mg-time">PICK 1 BELOW</span>
             </div>
             <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.clue}</div>
-            <div class="mg-ticket-det" style="color:#cbd5e1;">Analogy: ${cur.analogy}</div>
+            <div class="mg-ticket-det" style="color:#ffffff;">Analogy: ${cur.analogy}</div>
           </div>
         </div>
       </div>
@@ -126,12 +126,12 @@ export class Cyber101NetworkMinigame {
       ctx.strokeRect(n.x, 14, 76, 58);
 
       ctx.fillStyle = ok ? '#4ade80' : '#38bdf8';
-      ctx.font = 'bold 11px monospace';
+      ctx.font = 'bold 11px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(n.title, n.x + 38, 38);
 
       ctx.fillStyle = ok ? '#bbf7d0' : '#94a3b8';
-      ctx.font = 'bold 8px monospace';
+      ctx.font = 'bold 8px "Pixelify Sans", monospace';
       ctx.fillText(n.sub, n.x + 38, 56);
     }
   }
@@ -166,7 +166,7 @@ export class Cyber101NetworkMinigame {
               <span class="mg-time">TAP MATCHING PORT DOOR</span>
             </div>
             <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.visitor}</div>
-            <div class="mg-ticket-det" style="color:#cbd5e1;">${cur.detail}</div>
+            <div class="mg-ticket-det" style="color:#ffffff;">${cur.detail}</div>
           </div>
         </div>
       </div>
@@ -239,11 +239,11 @@ export class Cyber101NetworkMinigame {
 
       // Door number label (100% neutral - player picks from memory of the Big 4 Ports!)
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 13px monospace';
+      ctx.font = 'bold 13px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`:${d.port}`, dx + 36, 46);
       ctx.fillStyle = opened ? '#86efac' : '#94a3b8';
-      ctx.font = 'bold 8.5px monospace';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
       ctx.fillText(opened ? `${d.proto} OK` : 'TAP DOOR', dx + 36, 65);
     });
   }

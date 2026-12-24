@@ -26,4 +26,18 @@ const config = {
   scene: [BootScene, TitleScene, WorldScene]
 };
 
-new Phaser.Game(config);
+async function preloadPixelFonts() {
+  if (typeof document === 'undefined' || !document.fonts?.load) return;
+  const loadAll = Promise.all([
+    document.fonts.load('400 14px "Pixelify Sans"'),
+    document.fonts.load('700 14px "Pixelify Sans"'),
+    document.fonts.load('400 12px "Silkscreen"'),
+    document.fonts.load('700 12px "Silkscreen"')
+  ]).catch(() => {});
+  const timeout = new Promise((resolve) => setTimeout(resolve, 450));
+  await Promise.race([loadAll, timeout]);
+}
+
+preloadPixelFonts().finally(() => {
+  new Phaser.Game(config);
+});

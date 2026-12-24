@@ -17,8 +17,8 @@ const TRIVIA_CSS = `
   align-items: center;
   justify-content: center;
   padding: 10px 12px;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .bb-backdrop.is-open {
   display: flex;
@@ -100,7 +100,7 @@ const TRIVIA_CSS = `
 }
 .bb-close {
   height: 26px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #f8fafc;
@@ -154,7 +154,7 @@ const TRIVIA_CSS = `
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 .bb-led-wrap {
@@ -190,7 +190,7 @@ const TRIVIA_CSS = `
   padding: 7px;
   text-align: center;
 }
-.bb-stat-k { font-size: 8.5px; color: #94a3b8; font-weight: 800; }
+.bb-stat-k { font-size: 8.5px; color: #f1f5f9; font-weight: 800; }
 .bb-stat-v { font-size: 14px; color: #facc15; font-weight: 900; margin-top: 2px; }
 .bb-topics {
   display: flex;
@@ -198,10 +198,10 @@ const TRIVIA_CSS = `
   gap: 6px;
 }
 .bb-topic {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #f1f5f9;
   background: #0f172a;
   border: 1px solid #2b4c7e;
   border-radius: 6px;
@@ -254,9 +254,9 @@ const TRIVIA_CSS = `
 }
 .bb-opt {
   text-align: left;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
-  color: #e2e8f0;
+  color: #ffffff;
   background: #0f172a;
   border: 1px solid #2b4c7e;
   border-radius: 7px;
@@ -299,7 +299,7 @@ const TRIVIA_CSS = `
 }
 .bb-btn-go {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   color: #052e16;
@@ -311,7 +311,7 @@ const TRIVIA_CSS = `
   cursor: pointer;
 }
 .bb-btn-sec {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
   color: #e0f2fe;
@@ -616,7 +616,7 @@ class BitBotTriviaOverlay {
         <div style="font-size:20px;font-weight:900;color:#facc15;margin-bottom:6px;">
           SCORE: ${this.score} / ${this.deck.length} (MAX STREAK: ${this.maxStreak})
         </div>
-        <div style="color:#94a3b8;">
+        <div style="color:#f1f5f9;">
           All-Time Best: ${state.triviaBestScore || this.score} / 5 | Best Streak: ${
             state.triviaBestStreak || this.maxStreak
           }

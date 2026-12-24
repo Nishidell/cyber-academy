@@ -23,8 +23,8 @@ const WARDROBE_CSS = `
   align-items: center;
   justify-content: center;
   padding: 10px;
-  font-family: monospace;
-  color: #f1f5f9;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .wd-backdrop.is-open {
   display: flex;
@@ -56,7 +56,7 @@ const WARDROBE_CSS = `
   letter-spacing: 0.7px;
 }
 .wd-close {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #f8fafc;
@@ -112,10 +112,10 @@ const WARDROBE_CSS = `
 }
 .wd-sm-btn {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
-  color: #e2e8f0;
+  color: #ffffff;
   background: #13223b;
   border: 1px solid #2b4c7e;
   border-radius: 6px;
@@ -143,10 +143,10 @@ const WARDROBE_CSS = `
   gap: 5px;
 }
 .wd-chip {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 800;
-  color: #cbd5e1;
+  color: #ffffff;
   background: #13223b;
   border: 1px solid #2b4c7e;
   border-radius: 6px;
@@ -179,7 +179,7 @@ const WARDROBE_CSS = `
 }
 .wd-save-btn {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11.5px;
   font-weight: 900;
   color: #060d19;

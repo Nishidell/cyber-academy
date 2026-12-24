@@ -99,8 +99,7 @@ const WAV_SFX_URLS = {
   page: { url: 'assets/audio/sfx/page_turn.wav', vol: 0.55 },
   knock: { url: 'assets/audio/sfx/door_knock.wav', vol: 0.6 },
   coffee: { url: 'assets/audio/sfx/coffee_pour.wav', vol: 0.5 },
-  chime: { url: 'assets/audio/sfx/clock_chime.wav', vol: 0.45 },
-  step: { url: 'assets/audio/sfx/footstep_wood.wav', vol: 0.25 }
+  chime: { url: 'assets/audio/sfx/clock_chime.wav', vol: 0.45 }
 };
 
 const BIRDSONG_URL = 'assets/audio/sfx/birdsong.wav';

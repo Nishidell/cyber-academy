@@ -54,8 +54,8 @@ const ARCADE_CSS = `
   align-items: center;
   justify-content: center;
   padding: 10px 12px;
-  font-family: monospace;
-  color: #e2e8f0;
+  font-family: var(--font-pixel);
+  color: #ffffff;
 }
 .arc-backdrop.is-open {
   display: flex;
@@ -109,10 +109,10 @@ const ARCADE_CSS = `
   flex-shrink: 0;
 }
 .arc-tab {
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 9.5px;
   font-weight: 900;
-  color: #94a3b8;
+  color: #f1f5f9;
   background: #060d19;
   border: 1px solid #2b4c7e;
   border-radius: 6px;
@@ -177,7 +177,7 @@ const ARCADE_CSS = `
   text-align: left;
   cursor: pointer;
   color: #f8fafc;
-  font-family: monospace;
+  font-family: var(--font-pixel);
 }
 .arc-card:hover {
   border-color: #38bdf8;
@@ -201,7 +201,7 @@ const ARCADE_CSS = `
 }
 .arc-card-desc {
   font-size: 9.5px;
-  color: #cbd5e1;
+  color: #ffffff;
   line-height: 1.38;
   flex: 1;
 }
@@ -269,7 +269,7 @@ const ARCADE_CSS = `
 .ciph-cell.is-miss {
   background: #1e293b;
   border-color: #334155;
-  color: #64748b;
+  color: #e2e8f0;
 }
 .ciph-kb {
   display: flex;
@@ -285,7 +285,7 @@ const ARCADE_CSS = `
   min-width: 24px;
   height: 28px;
   padding: 0 5px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10.5px;
   font-weight: 900;
   color: #f8fafc;
@@ -300,7 +300,7 @@ const ARCADE_CSS = `
 }
 .ciph-key.is-green { background: #15803d; border-color: #4ade80; }
 .ciph-key.is-amber { background: #a16207; border-color: #facc15; }
-.ciph-key.is-miss { background: #0f172a; border-color: #1e293b; color: #475569; }
+.ciph-key.is-miss { background: #0f172a; border-color: #1e293b; color: #e2e8f0; }
 /* Entropy 2048 Grid */
 .e2048-board {
   display: grid;
@@ -335,7 +335,7 @@ const ARCADE_CSS = `
 }
 .arc-action-btn {
   flex: 1;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 11px;
   font-weight: 900;
   padding: 8px 10px;
@@ -369,7 +369,7 @@ const ARCADE_CSS = `
 }
 .swp-cell {
   height: 31px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 12px;
   font-weight: 900;
   border-radius: 5px;
@@ -404,11 +404,11 @@ const ARCADE_CSS = `
   flex: 0 0 auto;
   background: #0f172a;
   border-color: #475569;
-  color: #cbd5e1;
+  color: #ffffff;
 }
 .arc-exit-btn {
   height: 26px;
-  font-family: monospace;
+  font-family: var(--font-pixel);
   font-size: 10px;
   font-weight: 900;
   color: #f8fafc;
@@ -428,7 +428,7 @@ const ARCADE_CSS = `
   padding: 5px 8px 0;
   font-size: 9px;
   font-weight: 700;
-  color: #94a3b8;
+  color: #f1f5f9;
   flex-shrink: 0;
 }
 @media (max-width: 560px) {
@@ -983,7 +983,7 @@ class ArcadeCabinetOverlay {
         ctx.fillRect(px - 2, botY, 36, 4);
 
         ctx.fillStyle = '#86efac';
-        ctx.font = 'bold 7.5px monospace';
+        ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(p.label, p.x, p.gapY + 3);
       }
@@ -1020,11 +1020,11 @@ class ArcadeCabinetOverlay {
         ctx.lineWidth = 2;
         ctx.strokeRect(74, 68, 232, 56);
         ctx.fillStyle = '#facc15';
-        ctx.font = 'bold 11px monospace';
+        ctx.font = 'bold 11px "Pixelify Sans", monospace';
         ctx.textAlign = 'center';
         ctx.fillText('TAP OR PRESS SPACE TO LAUNCH!', W / 2, 92);
-        ctx.fillStyle = '#cbd5e1';
-        ctx.font = 'bold 8.5px monospace';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
         ctx.fillText('Fly through green ALLOW port openings!', W / 2, 110);
       }
 
