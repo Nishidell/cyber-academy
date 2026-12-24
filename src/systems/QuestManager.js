@@ -60,84 +60,110 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       earnedSeals.length > 0
   );
 
-  if (!bootcampDone && !flags.cleared101A) {
-    return {
-      id: 'q2b_101a_access',
-      title: 'Act 1 (1/4): Dorm 101-A',
-      detail:
-        'Freshman Bootcamp! Open your Dorm Desk PC to master Strong Passwords, MFA, & Least Privilege (or Skip to Act 2 inside).',
-      targetsByMap: {
-        dorm_room: 'desk_pc',
-        campus_quad: 'door_to_dorm',
-        orientation_hall: 'door_to_quad',
-        academic_2f: 'stairs_to_1f',
-        academic_3f: 'stairs_to_2f',
-        cafe_linux_lab: 'door_to_quad',
-        cafe_2f: 'stairs_to_cafe_1f',
-        south_campus: 'door_to_quad',
-        arcade_merch_wing: 'door_to_south'
-      }
-    };
-  }
+  if (!bootcampDone) {
+    if (!flags.cleared101A) {
+      return {
+        id: 'q2b_101a_access',
+        title: 'Act 1 (1/4): Dorm 101-A',
+        detail:
+          'Freshman Bootcamp! Open your Dorm Desk PC to master Strong Passwords, MFA, & Least Privilege.',
+        targetsByMap: {
+          dorm_room: 'desk_pc',
+          campus_quad: 'door_to_dorm',
+          orientation_hall: 'door_to_quad',
+          academic_2f: 'stairs_to_1f',
+          academic_3f: 'stairs_to_2f',
+          cafe_linux_lab: 'door_to_quad',
+          cafe_2f: 'stairs_to_cafe_1f',
+          south_campus: 'door_to_quad',
+          arcade_merch_wing: 'door_to_south',
+          ai_robotics_studio: 'door_to_south',
+          ai_studio_2f: 'stairs_to_ai_1f',
+          forensics_tower: 'door_to_south',
+          forensics_2f: 'stairs_to_for_1f',
+          soc_command: 'door_to_south',
+          soc_2f: 'stairs_to_soc_1f'
+        }
+      };
+    }
 
-  if (!bootcampDone && !flags.cleared101B) {
-    return {
-      id: 'q2c_101b_threats',
-      title: 'Act 1 (2/4): 2F Study 101-B',
-      detail:
-        'Enter Academic Hall 1F -> go upstairs to 2F -> open the Study Desk for CIA Triad, Internet Scams, & Public Wi-Fi Safety!',
-      targetsByMap: {
-        dorm_room: 'door_to_quad',
-        campus_quad: 'door_to_dept1',
-        orientation_hall: 'stairs_to_2f',
-        academic_2f: 'study_desk_2f',
-        academic_3f: 'stairs_to_2f',
-        cafe_linux_lab: 'door_to_quad',
-        cafe_2f: 'stairs_to_cafe_1f',
-        south_campus: 'door_to_quad',
-        arcade_merch_wing: 'door_to_south'
-      }
-    };
-  }
+    if (!flags.cleared101B) {
+      return {
+        id: 'q2c_101b_threats',
+        title: 'Act 1 (2/4): 2F Study 101-B',
+        detail:
+          'Enter Academic Hall 1F -> go upstairs to 2F (Stairs or Elevator) -> open the Study Desk for Cyber 101-B!',
+        targetsByMap: {
+          dorm_room: 'door_to_quad',
+          campus_quad: 'door_to_dept1',
+          orientation_hall: 'stairs_to_2f',
+          academic_2f: 'study_desk_2f',
+          academic_3f: 'stairs_to_2f',
+          cafe_linux_lab: 'door_to_quad',
+          cafe_2f: 'stairs_to_cafe_1f',
+          south_campus: 'door_to_quad',
+          arcade_merch_wing: 'door_to_south',
+          ai_robotics_studio: 'door_to_south',
+          ai_studio_2f: 'stairs_to_ai_1f',
+          forensics_tower: 'door_to_south',
+          forensics_2f: 'stairs_to_for_1f',
+          soc_command: 'door_to_south',
+          soc_2f: 'stairs_to_soc_1f'
+        }
+      };
+    }
 
-  if (!bootcampDone && !flags.cleared101C) {
-    return {
-      id: 'q2d_101c_network',
-      title: 'Act 1 (3/4): 2F Board 101-C',
-      detail:
-        'Right on Academic Hall 2F! Open the Port Whiteboard for Cyber 101-C: How the Internet Works (IP, MAC, DNS, HTTPS, & Ports)!',
-      targetsByMap: {
-        dorm_room: 'door_to_quad',
-        campus_quad: 'door_to_dept1',
-        orientation_hall: 'stairs_to_2f',
-        academic_2f: 'office_whiteboard',
-        academic_3f: 'stairs_to_2f',
-        cafe_linux_lab: 'door_to_quad',
-        cafe_2f: 'stairs_to_cafe_1f',
-        south_campus: 'door_to_quad',
-        arcade_merch_wing: 'door_to_south'
-      }
-    };
-  }
+    if (!flags.cleared101C) {
+      return {
+        id: 'q2d_101c_network',
+        title: 'Act 1 (3/4): 2F Board 101-C',
+        detail:
+          'Right on Academic Hall 2F! Open the Port Whiteboard for Cyber 101-C: How the Internet Works (IP, MAC, DNS, HTTPS, & Ports)!',
+        targetsByMap: {
+          dorm_room: 'door_to_quad',
+          campus_quad: 'door_to_dept1',
+          orientation_hall: 'stairs_to_2f',
+          academic_2f: 'office_whiteboard',
+          academic_3f: 'stairs_to_2f',
+          cafe_linux_lab: 'door_to_quad',
+          cafe_2f: 'stairs_to_cafe_1f',
+          south_campus: 'door_to_quad',
+          arcade_merch_wing: 'door_to_south',
+          ai_robotics_studio: 'door_to_south',
+          ai_studio_2f: 'stairs_to_ai_1f',
+          forensics_tower: 'door_to_south',
+          forensics_2f: 'stairs_to_for_1f',
+          soc_command: 'door_to_south',
+          soc_2f: 'stairs_to_soc_1f'
+        }
+      };
+    }
 
-  if (!bootcampDone && !flags.cleared101D) {
-    return {
-      id: 'q2e_101d_malware',
-      title: 'Act 1 (4/4): 3F Radar 101-D',
-      detail:
-        'Head up to Academic Hall 3F (Stairs or Elevator) and use the Campus Radar Console for Cyber 101-D: Malware Zoo & 3-Box Decoder!',
-      targetsByMap: {
-        dorm_room: 'door_to_quad',
-        campus_quad: 'door_to_dept1',
-        orientation_hall: 'stairs_to_2f',
-        academic_2f: 'stairs_to_3f',
-        academic_3f: 'campus_radar_3f',
-        cafe_linux_lab: 'door_to_quad',
-        cafe_2f: 'stairs_to_cafe_1f',
-        south_campus: 'door_to_quad',
-        arcade_merch_wing: 'door_to_south'
-      }
-    };
+    if (!flags.cleared101D) {
+      return {
+        id: 'q2e_101d_malware',
+        title: 'Act 1 (4/4): 3F Radar 101-D',
+        detail:
+          'Head up to Academic Hall 3F (Stairs or Elevator) and use the Campus Radar Console for Cyber 101-D: Malware Zoo & 3-Box Decoder!',
+        targetsByMap: {
+          dorm_room: 'door_to_quad',
+          campus_quad: 'door_to_dept1',
+          orientation_hall: 'stairs_to_2f',
+          academic_2f: 'stairs_to_3f',
+          academic_3f: 'campus_radar_3f',
+          cafe_linux_lab: 'door_to_quad',
+          cafe_2f: 'stairs_to_cafe_1f',
+          south_campus: 'door_to_quad',
+          arcade_merch_wing: 'door_to_south',
+          ai_robotics_studio: 'door_to_south',
+          ai_studio_2f: 'stairs_to_ai_1f',
+          forensics_tower: 'door_to_south',
+          forensics_2f: 'stairs_to_for_1f',
+          soc_command: 'door_to_south',
+          soc_2f: 'stairs_to_soc_1f'
+        }
+      };
+    }
   }
 
   // --- ACT 2: THE BADGE TRIAL (CHAPTER 1: DEPT 1 ORIENTATION HALL) ---

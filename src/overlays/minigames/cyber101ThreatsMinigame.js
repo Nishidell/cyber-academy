@@ -40,16 +40,22 @@ export class Cyber101ThreatsMinigame {
         <span>SCENARIO ${this.ciaIdx + 1} / ${items.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-cia-cv" width="380" height="84"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:0;">
-        <div class="mg-ticket-head">
-          <span class="mg-code">WHICH SHIELD DOES THIS PROTECT?</span>
-          <span class="mg-time">PICK C, I, OR A</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-cia-cv" width="380" height="84"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="font-size:12px;">${cur.title}</div>
-        <div class="mg-ticket-det" style="color:#cbd5e1;">${cur.desc}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;">
+            <div class="mg-ticket-head">
+              <span class="mg-code">WHICH SHIELD DOES THIS PROTECT?</span>
+              <span class="mg-time">PICK C, I, OR A</span>
+            </div>
+            <div class="mg-ticket-sum" style="font-size:12px;">${cur.title}</div>
+            <div class="mg-ticket-det" style="color:#cbd5e1;">${cur.desc}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-nav js-cia" data-p="C" style="font-size:9.5px;">[C] CONFIDENTIAL</button>
@@ -140,16 +146,22 @@ export class Cyber101ThreatsMinigame {
         <span>ALERT ${this.threatIdx + 1} / ${deck.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-scam-cv" width="380" height="86"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:0;">
-        <div class="mg-ticket-head">
-          <span class="mg-code">${card.channel}</span>
-          <span class="mg-time">${card.sender}</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-scam-cv" width="380" height="86"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="font-size:11.5px;">${card.headline}</div>
-        <div class="mg-ticket-det" style="color:#cbd5e1;">${card.body}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;">
+            <div class="mg-ticket-head">
+              <span class="mg-code">${card.channel}</span>
+              <span class="mg-time">${card.sender}</span>
+            </div>
+            <div class="mg-ticket-sum" style="font-size:11.5px;">${card.headline}</div>
+            <div class="mg-ticket-det" style="color:#cbd5e1;">${card.body}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-safe js-safe">SAFE / LEGITIMATE</button>

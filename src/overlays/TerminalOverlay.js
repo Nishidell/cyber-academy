@@ -35,7 +35,7 @@ const MODE_META = {
     flagKey: CYBER101_A_DATA.flagKey,
     isBootcamp: true,
     victoryMsg:
-      'Cyber 101-A Stamp earned! Passphrases, MFA, & Least Privilege unlocked in your Field Guide. Head into Academic Hall 2F Study Desk for Cyber 101-B!'
+      'Cyber 101-A Complete (1/4)! Passphrases, MFA, & Least Privilege unlocked in your Field Guide. Next: Enter Academic Hall 1F -> take Stairs (top-right) or Elevator (top-left) to 2F -> Study Desk for Cyber 101-B!'
   },
   cyber101_threats: {
     title: 'Cyber 101-B // CIA Triad, Scams & Public Wi-Fi',
@@ -893,8 +893,30 @@ const TERMINAL_CSS = `
   padding: 10px 12px;
   overflow-y: auto;
   flex: 1;
+  min-height: 0;
   font-size: 11px;
   line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+}
+.mg-split {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+.mg-split-vis {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.mg-split-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  justify-content: center;
 }
 .term-banner {
   background: #0c182e;
@@ -1900,15 +1922,273 @@ const TERMINAL_CSS = `
     grid-template-columns: 1fr;
   }
 }
-@media (max-height: 460px) {
+/* Single-Screen Fixed Mobile Landscape Mode: ZERO scrolling to visualize or play any minigame! */
+@media (max-height: 540px) {
   .term-backdrop {
-    padding: 4px 8px;
+    padding: 3px 6px;
   }
   .term-monitor {
-    padding: 6px 7px 5px;
+    width: min(880px, 99vw);
+    height: calc(100dvh - 6px);
+    max-height: calc(100dvh - 6px);
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .term-screen {
+    flex: 1;
+    height: 100%;
+    max-height: none;
+    border-radius: 7px;
+  }
+  .term-chin {
+    display: none;
+  }
+  .term-os-bar {
+    padding: 3px 8px;
+    gap: 6px;
+  }
+  .term-os-title {
+    font-size: 10px;
+  }
+  .term-help-btn,
+  .term-hint-btn,
+  .term-close-btn {
+    height: 22px;
+    font-size: 9px;
+    padding: 0 6px;
+  }
+  .term-nav {
+    padding: 3px 8px;
+  }
+  .term-tab,
+  .term-skip-btn {
+    font-size: 9px;
+    padding: 2.5px 7px;
+  }
+  /* Float feedback notices as a non-shifting overlay toast so canvases NEVER clip or jump! */
+  .term-notice-slot {
+    position: absolute;
+    top: 56px;
+    left: 8px;
+    right: 8px;
+    z-index: 19;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .term-feedback {
+    pointer-events: auto;
+    background: rgba(15, 23, 42, 0.96);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+    padding: 4px 8px;
+    font-size: 9px;
+    line-height: 1.3;
+    max-height: 40px;
+  }
+  .term-body {
+    padding: 5px 8px;
+    font-size: 10px;
+  }
+  .term-body.is-play-mode {
+    overflow: hidden;
+  }
+  .mg-stage-bar {
+    font-size: 9px;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+  }
+  .mg-progress-track {
+    height: 4px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .arc-canvas-wrap {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-bottom: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .arc-canvas {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .mg-sw-list,
+  .mg-sw-global {
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+  .mg-sw-row {
+    padding: 3.5px 7px;
+    border-radius: 6px;
+    gap: 6px;
+  }
+  .mg-sw-meta {
+    font-size: 9.5px;
+    line-height: 1.2;
+  }
+  .mg-sw-meta span {
+    font-size: 8px;
+  }
+  .mg-toggle {
+    min-width: 62px;
+    font-size: 8.5px;
+    padding: 3.5px 6px;
+  }
+  .mg-ticket {
+    padding: 6px 8px;
+    margin-bottom: 4px;
+  }
+  .mg-ticket-head {
+    margin-bottom: 3px;
+  }
+  .mg-code {
+    font-size: 9.5px;
+    padding: 1px 6px;
+  }
+  .mg-ticket-sum {
+    font-size: 10.5px !important;
+    margin-bottom: 2px;
+  }
+  .mg-ticket-det {
+    font-size: 9.5px;
+  }
+  .term-banner {
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    font-size: 9.5px;
+  }
+  .mg-subtabs,
+  .term-filters {
+    margin-bottom: 4px;
+    gap: 4px;
+  }
+  .mg-scan-area {
+    gap: 3.5px;
+  }
+  .mg-scan-btn {
+    padding: 4.5px 8px;
+    font-size: 9.5px;
+  }
+  .mg-guards-grid {
+    gap: 4px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .mg-guard-btn {
+    padding: 4px 6px;
+    gap: 1px;
+  }
+  .mg-guard-k { font-size: 7.5px; }
+  .mg-guard-v { font-size: 8.5px; }
+  .mg-vault-grid {
+    gap: 5px;
+    margin-bottom: 0;
+  }
+  .mg-vault-col {
+    padding: 4px 4px;
+  }
+  .mg-vault-title { font-size: 8.5px; }
+  .mg-vault-digit { font-size: 14px; margin: 1px 0; }
+  .mg-vault-sub { font-size: 7.5px; margin-bottom: 3px; }
+  .mg-bit { padding: 3px 3px; font-size: 8.5px; }
+  .cli-goals {
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+  .cli-goal {
+    padding: 2.5px 6px;
+    font-size: 8.5px;
   }
   .cli-console {
-    height: 82px;
+    flex: 1 1 0;
+    height: auto;
+    min-height: 60px;
+    margin-bottom: 0;
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+  .cli-input-row {
+    margin-bottom: 4px;
+    padding: 2px 5px;
+  }
+  .cli-chips {
+    gap: 3.5px;
+    margin-bottom: 0;
+  }
+  .cli-chip {
+    font-size: 9px;
+    padding: 3px 6px;
+  }
+  .web-resp-box {
+    padding: 5px 7px;
+    font-size: 9px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .mg-chef-grid {
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+  .mg-chef-pane {
+    padding: 4px 7px;
+  }
+  .mg-chef-val {
+    font-size: 10px;
+  }
+  .mg-step-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 10.5px;
+  }
+  .term-footer-slot {
+    padding: 4px 8px;
+  }
+  .arc-btn,
+  .term-submit-btn {
+    padding: 6px 8px;
+    font-size: 9.5px;
+  }
+  .les-card {
+    padding: 7px 9px;
+    margin-bottom: 4px;
+  }
+  .les-title { font-size: 11.5px; margin-bottom: 3px; }
+  .les-analogy { font-size: 10px; margin-bottom: 5px; }
+  .les-visual { padding: 5px 8px; font-size: 9.5px; margin-bottom: 5px; }
+  .les-takeaway { font-size: 9.5px; }
+  .mg-end-card {
+    padding: 10px 12px;
+  }
+  .mg-end-title { font-size: 13px; }
+  .mg-end-stars { font-size: 18px; margin: 2px 0 5px; }
+  .mg-end-msg { font-size: 10px; margin-bottom: 8px; }
+}
+@media (max-height: 540px) and (min-width: 520px) {
+  .mg-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 8px;
+    align-items: stretch;
+  }
+  .mg-split-vis {
+    height: 100%;
+  }
+  .mg-split-vis .arc-canvas-wrap {
+    flex: 1 1 0;
+    height: 100%;
+  }
+  .mg-split-ctrl {
+    overflow-y: auto;
+    justify-content: center;
+    gap: 4px;
   }
 }
 `;
@@ -1923,6 +2203,8 @@ class TerminalOverlay {
     this.hearts = 3;
     this.earnedStars = 3;
     this.notice = null;
+    this.noticeTimer = null;
+    this.confirmSkipBootcamp = false;
     this.lastFailReason = '';
     this.isDrillMode = false;
     this.seenStages = new Set();
@@ -2109,6 +2391,11 @@ class TerminalOverlay {
     this.lessonSlide = 0;
     this.hearts = 3;
     this.notice = null;
+    if (this.noticeTimer) {
+      clearTimeout(this.noticeTimer);
+      this.noticeTimer = null;
+    }
+    this.confirmSkipBootcamp = false;
     this.lastFailReason = '';
     this.isDrillMode = false;
     this.seenStages.clear();
@@ -2220,6 +2507,10 @@ class TerminalOverlay {
 
   renderTopNotice() {
     if (!this.noticeSlotEl) return;
+    if (this.noticeTimer) {
+      clearTimeout(this.noticeTimer);
+      this.noticeTimer = null;
+    }
     if (!this.notice || this.view !== 'play') {
       this.noticeSlotEl.innerHTML = '';
       this.noticeSlotEl.classList.remove('is-visible');
@@ -2238,6 +2529,13 @@ class TerminalOverlay {
       this.renderTopNotice();
     });
     this.noticeSlotEl.classList.add('is-visible');
+    this.noticeTimer = setTimeout(() => {
+      if (this.isOpen && this.notice) {
+        this.notice = null;
+        this.noticeSlotEl.innerHTML = '';
+        this.noticeSlotEl.classList.remove('is-visible');
+      }
+    }, this.notice.ok ? 3600 : 4800);
   }
 
   syncPinnedFooter() {
@@ -2403,12 +2701,45 @@ class TerminalOverlay {
     this.navEl.appendChild(tabsWrap);
 
     if (this.view === 'learn') {
+      const rightActions = document.createElement('div');
+      rightActions.style.display = 'flex';
+      rightActions.style.gap = '6px';
+      rightActions.style.alignItems = 'center';
+
+      // Safe 2-tap confirm Skip Bootcamp ONLY inside Learn tab (never during Play or Victory so stray taps never skip Act 1!)
+      if (meta.isBootcamp && typeof this.onSkipBootcamp === 'function') {
+        const skipBootBtn = document.createElement('button');
+        skipBootBtn.type = 'button';
+        skipBootBtn.className = 'term-skip-btn';
+        skipBootBtn.style.borderColor = '#64748b';
+        skipBootBtn.style.color = '#cbd5e1';
+        skipBootBtn.textContent = this.confirmSkipBootcamp
+          ? 'CONFIRM: SKIP TO ACT 2'
+          : 'SKIP ACT 1?';
+        skipBootBtn.addEventListener('click', () => {
+          soundManager.playSfx('tap');
+          if (!this.confirmSkipBootcamp) {
+            this.confirmSkipBootcamp = true;
+            skipBootBtn.style.borderColor = '#ef4444';
+            skipBootBtn.style.color = '#fecaca';
+            skipBootBtn.textContent = 'CONFIRM: SKIP TO ACT 2';
+            return;
+          }
+          soundManager.playSfx('interact');
+          this.confirmSkipBootcamp = false;
+          this.onSkipBootcamp();
+          this.close();
+        });
+        rightActions.appendChild(skipBootBtn);
+      }
+
       const skipBtn = document.createElement('button');
       skipBtn.type = 'button';
       skipBtn.className = 'term-skip-btn';
       skipBtn.textContent = 'SKIP LESSON >>';
       skipBtn.addEventListener('click', () => {
         soundManager.playSfx('interact');
+        this.confirmSkipBootcamp = false;
         if (solved && !this.isDrillMode) {
           this.view = 'victory';
         } else {
@@ -2416,19 +2747,11 @@ class TerminalOverlay {
         }
         this.render();
       });
-      this.navEl.appendChild(skipBtn);
-    } else if (meta.isBootcamp && typeof this.onSkipBootcamp === 'function') {
-      const skipBootBtn = document.createElement('button');
-      skipBootBtn.type = 'button';
-      skipBootBtn.className = 'term-skip-btn';
-      skipBootBtn.textContent = 'SKIP BOOTCAMP -> ACT 2';
-      skipBootBtn.addEventListener('click', () => {
-        soundManager.playSfx('interact');
-        this.onSkipBootcamp();
-        this.close();
-      });
-      this.navEl.appendChild(skipBootBtn);
+      rightActions.appendChild(skipBtn);
+      this.navEl.appendChild(rightActions);
     }
+
+    this.bodyEl.classList.toggle('is-play-mode', this.view === 'play');
 
     if (this.view === 'learn') {
       this.renderTopNotice();

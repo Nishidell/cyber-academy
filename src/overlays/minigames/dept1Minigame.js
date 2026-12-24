@@ -527,11 +527,17 @@ export class Dept1Minigame {
         <span>STAGE 2 / 2: ACCOUNT PERMISSION SWITCHBOARD</span>
         <span>LIVE SERVER BLADE RACK</span>
       </div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-rack-canvas" width="360" height="64"></canvas>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-rack-canvas" width="360" height="64"></canvas>
+          </div>
+        </div>
+        <div class="mg-split-ctrl">
+          <div class="mg-sw-list"></div>
+          <div class="mg-sw-global" style="margin-bottom:0;"></div>
+        </div>
       </div>
-      <div class="mg-sw-list"></div>
-      <div class="mg-sw-global"></div>
       <div class="term-actions">
         <button type="button" class="term-submit-btn js-apply">
           APPLY SWITCHBOARD &amp; RESTORE KIOSK

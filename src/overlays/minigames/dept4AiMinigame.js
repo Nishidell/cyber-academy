@@ -380,15 +380,21 @@ export class Dept4AiMinigame {
         <span>PACKET ${this.idx + 1} / ${packets.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap">
-        <canvas class="arc-canvas js-ai-canvas" width="380" height="142"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:7px;padding:7px 10px;">
-        <div class="mg-ticket-head" style="margin-bottom:3px;">
-          <span class="mg-code">INCOMING // ${pkt.source}</span>
-          <span class="mg-time">READ -> TAP BLOCK OR ALLOW</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap">
+            <canvas class="arc-canvas js-ai-canvas" width="380" height="142"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="margin-bottom:0;font-size:11px;">${pkt.text}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;padding:7px 10px;">
+            <div class="mg-ticket-head" style="margin-bottom:3px;">
+              <span class="mg-code">INCOMING // ${pkt.source}</span>
+              <span class="mg-time">READ -> TAP BLOCK OR ALLOW</span>
+            </div>
+            <div class="mg-ticket-sum" style="margin-bottom:0;font-size:11px;">${pkt.text}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-danger js-block">&lt;-- QUARANTINE (LASER)</button>

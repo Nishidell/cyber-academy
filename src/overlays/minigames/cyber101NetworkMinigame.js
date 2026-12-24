@@ -54,16 +54,22 @@ export class Cyber101NetworkMinigame {
         <span>CONCEPT ${this.streetIdx + 1} / ${items.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-street-cv" width="380" height="86"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:0;">
-        <div class="mg-ticket-head">
-          <span class="mg-code">MATCH THE INTERNET BUILDING BLOCK</span>
-          <span class="mg-time">PICK 1 BELOW</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-street-cv" width="380" height="86"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.clue}</div>
-        <div class="mg-ticket-det" style="color:#cbd5e1;">Analogy: ${cur.analogy}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;">
+            <div class="mg-ticket-head">
+              <span class="mg-code">MATCH THE INTERNET BUILDING BLOCK</span>
+              <span class="mg-time">PICK 1 BELOW</span>
+            </div>
+            <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.clue}</div>
+            <div class="mg-ticket-det" style="color:#cbd5e1;">Analogy: ${cur.analogy}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">${btnsHtml}</div>
     `;
@@ -147,16 +153,22 @@ export class Cyber101NetworkMinigame {
         <span>VISITOR ${this.portIdx + 1} / ${visitors.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap mg-editable-cue" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-port-cv" width="380" height="90" style="cursor:pointer;"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:0;">
-        <div class="mg-ticket-head">
-          <span class="mg-code">KNOCKING AT SERVER HALLWAY</span>
-          <span class="mg-time">TAP MATCHING PORT DOOR</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap mg-editable-cue" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-port-cv" width="380" height="90" style="cursor:pointer;"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.visitor}</div>
-        <div class="mg-ticket-det" style="color:#cbd5e1;">${cur.detail}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;">
+            <div class="mg-ticket-head">
+              <span class="mg-code">KNOCKING AT SERVER HALLWAY</span>
+              <span class="mg-time">TAP MATCHING PORT DOOR</span>
+            </div>
+            <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.visitor}</div>
+            <div class="mg-ticket-det" style="color:#cbd5e1;">${cur.detail}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-nav js-door" data-p="22" style="font-size:9.5px;">PORT 22</button>

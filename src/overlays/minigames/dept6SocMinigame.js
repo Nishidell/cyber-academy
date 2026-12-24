@@ -89,16 +89,22 @@ export class Dept6SocMinigame {
         <span>ALERT ${this.alertIdx + 1} / ${alerts.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap">
-        <canvas class="arc-canvas js-siem-cv" width="380" height="106"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:0;padding:8px 10px;">
-        <div class="mg-ticket-head" style="margin-bottom:4px;">
-          <span class="mg-code">HOST: ${al.host}</span>
-          <span class="mg-time">TIME: ${al.time}</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap">
+            <canvas class="arc-canvas js-siem-cv" width="380" height="106"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="margin-bottom:3px;font-size:11.5px;">${al.title}</div>
-        <div class="mg-ticket-det" style="font-size:10.5px;color:#cbd5e1;">${al.detail}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;padding:8px 10px;">
+            <div class="mg-ticket-head" style="margin-bottom:4px;">
+              <span class="mg-code">HOST: ${al.host}</span>
+              <span class="mg-time">TIME: ${al.time}</span>
+            </div>
+            <div class="mg-ticket-sum" style="margin-bottom:3px;font-size:11.5px;">${al.title}</div>
+            <div class="mg-ticket-det" style="font-size:10.5px;color:#cbd5e1;">${al.detail}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-safe js-benign">CLOSE (BENIGN / SCHEDULED)</button>

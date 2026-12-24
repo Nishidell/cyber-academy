@@ -436,6 +436,108 @@ const ARCADE_CSS = `
     grid-template-columns: 1fr;
   }
 }
+@media (max-height: 540px) {
+  .arc-backdrop {
+    padding: 3px 6px;
+  }
+  .arc-shell {
+    width: min(860px, 99vw);
+    height: calc(100dvh - 6px);
+    max-height: calc(100dvh - 6px);
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .arc-screen {
+    flex: 1;
+    height: 100%;
+    max-height: none;
+    border-radius: 7px;
+  }
+  .arc-chin {
+    display: none;
+  }
+  .arc-bar {
+    padding: 3px 8px;
+  }
+  .arc-title { font-size: 10px; }
+  .arc-exit-btn { height: 22px; font-size: 9px; padding: 0 7px; }
+  .arc-tabs {
+    padding: 3px 8px;
+    gap: 4px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .arc-tab {
+    font-size: 8.5px;
+    padding: 2.5px 6px;
+    white-space: nowrap;
+  }
+  .arc-notice {
+    position: absolute;
+    top: 56px;
+    left: 8px;
+    right: 8px;
+    z-index: 19;
+    padding: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+  .arc-notice-box {
+    pointer-events: auto;
+    background: rgba(15, 23, 42, 0.96);
+    padding: 4px 8px;
+    font-size: 9px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.78);
+  }
+  .arc-body {
+    padding: 5px 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .arc-hud-row {
+    font-size: 9px;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+  }
+  .arc-stage-canvas {
+    flex: 1 1 0;
+    min-height: 0;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+  .arc-lobby-grid {
+    gap: 6px;
+  }
+  .arc-card {
+    padding: 6px 8px;
+    gap: 3px;
+  }
+  .arc-card-name { font-size: 10.5px; }
+  .arc-card-desc { font-size: 8.5px; line-height: 1.25; }
+  .ciph-grid { gap: 2px; margin-bottom: 4px; width: min(190px, 100%); }
+  .ciph-row { gap: 2px; }
+  .ciph-cell { height: 20px; font-size: 11px; }
+  .ciph-kb { gap: 2px; }
+  .ciph-key { min-width: 22px; height: 22px; font-size: 9.5px; }
+  .e2048-board { gap: 4px; padding: 5px; width: min(230px, 100%); }
+  .e2048-cell { height: 37px; }
+  .e2048-val { font-size: 10px; }
+  .swp-grid { gap: 2.5px; padding: 4px; width: min(220px, 100%); }
+  .swp-cell { height: 24px; font-size: 10.5px; }
+  .arc-footer {
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  .arc-action-btn {
+    padding: 5px 8px;
+    font-size: 9.5px;
+  }
+}
 `;
 
 class ArcadeCabinetOverlay {

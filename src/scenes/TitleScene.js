@@ -6,6 +6,113 @@ import { touchControls } from '../overlays/TouchControls.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { prologueOverlay } from '../overlays/PrologueOverlay.js';
 
+// Crisp 5x7 Retro GBA Pixel-Art Bitmap Font (100% offline, zero external fonts)
+const PIXEL_FONT_5X7 = {
+  A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'],
+  C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
+  D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'],
+  E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
+  F: ['#####', '#....', '#....', '####.', '#....', '#....', '#....'],
+  G: ['.####', '#....', '#....', '#.###', '#...#', '#...#', '.####'],
+  H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+  I: ['.###.', '..#..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+  J: ['..###', '...#.', '...#.', '...#.', '#..#.', '#..#.', '.##..'],
+  K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
+  L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+  M: ['#...#', '##.##', '#.#.#', '#.#.#', '#...#', '#...#', '#...#'],
+  N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
+  O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+  Q: ['.###.', '#...#', '#...#', '#...#', '#.#.#', '#..#.', '.##.#'],
+  R: ['####.', '#...#', '#...#', '####.', '#.#..', '#..#.', '#...#'],
+  S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+  T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+  U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+  V: ['#...#', '#...#', '#...#', '#...#', '#...#', '.#.#.', '..#..'],
+  W: ['#...#', '#...#', '#...#', '#.#.#', '#.#.#', '##.##', '#...#'],
+  X: ['#...#', '#...#', '.#.#.', '..#..', '.#.#.', '#...#', '#...#'],
+  Y: ['#...#', '#...#', '.#.#.', '..#..', '..#..', '..#..', '..#..'],
+  Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
+  0: ['.###.', '#..##', '#.#.#', '#.#.#', '##..#', '#...#', '.###.'],
+  1: ['..#..', '.##..', '..#..', '..#..', '..#..', '..#..', '.###.'],
+  2: ['.###.', '#...#', '....#', '..##.', '.#...', '#....', '#####'],
+  3: ['####.', '....#', '....#', '.###.', '....#', '....#', '####.'],
+  4: ['#...#', '#...#', '#...#', '#####', '....#', '....#', '....#'],
+  5: ['#####', '#....', '####.', '....#', '....#', '#...#', '.###.'],
+  6: ['.###.', '#....', '####.', '#...#', '#...#', '#...#', '.###.'],
+  7: ['#####', '....#', '...#.', '..#..', '.#...', '.#...', '.#...'],
+  8: ['.###.', '#...#', '#...#', '.###.', '#...#', '#...#', '.###.'],
+  9: ['.###.', '#...#', '#...#', '.####', '....#', '...#.', '.##..'],
+  ':': ['.....', '..#..', '..#..', '.....', '..#..', '..#..', '.....'],
+  '/': ['....#', '...#.', '...#.', '..#..', '.#...', '.#...', '#....'],
+  '|': ['..#..', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
+  '+': ['.....', '..#..', '..#..', '#####', '..#..', '..#..', '.....'],
+  '?': ['.###.', '#...#', '...#.', '..#..', '..#..', '.....', '..#..'],
+  '>': ['#....', '.#...', '..#..', '...#.', '..#..', '.#...', '#....'],
+  '!': ['..#..', '..#..', '..#..', '..#..', '..#..', '.....', '..#..'],
+  '-': ['.....', '.....', '.....', '#####', '.....', '.....', '.....'],
+  '.': ['.....', '.....', '.....', '.....', '.....', '.....', '..#..'],
+  '&': ['.##..', '#..#.', '.##..', '.#.#.', '#..#.', '#..#.', '.##.#'],
+  ' ': ['.....', '.....', '.....', '.....', '.....', '.....', '.....']
+};
+
+function drawPixelGlyph(ctx, ch, ox, oy, scale, colorFn) {
+  const glyph = PIXEL_FONT_5X7[ch] || PIXEL_FONT_5X7[' '];
+  for (let r = 0; r < 7; r += 1) {
+    const rowStr = glyph[r];
+    for (let c = 0; c < 5; c += 1) {
+      if (rowStr[c] !== '#') continue;
+      ctx.fillStyle = typeof colorFn === 'function' ? colorFn(r, c) : colorFn;
+      ctx.fillRect(ox + c * scale, oy + r * scale, scale, scale);
+    }
+  }
+}
+
+function measurePixelText(text, scale = 1, gap = 1) {
+  let w = 0;
+  const upper = String(text || '').toUpperCase();
+  for (let i = 0; i < upper.length; i += 1) {
+    const ch = upper[i];
+    const cw = ch === ' ' ? 3 * scale : 5 * scale;
+    w += cw + (i < upper.length - 1 ? gap * scale : 0);
+  }
+  return w;
+}
+
+function drawPixelTextLine(ctx, text, x, y, scale = 1, color = '#f8fafc', shadowColor = null, gap = 1) {
+  const upper = String(text || '').toUpperCase();
+  let cx = x;
+  for (let i = 0; i < upper.length; i += 1) {
+    const ch = upper[i];
+    if (ch !== ' ') {
+      if (shadowColor) {
+        drawPixelGlyph(ctx, ch, cx, y + scale, scale, shadowColor);
+      }
+      drawPixelGlyph(ctx, ch, cx, y, scale, color);
+      cx += (5 + gap) * scale;
+    } else {
+      cx += (3 + gap) * scale;
+    }
+  }
+}
+
+// Renders crisp integer-pixel text onto a <canvas> element for buttons & badges
+function renderPixelLabelCanvas(canvas, text, { scale = 2, color = '#f8fafc', shadow = '#040b18', gap = 1 } = {}) {
+  if (!canvas) return;
+  const upper = String(text || '').toUpperCase();
+  const w = Math.max(8, measurePixelText(upper, scale, gap));
+  const h = 7 * scale + (shadow ? scale : 0);
+  canvas.width = w;
+  canvas.height = h;
+  canvas.style.width = `${w}px`;
+  canvas.style.height = `${h}px`;
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  ctx.clearRect(0, 0, w, h);
+  drawPixelTextLine(ctx, upper, 0, 0, scale, color, shadow, gap);
+}
+
 const TITLE_SCREEN_CSS = `
 .title-overlay,
 .title-overlay * {
@@ -18,11 +125,17 @@ const TITLE_SCREEN_CSS = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 12px;
-  background: radial-gradient(circle at center, rgba(6, 13, 25, 0.34), rgba(6, 13, 25, 0.72));
+  justify-content: space-between;
+  padding: 14px 12px 18px;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 10, 24, 0.52) 0%,
+    rgba(4, 10, 24, 0.14) 44%,
+    rgba(4, 10, 24, 0.7) 100%
+  );
   font-family: monospace;
   text-align: center;
+  user-select: none;
 }
 .title-overlay::before {
   content: '';
@@ -32,170 +145,171 @@ const TITLE_SCREEN_CSS = `
   background: repeating-linear-gradient(
     to bottom,
     rgba(6, 13, 25, 0) 0px,
-    rgba(6, 13, 25, 0) 2px,
-    rgba(6, 13, 25, 0.12) 3px,
-    rgba(6, 13, 25, 0.12) 4px
+    rgba(6, 13, 25, 0) 3px,
+    rgba(6, 13, 25, 0.08) 4px
   );
 }
-.title-card {
+.title-hero {
   position: relative;
   z-index: 1;
-  width: min(460px, 92vw);
-  background: rgba(15, 23, 42, 0.95);
-  border: 2px solid #2b4c7e;
-  border-radius: 12px;
-  padding: 18px 22px;
+  width: min(560px, 95vw);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 42px rgba(2, 6, 23, 0.85);
+  margin-top: 2px;
 }
-.title-rivet {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: #2b4c7e;
+.title-pixel-logo {
+  width: min(520px, 94vw);
+  height: auto;
+  max-height: 44vh;
+  object-fit: contain;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 6px 14px rgba(2, 6, 23, 0.88));
 }
-.title-rivet.tl { top: 8px; left: 8px; }
-.title-rivet.tr { top: 8px; right: 8px; }
-.title-rivet.bl { bottom: 8px; left: 8px; }
-.title-rivet.br { bottom: 8px; right: 8px; }
-.title-head {
+.title-menu-stack {
+  position: relative;
+  z-index: 1;
+  width: min(520px, 95vw);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
 }
-.title-badge {
+/* Stepped 8-bit Pixel Status Pill (zero smooth rounding) */
+.title-status-strip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: #13223b;
-  border: 1px solid #2b4c7e;
-  color: #38bdf8;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(6, 13, 25, 0.86);
+  border: 2px solid #2b4c7e;
+  box-shadow:
+    0 3px 0 0 #040b18,
+    inset 0 2px 0 rgba(56, 189, 248, 0.16);
 }
-.title-main {
-  margin: 0;
-  color: #f8fafc;
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 2.2px;
-  line-height: 1.1;
+.title-save-dot {
+  width: 7px;
+  height: 7px;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+  flex-shrink: 0;
 }
-.title-save-info {
-  width: 100%;
+.title-cta-wrap {
+  width: min(296px, 84vw);
+}
+.title-secondary-row {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+/* Authentic Stepped 8-Bit Pixel-Art Buttons (zero rounded corners, hard pixel shadows!) */
+.title-px-btn {
+  position: relative;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 10.5px;
-  font-weight: 800;
-  color: #cbd5e1;
-  background: #13223b;
-  border: 1px solid #2b4c7e;
-  border-radius: 8px;
-  padding: 7px 10px;
-  letter-spacing: 0.4px;
-}
-.title-save-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: #4ade80;
-  box-shadow: 0 0 6px rgba(74, 222, 128, 0.7);
-  flex-shrink: 0;
-}
-.title-grid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 9px;
-}
-.title-grid.is-single {
-  grid-template-columns: 1fr;
-}
-.title-btn {
-  width: 100%;
-  min-height: 42px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-family: monospace;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
+  border-radius: 0;
   cursor: pointer;
-  box-shadow: 0 3px 0 0 #060d19;
-  transition: transform 80ms ease, box-shadow 80ms ease, border-color 120ms ease;
+  outline: none;
+  transition: transform 70ms steps(2), filter 100ms ease;
 }
-.title-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #060d19;
+.title-px-btn:active {
+  transform: translateY(3px);
 }
-.title-btn.is-primary {
+.title-px-btn.is-primary {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
   background: #4ade80;
-  border: 2px solid #060d19;
-  color: #060d19;
+  border: 2px solid #040b18;
+  box-shadow:
+    inset 0 3px 0 #86efac,
+    inset 0 -3px 0 #16a34a,
+    0 4px 0 0 #040b18,
+    0 0 18px rgba(74, 222, 128, 0.45);
 }
-.title-btn.is-primary:hover {
+.title-px-btn.is-primary:hover {
   filter: brightness(1.06);
 }
-.title-btn.is-secondary {
-  background: #13223b;
-  border: 2px solid #2b4c7e;
-  color: #f8fafc;
+.title-px-btn.is-primary:active {
+  box-shadow:
+    inset 0 2px 0 #86efac,
+    0 1px 0 0 #040b18;
 }
-.title-btn.is-secondary:hover {
-  border-color: #38bdf8;
+.title-px-btn.is-ghost {
+  min-height: 36px;
+  padding: 8px 13px;
+  background: rgba(11, 20, 38, 0.9);
+  border: 2px solid #38bdf8;
+  box-shadow:
+    inset 0 2px 0 rgba(125, 211, 252, 0.25),
+    inset 0 -2px 0 rgba(4, 11, 24, 0.65),
+    0 4px 0 0 #040b18;
 }
-.title-btn.is-gold {
-  min-height: 38px;
-  font-size: 11px;
-  background: #0f172a;
-  border: 1px solid #facc15;
-  color: #facc15;
+.title-px-btn.is-ghost:hover {
+  background: rgba(19, 34, 59, 0.96);
+  border-color: #7dd3fc;
 }
-.title-btn.is-gold:hover {
-  background: #13223b;
+.title-px-btn.is-ghost:active {
+  box-shadow: 0 1px 0 0 #040b18;
 }
-.title-btn.is-util {
-  min-height: 38px;
-  font-size: 11px;
-  background: #0f172a;
-  border: 1px solid #2b4c7e;
-  color: #cbd5e1;
+.title-px-btn.is-gold {
+  min-height: 36px;
+  padding: 8px 13px;
+  background: rgba(11, 20, 38, 0.9);
+  border: 2px solid #facc15;
+  box-shadow:
+    inset 0 2px 0 rgba(254, 240, 138, 0.24),
+    inset 0 -2px 0 rgba(4, 11, 24, 0.65),
+    0 4px 0 0 #040b18;
 }
-.title-btn.is-util:hover {
-  border-color: #38bdf8;
-  color: #f8fafc;
+.title-px-btn.is-gold:hover {
+  background: rgba(34, 28, 12, 0.94);
 }
-.title-btn svg {
+.title-px-btn.is-gold:active {
+  box-shadow: 0 1px 0 0 #040b18;
+}
+.px-label {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+.title-px-btn svg {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
+  shape-rendering: crispEdges;
 }
-@media (max-height: 420px) {
-  .title-card {
-    padding: 13px 16px;
-    gap: 8px;
+@media (max-height: 440px) {
+  .title-overlay {
+    padding: 7px 10px 10px;
   }
-  .title-main { font-size: 19px; }
-  .title-save-info { padding: 5px 8px; font-size: 10px; }
-  .title-btn { min-height: 36px; font-size: 11px; padding: 6px 10px; }
-  .title-btn.is-gold,
-  .title-btn.is-util { min-height: 33px; font-size: 10.5px; }
+  .title-pixel-logo {
+    width: min(410px, 80vw);
+    max-height: 45vh;
+  }
+  .title-menu-stack {
+    gap: 6px;
+  }
+  .title-status-strip {
+    padding: 4px 9px;
+  }
+  .title-px-btn.is-primary {
+    min-height: 36px;
+    padding: 7px 14px;
+  }
+  .title-px-btn.is-ghost,
+  .title-px-btn.is-gold {
+    min-height: 31px;
+    padding: 6px 10px;
+  }
 }
 `;
 
@@ -203,6 +317,8 @@ export class TitleScene extends Phaser.Scene {
   constructor() {
     super('TitleScene');
     this.overlayEl = null;
+    this.logoCanvas = null;
+    this.lastPulsePhase = -1;
     this.confirmNewGame = false;
   }
 
@@ -212,7 +328,6 @@ export class TitleScene extends Phaser.Scene {
     soundManager.setOutdoorAmbience(false);
     soundManager.playBgm();
 
-    // Render live sunlit Campus Quad panning gently behind the Title Screen
     this.buildAnimatedBackdrop();
     this.buildOverlayUi();
 
@@ -233,7 +348,6 @@ export class TitleScene extends Phaser.Scene {
       }
     });
 
-    // Scatter static oak & pine trees from the Quad map for a rich live preview
     const objLayer = map.getObjectLayer('objects');
     if (objLayer) {
       for (const obj of objLayer.objects) {
@@ -259,10 +373,192 @@ export class TitleScene extends Phaser.Scene {
   }
 
   update(time) {
-    // Smooth horizontal pan across the sunlit eco-campus backdrop
     const maxOffset = Math.max(20, (this.mapWidth - this.scale.width) / 2);
     const cx = this.mapWidth / 2 + Math.sin(time / 4800) * Math.min(72, maxOffset);
     this.cameras.main.centerOn(cx, this.mapHeight * 0.56);
+
+    // Subtle 4-step pixel animation for circuit nodes & shield sparkle on the arched logo!
+    const pulsePhase = Math.floor(time / 380) % 4;
+    if (this.logoCanvas && pulsePhase !== this.lastPulsePhase) {
+      this.lastPulsePhase = pulsePhase;
+      this.drawPixelArchLogo(this.logoCanvas, pulsePhase);
+    }
+  }
+
+  // Draws the frameless arched GBA pixel-art cyber logo onto a crisp 224x86 integer pixel canvas!
+  drawPixelArchLogo(canvas, pulsePhase = 0) {
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const W = canvas.width;
+    const H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    const midX = Math.floor(W / 2);
+
+    // 1. Stepped 45-degree Pixel Circuit Traces radiating symmetrically from the Shield Crest
+    const traceCol = '#38bdf8';
+    const nodeLit = pulsePhase % 2 === 0 ? '#4ade80' : '#7dd3fc';
+    const nodeAlt = pulsePhase % 2 === 1 ? '#4ade80' : '#38bdf8';
+
+    // Dark pixel backing behind traces for readability over sunlit trees
+    ctx.fillStyle = '#040b18';
+    ctx.fillRect(26, 20, 40, 4);
+    ctx.fillRect(64, 14, 34, 4);
+    ctx.fillRect(158, 20, 40, 4);
+    ctx.fillRect(126, 14, 34, 4);
+
+    // Left stepped trace
+    ctx.fillStyle = traceCol;
+    ctx.fillRect(28, 21, 36, 2);
+    ctx.fillRect(62, 19, 4, 2);
+    ctx.fillRect(64, 17, 4, 2);
+    ctx.fillRect(66, 15, 32, 2);
+    // Right stepped trace
+    ctx.fillRect(160, 21, 36, 2);
+    ctx.fillRect(158, 19, 4, 2);
+    ctx.fillRect(156, 17, 4, 2);
+    ctx.fillRect(126, 15, 32, 2);
+
+    // Blinking square pixel circuit nodes
+    const drawNode = (nx, ny, col) => {
+      ctx.fillStyle = '#040b18';
+      ctx.fillRect(nx - 1, ny - 1, 6, 6);
+      ctx.fillStyle = col;
+      ctx.fillRect(nx, ny, 4, 4);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(nx, ny, 1, 1);
+    };
+    drawNode(24, 20, nodeLit);
+    drawNode(64, 14, nodeAlt);
+    drawNode(156, 14, nodeAlt);
+    drawNode(196, 20, nodeLit);
+
+    // 2. Pixel-Art Blue Shield Cyber Crest at Top Center (x: midX - 11 .. midX + 11, y: 3..25)
+    const sx = midX - 10;
+    const sy = 4;
+    // Hard 1px dark outline silhouette
+    ctx.fillStyle = '#040b18';
+    ctx.fillRect(sx + 2, sy - 1, 16, 2);
+    ctx.fillRect(sx, sy + 1, 20, 12);
+    ctx.fillRect(sx + 2, sy + 13, 16, 3);
+    ctx.fillRect(sx + 4, sy + 16, 12, 3);
+    ctx.fillRect(sx + 7, sy + 19, 6, 2);
+    // Bright cyan shield outer plate
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(sx + 2, sy + 1, 16, 11);
+    ctx.fillRect(sx + 4, sy + 12, 12, 3);
+    ctx.fillRect(sx + 6, sy + 15, 8, 3);
+    ctx.fillRect(sx + 8, sy + 18, 4, 1);
+    // Dark navy inner core
+    ctx.fillStyle = '#0c1c36';
+    ctx.fillRect(sx + 4, sy + 3, 12, 8);
+    ctx.fillRect(sx + 6, sy + 11, 8, 3);
+    ctx.fillRect(sx + 8, sy + 14, 4, 2);
+    // Bright top-left pixel specular gleam
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(sx + 3, sy + 2, 4, 1);
+    ctx.fillRect(sx + 3, sy + 3, 1, 3);
+    // Crisp emerald pixel checkmark inside shield
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(sx + 6, sy + 8, 2, 2);
+    ctx.fillRect(sx + 8, sy + 10, 2, 2);
+    ctx.fillRect(sx + 10, sy + 8, 2, 2);
+    ctx.fillRect(sx + 12, sy + 6, 2, 2);
+
+    // 3. Arched Chunky 2x Pixel-Art Title: "CYBER ACADEMY"
+    const titleStr = 'CYBER ACADEMY';
+    const scale = 2;
+    const charW = 5 * scale; // 10px
+    const step = 12; // 10px glyph + 2px spacing
+    const spaceStep = 8;
+
+    // Precompute exact horizontal widths so the arch is perfectly symmetric!
+    const positions = [];
+    let cursor = 0;
+    for (let i = 0; i < titleStr.length; i += 1) {
+      const ch = titleStr[i];
+      positions.push({ ch, x: cursor });
+      cursor += ch === ' ' ? spaceStep : step;
+    }
+    const totalW = cursor - 2;
+    const startX = Math.floor((W - totalW) / 2);
+    const baseTopY = 30;
+    const archDepth = 12; // Outer letters drop 12px along a crisp pixel arch!
+
+    for (const item of positions) {
+      if (item.ch === ' ') continue;
+      const gx = startX + item.x;
+      const centerX = gx + charW / 2;
+      const norm = (centerX - midX) / (totalW / 2); // -1 .. +1
+      const gy = baseTopY + Math.round(archDepth * norm * norm);
+
+      // Pass A: Thick 2px dark navy outline + hard 3D bottom drop shadow
+      const outlineOffsets = [
+        [-2, 0], [2, 0], [0, -2], [0, 2],
+        [-2, -2], [2, -2], [-2, 2], [2, 2],
+        [-2, 4], [0, 4], [2, 4]
+      ];
+      for (const [ox, oy] of outlineOffsets) {
+        drawPixelGlyph(ctx, item.ch, gx + ox, gy + oy, scale, '#040b18');
+      }
+
+      // Pass B: Deep steel-blue 3D pixel extrusion block
+      drawPixelGlyph(ctx, item.ch, gx, gy + 2, scale, '#0c3562');
+
+      // Pass C: Multi-band cyber-metallic pixel fill (white top -> sky -> electric cyan -> deep blue)
+      drawPixelGlyph(ctx, item.ch, gx, gy, scale, (row) => {
+        if (row <= 1) return '#f8fafc';
+        if (row === 2) return '#bae6fd';
+        if (row <= 4) return '#38bdf8';
+        return '#0ea5e9';
+      });
+    }
+
+    // Subtle animated pixel sparkles flanking the arched title!
+    const drawSparkle = (px, py, active) => {
+      if (!active) return;
+      ctx.fillStyle = '#fef08a';
+      ctx.fillRect(px, py - 2, 1, 5);
+      ctx.fillRect(px - 2, py, 5, 1);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(px, py, 1, 1);
+    };
+    drawSparkle(24, 38, pulsePhase === 0 || pulsePhase === 1);
+    drawSparkle(200, 38, pulsePhase === 2 || pulsePhase === 3);
+    drawSparkle(midX, 27, pulsePhase === 1 || pulsePhase === 3);
+
+    // 4. Stepped Pixel-Art Subtitle Banner: "THE BADGE TRIAL"
+    const subText = 'THE BADGE TRIAL';
+    const subW = measurePixelText(subText, 1, 1);
+    const barW = subW + 26;
+    const barX = Math.floor((W - barW) / 2);
+    const barY = 66;
+    const barH = 15;
+
+    // Stepped pixel border box
+    ctx.fillStyle = '#040b18';
+    ctx.fillRect(barX - 1, barY + 1, barW + 2, barH - 2);
+    ctx.fillRect(barX + 1, barY - 1, barW - 2, barH + 2);
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(barX, barY + 1, barW, barH - 2);
+    ctx.fillRect(barX + 1, barY, barW - 2, barH);
+    ctx.fillStyle = '#081428';
+    ctx.fillRect(barX + 1, barY + 1, barW - 2, barH - 2);
+    // Emerald pixel diamond end-caps
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(barX + 5, barY + 6, 3, 3);
+    ctx.fillRect(barX + barW - 8, barY + 6, 3, 3);
+
+    drawPixelTextLine(
+      ctx,
+      subText,
+      Math.floor((W - subW) / 2),
+      barY + 4,
+      1,
+      '#bae6fd',
+      '#040b18',
+      1
+    );
   }
 
   buildOverlayUi() {
@@ -284,93 +580,140 @@ export class TitleScene extends Phaser.Scene {
     const mapLabels = {
       dorm_room: 'CADET DORM',
       campus_quad: 'CAMPUS QUAD',
-      orientation_hall: 'ACADEMIC HALL 1F',
-      academic_2f: 'ACADEMIC HALL 2F',
-      academic_3f: 'ACADEMIC HALL 3F',
-      cafe_linux_lab: 'CAFE & LINUX LAB',
-      cafe_2f: 'CAFE & LAB 2F',
+      orientation_hall: 'ACADEMIC 1F',
+      academic_2f: 'ACADEMIC 2F',
+      academic_3f: 'ACADEMIC 3F',
+      cafe_linux_lab: 'DEPT 2 CAFE',
+      cafe_2f: 'CAFE 2F',
       south_campus: 'SOUTH PLAZA',
-      arcade_merch_wing: 'ARCADE & MERCH WING',
-      ai_robotics_studio: 'AI & ROBOTICS STUDIO 1F',
-      ai_studio_2f: 'AI & ROBOTICS STUDIO 2F',
-      forensics_tower: 'FORENSICS & SIGNALS TOWER 1F',
-      forensics_2f: 'FORENSICS & SIGNALS TOWER 2F'
+      arcade_merch_wing: 'DEPT 3 ARCADE',
+      ai_robotics_studio: 'DEPT 4 AI 1F',
+      ai_studio_2f: 'DEPT 4 AI 2F',
+      forensics_tower: 'DEPT 5 TOWER',
+      forensics_2f: 'DEPT 5 2F',
+      soc_command: 'DEPT 6 SOC',
+      soc_2f: 'SOC HALL 2F'
     };
     const locLabel = mapLabels[data.player.currentMap] || 'CADET DORM';
     const sealsCount = data.progress.earnedSeals.length;
+    const rawName = (data.player.name || 'Cadet').trim();
+    const cadetLabel =
+      rawName.toUpperCase() === 'CADET' ? 'CADET' : `CADET ${rawName.toUpperCase()}`;
+    const statusText = `${cadetLabel} | ${sealsCount}/6 SEALS | ${locLabel}`;
+    const isNarrow = window.innerWidth < 480;
+    const ctaScale = 2;
+    const subScale = isNarrow ? 1 : 2;
+    const statusScale = window.innerWidth < 560 ? 1 : 2;
 
     const el = document.createElement('div');
     el.className = 'title-overlay';
     el.innerHTML = `
-      <section class="title-card" aria-label="Cyber Academy Start Menu">
-        <span class="title-rivet tl" aria-hidden="true"></span>
-        <span class="title-rivet tr" aria-hidden="true"></span>
-        <span class="title-rivet bl" aria-hidden="true"></span>
-        <span class="title-rivet br" aria-hidden="true"></span>
+      <header class="title-hero" aria-label="Cyber Academy Title">
+        <canvas class="title-pixel-logo js-logo" width="224" height="86" role="img" aria-label="Cyber Academy - The Badge Trial"></canvas>
+      </header>
 
-        <header class="title-head">
-          <div class="title-badge">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 1L2 3.5V7.5C2 11.2 4.5 14.3 8 15C11.5 14.3 14 11.2 14 7.5V3.5L8 1ZM7 10.5L4.5 8L5.6 6.9L7 8.3L10.4 4.9L11.5 6L7 10.5Z"/>
-            </svg>
-            <span>THE BADGE TRIAL</span>
-          </div>
-          <h1 class="title-main">CYBER ACADEMY</h1>
-        </header>
-
+      <nav class="title-menu-stack" aria-label="Main Menu">
         ${
           this.hasSave
-            ? `<div class="title-save-info">
+            ? `<div class="title-status-strip" aria-label="${statusText}">
                  <span class="title-save-dot" aria-hidden="true"></span>
-                 <span>CADET ${(data.player.name || 'CADET').toUpperCase()} | ${sealsCount}/6 SEALS | ${locLabel}</span>
+                 <canvas class="px-label js-status-lbl"></canvas>
                </div>
-               <div class="title-grid">
-                 <button type="button" class="title-btn is-primary js-continue">
-                   <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5V13.5L13 8L4 2.5Z"/></svg>
-                   <span>CONTINUE</span>
-                 </button>
-                 <button type="button" class="title-btn is-secondary js-new">
-                   <svg viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true"><path d="M7 2H9V7H14V9H9V14H7V9H2V7H7V2Z"/></svg>
-                   <span class="js-new-lbl">NEW GAME</span>
+               <div class="title-cta-wrap">
+                 <button type="button" class="title-px-btn is-primary js-continue" aria-label="Continue Trial">
+                   <svg viewBox="0 0 16 16" fill="#040b18" aria-hidden="true"><path d="M4 2H6V4H8V6H10V7H12V9H10V10H8V12H6V14H4V2Z"/></svg>
+                   <canvas class="px-label js-cont-lbl"></canvas>
                  </button>
                </div>`
-            : `<div class="title-grid is-single">
-                 <button type="button" class="title-btn is-primary js-new">
-                   <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5V13.5L13 8L4 2.5Z"/></svg>
-                   <span class="js-new-lbl">START TRIAL</span>
+            : `<div class="title-cta-wrap">
+                 <button type="button" class="title-px-btn is-primary js-new" aria-label="Start Trial">
+                   <svg viewBox="0 0 16 16" fill="#040b18" aria-hidden="true"><path d="M4 2H6V4H8V6H10V7H12V9H10V10H8V12H6V14H4V2Z"/></svg>
+                   <canvas class="px-label js-new-lbl"></canvas>
                  </button>
                </div>`
         }
 
-        <div class="title-grid">
-          <button type="button" class="title-btn is-gold js-howto">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 1.5A6.5 6.5 0 1 0 14.5 8A6.5 6.5 0 0 0 8 1.5ZM8.7 12H7.3V10.6H8.7V12ZM9.8 7.5L9.1 8.2C8.6 8.7 8.5 9 8.5 9.8H7.3V9.4C7.3 8.6 7.5 8.1 8 7.6L8.8 6.8C9 6.6 9.1 6.3 9.1 6C9.1 5.4 8.6 4.9 8 4.9C7.4 4.9 6.9 5.4 6.9 6H5.7C5.7 4.7 6.7 3.7 8 3.7C9.3 3.7 10.3 4.7 10.3 6C10.3 6.6 10.1 7.1 9.8 7.5Z"/>
+        <div class="title-secondary-row">
+          ${
+            this.hasSave
+              ? `<button type="button" class="title-px-btn is-ghost js-new" aria-label="New Game">
+                   <svg viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true"><path d="M7 2H9V7H14V9H9V14H7V9H2V7H7V2Z"/></svg>
+                   <canvas class="px-label js-new-lbl"></canvas>
+                 </button>`
+              : ''
+          }
+          <button type="button" class="title-px-btn is-gold js-howto" aria-label="How to Play">
+            <svg viewBox="0 0 16 16" fill="#facc15" aria-hidden="true">
+              <path d="M5 2H11V4H13V7H11V9H9V10H7V8H9V6H11V4H5V6H3V4H5V2ZM7 12H9V14H7V12Z"/>
             </svg>
-            <span>HOW TO PLAY</span>
+            <canvas class="px-label js-howto-lbl"></canvas>
           </button>
-          <button type="button" class="title-btn is-util js-sound">
+          <button type="button" class="title-px-btn is-ghost js-sound" aria-label="Toggle Sound">
             <svg class="js-snd-on" viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true">
-              <path d="M2 6H5L9 2.5V13.5L5 10H2V6ZM11.5 5.2L12.5 4.2C13.6 5.2 14.2 6.5 14.2 8C14.2 9.5 13.6 10.8 12.5 11.8L11.5 10.8C12.3 10.1 12.8 9.1 12.8 8C12.8 6.9 12.3 5.9 11.5 5.2Z"/>
+              <path d="M2 6H5V4H7V2H9V14H7V12H5V10H2V6ZM11 5H13V11H11V5ZM14 3H16V13H14V3Z"/>
             </svg>
             <svg class="js-snd-off" viewBox="0 0 16 16" fill="#94a3b8" style="display:none;" aria-hidden="true">
-              <path d="M2 6H5L9 2.5V13.5L5 10H2V6ZM11.2 6.2L12.2 5.2L13.5 6.5L14.8 5.2L15.8 6.2L14.5 7.5L15.8 8.8L14.8 9.8L13.5 8.5L12.2 9.8L11.2 8.8L12.5 7.5L11.2 6.2Z"/>
+              <path d="M2 6H5V4H7V2H9V14H7V12H5V10H2V6ZM11 5H13V7H15V5H16V7H14V9H16V11H15V9H13V11H11V9H13V7H11V5Z"/>
             </svg>
-            <span class="js-snd-lbl">SOUND: ON</span>
+            <canvas class="px-label js-snd-lbl"></canvas>
           </button>
         </div>
-      </section>
+      </nav>
     `;
     document.body.appendChild(el);
     this.overlayEl = el;
+    this.logoCanvas = el.querySelector('.js-logo');
+    this.lastPulsePhase = -1;
+    this.drawPixelArchLogo(this.logoCanvas, 0);
+
+    // Draw crisp pixel-art bitmap text onto every menu button & status strip!
+    if (this.hasSave) {
+      renderPixelLabelCanvas(el.querySelector('.js-status-lbl'), statusText, {
+        scale: statusScale,
+        color: '#e2e8f0',
+        shadow: '#040b18',
+        gap: 1
+      });
+      renderPixelLabelCanvas(el.querySelector('.js-cont-lbl'), 'CONTINUE', {
+        scale: ctaScale,
+        color: '#040b18',
+        shadow: null,
+        gap: 1
+      });
+      renderPixelLabelCanvas(el.querySelector('.js-new-lbl'), 'NEW GAME', {
+        scale: subScale,
+        color: '#f8fafc',
+        shadow: '#040b18',
+        gap: 1
+      });
+    } else {
+      renderPixelLabelCanvas(el.querySelector('.js-new-lbl'), 'START TRIAL', {
+        scale: ctaScale,
+        color: '#040b18',
+        shadow: null,
+        gap: 1
+      });
+    }
+
+    renderPixelLabelCanvas(el.querySelector('.js-howto-lbl'), 'HOW TO PLAY', {
+      scale: subScale,
+      color: '#fde047',
+      shadow: '#040b18',
+      gap: 1
+    });
 
     const soundBtn = el.querySelector('.js-sound');
-    const sndLbl = el.querySelector('.js-snd-lbl');
+    const sndLblCanvas = el.querySelector('.js-snd-lbl');
     const sndOnIcon = el.querySelector('.js-snd-on');
     const sndOffIcon = el.querySelector('.js-snd-off');
     const syncSoundLabel = () => {
       const muted = soundManager.muted;
-      sndLbl.textContent = muted ? 'SOUND: OFF' : 'SOUND: ON';
+      renderPixelLabelCanvas(sndLblCanvas, muted ? 'SOUND: OFF' : 'SOUND: ON', {
+        scale: subScale,
+        color: muted ? '#94a3b8' : '#f8fafc',
+        shadow: '#040b18',
+        gap: 1
+      });
       sndOnIcon.style.display = muted ? 'none' : 'block';
       sndOffIcon.style.display = muted ? 'block' : 'none';
     };
@@ -395,17 +738,22 @@ export class TitleScene extends Phaser.Scene {
     }
 
     const newBtn = el.querySelector('.js-new');
-    const newLbl = el.querySelector('.js-new-lbl');
+    const newLblCanvas = el.querySelector('.js-new-lbl');
     newBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');
       if (this.hasSave && !this.confirmNewGame) {
         this.confirmNewGame = true;
-        newLbl.textContent = 'TAP TO OVERWRITE';
+        renderPixelLabelCanvas(newLblCanvas, 'TAP TO RESET', {
+          scale: subScale,
+          color: '#fecaca',
+          shadow: '#040b18',
+          gap: 1
+        });
+        newBtn.style.borderColor = '#ef4444';
         return;
       }
       const fresh = saveManager.reset();
       this.removeOverlayUi();
-      // Launch skippable Pokemon-style Cadet Registration + Childhood-Friend Prologue!
       prologueOverlay.open({
         scene: this,
         onComplete: ({ name, gender, appearance }) => {
@@ -464,6 +812,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   removeOverlayUi() {
+    this.logoCanvas = null;
     if (this.overlayEl) {
       this.overlayEl.remove();
       this.overlayEl = null;

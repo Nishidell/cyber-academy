@@ -80,28 +80,34 @@ export class Dept2LinuxMinigame {
         <span>STAGE 1 / 2: LINUX COMMAND BUILDER</span>
         <span>${(p.listedAll ? 1 : 0) + (p.readSecret ? 1 : 0) + (p.greppedRedirect ? 1 : 0)} / 3 CLUES</span>
       </div>
-      <div class="cli-goals">
-        <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} ls -la (reveal dotfiles)</div>
-        <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} cat .secret_menu</div>
-        <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} grep redirect kiosk.conf</div>
-        <div class="cli-goal ${cliDone ? 'is-done' : ''}">[4] Unlock rwx Permission Vault</div>
+      <div class="mg-split">
+        <div class="mg-split-vis" style="gap:4px;">
+          <div class="cli-goals">
+            <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} ls -la (dotfiles)</div>
+            <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} cat .secret_menu</div>
+            <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} grep redirect kiosk.conf</div>
+            <div class="cli-goal ${cliDone ? 'is-done' : ''}">[4] Unlock rwx Vault</div>
+          </div>
+          <div class="cli-console" id="mg-cli-box">${historyHtml}</div>
+        </div>
+        <div class="mg-split-ctrl">
+          <div class="cli-input-row">
+            <span class="cli-prompt-tag">$</span>
+            <input
+              type="text"
+              class="cli-input js-cli-input"
+              placeholder="Tap tokens below or type..."
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+            />
+            <button type="button" class="mg-mini-btn js-clear" title="Clear console">CLR</button>
+            <button type="button" class="mg-mini-btn js-del" title="Delete last word">DEL</button>
+            <button type="button" class="cli-run-btn ${hasDraft ? 'mg-tap-cue' : ''} js-run">RUN</button>
+          </div>
+          <div class="cli-chips js-tokens"></div>
+        </div>
       </div>
-      <div class="cli-console" id="mg-cli-box">${historyHtml}</div>
-      <div class="cli-input-row">
-        <span class="cli-prompt-tag">$</span>
-        <input
-          type="text"
-          class="cli-input js-cli-input"
-          placeholder="Tap tokens below or type..."
-          autocomplete="off"
-          autocapitalize="none"
-          spellcheck="false"
-        />
-        <button type="button" class="mg-mini-btn js-clear" title="Clear console">CLEAR</button>
-        <button type="button" class="mg-mini-btn js-del" title="Delete last word">DEL</button>
-        <button type="button" class="cli-run-btn ${hasDraft ? 'mg-tap-cue' : ''} js-run">RUN</button>
-      </div>
-      <div class="cli-chips js-tokens"></div>
       <div class="term-actions">
         <button type="button" class="term-submit-btn ${cliDone ? 'mg-tap-cue' : ''} js-next-vault" ${cliDone ? '' : 'disabled'}>
           ${
@@ -375,10 +381,16 @@ export class Dept2LinuxMinigame {
         <span>STAGE 2 / 2: 9-BIT rwx PERMISSION VAULT</span>
         <span>TAP R / W / X BITS TO DIAL TUMBLERS</span>
       </div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-vault-canvas" width="360" height="76"></canvas>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-vault-canvas" width="360" height="76"></canvas>
+          </div>
+        </div>
+        <div class="mg-split-ctrl">
+          <div class="mg-vault-grid"></div>
+        </div>
       </div>
-      <div class="mg-vault-grid"></div>
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-cli">&lt;- CLI</button>
         <button type="button" class="term-submit-btn js-lock">

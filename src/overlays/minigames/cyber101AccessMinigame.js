@@ -55,45 +55,51 @@ export class Cyber101AccessMinigame {
         <span>STAGE 1 / 2: PASSWORD &amp; MFA FORGE</span>
         <span>SECURITY LEVEL: ${prev.score} / 4</span>
       </div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-pwd-cv" width="380" height="96"></canvas>
-      </div>
-      <div class="mg-sw-list">
-        <div class="mg-sw-row">
-          <div class="mg-sw-meta">
-            <strong>1. Long Passphrase (12+ Characters)</strong>
-            <span>Replace short "123456" with multiple memorable words</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-pwd-cv" width="380" height="96"></canvas>
           </div>
-          <button type="button" class="mg-toggle ${u.length ? 'is-on' : 'is-off'} js-u" data-k="length">
-            ${u.length ? 'ACTIVE' : 'OFF'}
-          </button>
         </div>
-        <div class="mg-sw-row">
-          <div class="mg-sw-meta">
-            <strong>2. Character Mix (Upper + Numbers + Symbols)</strong>
-            <span>Expand possible combinations exponentially</span>
+        <div class="mg-split-ctrl">
+          <div class="mg-sw-list" style="margin-bottom:0;">
+            <div class="mg-sw-row">
+              <div class="mg-sw-meta">
+                <strong>1. Long Passphrase (12+ Chars)</strong>
+                <span>Multiple memorable words beat "123456"</span>
+              </div>
+              <button type="button" class="mg-toggle ${u.length ? 'is-on' : 'is-off'} js-u" data-k="length">
+                ${u.length ? 'ACTIVE' : 'OFF'}
+              </button>
+            </div>
+            <div class="mg-sw-row">
+              <div class="mg-sw-meta">
+                <strong>2. Character Mix (A-Z, 0-9, !@#)</strong>
+                <span>Multiply possible combinations</span>
+              </div>
+              <button type="button" class="mg-toggle ${u.mix ? 'is-on' : 'is-off'} js-u" data-k="mix">
+                ${u.mix ? 'ACTIVE' : 'OFF'}
+              </button>
+            </div>
+            <div class="mg-sw-row">
+              <div class="mg-sw-meta">
+                <strong>3. Unique Password (No Reuse)</strong>
+                <span>Password Manager prevents stuffing</span>
+              </div>
+              <button type="button" class="mg-toggle ${u.unique ? 'is-on' : 'is-off'} js-u" data-k="unique">
+                ${u.unique ? 'ACTIVE' : 'OFF'}
+              </button>
+            </div>
+            <div class="mg-sw-row">
+              <div class="mg-sw-meta">
+                <strong>4. Multi-Factor Auth (MFA / 2FA)</strong>
+                <span>Authenticator App / Hardware Key</span>
+              </div>
+              <button type="button" class="mg-toggle ${u.mfa ? 'is-on' : 'is-off'} js-u" data-k="mfa">
+                ${u.mfa ? 'ACTIVE' : 'OFF'}
+              </button>
+            </div>
           </div>
-          <button type="button" class="mg-toggle ${u.mix ? 'is-on' : 'is-off'} js-u" data-k="mix">
-            ${u.mix ? 'ACTIVE' : 'OFF'}
-          </button>
-        </div>
-        <div class="mg-sw-row">
-          <div class="mg-sw-meta">
-            <strong>3. Unique Password (Never Reuse!)</strong>
-            <span>Store unique logins safely in a Password Manager</span>
-          </div>
-          <button type="button" class="mg-toggle ${u.unique ? 'is-on' : 'is-off'} js-u" data-k="unique">
-            ${u.unique ? 'ACTIVE' : 'OFF'}
-          </button>
-        </div>
-        <div class="mg-sw-row">
-          <div class="mg-sw-meta">
-            <strong>4. Multi-Factor Authentication (MFA / 2FA)</strong>
-            <span>Require a 2nd proof (Authenticator App / Hardware Key)</span>
-          </div>
-          <button type="button" class="mg-toggle ${u.mfa ? 'is-on' : 'is-off'} js-u" data-k="mfa">
-            ${u.mfa ? 'ACTIVE' : 'OFF'}
-          </button>
         </div>
       </div>
       <div class="term-actions">
@@ -223,16 +229,22 @@ export class Cyber101AccessMinigame {
         <span>ROLE ${this.cardIdx + 1} / ${cards.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
-      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-        <canvas class="arc-canvas js-priv-cv" width="380" height="82"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:0;">
-        <div class="mg-ticket-head">
-          <span class="mg-code">CAMPUS ACCESS REQUEST</span>
-          <span class="mg-time">LEAST PRIVILEGE CHECK</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-priv-cv" width="380" height="82"></canvas>
+          </div>
         </div>
-        <div class="mg-ticket-sum" style="font-size:12px;">${item.role}</div>
-        <div class="mg-ticket-det" style="color:#cbd5e1;">Task: ${item.task}</div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;">
+            <div class="mg-ticket-head">
+              <span class="mg-code">CAMPUS ACCESS REQUEST</span>
+              <span class="mg-time">LEAST PRIVILEGE CHECK</span>
+            </div>
+            <div class="mg-ticket-sum" style="font-size:12px;">${item.role}</div>
+            <div class="mg-ticket-det" style="color:#cbd5e1;">Task: ${item.task}</div>
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-safe js-std">STANDARD USER (GUEST PASS)</button>

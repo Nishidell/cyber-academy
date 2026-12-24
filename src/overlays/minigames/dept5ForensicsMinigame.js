@@ -81,18 +81,24 @@ export class Dept5ForensicsMinigame {
         <span>STAGE 1 / 4: PIXEL HEADER REPAIR</span>
         <span>FILE: showcase_banner.png</span>
       </div>
-      <div class="arc-canvas-wrap">
-        <canvas class="arc-canvas js-png-canvas" width="380" height="106"></canvas>
-      </div>
-      <div class="mg-ticket" style="margin-bottom:7px;padding:7px 10px;">
-        <div class="mg-ticket-head" style="margin-bottom:4px;">
-          <span class="mg-code">TAP PULSING BYTES TO CYCLE</span>
-          <span class="mg-time">SIZE: 184 KB</span>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap">
+            <canvas class="arc-canvas js-png-canvas" width="380" height="106"></canvas>
+          </div>
         </div>
-        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-          <button type="button" class="mg-toggle is-on mg-editable-cue js-b0" style="min-width:54px;font-size:13px;">${b0}</button>
-          <button type="button" class="mg-toggle is-on mg-editable-cue js-b1" style="min-width:54px;font-size:13px;">${b1}</button>
-          <span style="font-size:12px;font-weight:900;color:#cbd5e1;letter-spacing:1.2px;">4E  47  0D  0A  1A  0A</span>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;padding:7px 10px;">
+            <div class="mg-ticket-head" style="margin-bottom:6px;">
+              <span class="mg-code">TAP PULSING BYTES TO CYCLE</span>
+              <span class="mg-time">SIZE: 184 KB</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <button type="button" class="mg-toggle is-on mg-editable-cue js-b0" style="min-width:54px;font-size:13px;">${b0}</button>
+              <button type="button" class="mg-toggle is-on mg-editable-cue js-b1" style="min-width:54px;font-size:13px;">${b1}</button>
+              <span style="font-size:12px;font-weight:900;color:#cbd5e1;letter-spacing:1.2px;">4E  47  0D  0A  1A  0A</span>
+            </div>
+          </div>
         </div>
       </div>
       <div class="term-actions">

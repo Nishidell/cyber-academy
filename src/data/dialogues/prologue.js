@@ -381,6 +381,25 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'osint_board') {
+    const bootcampReady = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (!bootcampReady) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'ACADEMIC HALL 1F NOTICE: Act 2 Orientation Trial starts right after Freshman Bootcamp!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Right now I am on Act 1 (Cyber 101)! Let me take the Stairs (top-right) or Elevator (top-left) up to 2F & 3F first.'
+          }
+        ]
+      };
+    }
     return {
       setFlag: 'inspectedOsintBoard',
       pages: [
@@ -401,6 +420,25 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'checkin_desk') {
+    const bootcampReady = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (!bootcampReady) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'CADET ROSTER DESK: Freshman Bootcamp check-ins are underway on Floors 2F & 3F!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Better finish Cyber 101 upstairs first (Stairs on top-right or Elevator on top-left) before Act 2 begins!'
+          }
+        ]
+      };
+    }
     return {
       setFlag: 'inspectedRosterBook',
       pages: [
@@ -963,6 +1001,25 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_prof_kael') {
+    const bootcampReady = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (!bootcampReady) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. KAEL',
+            text: 'Welcome to Academic Hall, Cadet! Working through Act 1: Freshman Bootcamp?'
+          },
+          {
+            speaker: 'PROF. KAEL',
+            text: 'Take the Stairs (top-right) or Elevator (top-left) up to 2F for Cyber 101-B (Study Desk) & 101-C (Whiteboard), then 3F for 101-D!'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {

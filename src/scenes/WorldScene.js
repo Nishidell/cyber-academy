@@ -247,11 +247,29 @@ export class WorldScene extends Phaser.Scene {
     const vh = this.scale.height;
     const mapW = this.currentMap.widthInPixels;
     const mapH = this.currentMap.heightInPixels;
+    const isOutdoor = this.mapKey === 'campus_quad' || this.mapKey === 'south_campus';
 
-    // If the viewport is wider than a cozy interior room, center the room symmetrically
+    // Reserve clean clearance beneath the top-left HUD so upper-left room furniture & "!" markers are NEVER covered!
+    const topHudReserve = isOutdoor ? 0 : 28;
+    const bottomReserve = isOutdoor ? 0 : 12;
     const padX = vw > mapW ? (vw - mapW) / 2 : 0;
-    const padY = vh > mapH ? (vh - mapH) / 2 : 0;
-    this.cameras.main.setBounds(-padX, -padY, mapW + padX * 2, mapH + padY * 2);
+
+    if (!isOutdoor && vh >= mapH + topHudReserve) {
+      const usableH = vh - topHudReserve - bottomReserve;
+      const topPad = topHudReserve + Math.max(0, Math.floor((usableH - mapH) / 2));
+      const botPad = Math.max(bottomReserve, vh - mapH - topPad);
+      this.cameras.main.setBounds(-padX, -topPad, mapW + padX * 2, mapH + topPad + botPad);
+    } else if (!isOutdoor) {
+      this.cameras.main.setBounds(
+        -padX,
+        -topHudReserve,
+        mapW + padX * 2,
+        mapH + topHudReserve + bottomReserve
+      );
+    } else {
+      const padY = vh > mapH ? (vh - mapH) / 2 : 0;
+      this.cameras.main.setBounds(-padX, -padY, mapW + padX * 2, mapH + padY * 2);
+    }
   }
 
   createLayerIfPresent(map, layerName, tilesets, depth) {
@@ -415,8 +433,21 @@ export class WorldScene extends Phaser.Scene {
 
   spawnNpc(obj, props) {
     const flags = this.registry.get('storyFlags') || {};
-    // Once Chapter 1 is logged with Dean Vera, Kai moves inside Dept 2: Cafe & Linux Lab
-    if (this.mapKey === 'campus_quad' && obj.name === 'npc_kai' && flags.reportedDept1Complete) {
+    const earnedSeals = this.registry.get('earnedSeals') || [];
+    // Realism: Once Chapter 1 (Identity Seal) is cleared, Kai has ALREADY sprinted into Dept 2: Cafe & Linux Lab!
+    if (
+      this.mapKey === 'campus_quad' &&
+      obj.name === 'npc_kai' &&
+      (earnedSeals.includes('identity_seal') || flags.reportedDept1Complete)
+    ) {
+      return;
+    }
+    // Realism: Once Chapter 5 is reported and the finale gathers in SOC Command, Kai moves from Dept 2 to SOC HQ!
+    if (
+      this.mapKey === 'cafe_linux_lab' &&
+      obj.name === 'npc_kai_cafe' &&
+      (flags.reportedDept5Complete || earnedSeals.includes('soc_seal'))
+    ) {
       return;
     }
 
@@ -660,34 +691,34 @@ export class WorldScene extends Phaser.Scene {
   createHud() {
     const title = MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase();
     this.locationBg = this.add
-      .rectangle(8, 5, 80, 12, 0x060d19, 0.94)
+      .rectangle(6, 4, 80, 10, 0x060d19, 0.86)
       .setOrigin(0, 0)
       .setStrokeStyle(1, 0x2b4c7e)
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD - 1);
 
     this.locationBadge = this.add
-      .text(12, 7, title, {
+      .text(10, 5.5, title, {
         fontFamily: 'monospace',
-        fontSize: '7px',
+        fontSize: '6.5px',
         fontStyle: 'bold',
         color: '#38bdf8'
       })
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD);
-    this.locationBg.setSize(this.locationBadge.width + 8, 12);
+    this.locationBg.setSize(this.locationBadge.width + 8, 10);
 
     // Top-center building banner shown automatically when walking near a building sign
     const centerX = Math.round(this.scale.width / 2);
     this.zoneBannerBg = this.add
-      .rectangle(centerX, 14, 180, 16, 0x060d19, 0.96)
+      .rectangle(centerX, 13, 180, 14, 0x060d19, 0.94)
       .setStrokeStyle(1, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD + 2)
       .setVisible(false);
 
     this.zoneBannerText = this.add
-      .text(centerX, 14, '', {
+      .text(centerX, 13, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
         fontStyle: 'bold',
@@ -700,7 +731,7 @@ export class WorldScene extends Phaser.Scene {
 
     // Bottom-center interaction prompt (plain outlined text, opposite the top-center zone banner)
     this.nearHint = this.add
-      .text(centerX, Math.round(this.scale.height - 14), '[E] INTERACT', {
+      .text(centerX, Math.round(this.scale.height - 12), '[E] INTERACT', {
         fontFamily: 'monospace',
         fontSize: '8px',
         fontStyle: 'bold',
@@ -713,28 +744,28 @@ export class WorldScene extends Phaser.Scene {
       .setDepth(DEPTH_HUD + 3)
       .setVisible(false);
 
-    // Compact Current Quest tracker pill right beneath the location badge
+    // Ultra-compact Current Quest tracker pill right beneath the location badge (total HUD height = 26px)
     this.questBg = this.add
-      .rectangle(8, 19, 100, 12, 0x0f172a, 0.92)
+      .rectangle(6, 15, 100, 10, 0x0f172a, 0.84)
       .setOrigin(0, 0)
       .setStrokeStyle(1, 0x2b4c7e)
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD - 1);
 
     this.questBadge = this.add
-      .text(12, 21, '', {
+      .text(10, 16.5, '', {
         fontFamily: 'monospace',
-        fontSize: '7px',
+        fontSize: '6.5px',
         color: '#fef08a'
       })
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD);
 
-    // Brief offline save toast badge beneath the quest pill
+    // Brief offline save toast badge neatly beneath the quest pill
     this.saveToast = this.add
-      .text(8, 34, 'SAVED', {
+      .text(6, 27, 'SAVED', {
         fontFamily: 'monospace',
-        fontSize: '7px',
+        fontSize: '6.5px',
         fontStyle: 'bold',
         color: '#052e16',
         backgroundColor: '#4ade80',
@@ -779,7 +810,7 @@ export class WorldScene extends Phaser.Scene {
 
     if (this.questBadge) {
       this.questBadge.setText(`QUEST: ${quest.title}`);
-      this.questBg?.setSize(this.questBadge.width + 8, 12);
+      this.questBg?.setSize(this.questBadge.width + 8, 10);
     }
 
     if (!this.questMarker) return;
@@ -1234,6 +1265,7 @@ export class WorldScene extends Phaser.Scene {
         this.addJournalEntry(personalizeText(dialogue.journalEntry, playerName, playerGender));
         shouldAutoSave = true;
       }
+      this.syncStoryNpcs();
       this.refreshQuestHud();
       if (shouldAutoSave) {
         this.persistSave(true);
@@ -1319,6 +1351,31 @@ export class WorldScene extends Phaser.Scene {
         }
       }
     });
+  }
+
+  syncStoryNpcs() {
+    const flags = this.registry.get('storyFlags') || {};
+    const earnedSeals = this.registry.get('earnedSeals') || [];
+
+    const setNpcActive = (npcName, visible) => {
+      const npc = this.interactables.find((i) => i.name === npcName);
+      if (!npc) return;
+      npc.hidden = !visible;
+      npc.sprite?.setVisible(visible);
+      if (npc.colliderBody?.body) {
+        npc.colliderBody.body.enable = visible;
+      }
+    };
+
+    if (this.mapKey === 'campus_quad') {
+      const showKaiQuad = !(earnedSeals.includes('identity_seal') || flags.reportedDept1Complete);
+      setNpcActive('npc_kai', showKaiQuad);
+    }
+    if (this.mapKey === 'cafe_linux_lab') {
+      const showKaiCafe = !(flags.reportedDept5Complete || earnedSeals.includes('soc_seal'));
+      setNpcActive('npc_kai_cafe', showKaiCafe);
+    }
+    this.syncSocRevealNpc();
   }
 
   syncSocRevealNpc() {
@@ -1615,6 +1672,7 @@ export class WorldScene extends Phaser.Scene {
         )
       );
       this.syncSocRevealNpc();
+      this.syncStoryNpcs();
       this.refreshQuestHud();
       this.persistSave(true);
 
@@ -1667,6 +1725,7 @@ export class WorldScene extends Phaser.Scene {
         seenAct1AlarmCutscene: true
       };
       this.registry.set('storyFlags', flags);
+      this.syncStoryNpcs();
       this.refreshQuestHud();
       this.persistSave(true);
     });
@@ -1717,6 +1776,7 @@ export class WorldScene extends Phaser.Scene {
     const skipBootcamp = () => {
       const flags = { ...(this.registry.get('storyFlags') || {}), skippedBootcamp: true };
       this.registry.set('storyFlags', flags);
+      this.syncStoryNpcs();
       this.refreshQuestHud();
       this.persistSave(true);
     };
@@ -1736,7 +1796,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(CYBER101_A_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1758,7 +1819,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(CYBER101_B_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1780,7 +1842,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(CYBER101_C_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1805,7 +1868,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(CYBER101_D_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         },
         onClose: () => {
@@ -1844,7 +1908,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(DEPT1_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1861,7 +1926,8 @@ export class WorldScene extends Phaser.Scene {
             flags.inspectedCafePhishing = true;
             this.registry.set('storyFlags', flags);
           }
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1891,7 +1957,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(DEPT2_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1921,7 +1988,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(DEPT3_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1951,7 +2019,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(DEPT4_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -1981,7 +2050,8 @@ export class WorldScene extends Phaser.Scene {
             this.registry.set('guideCards', getGuideCardsByIds(cardIds));
           }
           this.addJournalEntry(DEPT5_DATA.journalEntry);
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         }
       });
@@ -2018,7 +2088,8 @@ export class WorldScene extends Phaser.Scene {
           const pName = this.registry.get('playerName') || 'Cadet';
           const pGender = this.registry.get('playerGender') || 'male';
           this.addJournalEntry(personalizeText(DEPT6_DATA.journalEntry, pName, pGender));
-          this.refreshQuestHud();
+          this.syncStoryNpcs();
+      this.refreshQuestHud();
           this.persistSave(true);
         },
         onClose: () => {
