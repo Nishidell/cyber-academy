@@ -249,5 +249,46 @@ export const PRE_LESSONS = {
         takeaway: 'Base64/Base32 = reversible encoding (no key). AES = encryption (secret key).'
       }
     ]
+  },
+
+  dept6_soc_command: {
+    heading: 'FINAL BRIEFING // SIEM TRIAGE & CORRELATION (SOC COMMAND)',
+    slides: [
+      {
+        badge: 'CONCEPT 1 OF 3 - ANALOGY',
+        title: 'Events vs. Alerts vs. True Leads (Airport Security Screening)',
+        analogy:
+          'Every tap of a key or scan on campus creates an Event. A SIEM raises an Alert when a rule triggers - but many alerts are harmless (scheduled club scans with a Ticket, or Kai mistyping his password once). A True Lead is an alert with NO benign explanation!',
+        visual: [
+          '  RAW EVENTS (thousands) -> SIEM ALERTS (dozens) -> TRUE LEADS (escalate!)',
+          '  Check Tickets & Baselines FIRST so you filter noise without missing real threats.'
+        ],
+        takeaway: 'Always separate authorized scheduled activity & typos from true unapproved leads!'
+      },
+      {
+        badge: 'CONCEPT 2 OF 3 - ANALOGY',
+        title: 'Correlation = Tying Red Strings Across Independent Logs',
+        analogy:
+          'One clue alone can be a coincidence. Real SOC analysts correlate 3 independent sources: Network/Host (MAC address AA:42:7C + DHCP lease), Physical Security (Door Badge Swipe at 09:41), and Tool Signature (User-Agent PhantomCrew-Run/1.0)!',
+        visual: [
+          '  [MAC AA:42:7C]  <=== RED STRING ===>  [DHCP Laptop Lease]',
+          '  [Annex 09:41]   <=== RED STRING ===>  [Student ID Badge Log]',
+          '  [5-Wing Agent]  <=== RED STRING ===>  [Red-Team Stress Memo]'
+        ],
+        takeaway: 'When host, network, and physical timestamps all point to the same person, attribution is proven!'
+      },
+      {
+        badge: 'CONCEPT 3 OF 3 - FINAL TRIAL',
+        title: 'Evidence-Based Escalation & Earning the Blue Shield License',
+        analogy:
+          'Dean Vera\'s #1 rule since Day 1: prove what happened with evidence, never guesswork. Never delete logs or punish randomly - escalate a clean correlated report so campus leadership can harden every weakness before the Grand Showcase!',
+        visual: [
+          '  STAGE 1: Triage 4 live SIEM Alerts (Close benign noise, Escalate the True Lead).',
+          '  STAGE 2: Link all 3 proof pairs on the interactive Red-String Evidence Board.',
+          '  STAGE 3: Submit your Final SOC Report to unmask Phantom Packet & earn Seal #6!'
+        ],
+        takeaway: 'Verify -> Correlate -> Escalate with evidence -> Fix the root cause!'
+      }
+    ]
   }
 };

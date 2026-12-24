@@ -5,6 +5,7 @@ import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
+import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
@@ -14,6 +15,7 @@ import { Dept2LinuxMinigame } from './minigames/dept2LinuxMinigame.js';
 import { Dept3WebMinigame } from './minigames/dept3WebMinigame.js';
 import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
 import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
+import { Dept6SocMinigame } from './minigames/dept6SocMinigame.js';
 
 const MODE_META = {
   dept1_terminal: {
@@ -58,6 +60,13 @@ const MODE_META = {
     sealId: DEPT5_DATA.sealId,
     victoryMsg:
       'PNG magic bytes restored, polyglot carved past IEND, DNS tunnel chunks captured, and Base64 decoded! Forensics Seal earned & Field Guide Card #5 unlocked!'
+  },
+  dept6_soc_command: {
+    title: 'AcademySOC // SIEM Triage & Red-String Correlation Board',
+    chin: 'SOC COMMAND HQ // NODE-06 FINALE',
+    sealId: DEPT6_DATA.sealId,
+    victoryMsg:
+      'SIEM triaged, Red-String Correlation Board locked, and Phantom Packet unmasked! SOC Seal (#6/6) earned & Field Guide Card #6 unlocked! Talk to Dean Vera now for the Reveal & Blue Shield Ceremony!'
   }
 };
 
@@ -331,6 +340,60 @@ const STAGE_GUIDES = {
         text: 'Tap the correct CyberChef operation to decode the plaintext and earn the Forensics Seal!'
       }
     ]
+  },
+  dept6_siem: {
+    title: 'HOW TO PLAY // SOC SIEM ALERT TRIAGE (STAGE 1)',
+    goal: 'Classify all 4 incoming campus SIEM alerts: close authorized noise and escalate the true lead!',
+    steps: [
+      {
+        num: '1',
+        badge: 'CLOSE (BENIGN)',
+        badgeCls: 'is-safe',
+        text: 'Scheduled club scans with an approved Ticket, single login typos (4625), and verified cron backups are benign baseline activity.'
+      },
+      {
+        num: '2',
+        badge: 'ESCALATE (TRUE LEAD)',
+        badgeCls: 'is-danger',
+        text: 'Escalate the unapproved Study Annex PC #04 script carrying the PhantomCrew-Run/1.0 signature!'
+      }
+    ]
+  },
+  dept6_board: {
+    title: 'HOW TO PLAY // RED-STRING EVIDENCE BOARD (STAGE 2)',
+    goal: 'Link all 3 host, badge, and network artifacts on the corkboard to prove attribution without guessing!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP LEFT PIN',
+        badgeCls: 'is-warn',
+        text: 'Tap any unlinked evidence Polaroid card on the LEFT column (Host MAC, Door Sensor, or 5-Wing Signature).'
+      },
+      {
+        num: '2',
+        badge: 'TAP RIGHT MATCH',
+        badgeCls: 'is-danger',
+        text: 'Tap its matching corroborating record on the RIGHT column to snap a crimson Red String between the two brass push-pins!'
+      }
+    ]
+  },
+  dept6_report: {
+    title: 'HOW TO PLAY // FINAL SOC REPORT (STAGE 3)',
+    goal: 'Use the < and > steppers to confirm the True Lead, Verified Leader, and Proper SOC Response!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP < OR > STEPPERS',
+        badgeCls: 'is-warn',
+        text: 'Base every choice strictly on your correlated Red-String evidence (MAC + Badge Swipe + User-Agent).'
+      },
+      {
+        num: '2',
+        badge: 'SUBMIT FINAL REPORT',
+        badgeCls: 'is-safe',
+        text: 'Tap SUBMIT FINAL SOC REPORT at the bottom to unmask Phantom Packet and earn your 6th Department Seal!'
+      }
+    ]
   }
 };
 
@@ -350,7 +413,10 @@ const STAGE_HINTS = {
   dept5_hex: 'CONCEPT HINT (1♥): From Slide 1 - every valid PNG file starts with magic bytes 89 50 4E 47 0D 0A 1A 0A!',
   dept5_polyglot: 'CONCEPT HINT (1♥): Image viewers stop reading at the IEND brick wall - polyglot payloads always hide in the trailing bytes AFTER IEND!',
   dept5_dns: 'CONCEPT HINT (1♥): Watch the middle DNS lane for weird subdomains ending in ".exfil.lab" and tap CAPTURE when they enter the gold box!',
-  dept5_chef: 'CONCEPT HINT (1♥): Trailing "==" padding + reversible with ZERO secret key = classic Base64 Encoding (not encryption or one-way hashing)!'
+  dept5_chef: 'CONCEPT HINT (1♥): Trailing "==" padding + reversible with ZERO secret key = classic Base64 Encoding (not encryption or one-way hashing)!',
+  dept6_siem: 'CONCEPT HINT (1♥): Scheduled maintenance (Ticket #402), verified backups, and 1x typos are BENIGN. Only the unapproved PhantomCrew-Run/1.0 script is a TRUE LEAD!',
+  dept6_board: 'CONCEPT HINT (1♥): Pair identical anchors! Match MAC AA:42:7C -> DHCP Lease, Study Annex 09:41 -> Badge Log, and PhantomCrew-Run/1.0 -> Red-Team Memo!',
+  dept6_report: 'CONCEPT HINT (1♥): Escalate Study Annex PC #04, attribute strictly via correlated MAC + Badge + UA, and preserve logs while hardening sloppy configs!'
 };
 
 const TERMINAL_CSS = `
@@ -1672,6 +1738,7 @@ class TerminalOverlay {
     this.onDept3Solved = null;
     this.onDept4Solved = null;
     this.onDept5Solved = null;
+    this.onDept6Solved = null;
 
     this.games = {
       dept1_terminal: new Dept1Minigame(),
@@ -1679,7 +1746,8 @@ class TerminalOverlay {
       dept2_linux_cli: new Dept2LinuxMinigame(),
       dept3_web_inspector: new Dept3WebMinigame(),
       dept4_ai_guardrail: new Dept4AiMinigame(),
-      dept5_forensics: new Dept5ForensicsMinigame()
+      dept5_forensics: new Dept5ForensicsMinigame(),
+      dept6_soc_command: new Dept6SocMinigame()
     };
   }
 
@@ -1801,7 +1869,8 @@ class TerminalOverlay {
     onDept2CliSolved,
     onDept3Solved,
     onDept4Solved,
-    onDept5Solved
+    onDept5Solved,
+    onDept6Solved
   }) {
     this.init();
     this.cleanupActiveGame();
@@ -1814,6 +1883,7 @@ class TerminalOverlay {
     this.onDept3Solved = onDept3Solved;
     this.onDept4Solved = onDept4Solved;
     this.onDept5Solved = onDept5Solved;
+    this.onDept6Solved = onDept6Solved;
 
     this.lessonSlide = 0;
     this.hearts = 3;
@@ -2014,6 +2084,8 @@ class TerminalOverlay {
           this.onDept4Solved(this.earnedStars);
         } else if (this.mode === 'dept5_forensics' && typeof this.onDept5Solved === 'function') {
           this.onDept5Solved(this.earnedStars);
+        } else if (this.mode === 'dept6_soc_command' && typeof this.onDept6Solved === 'function') {
+          this.onDept6Solved(this.earnedStars);
         }
         this.isDrillMode = false;
         this.notice = null;

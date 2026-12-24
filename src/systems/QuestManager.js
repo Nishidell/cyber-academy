@@ -12,6 +12,7 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
   const hasWebSeal = earnedSeals.includes('web_seal');
   const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
   const hasForensicsSeal = earnedSeals.includes('forensics_seal');
+  const hasSocSeal = earnedSeals.includes('soc_seal');
 
   // --- PROLOGUE & CHAPTER 1: DEPT 1 (ORIENTATION HALL) ---
   if (!flags.readRejectionText) {
@@ -462,11 +463,120 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
     };
   }
 
+  // --- CHAPTER 6 FINALE: DEPT 6 (SOC COMMAND - SOC SEAL & BLUE SHIELD LICENSE!) ---
+  if (!flags.talkedVeraSoc && !hasSocSeal) {
+    return {
+      id: 'q22_enter_dept6',
+      title: 'Enter Dept 6: SOC Command',
+      detail:
+        'Final Trial! Enter Dept 6: SOC Command (SE South Plaza) and check in with Dean Vera for the SIEM Finale!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept6',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'door_to_south',
+        forensics_2f: 'stairs_to_for_1f',
+        soc_command: 'npc_vera_soc',
+        soc_2f: 'stairs_to_soc_1f'
+      }
+    };
+  }
+
+  const socClueCount =
+    (flags.inspectedSocCaseWall ? 1 : 0) + (flags.inspectedSocBadgeLog ? 1 : 0);
+
+  if (!hasSocSeal && socClueCount < 2) {
+    const nextSocClue = !flags.inspectedSocCaseWall ? 'soc_case_wall' : 'soc_badge_log';
+    return {
+      id: 'q23_gather_soc_clues',
+      title: `Gather SOC Evidence (${socClueCount}/2)`,
+      detail:
+        'Inspect the 5-Wing Case Wall on the north wall and the Campus Badge & DHCP Log Rack beside the SIEM Console!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept6',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'door_to_south',
+        forensics_2f: 'stairs_to_for_1f',
+        soc_command: nextSocClue,
+        soc_2f: 'stairs_to_soc_1f'
+      }
+    };
+  }
+
+  if (!hasSocSeal) {
+    return {
+      id: 'q24_run_soc_siem',
+      title: 'Unmask Phantom Packet (SIEM)',
+      detail:
+        'Use the SOC SIEM Console to triage alerts, link the Red-String Evidence Board, and unmask the Phantom Packet leader!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept6',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'door_to_south',
+        forensics_2f: 'stairs_to_for_1f',
+        soc_command: 'soc_siem_terminal',
+        soc_2f: 'stairs_to_soc_1f'
+      }
+    };
+  }
+
+  if (!flags.completedBlueShieldCeremony) {
+    return {
+      id: 'q25_blue_shield_ceremony',
+      title: 'Phantom Reveal & Ceremony!',
+      detail:
+        'Phantom Packet is unmasked! Talk to Dean Vera (and your childhood friend!) inside SOC Command to receive your Blue Shield License!',
+      targetsByMap: {
+        dorm_room: 'door_to_quad',
+        campus_quad: 'south_gate',
+        orientation_hall: 'door_to_quad',
+        academic_2f: 'stairs_to_1f',
+        academic_3f: 'stairs_to_2f',
+        cafe_linux_lab: 'door_to_quad',
+        cafe_2f: 'stairs_to_cafe_1f',
+        south_campus: 'door_to_dept6',
+        arcade_merch_wing: 'door_to_south',
+        ai_robotics_studio: 'door_to_south',
+        ai_studio_2f: 'stairs_to_ai_1f',
+        forensics_tower: 'door_to_south',
+        forensics_2f: 'stairs_to_for_1f',
+        soc_command: 'npc_vera_soc',
+        soc_2f: 'stairs_to_soc_1f'
+      }
+    };
+  }
+
   return {
-    id: 'q22_ch5_complete',
-    title: 'Ch 5 Clear! Ready for SOC Finale',
+    id: 'q26_blue_shield_certified',
+    title: 'Certified Blue Shield Defender!',
     detail:
-      '5 of 6 Seals earned! Review Field Guide Cards #1-5 or explore 2F Signals Observatory before the Grand Finale in Dept 6: SOC Command!',
+      'All 6 Seals earned & Blue Shield License awarded! Explore SOC 2F Ceremony Hall, play Dept 3 Arcade Pods, or drill with BitBot!',
     targetsByMap: {}
   };
 }
@@ -478,6 +588,7 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
   const hasWebSeal = earnedSeals.includes('web_seal');
   const hasGuardrailSeal = earnedSeals.includes('guardrail_seal');
   const hasForensicsSeal = earnedSeals.includes('forensics_seal');
+  const hasSocSeal = earnedSeals.includes('soc_seal');
 
   if (targetName === 'door_to_quad' && !flags.readRejectionText) {
     return [
@@ -661,6 +772,47 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
         {
           speaker: 'CADET',
           text: `Better inspect the ${missing} first so I have the exact hex & traffic clues before running the Forensics Console!`
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'door_to_dept6' && !FREE_ACCESS_SOUTH_PLAZA) {
+    if (!hasForensicsSeal) {
+      return [
+        {
+          speaker: 'SYSTEM',
+          text: 'SOC COMMAND: Earn Seals 1 through 5 (including Forensics Seal in Dept 5) before entering the Final Trial!'
+        }
+      ];
+    }
+    if (!flags.reportedDept5Complete) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Better report my Forensics Seal to Prof. Kael inside Dept 5 before entering SOC Command!'
+        }
+      ];
+    }
+  }
+
+  if (targetName === 'soc_siem_terminal' && !hasSocSeal) {
+    if (!flags.talkedVeraSoc) {
+      return [
+        {
+          speaker: 'CADET',
+          text: 'Dean Vera is standing right in the center of SOC Command. Let me check in for the final SIEM briefing first!'
+        }
+      ];
+    }
+    if (!flags.inspectedSocCaseWall || !flags.inspectedSocBadgeLog) {
+      const missing = !flags.inspectedSocCaseWall
+        ? '5-Wing Case Wall'
+        : 'Campus Badge & DHCP Log Rack';
+      return [
+        {
+          speaker: 'CADET',
+          text: `Dean Vera's golden rule: prove it with evidence! Let me inspect the ${missing} first before opening the SIEM Console.`
         }
       ];
     }

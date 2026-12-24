@@ -125,7 +125,9 @@ const WORLD_SECTORS = [
       'ai_robotics_studio',
       'ai_studio_2f',
       'forensics_tower',
-      'forensics_2f'
+      'forensics_2f',
+      'soc_command',
+      'soc_2f'
     ],
     mainTarget: { mapKey: 'south_campus', spawn: 'player_spawn', label: 'SOUTH PLAZA' },
     subTargets: [
@@ -1291,6 +1293,30 @@ function buildThreads(state) {
       time: '09:48',
       order: 130,
       text: '5 of 6 Seals earned! Only ONE Wing remains: Dept 6 (SOC Command) for your Blue Shield License and the final SIEM correlation trial!'
+    });
+  }
+
+  if (seals.includes('soc_seal')) {
+    rawByContact.system.push({
+      from: 'them',
+      time: '10:04',
+      order: 140,
+      text: 'SOC Seal (#6/6) verified & Phantom Packet unmasked! Talk to Dean Vera inside SOC Command for the Reveal & Blue Shield License Ceremony!'
+    });
+  }
+
+  if (flags.completedBlueShieldCeremony) {
+    rawByContact.crush.push({
+      from: 'them',
+      time: '10:12',
+      order: 150,
+      text: 'Okay, tracing MAC AA:42:7C AND my 09:41 Annex badge swipe was seriously next-level. Congrats on earning your Blue Shield License, Cadet - official Purple Team partners?'
+    });
+    rawByContact.dean.push({
+      from: 'them',
+      time: '10:15',
+      order: 155,
+      text: 'BLUE SHIELD LICENSE CERTIFIED! All 6 campus wings are locked down for the Grand Showcase. Explore SOC 2F Ceremony Hall and Post-Game Free Roam anytime!'
     });
   }
 
@@ -2671,7 +2697,8 @@ class CyberDeckOverlay {
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch3">CH 3: DEPT 3</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch4">CH 4: DEPT 4</button>
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch5">CH 5: DEPT 5</button>
-                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all5">ALL CLEAR (5/6 SEALS) -&gt; SOUTH PLAZA</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch6">CH 6: SOC FINALE</button>
+                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all6">ALL CLEAR (6/6 BLUE SHIELD) -&gt; SOC 2F</button>
                </div>
              </div>`
           : ''

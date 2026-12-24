@@ -17,7 +17,9 @@ const VALID_MAPS = new Set([
   'ai_robotics_studio',
   'ai_studio_2f',
   'forensics_tower',
-  'forensics_2f'
+  'forensics_2f',
+  'soc_command',
+  'soc_2f'
 ]);
 
 export function createDefaultSave() {
@@ -66,6 +68,10 @@ export function createDefaultSave() {
         inspectedCorruptedBanner: false,
         inspectedPcapRack: false,
         reportedDept5Complete: false,
+        talkedVeraSoc: false,
+        inspectedSocCaseWall: false,
+        inspectedSocBadgeLog: false,
+        completedBlueShieldCeremony: false,
         talkedMilo2F: false,
         foundStickyTicket2F: false,
         patchedLabServer2F: false,

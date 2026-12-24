@@ -49,7 +49,8 @@ const CAMPUS_CYBER_TIPS = [
   'CYBER TIP #5 (RACE CONDITION): Without an atomic database lock, 5 simultaneous requests can redeem the same one-time coupon 5 times!',
   'CYBER TIP #6 (EVIL TWIN WI-FI): Open "Free_WiFi" hotspots can intercept traffic or spoof login portals. Verify official WPA3 SSIDs!',
   'CYBER TIP #7 (PROMPT INJECTION): Never hide secrets in an AI system prompt, treat external files as untrusted data, and require human confirmation for sensitive tools!',
-  'CYBER TIP #8 (FORENSICS): PNG files begin with magic bytes 89 50 4E 47! Remember: Base64 is reversible encoding (no key), NOT encryption!'
+  'CYBER TIP #8 (FORENSICS): PNG files begin with magic bytes 89 50 4E 47! Remember: Base64 is reversible encoding (no key), NOT encryption!',
+  'CYBER TIP #9 (SOC CORRELATION): Never guess from one noisy alert! Correlate host MAC/DHCP leases, physical badge logs, and User-Agent signatures.'
 ];
 
 let vendIndex = 0;
@@ -1741,6 +1742,257 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: '[3F OBSERVATION DECK] From up here you can see the whole sunlit Campus Quad, the Eco-Pond ducks, and South Plaza beyond the southern trees!'
+        }
+      ]
+    };
+  }
+
+  // --- CHAPTER 6 FINALE: DEPT 6 (SOC COMMAND 1F & 2F CEREMONY HALL!) ---
+  if (targetName === 'npc_vera_soc') {
+    const hasSoc = earnedSeals.includes('soc_seal');
+    if (hasSoc && flags.completedBlueShieldCeremony) {
+      return {
+        openCeremony: true,
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: 'Welcome back, Certified Blue Shield Defender! Every wing of Cyber Academy is secure for the Grand Showcase because of your work.'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'Pulling up your official Blue Shield License certificate now - and head upstairs to 2F anytime to view the Purple Team Post-Game Roadmap!'
+          }
+        ]
+      };
+    }
+
+    if (hasSoc) {
+      return {
+        setFlag: 'completedBlueShieldCeremony',
+        triggerSave: true,
+        playSfx: 'seal',
+        openCeremony: true,
+        journalEntry:
+          'BLUE SHIELD LICENSE AWARDED! Unmasked Mika as the secret Red-Team leader of Phantom Packet, turned heartbreak into real cybersecurity mastery, and became a Certified Blue Shield Defender!',
+        pages: [
+          {
+            speaker: 'DEAN VERA',
+            text: 'Remarkable work, Cadet! You filtered authorized maintenance, ignored noisy typos, and correlated MAC AA:42:7C + Study Annex Badge 09:41 + PhantomCrew-Run/1.0!'
+          },
+          {
+            speaker: 'MIKA',
+            text: '...Heh. Busted fair and square! Hey, Cadet... I guess I owe you the real explanation for my text this morning.'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'I wasn\'t trying to ghost you. I secretly formed the Phantom Packet student Red-Team crew to stress-test sloppy campus configs before the Showcase - and I didn\'t want to drag you into trouble before your Trial!'
+          },
+          {
+            speaker: 'KAI',
+            text: 'WAIT A SECOND! YOU WERE PHANTOM PACKET?! You almost stole my free latte password AND turned A.D.A. into a pirate!!'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'Relax Kai, we never kept a single password - every prank had a safe exit! Still, I never imagined you would clear all 5 wings AND track my Annex laptop by MAC and badge logs, Cadet...'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Honestly? Locking in on cybersecurity was the best thing I ever did. I didn\'t pass this Trial just to impress you - I actually love defending these systems!'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'Haha... THAT is the Cadet I grew up with! Next semester, how about we skip the secret pranks and run an official Purple Team club together?'
+          },
+          {
+            speaker: 'DEAN VERA',
+            text: 'Now THAT is the spirit of Cyber Academy! With all 6 Department Seals verified, I hereby award you the official BLUE SHIELD LICENSE!'
+          }
+        ]
+      };
+    }
+
+    return {
+      setFlag: 'talkedVeraSoc',
+      triggerSave: true,
+      pages: [
+        {
+          speaker: 'DEAN VERA',
+          text: 'Welcome to Dept 6: SOC Command, Cadet! You earned 5 Seals and restored every campus wing - now it is time to uncover who leads The Phantom Packet!'
+        },
+        {
+          speaker: 'DEAN VERA',
+          text: 'Our SIEM just caught 4 alerts, including an outbound script carrying "PhantomCrew-Run/1.0". Inspect the 5-Wing Case Wall and the Badge & DHCP Log Rack first, then open the SOC SIEM Console!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_kai_soc') {
+    if (earnedSeals.includes('soc_seal')) {
+      return {
+        pages: [
+          {
+            speaker: 'KAI',
+            text: 'Still cannot believe Mika was behind Phantom Packet this whole time!! And hey, thanks for NOT blaming me for my one Event 4625 password typo!'
+          },
+          {
+            speaker: 'KAI',
+            text: 'Congrats on the Blue Shield License, Cadet! Meet me at the Dept 3 Arcade Pods later - I am trying to beat your Flappy Packet record!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'KAI',
+          text: 'Uh, hey Cadet! One of those 4 SIEM alerts is literally my single wrong-password typo at 08:09... You are NOT going to escalate me as Phantom Packet, right?!'
+        },
+        {
+          speaker: 'KAI',
+          text: 'Check the tickets and timestamps closely! A real SOC analyst separates harmless typos and scheduled scans from the actual lead!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_mika_soc') {
+    return {
+      pages: [
+        {
+          speaker: 'MIKA',
+          text: 'Still can\'t believe you traced MAC AA:42:7C, my 09:41 Annex badge swipe, AND PhantomCrew-Run/1.0 all on your own!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'Sorry for being mysterious earlier. Seeing how confident and sharp you became today... I\'m really proud of you, Cadet. Official Purple Team partners?'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'soc_case_wall') {
+    return {
+      setFlag: 'inspectedSocCaseWall',
+      triggerSave: true,
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[5-WING CASE WALL] Connected artifacts from Depts 1-5: phantom_guest (D1), acaderny.local (D2), /dev-vouchers (D3), pirate A.D.A. (D4), & showcase_banner.png (D5).'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'Every single prank left the EXACT same custom HTTP User-Agent signature: "PhantomCrew-Run/1.0" - and a note: "Fix sloppy campus configs before the Showcase!"'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Whoever runs "PhantomCrew-Run/1.0" knows every wing of this campus inside out! Let me check the Campus Badge & DHCP Log Rack next!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'soc_badge_log') {
+    return {
+      setFlag: 'inspectedSocBadgeLog',
+      triggerSave: true,
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[BADGE & DHCP LEASE RACK] Approved Change Ticket #402: Media Club scheduled web scan at 07:55 (Authorized).'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '[PHYSICAL & DHCP CORRELATION] Study Annex PC #04 ran an outbound script at 09:46 from MAC AA:42:7C. Solo Study Annex badge swipe window: 09:41-09:50!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Both clues secured! Time to open the SOC SIEM Console, triage the 4 alerts, and pull the Red Strings together!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'soc_holo_inspect') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[SOC RED-STRING HOLO BOARD] Maps host MAC leases, physical door badge logs, and network User-Agent signatures in real time.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'soc_siem_terminal') {
+    return {
+      openTerminal: 'dept6_soc_command',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'Launching AcademySOC // SIEM Triage & Red-String Correlation Board...'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'blue_shield_plaque') {
+    if (earnedSeals.includes('soc_seal')) {
+      return {
+        openCeremony: true,
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[BLUE SHIELD HONOR PLAQUE] Engraved with your name! Displaying your official Certified Blue Shield License...'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[BLUE SHIELD HONOR PLAQUE] Reserved for Cadets who complete all 6 Department Seals and solve the SOC Command Finale downstairs!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'purple_team_board') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[PURPLE TEAM POST-GAME ROADMAP] West & East South Plaza Expansion Gates are queued for future modules: Advent of Cyber Labs, Cloud/Azure Foundations, & CTF Arenas!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Awesome! Even after earning the Blue Shield License, there is always more cybersecurity to master!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_soc_2f_chloe') {
+    if (earnedSeals.includes('soc_seal')) {
+      return {
+        pages: [
+          {
+            speaker: 'CHLOE',
+            text: 'CONGRATULATIONS, Blue Shield Defender!! That Red-String Board unmasking is going straight into Academy history!'
+          },
+          {
+            speaker: 'CHLOE',
+            text: 'Touch the Honor Trophy Case anytime to view your official License Certificate, or hit the Dept 3 Arcade Pods and BitBot Trivia to sharpen your streak!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'CHLOE',
+          text: 'Setting up the 2F Ceremony Hall for today\'s Blue Shield graduates! Head downstairs to 1F and crack the SOC Command SIEM Finale with Dean Vera!'
         }
       ]
     };

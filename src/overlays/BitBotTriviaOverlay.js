@@ -459,7 +459,8 @@ class BitBotTriviaOverlay {
       { id: '2', label: 'CH 2: PHISH & LINUX' },
       { id: '3', label: 'CH 3: WEB & IDOR' },
       { id: '4', label: 'CH 4: AI SECURITY' },
-      { id: '5', label: 'CH 5: FORENSICS' }
+      { id: '5', label: 'CH 5: FORENSICS' },
+      { id: '6', label: 'CH 6: SOC & SIEM' }
     ];
 
     this.noticeEl.innerHTML = '';

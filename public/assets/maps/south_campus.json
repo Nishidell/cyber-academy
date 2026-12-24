@@ -10104,7 +10104,7 @@
           "rotation": 0,
           "visible": true,
           "name": "door_to_dept6",
-          "type": "interactable",
+          "type": "door",
           "x": 368,
           "y": 320,
           "width": 32,
@@ -10113,12 +10113,17 @@
             {
               "name": "label",
               "type": "string",
-              "value": "SOC COMMAND"
+              "value": "SOC COMMAND (1F-2F)"
             },
             {
-              "name": "promptText",
+              "name": "targetMap",
               "type": "string",
-              "value": "[DEPT 6: SOC COMMAND] Final Blue Shield License Trial - Requires Seals 1 through 5."
+              "value": "soc_command"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_south"
             }
           ]
         },
@@ -10190,7 +10195,7 @@
             {
               "name": "title",
               "type": "string",
-              "value": "DEPT 6: SOC COMMAND"
+              "value": "DEPT 6: SOC COMMAND (1F-2F)"
             }
           ]
         },
@@ -10305,7 +10310,7 @@
             {
               "name": "promptText",
               "type": "string",
-              "value": "[DEPT 6: SOC COMMAND] SOC Seal & Blue Shield License - SIEM Alert Triage."
+              "value": "[DEPT 6: SOC COMMAND] 1F: SIEM Triage & Evidence Board (SOC Seal) | 2F: Blue Shield Ceremony Hall & Purple Team Deck!"
             }
           ]
         },
@@ -10791,6 +10796,25 @@
           "width": 0,
           "x": 112,
           "y": 352
+        },
+        {
+          "height": 0,
+          "id": 226,
+          "name": "from_dept6",
+          "point": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 384,
+          "y": 352
         }
       ],
       "opacity": 1,
@@ -10801,7 +10825,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 222,
+  "nextobjectid": 227,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

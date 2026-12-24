@@ -334,6 +334,80 @@ export const TRIVIA_BANK = [
     ],
     answer: 0,
     why: 'Hashing verifies integrity (one-way), Encoding formats data (two-way, no key), Encryption protects confidentiality (two-way, needs a key)!'
+  },
+
+  // --- CHAPTER 6: SOC COMMAND, SIEM TRIAGE & CORRELATION ---
+  {
+    chapter: 6,
+    tag: 'CH 6 - SIEM',
+    q: 'What is the main job of a SIEM (Security Information and Event Management) platform in a SOC?',
+    options: [
+      'Collect logs across hosts & networks, correlate patterns, and raise actionable security alerts',
+      'Speed up campus coffee machines',
+      'Delete old event logs automatically so disks stay empty'
+    ],
+    answer: 0,
+    why: 'A SIEM aggregates logs from endpoints, firewalls, and badge/auth systems so SOC analysts can spot connected threats!'
+  },
+  {
+    chapter: 6,
+    tag: 'CH 6 - TRIAGE',
+    q: 'A SIEM alert flags a port scan at 07:55, and Ticket #402 confirms the Media Club scheduled that exact scan. How should you classify it?',
+    options: [
+      'Benign / Authorized activity (False Positive for an attack) - close with ticket reference',
+      'Delete the entire SIEM database immediately',
+      'Suspend the entire campus Wi-Fi without checking'
+    ],
+    answer: 0,
+    why: 'Checking change tickets filters authorized activity from real intrusions and prevents alert fatigue!'
+  },
+  {
+    chapter: 6,
+    tag: 'CH 6 - CORRELATION',
+    q: 'Why do SOC analysts correlate MAC/DHCP logs, physical badge swipes, and User-Agent signatures together?',
+    options: [
+      'Because linking independent logs proves attribution with hard evidence instead of guessing',
+      'Because single guesses are always faster than checking logs',
+      'Because MAC addresses change every 3 seconds automatically'
+    ],
+    answer: 0,
+    why: 'Multi-source correlation eliminates coincidence and gives leadership rock-solid evidence!'
+  },
+  {
+    chapter: 6,
+    tag: 'CH 6 - TRIAGE',
+    q: 'What is the correct order from largest volume to highest priority in SOC operations?',
+    options: [
+      'Raw Events -> SIEM Alerts -> Verified True Leads / Incidents',
+      'Incidents -> Raw Events -> SIEM Alerts',
+      'All three mean the exact same thing'
+    ],
+    answer: 0,
+    why: 'Thousands of raw events generate a smaller set of alerts, which analysts triage down to verified true leads!'
+  },
+  {
+    chapter: 6,
+    tag: 'CH 6 - ESCALATION',
+    q: 'After confirming a real incident in SOC Command, what is the proper professional response?',
+    options: [
+      'Preserve logs, escalate a documented report with timestamps/artifacts, and remediate weak configs',
+      'Wipe the logs so nobody gets embarrassed',
+      'Blame a random classmate without showing any artifacts'
+    ],
+    answer: 0,
+    why: 'Evidence-based escalation preserves forensic integrity and fixes the underlying security gaps!'
+  },
+  {
+    chapter: 6,
+    tag: 'CH 6 - PURPLE TEAM',
+    q: 'How do Red Teams and Blue Teams work together in a Purple Team exercise?',
+    options: [
+      'Red Team simulates realistic attacks to expose gaps while Blue Team detects, responds, and hardens systems',
+      'They compete to unplug each other\'s keyboards',
+      'Red Team only writes CSS while Blue Team only makes coffee'
+    ],
+    answer: 0,
+    why: 'Purple teaming turns every simulated attack into stronger detection rules and safer configurations!'
   }
 ];
 
