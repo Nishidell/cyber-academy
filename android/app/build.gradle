@@ -14,10 +14,10 @@ def verPatch = verParts.size() > 2 ? verParts[2].toInteger() : 0
 // Strictly increasing Android versionCode (e.g. 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100)
 def computedVersionCode = (verMajor * 10000) + (verMinor * 100) + verPatch
 
-def releaseStorePath = System.getenv("CYBER_KEYSTORE_PATH") ?: ""
-def releaseStorePass = System.getenv("CYBER_KEYSTORE_PASSWORD") ?: ""
-def releaseKeyAlias = System.getenv("CYBER_KEY_ALIAS") ?: ""
-def releaseKeyPass = System.getenv("CYBER_KEY_PASSWORD") ?: ""
+def releaseStorePath = (System.getenv("CYBER_KEYSTORE_PATH") ?: "").trim()
+def releaseStorePass = (System.getenv("CYBER_KEYSTORE_PASSWORD") ?: "").trim()
+def releaseKeyAlias = (System.getenv("CYBER_KEY_ALIAS") ?: "").trim()
+def releaseKeyPass = (System.getenv("CYBER_KEY_PASSWORD") ?: "").trim()
 def hasReleaseSigning =
     releaseStorePath &&
     file(releaseStorePath).exists() &&
