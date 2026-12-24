@@ -15,8 +15,15 @@ export class DialogueBox {
     this.typeTimer = null;
     this.onComplete = null;
 
+    this.outerFrame = scene.add
+      .rectangle(0, 0, 310, 48, 0x1e293b, 0.96)
+      .setStrokeStyle(1, 0x2b4c7e)
+      .setScrollFactor(0)
+      .setDepth(baseDepth - 1)
+      .setVisible(false);
+
     this.panel = scene.add
-      .rectangle(0, 0, 304, 42, 0x0f172a, 0.96)
+      .rectangle(0, 0, 304, 42, 0x060d19, 0.98)
       .setStrokeStyle(2, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(baseDepth)
@@ -29,17 +36,25 @@ export class DialogueBox {
     });
 
     this.speakerBg = scene.add
-      .rectangle(0, 0, 76, 12, 0x1e293b, 1)
+      .rectangle(0, 0, 76, 13, 0x0f172a, 1)
       .setOrigin(0, 0.5)
       .setStrokeStyle(1, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(baseDepth + 1)
       .setVisible(false);
 
+    this.speakerDot = scene.add
+      .rectangle(0, 0, 3, 3, 0x38bdf8, 1)
+      .setOrigin(0.5)
+      .setScrollFactor(0)
+      .setDepth(baseDepth + 2)
+      .setVisible(false);
+
     this.speakerText = scene.add
       .text(0, 0, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
+        fontStyle: 'bold',
         color: '#38bdf8'
       })
       .setOrigin(0, 0.5)
@@ -59,10 +74,22 @@ export class DialogueBox {
       .setDepth(baseDepth + 2)
       .setVisible(false);
 
+    this.pageText = scene.add
+      .text(0, 0, '', {
+        fontFamily: 'monospace',
+        fontSize: '6px',
+        color: '#64748b'
+      })
+      .setOrigin(1, 0.5)
+      .setScrollFactor(0)
+      .setDepth(baseDepth + 2)
+      .setVisible(false);
+
     this.nextIndicator = scene.add
       .text(0, 0, 'v', {
         fontFamily: 'monospace',
         fontSize: '7px',
+        fontStyle: 'bold',
         color: '#facc15'
       })
       .setOrigin(0.5)
@@ -92,11 +119,14 @@ export class DialogueBox {
     const cy = Math.round(vh - 26);
     const left = Math.round(cx - boxW / 2);
 
+    this.outerFrame.setPosition(cx, cy).setSize(boxW + 6, boxH + 6);
     this.panel.setPosition(cx, cy).setSize(boxW, boxH);
     this.speakerBg.setPosition(left + 8, cy - boxH / 2 - 2);
-    this.speakerText.setPosition(left + 12, cy - boxH / 2 - 2);
+    this.speakerDot.setPosition(left + 13, cy - boxH / 2 - 2);
+    this.speakerText.setPosition(left + 18, cy - boxH / 2 - 2);
     this.bodyText.setPosition(left + 8, cy - boxH / 2 + 7);
-    this.bodyText.setWordWrapWidth(boxW - 22);
+    this.bodyText.setWordWrapWidth(boxW - 26);
+    this.pageText.setPosition(left + boxW - 20, cy + boxH / 2 - 7);
     this.nextIndicator.setPosition(left + boxW - 10, cy + boxH / 2 - 7);
   }
 
@@ -109,10 +139,13 @@ export class DialogueBox {
     this.onComplete = onComplete;
     this.isOpen = true;
 
+    this.outerFrame.setVisible(true);
     this.panel.setVisible(true);
     this.speakerBg.setVisible(true);
+    this.speakerDot.setVisible(true);
     this.speakerText.setVisible(true);
     this.bodyText.setVisible(true);
+    this.pageText.setVisible(pages.length > 1);
 
     this.showPage(0);
   }
@@ -124,9 +157,11 @@ export class DialogueBox {
     const accentNum = Number.parseInt(accentHex.replace('#', ''), 16);
 
     this.speakerText.setText(speaker).setColor(accentHex);
-    const pillWidth = Math.max(44, this.speakerText.width + 10);
-    this.speakerBg.setSize(pillWidth, 12).setStrokeStyle(1, accentNum);
+    this.speakerDot.setFillStyle(accentNum, 1);
+    const pillWidth = Math.max(48, this.speakerText.width + 16);
+    this.speakerBg.setSize(pillWidth, 13).setStrokeStyle(1, accentNum);
     this.panel.setStrokeStyle(2, accentNum);
+    this.pageText.setText(`${index + 1}/${this.pages.length}`);
 
     this.fullText = page.text || '';
     this.visibleChars = 0;
@@ -195,10 +230,13 @@ export class DialogueBox {
     this.isOpen = false;
     this.isTyping = false;
 
+    this.outerFrame.setVisible(false);
     this.panel.setVisible(false);
     this.speakerBg.setVisible(false);
+    this.speakerDot.setVisible(false);
     this.speakerText.setVisible(false);
     this.bodyText.setVisible(false);
+    this.pageText.setVisible(false);
     this.nextIndicator.setVisible(false);
 
     const cb = this.onComplete;

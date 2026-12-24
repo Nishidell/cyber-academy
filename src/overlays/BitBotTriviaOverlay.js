@@ -12,11 +12,11 @@ const TRIVIA_CSS = `
   position: fixed;
   inset: 0;
   z-index: 128;
-  background: rgba(4, 10, 22, 0.86);
+  background: rgba(4, 8, 16, 0.88);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 10px 12px;
   font-family: monospace;
   color: #f1f5f9;
 }
@@ -24,55 +24,157 @@ const TRIVIA_CSS = `
   display: flex;
 }
 .bb-panel {
-  width: min(620px, 95vw);
+  width: min(630px, 95vw);
   max-height: 92vh;
-  background: linear-gradient(180deg, #0d1c33 0%, #07101f 100%);
-  border: 3px solid #38bdf8;
+  background: #1e293b;
+  border: 2px solid #2b4c7e;
   border-radius: 14px;
+  padding: 9px 9px 7px;
   box-shadow:
-    0 0 26px rgba(56, 189, 248, 0.25),
-    0 18px 38px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px rgba(2, 6, 23, 0.88);
+  display: flex;
+  flex-direction: column;
+}
+.bb-screen {
+  position: relative;
+  background: #060d19;
+  border: 2px solid #2b4c7e;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  max-height: calc(92vh - 40px);
+}
+.bb-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(6, 13, 25, 0) 0px,
+    rgba(6, 13, 25, 0) 2px,
+    rgba(6, 13, 25, 0.1) 3px,
+    rgba(6, 13, 25, 0.1) 4px
+  );
 }
 .bb-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 9px 12px;
-  background: #0a1628;
-  border-bottom: 2px solid #0284c7;
+  padding: 7px 11px;
+  background: #0f172a;
+  border-bottom: 1px solid #2b4c7e;
+  flex-shrink: 0;
 }
+.bb-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.bb-dots {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.bb-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.bb-dot.r { background: #ef4444; }
+.bb-dot.y { background: #facc15; }
+.bb-dot.g { background: #4ade80; }
 .bb-title {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 900;
   color: #38bdf8;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .bb-close {
+  height: 26px;
   font-family: monospace;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 900;
-  color: #fee2e2;
-  background: #991b1b;
+  color: #f8fafc;
+  background: #060d19;
   border: 1px solid #ef4444;
-  border-radius: 4px;
-  padding: 3px 9px;
+  border-radius: 6px;
+  padding: 0 9px;
   cursor: pointer;
+  flex-shrink: 0;
+}
+.bb-close:hover {
+  background: #ef4444;
+  color: #060d19;
+}
+.bb-notice-slot {
+  display: none;
+  padding: 7px 12px 0;
+  background: #060d19;
+  flex-shrink: 0;
+}
+.bb-notice-slot.is-visible {
+  display: block;
 }
 .bb-body {
-  padding: 12px 14px;
+  padding: 11px 13px;
   overflow-y: auto;
+  flex: 1;
   font-size: 11px;
   line-height: 1.45;
+  scrollbar-width: thin;
+  scrollbar-color: #2b4c7e #060d19;
+}
+.bb-body::-webkit-scrollbar { width: 6px; }
+.bb-body::-webkit-scrollbar-track { background: #060d19; }
+.bb-body::-webkit-scrollbar-thumb { background: #2b4c7e; border-radius: 3px; }
+.bb-footer-slot {
+  display: none;
+  padding: 8px 12px;
+  background: #0b1426;
+  border-top: 1px solid #2b4c7e;
+  flex-shrink: 0;
+}
+.bb-footer-slot.is-visible {
+  display: block;
+}
+.bb-chin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.bb-led-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4ade80;
+}
+.bb-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 7px #4ade80;
 }
 .bb-hero {
-  background: #0b182c;
-  border: 1px solid #1e3a5f;
+  background: #13223b;
+  border: 1px solid #2b4c7e;
   border-radius: 8px;
-  padding: 11px 12px;
+  padding: 10px 12px;
   margin-bottom: 10px;
 }
 .bb-stats {
@@ -82,9 +184,9 @@ const TRIVIA_CSS = `
   margin-bottom: 10px;
 }
 .bb-stat-box {
-  background: #0c1729;
-  border: 1px solid #1e3a5f;
-  border-radius: 6px;
+  background: #0f172a;
+  border: 1px solid #2b4c7e;
+  border-radius: 7px;
   padding: 7px;
   text-align: center;
 }
@@ -94,7 +196,6 @@ const TRIVIA_CSS = `
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 10px;
 }
 .bb-topic {
   font-family: monospace;
@@ -102,15 +203,15 @@ const TRIVIA_CSS = `
   font-weight: 800;
   color: #94a3b8;
   background: #0f172a;
-  border: 1px solid #334155;
-  border-radius: 5px;
+  border: 1px solid #2b4c7e;
+  border-radius: 6px;
   padding: 5px 9px;
   cursor: pointer;
 }
 .bb-topic.is-active {
-  color: #020617;
-  background: #38bdf8;
-  border-color: #e0f2fe;
+  color: #38bdf8;
+  background: #13223b;
+  border: 2px solid #38bdf8;
 }
 .bb-meta-bar {
   display: flex;
@@ -119,26 +220,26 @@ const TRIVIA_CSS = `
   font-size: 10px;
   font-weight: 900;
   color: #38bdf8;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 .bb-streak {
   color: #facc15;
 }
 .bb-q-box {
-  background: #0b182c;
-  border: 1px solid #1e3a5f;
-  border-radius: 7px;
+  background: #13223b;
+  border: 1px solid #2b4c7e;
+  border-radius: 8px;
   padding: 10px 11px;
   margin-bottom: 9px;
 }
 .bb-tag {
   display: inline-block;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 900;
-  color: #020617;
+  color: #060d19;
   background: #38bdf8;
-  border-radius: 3px;
-  padding: 1px 6px;
+  border-radius: 4px;
+  padding: 2px 6px;
   margin-bottom: 5px;
 }
 .bb-q-txt {
@@ -150,26 +251,25 @@ const TRIVIA_CSS = `
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 9px;
 }
 .bb-opt {
   text-align: left;
   font-family: monospace;
   font-size: 11px;
   color: #e2e8f0;
-  background: #0f1d35;
-  border: 1px solid #334155;
-  border-radius: 5px;
+  background: #0f172a;
+  border: 1px solid #2b4c7e;
+  border-radius: 7px;
   padding: 8px 10px;
   cursor: pointer;
 }
 .bb-opt:hover:not(:disabled) {
   border-color: #38bdf8;
-  background: #162b4d;
+  background: #13223b;
 }
 .bb-opt.is-right {
   border-color: #4ade80;
-  background: rgba(6, 78, 59, 0.5);
+  background: rgba(6, 78, 59, 0.52);
   color: #bbf7d0;
   font-weight: 900;
 }
@@ -179,17 +279,18 @@ const TRIVIA_CSS = `
   color: #fecaca;
 }
 .bb-why {
-  padding: 8px 10px;
+  padding: 7px 10px;
   border-radius: 6px;
-  border: 1px solid #38bdf8;
-  background: rgba(14, 165, 233, 0.14);
-  color: #bae6fd;
-  margin-bottom: 9px;
-  font-size: 10.5px;
+  border: 1px solid #f59e0b;
+  background: rgba(120, 53, 15, 0.36);
+  color: #fde68a;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 .bb-why.is-ok {
   border-color: #4ade80;
-  background: rgba(6, 78, 59, 0.42);
+  background: rgba(6, 78, 59, 0.45);
   color: #bbf7d0;
 }
 .bb-btn-row {
@@ -199,24 +300,25 @@ const TRIVIA_CSS = `
 .bb-btn-go {
   flex: 1;
   font-family: monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 900;
   color: #052e16;
   background: #4ade80;
   border: 2px solid #86efac;
-  border-radius: 5px;
-  padding: 9px 12px;
+  border-radius: 7px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 0 0 #060d19;
   cursor: pointer;
 }
 .bb-btn-sec {
   font-family: monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 900;
-  color: #f8fafc;
-  background: #1d4ed8;
-  border: 2px solid #60a5fa;
-  border-radius: 5px;
-  padding: 9px 13px;
+  color: #e0f2fe;
+  background: #0369a1;
+  border: 2px solid #38bdf8;
+  border-radius: 7px;
+  padding: 8px 13px;
   cursor: pointer;
 }
 `;
@@ -255,15 +357,32 @@ class BitBotTriviaOverlay {
     this.backdrop.className = 'bb-backdrop';
     this.backdrop.innerHTML = `
       <div class="bb-panel" role="dialog" aria-modal="true" aria-label="BitBot Active-Recall Trivia">
-        <div class="bb-head">
-          <span class="bb-title">BITBOT HOLO-QUIZ // ACTIVE-RECALL TRIVIA</span>
-          <button type="button" class="bb-close">EXIT [X]</button>
+        <div class="bb-screen">
+          <div class="bb-head">
+            <div class="bb-head-left">
+              <div class="bb-dots">
+                <span class="bb-dot r"></span>
+                <span class="bb-dot y"></span>
+                <span class="bb-dot g"></span>
+              </div>
+              <span class="bb-title">BITBOT HOLO-QUIZ // ACTIVE-RECALL TRIVIA</span>
+            </div>
+            <button type="button" class="bb-close">EXIT [X]</button>
+          </div>
+          <div class="bb-notice-slot js-bb-notice" aria-live="polite"></div>
+          <div class="bb-body"></div>
+          <div class="bb-footer-slot js-bb-footer"></div>
         </div>
-        <div class="bb-body"></div>
+        <div class="bb-chin">
+          <span>BITBOT DRONE // OFFLINE DRILL MODULE</span>
+          <span class="bb-led-wrap"><span class="bb-led"></span>PWR</span>
+        </div>
       </div>
     `;
     document.body.appendChild(this.backdrop);
+    this.noticeEl = this.backdrop.querySelector('.js-bb-notice');
     this.bodyEl = this.backdrop.querySelector('.bb-body');
+    this.footerEl = this.backdrop.querySelector('.js-bb-footer');
 
     this.backdrop.querySelector('.bb-close').addEventListener('click', () => {
       soundManager.playSfx('tap');
@@ -343,6 +462,9 @@ class BitBotTriviaOverlay {
       { id: '5', label: 'CH 5: FORENSICS' }
     ];
 
+    this.noticeEl.innerHTML = '';
+    this.noticeEl.classList.remove('is-visible');
+
     this.bodyEl.innerHTML = `
       <div class="bb-hero">
         <strong>BITBOT:</strong> "Beep-boop! Ready for a rapid-fire 5-question active-recall drill? Pick a topic below - great for solo review or challenging a friend!"
@@ -362,10 +484,14 @@ class BitBotTriviaOverlay {
         </div>
       </div>
       <div class="bb-topics js-topics"></div>
+    `;
+
+    this.footerEl.innerHTML = `
       <div class="bb-btn-row">
         <button type="button" class="bb-btn-go js-start">START 5-QUESTION TRIVIA DRILL!</button>
       </div>
     `;
+    this.footerEl.classList.add('is-visible');
 
     const topicsEl = this.bodyEl.querySelector('.js-topics');
     for (const t of topics) {
@@ -381,13 +507,25 @@ class BitBotTriviaOverlay {
       topicsEl.appendChild(btn);
     }
 
-    this.bodyEl.querySelector('.js-start').addEventListener('click', () => this.startRun());
+    this.footerEl.querySelector('.js-start').addEventListener('click', () => this.startRun());
   }
 
   renderQuiz() {
     const item = this.deck[this.idx];
     const answered = this.pickedIdx !== null;
     const isCorrect = answered && this.pickedIdx === item.answer;
+
+    if (answered) {
+      this.noticeEl.innerHTML = `
+        <div class="bb-why ${isCorrect ? 'is-ok' : ''}">
+          <strong>${isCorrect ? 'CORRECT!' : 'NOT QUITE!'}</strong> ${item.why}
+        </div>
+      `;
+      this.noticeEl.classList.add('is-visible');
+    } else {
+      this.noticeEl.innerHTML = '';
+      this.noticeEl.classList.remove('is-visible');
+    }
 
     this.bodyEl.innerHTML = `
       <div class="bb-meta-bar">
@@ -399,19 +537,21 @@ class BitBotTriviaOverlay {
         <div class="bb-q-txt">${item.q}</div>
       </div>
       <div class="bb-opts js-opts"></div>
-      ${
-        answered
-          ? `<div class="bb-why ${isCorrect ? 'is-ok' : ''}">
-               <strong>${isCorrect ? 'CORRECT!' : 'NOT QUITE!'}</strong> ${item.why}
-             </div>
-             <div class="bb-btn-row">
-               <button type="button" class="bb-btn-go js-next">
-                 ${this.idx + 1 >= this.deck.length ? 'SEE FINAL SCORE ->' : 'NEXT QUESTION ->'}
-               </button>
-             </div>`
-          : ''
-      }
     `;
+
+    if (answered) {
+      this.footerEl.innerHTML = `
+        <div class="bb-btn-row">
+          <button type="button" class="bb-btn-go js-next">
+            ${this.idx + 1 >= this.deck.length ? 'SEE FINAL SCORE ->' : 'NEXT QUESTION ->'}
+          </button>
+        </div>
+      `;
+      this.footerEl.classList.add('is-visible');
+    } else {
+      this.footerEl.innerHTML = '';
+      this.footerEl.classList.remove('is-visible');
+    }
 
     const optsEl = this.bodyEl.querySelector('.js-opts');
     item.options.forEach((optText, i) => {
@@ -442,7 +582,7 @@ class BitBotTriviaOverlay {
     });
 
     if (answered) {
-      this.bodyEl.querySelector('.js-next').addEventListener('click', () => {
+      this.footerEl.querySelector('.js-next').addEventListener('click', () => {
         soundManager.playSfx('tap');
         this.idx += 1;
         this.pickedIdx = null;
@@ -459,6 +599,8 @@ class BitBotTriviaOverlay {
   }
 
   renderDone(state) {
+    this.noticeEl.innerHTML = '';
+    this.noticeEl.classList.remove('is-visible');
     const rank =
       this.score === 5
         ? 'PERFECT 5 / 5 - BLUE SHIELD PRO!'
@@ -478,14 +620,18 @@ class BitBotTriviaOverlay {
           }
         </div>
       </div>
+    `;
+
+    this.footerEl.innerHTML = `
       <div class="bb-btn-row">
         <button type="button" class="bb-btn-go js-again">PLAY ANOTHER 5</button>
         <button type="button" class="bb-btn-sec js-lobby">CHANGE TOPIC</button>
       </div>
     `;
+    this.footerEl.classList.add('is-visible');
 
-    this.bodyEl.querySelector('.js-again').addEventListener('click', () => this.startRun());
-    this.bodyEl.querySelector('.js-lobby').addEventListener('click', () => {
+    this.footerEl.querySelector('.js-again').addEventListener('click', () => this.startRun());
+    this.footerEl.querySelector('.js-lobby').addEventListener('click', () => {
       soundManager.playSfx('tap');
       this.phase = 'lobby';
       this.render();

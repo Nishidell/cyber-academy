@@ -4,7 +4,6 @@
 import { soundManager } from '../systems/SoundManager.js';
 
 const BUTTON_SHEET_URL = 'assets/ui_folder/button%20assets.png';
-const UI_BANNER_BASE = 'assets/ui_folder/UI%20banners';
 const DPAD_OPACITY_KEY = 'cyber_academy_dpad_opacity_v1';
 const DPAD_SIZE_KEY = 'cyber_academy_dpad_size_v1';
 
@@ -31,48 +30,81 @@ const RETRO_TOUCH_CSS = `
   display: none;
 }
 .deck-menu-btn {
-  min-width: 82px;
-  height: 36px;
-  padding: 2px 14px 5px;
-  background-color: transparent;
-  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumBlue.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border: none;
-  font-family: monospace;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 0.8px;
-  color: #ffffff;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.deck-menu-btn:active {
-  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumBlueActive.png');
-  transform: translateY(2px);
-}
-.touch-toggle-btn {
-  min-width: 62px;
-  height: 36px;
-  padding: 2px 10px 5px;
-  background-color: transparent;
-  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumWhite.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  background: #13223b;
+  border: 2px solid #38bdf8;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 3px 0 0 #060d19,
+    0 6px 14px rgba(2, 6, 23, 0.65);
   font-family: monospace;
   font-size: 11px;
   font-weight: 900;
-  letter-spacing: 0.8px;
-  color: #1f2937;
+  letter-spacing: 0.7px;
+  color: #f8fafc;
   cursor: pointer;
   flex-shrink: 0;
 }
+.deck-menu-btn:hover {
+  background: #1a3052;
+  border-color: #7dd3fc;
+}
+.deck-menu-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #060d19;
+}
+.hud-btn-icon {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  shape-rendering: crispEdges;
+}
+.hud-btn-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 6px #4ade80;
+  flex-shrink: 0;
+}
+.touch-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  background: #0f172a;
+  border: 2px solid #2b4c7e;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 3px 0 0 #060d19,
+    0 6px 14px rgba(2, 6, 23, 0.6);
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  color: #cbd5e1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.touch-toggle-btn:hover {
+  border-color: #38bdf8;
+  color: #f8fafc;
+}
+.touch-toggle-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 #060d19;
+}
 .touch-toggle-btn.is-on {
-  background-image: url('${UI_BANNER_BASE}/Buttons/MediumButtons/ButtonMediumGreen.png');
-  color: #ffffff;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+  background: #0d3324;
+  border-color: #4ade80;
+  color: #bbf7d0;
 }
 .touch-toggle-btn.is-hidden-mobile {
   display: none;
@@ -193,12 +225,12 @@ const RETRO_TOUCH_CSS = `
 .action-hint {
   font-family: monospace;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 800;
   color: #e2e8f0;
-  background: rgba(15, 23, 42, 0.75);
-  border: 1px solid #475569;
-  padding: 2px 6px;
-  border-radius: 3px;
+  background: rgba(6, 13, 25, 0.88);
+  border: 1px solid #2b4c7e;
+  padding: 2px 7px;
+  border-radius: 5px;
 }
 `;
 
@@ -260,7 +292,8 @@ class TouchControls {
     this.menuBtn = document.createElement('button');
     this.menuBtn.type = 'button';
     this.menuBtn.className = 'deck-menu-btn';
-    this.menuBtn.textContent = 'PHONE';
+    this.menuBtn.innerHTML =
+      '<svg class="hud-btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 1h8v14H4V1zm2 2v8h4V3H6zm1 10v1h2v-1H7z"/></svg><span>PHONE</span><span class="hud-btn-led"></span>';
     this.menuBtn.title = 'Open Cadet Phone (Apps, Map, Music, Guide & Settings)';
     this.menuBtn.setAttribute('aria-label', 'Open Cadet Phone');
     this.menuBtn.addEventListener('click', () => {
@@ -271,7 +304,8 @@ class TouchControls {
     this.toggleBtn = document.createElement('button');
     this.toggleBtn.type = 'button';
     this.toggleBtn.className = `touch-toggle-btn ${isTouchDevice ? 'is-hidden-mobile' : ''}`;
-    this.toggleBtn.textContent = 'PAD';
+    this.toggleBtn.innerHTML =
+      '<svg class="hud-btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2z"/></svg><span>PAD</span>';
     this.toggleBtn.title = 'Toggle mobile virtual controls';
     this.toggleBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');

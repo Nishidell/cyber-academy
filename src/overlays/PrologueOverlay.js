@@ -22,11 +22,11 @@ const PROLOGUE_CSS = `
   position: fixed;
   inset: 0;
   z-index: 155;
-  background: radial-gradient(circle at 50% 20%, #152546 0%, #070d1b 82%);
+  background: radial-gradient(circle at 50% 20%, #0f1c35 0%, #040810 86%);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 10px 12px;
   font-family: monospace;
   color: #f1f5f9;
 }
@@ -34,24 +34,36 @@ const PROLOGUE_CSS = `
   display: flex;
 }
 .pro-card {
-  width: min(590px, 95vw);
+  width: min(610px, 95vw);
   max-height: 94vh;
-  background: linear-gradient(180deg, #13213b 0%, #0b1324 100%);
-  border: 2px solid #38bdf8;
+  background: #1e293b;
+  border: 2px solid #2b4c7e;
   border-radius: 14px;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+  padding: 9px 9px 7px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px rgba(2, 6, 23, 0.88);
+  display: flex;
+  flex-direction: column;
+}
+.pro-screen {
+  position: relative;
+  background: #060d19;
+  border: 2px solid #2b4c7e;
+  border-radius: 10px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  max-height: calc(94vh - 40px);
 }
 .pro-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 12px;
-  background: #0a1426;
-  border-bottom: 1px solid #1e3a5f;
+  padding: 7px 11px;
+  background: #0f172a;
+  border-bottom: 1px solid #2b4c7e;
   flex-shrink: 0;
 }
 .pro-top-left {
@@ -59,10 +71,22 @@ const PROLOGUE_CSS = `
   align-items: center;
   gap: 8px;
 }
+.pro-dots {
+  display: flex;
+  gap: 5px;
+}
+.pro-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.pro-dot.r { background: #ef4444; }
+.pro-dot.y { background: #facc15; }
+.pro-dot.g { background: #4ade80; }
 .pro-step-pill {
   font-size: 9px;
   font-weight: 900;
-  color: #020617;
+  color: #060d19;
   background: #facc15;
   border-radius: 99px;
   padding: 2px 8px;
@@ -78,9 +102,9 @@ const PROLOGUE_CSS = `
   font-size: 9.5px;
   font-weight: 900;
   color: #fde68a;
-  background: #1e293b;
+  background: #13223b;
   border: 1px solid #f59e0b;
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 4px 9px;
   cursor: pointer;
 }
@@ -92,6 +116,35 @@ const PROLOGUE_CSS = `
   display: flex;
   flex-direction: column;
   gap: 9px;
+  scrollbar-width: thin;
+  scrollbar-color: #2b4c7e #060d19;
+}
+.pro-body::-webkit-scrollbar { width: 6px; }
+.pro-body::-webkit-scrollbar-track { background: #060d19; }
+.pro-body::-webkit-scrollbar-thumb { background: #2b4c7e; border-radius: 3px; }
+.pro-chin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px 0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.pro-led-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #4ade80;
+}
+.pro-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 7px #4ade80;
 }
 .pro-stage-box {
   position: relative;
@@ -297,9 +350,9 @@ const PROLOGUE_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 13px 10px;
-  background: #0a1426;
-  border-top: 1px solid #1e3a5f;
+  padding: 8px 12px;
+  background: #0b1426;
+  border-top: 1px solid #2b4c7e;
   flex-shrink: 0;
 }
 .pro-btn-sec {
@@ -307,9 +360,9 @@ const PROLOGUE_CSS = `
   font-size: 10.5px;
   font-weight: 900;
   color: #cbd5e1;
-  background: #1e293b;
-  border: 1px solid #475569;
-  border-radius: 6px;
+  background: #0f172a;
+  border: 1px solid #2b4c7e;
+  border-radius: 7px;
   padding: 8px 12px;
   cursor: pointer;
 }
@@ -321,8 +374,9 @@ const PROLOGUE_CSS = `
   color: #052e16;
   background: #4ade80;
   border: 2px solid #86efac;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 8px 14px;
+  box-shadow: 0 2px 0 0 #060d19;
   cursor: pointer;
 }
 @media (max-width: 490px) {
@@ -373,15 +427,26 @@ class PrologueOverlay {
     this.backdrop.className = 'pro-backdrop';
     this.backdrop.innerHTML = `
       <div class="pro-card" role="dialog" aria-modal="true" aria-label="Cyber Academy Prologue">
-        <div class="pro-top">
-          <div class="pro-top-left">
-            <span class="pro-step-pill js-step-pill">1 / 5</span>
-            <span class="pro-top-title">CYBER ACADEMY // PROLOGUE</span>
+        <div class="pro-screen">
+          <div class="pro-top">
+            <div class="pro-top-left">
+              <div class="pro-dots">
+                <span class="pro-dot r"></span>
+                <span class="pro-dot y"></span>
+                <span class="pro-dot g"></span>
+              </div>
+              <span class="pro-step-pill js-step-pill">1 / 5</span>
+              <span class="pro-top-title">CYBER ACADEMY // PROLOGUE</span>
+            </div>
+            <button type="button" class="pro-skip-btn js-skip">SKIP &gt;&gt;</button>
           </div>
-          <button type="button" class="pro-skip-btn js-skip">SKIP &gt;&gt;</button>
+          <div class="pro-body js-body"></div>
+          <div class="pro-footer js-footer"></div>
         </div>
-        <div class="pro-body js-body"></div>
-        <div class="pro-footer js-footer"></div>
+        <div class="pro-chin">
+          <span>CADET ENROLLMENT // DORM #04</span>
+          <span class="pro-led-wrap"><span class="pro-led"></span>PWR</span>
+        </div>
       </div>
     `;
     document.body.appendChild(this.backdrop);

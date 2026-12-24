@@ -11,7 +11,7 @@ const ELEVATOR_CSS = `
   position: fixed;
   inset: 0;
   z-index: 132;
-  background: rgba(5, 10, 22, 0.84);
+  background: rgba(4, 8, 16, 0.88);
   display: none;
   align-items: center;
   justify-content: center;
@@ -23,53 +23,74 @@ const ELEVATOR_CSS = `
   display: flex;
 }
 .elv-panel {
-  width: min(330px, 92vw);
-  background: linear-gradient(180deg, #1f2e47 0%, #0f172a 100%);
-  border: 3px solid #64748b;
-  border-radius: 12px;
-  padding: 12px;
+  width: min(350px, 94vw);
+  background: #1e293b;
+  border: 2px solid #2b4c7e;
+  border-radius: 14px;
+  padding: 9px 9px 7px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 18px 38px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px rgba(2, 6, 23, 0.88);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+}
+.elv-screen {
+  background: #060d19;
+  border: 2px solid #2b4c7e;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 .elv-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 7px 10px;
+  background: #0f172a;
+  border-bottom: 1px solid #2b4c7e;
 }
 .elv-title {
   font-size: 10.5px;
   font-weight: 900;
-  color: #93c5fd;
-  letter-spacing: 0.7px;
+  color: #38bdf8;
+  letter-spacing: 0.6px;
 }
 .elv-close {
+  height: 24px;
   font-family: monospace;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
-  color: #fee2e2;
-  background: #991b1b;
+  color: #f8fafc;
+  background: #060d19;
   border: 1px solid #ef4444;
-  border-radius: 4px;
-  padding: 3px 8px;
+  border-radius: 5px;
+  padding: 0 8px;
   cursor: pointer;
 }
+.elv-close:hover {
+  background: #ef4444;
+  color: #060d19;
+}
+.elv-inner {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .elv-led-screen {
-  background: #030914;
-  border: 2px solid #334155;
+  background: #0b1426;
+  border: 1px solid #2b4c7e;
   border-radius: 7px;
-  padding: 8px 10px;
+  padding: 8px 11px;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .elv-led-lbl {
   font-size: 9px;
-  color: #64748b;
+  color: #94a3b8;
   font-weight: 900;
 }
 .elv-led-num {
@@ -91,27 +112,27 @@ const ELEVATOR_CSS = `
   gap: 10px;
   text-align: left;
   font-family: monospace;
-  background: #0d1a31;
-  border: 2px solid #2b4c7e;
+  background: #13223b;
+  border: 1px solid #2b4c7e;
   border-radius: 8px;
   padding: 9px 10px;
   cursor: pointer;
   color: #f8fafc;
 }
 .elv-floor-btn:hover:not(:disabled) {
-  background: #15294a;
+  background: #1a3052;
   border-color: #38bdf8;
 }
 .elv-floor-btn.is-current {
-  background: #0a2822;
-  border-color: #4ade80;
+  background: rgba(6, 78, 59, 0.42);
+  border: 2px solid #4ade80;
   cursor: default;
 }
 .elv-circle {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #1e293b;
+  background: #0f172a;
   border: 2px solid #38bdf8;
   color: #e0f2fe;
   font-size: 11px;
@@ -142,6 +163,15 @@ const ELEVATOR_CSS = `
   font-weight: 900;
   color: #4ade80;
   flex-shrink: 0;
+}
+.elv-chin {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 6px 0;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.8px;
 }
 `;
 
@@ -194,15 +224,23 @@ class ElevatorOverlay {
     this.backdrop.className = 'elv-backdrop';
     this.backdrop.innerHTML = `
       <div class="elv-panel" role="dialog" aria-modal="true" aria-label="Elevator Floor Selector">
-        <div class="elv-head">
-          <span class="elv-title js-elv-title">MAIN ACADEMIC HALL // ELEVATOR</span>
-          <button type="button" class="elv-close">EXIT [X]</button>
+        <div class="elv-screen">
+          <div class="elv-head">
+            <span class="elv-title js-elv-title">MAIN ACADEMIC HALL // ELEVATOR</span>
+            <button type="button" class="elv-close">EXIT [X]</button>
+          </div>
+          <div class="elv-inner">
+            <div class="elv-led-screen">
+              <span class="elv-led-lbl">CURRENT FLOOR</span>
+              <span class="elv-led-num js-elv-led">1F</span>
+            </div>
+            <div class="elv-floors js-elv-floors"></div>
+          </div>
         </div>
-        <div class="elv-led-screen">
-          <span class="elv-led-lbl">CURRENT FLOOR</span>
-          <span class="elv-led-num js-elv-led">1F</span>
+        <div class="elv-chin">
+          <span>CAMPUS LIFT // ACCESS VERIFIED</span>
+          <span style="color:#4ade80;">READY</span>
         </div>
-        <div class="elv-floors js-elv-floors"></div>
       </div>
     `;
     document.body.appendChild(this.backdrop);

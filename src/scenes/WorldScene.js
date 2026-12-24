@@ -620,21 +620,28 @@ export class WorldScene extends Phaser.Scene {
 
   createHud() {
     const title = MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase();
+    this.locationBg = this.add
+      .rectangle(8, 5, 80, 12, 0x060d19, 0.94)
+      .setOrigin(0, 0)
+      .setStrokeStyle(1, 0x2b4c7e)
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD - 1);
+
     this.locationBadge = this.add
-      .text(8, 6, title, {
+      .text(12, 7, title, {
         fontFamily: 'monospace',
         fontSize: '7px',
-        color: '#e2e8f0',
-        backgroundColor: '#0f172a',
-        padding: { x: 4, y: 2 }
+        fontStyle: 'bold',
+        color: '#38bdf8'
       })
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD);
+    this.locationBg.setSize(this.locationBadge.width + 8, 12);
 
     // Top-center building banner shown automatically when walking near a building sign
     const centerX = Math.round(this.scale.width / 2);
     this.zoneBannerBg = this.add
-      .rectangle(centerX, 14, 180, 16, 0x0f172a, 0.92)
+      .rectangle(centerX, 14, 180, 16, 0x060d19, 0.96)
       .setStrokeStyle(1, 0x38bdf8)
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD + 2)
@@ -644,6 +651,7 @@ export class WorldScene extends Phaser.Scene {
       .text(centerX, 14, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
+        fontStyle: 'bold',
         color: '#f8fafc'
       })
       .setOrigin(0.5)
@@ -658,7 +666,7 @@ export class WorldScene extends Phaser.Scene {
         fontSize: '8px',
         fontStyle: 'bold',
         color: '#ffffff',
-        stroke: '#0f172a',
+        stroke: '#060d19',
         strokeThickness: 2
       })
       .setOrigin(0.5)
@@ -667,23 +675,29 @@ export class WorldScene extends Phaser.Scene {
       .setVisible(false);
 
     // Compact Current Quest tracker pill right beneath the location badge
+    this.questBg = this.add
+      .rectangle(8, 19, 100, 12, 0x0f172a, 0.92)
+      .setOrigin(0, 0)
+      .setStrokeStyle(1, 0x2b4c7e)
+      .setScrollFactor(0)
+      .setDepth(DEPTH_HUD - 1);
+
     this.questBadge = this.add
-      .text(8, 19, '', {
+      .text(12, 21, '', {
         fontFamily: 'monospace',
         fontSize: '7px',
-        color: '#fef08a',
-        backgroundColor: '#1e293b',
-        padding: { x: 4, y: 2 }
+        color: '#fef08a'
       })
       .setScrollFactor(0)
       .setDepth(DEPTH_HUD);
 
     // Brief offline save toast badge beneath the quest pill
     this.saveToast = this.add
-      .text(8, 33, 'SAVED', {
+      .text(8, 34, 'SAVED', {
         fontFamily: 'monospace',
         fontSize: '7px',
-        color: '#0f172a',
+        fontStyle: 'bold',
+        color: '#052e16',
         backgroundColor: '#4ade80',
         padding: { x: 4, y: 1 }
       })
@@ -726,6 +740,7 @@ export class WorldScene extends Phaser.Scene {
 
     if (this.questBadge) {
       this.questBadge.setText(`QUEST: ${quest.title}`);
+      this.questBg?.setSize(this.questBadge.width + 8, 12);
     }
 
     if (!this.questMarker) return;
