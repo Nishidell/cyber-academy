@@ -134,7 +134,14 @@ export class WorldScene extends Phaser.Scene {
     if (!this.registry.get('triviaBestScore')) this.registry.set('triviaBestScore', 0);
     if (!this.registry.get('triviaBestStreak')) this.registry.set('triviaBestStreak', 0);
     if (!this.registry.get('arcadeScores')) {
-      this.registry.set('arcadeScores', { flappy: 0, cipherle: 0, entropy: 0 });
+      this.registry.set('arcadeScores', {
+        flappy: 0,
+        cipherle: 0,
+        entropy: 0,
+        sweeper: 0,
+        invaders: 0,
+        chaser: 0
+      });
     }
     if (!this.registry.get('playerName')) this.registry.set('playerName', 'Cadet');
     if (!this.registry.get('playerGender')) this.registry.set('playerGender', 'male');
@@ -1280,12 +1287,23 @@ export class WorldScene extends Phaser.Scene {
     if (this.isTransitioning || this.dialogueBox?.isOpen) return;
     touchControls.reset();
     arcadeCabinet.open({
-      getScores: () => this.registry.get('arcadeScores') || { flappy: 0, cipherle: 0, entropy: 0 },
+      getScores: () =>
+        this.registry.get('arcadeScores') || {
+          flappy: 0,
+          cipherle: 0,
+          entropy: 0,
+          sweeper: 0,
+          invaders: 0,
+          chaser: 0
+        },
       onRecordScore: (key, value) => {
         const prev = {
           flappy: 0,
           cipherle: 0,
           entropy: 0,
+          sweeper: 0,
+          invaders: 0,
+          chaser: 0,
           ...(this.registry.get('arcadeScores') || {})
         };
         if (value > (prev[key] || 0)) {

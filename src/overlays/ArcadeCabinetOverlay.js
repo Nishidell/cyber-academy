@@ -1,6 +1,9 @@
-// Dept 3 Playable Retro Arcade Cabinets (Catalog #3 Flappy Packet, #81 Cipherle, #30 Entropy 2048)
+// Dept 3 Playable Retro Arcade Cabinets (6 Games: Flappy Packet, Cipherle, Entropy 2048, Log Sweeper, Botnet Invaders, Packet Chaser!)
 // Matches our Google Stitch Workstation Monitor design: Notifications at TOP, primary controls pinned at BOTTOM!
 import { soundManager } from '../systems/SoundManager.js';
+import { LogSweeperGame } from './arcade/logSweeperGame.js';
+import { BotnetInvadersGame } from './arcade/botnetInvadersGame.js';
+import { PacketChaserGame } from './arcade/packetChaserGame.js';
 
 const CIPHERLE_WORDS = [
   { word: 'PROXY', tip: 'An intermediary server that forwards and inspects network requests.' },
@@ -347,6 +350,56 @@ const ARCADE_CSS = `
   border-color: #86efac;
   color: #052e16;
 }
+.arc-action-btn.is-warn {
+  background: #facc15;
+  border-color: #fef08a;
+  color: #060d19;
+}
+/* Log Sweeper (Minesweeper 7x7 Grid) */
+.swp-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  width: min(266px, 100%);
+  margin: 0 auto;
+  padding: 6px;
+  background: #0b1426;
+  border: 2px solid #2b4c7e;
+  border-radius: 9px;
+}
+.swp-cell {
+  height: 31px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 900;
+  border-radius: 5px;
+  border: 2px solid #2b4c7e;
+  background: #13223b;
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.swp-cell:hover:not(.is-open) {
+  border-color: #38bdf8;
+  background: #1b3154;
+}
+.swp-cell.is-open {
+  background: #060d19;
+  border-color: #1e293b;
+  cursor: default;
+}
+.swp-cell.is-flag {
+  background: #713f12;
+  border-color: #facc15;
+  color: #fef08a;
+}
+.swp-cell.is-bomb {
+  background: #7f1d1d;
+  border-color: #ef4444;
+  color: #ffffff;
+}
 .arc-action-btn.is-ghost {
   flex: 0 0 auto;
   background: #0f172a;
@@ -389,19 +442,21 @@ class ArcadeCabinetOverlay {
   constructor() {
     this.isOpen = false;
     this.initialized = false;
-    this.activeGame = 'lobby'; // 'lobby' | 'flappy' | 'cipherle' | 'entropy'
+    this.activeGame = 'lobby'; // 'lobby' | 'flappy' | 'cipherle' | 'entropy' | 'sweeper' | 'invaders' | 'chaser'
     this.getScores = null;
     this.onRecordScore = null;
     this.notice = null;
     this.rafId = null;
     this.keyHandler = null;
+    this.extraCleanups = [];
 
-    // Flappy Packet state
+    // Built-in & modular arcade cabinet engines
     this.flappy = null;
-    // Cipherle state
     this.cipherle = null;
-    // Entropy 2048 state
     this.entropy = null;
+    this.sweeper = new LogSweeperGame();
+    this.invaders = new BotnetInvadersGame();
+    this.chaser = new PacketChaserGame();
   }
 
   init() {
@@ -456,6 +511,10 @@ class ArcadeCabinetOverlay {
     });
   }
 
+  registerCleanup(fn) {
+    if (typeof fn === 'function') this.extraCleanups.push(fn);
+  }
+
   cleanupLoop() {
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);
@@ -464,6 +523,14 @@ class ArcadeCabinetOverlay {
     if (this.keyHandler) {
       window.removeEventListener('keydown', this.keyHandler);
       this.keyHandler = null;
+    }
+    while (this.extraCleanups.length) {
+      const fn = this.extraCleanups.pop();
+      try {
+        fn();
+      } catch {
+        // Ignore cleanup errors
+      }
     }
   }
 
@@ -493,7 +560,10 @@ class ArcadeCabinetOverlay {
     return {
       flappy: Number(raw?.flappy) || 0,
       cipherle: Number(raw?.cipherle) || 0,
-      entropy: Number(raw?.entropy) || 0
+      entropy: Number(raw?.entropy) || 0,
+      sweeper: Number(raw?.sweeper) || 0,
+      invaders: Number(raw?.invaders) || 0,
+      chaser: Number(raw?.chaser) || 0
     };
   }
 
@@ -524,6 +594,9 @@ class ArcadeCabinetOverlay {
     if (id === 'flappy') this.resetFlappy();
     else if (id === 'cipherle' && !this.cipherle) this.resetCipherle();
     else if (id === 'entropy' && !this.entropy) this.resetEntropy();
+    else if (id === 'sweeper') this.sweeper.reset();
+    else if (id === 'invaders') this.invaders.reset();
+    else if (id === 'chaser') this.chaser.reset();
     this.render();
   }
 
@@ -532,10 +605,13 @@ class ArcadeCabinetOverlay {
     this.setNotice(this.notice?.text || null, Boolean(this.notice?.ok));
 
     const tabs = [
-      { id: 'lobby', label: 'CABINETS' },
-      { id: 'flappy', label: '#3 FLAPPY PACKET' },
-      { id: 'cipherle', label: '#81 CIPHERLE' },
-      { id: 'entropy', label: '#30 ENTROPY 2048' }
+      { id: 'lobby', label: 'LOBBY (6)' },
+      { id: 'flappy', label: 'FLAPPY' },
+      { id: 'cipherle', label: 'CIPHERLE' },
+      { id: 'entropy', label: '2048' },
+      { id: 'sweeper', label: 'SWEEPER' },
+      { id: 'invaders', label: 'INVADERS' },
+      { id: 'chaser', label: 'CHASER' }
     ];
     this.tabsEl.innerHTML = '';
     for (const t of tabs) {
@@ -550,14 +626,17 @@ class ArcadeCabinetOverlay {
     if (this.activeGame === 'lobby') this.renderLobby();
     else if (this.activeGame === 'flappy') this.renderFlappy();
     else if (this.activeGame === 'cipherle') this.renderCipherle();
-    else this.renderEntropy();
+    else if (this.activeGame === 'entropy') this.renderEntropy();
+    else if (this.activeGame === 'sweeper') this.sweeper.render(this);
+    else if (this.activeGame === 'invaders') this.invaders.render(this);
+    else this.chaser.render(this);
   }
 
   renderLobby() {
     const scores = this.readScores();
     this.bodyEl.innerHTML = `
       <div class="arc-hud-row">
-        <span>SELECT AN ARCADE CABINET TO PLAY</span>
+        <span>6 FREE-PLAY RETRO CYBER CABINETS</span>
         <span>PHANTOM_PKT TOP SCORE: 99999?!</span>
       </div>
       <div class="arc-lobby-grid">
@@ -578,6 +657,24 @@ class ArcadeCabinetOverlay {
           <span class="arc-card-name">ENTROPY 2048</span>
           <span class="arc-card-desc">Swipe to merge weak passwords (1234 -> P@ss8 -> FIDO2 -> MFA VAULT)!</span>
           <span class="arc-card-best">BEST: ${scores.entropy} PTS</span>
+        </button>
+        <button type="button" class="arc-card js-pick" data-game="sweeper">
+          <span class="arc-card-badge">CATALOG #22</span>
+          <span class="arc-card-name">LOG SWEEPER</span>
+          <span class="arc-card-desc">Minesweeper! Reveal safe server tiles and flag 8 hidden Logic Bombs!</span>
+          <span class="arc-card-best">CLEARS: ${scores.sweeper}</span>
+        </button>
+        <button type="button" class="arc-card js-pick" data-game="invaders">
+          <span class="arc-card-badge">CATALOG #2</span>
+          <span class="arc-card-name">BOTNET INVADERS</span>
+          <span class="arc-card-desc">Space Invaders! Slide a firewall turret blasting SYN-flood botnet waves!</span>
+          <span class="arc-card-best">BEST: ${scores.invaders} PTS</span>
+        </button>
+        <button type="button" class="arc-card js-pick" data-game="chaser">
+          <span class="arc-card-badge">CATALOG #1</span>
+          <span class="arc-card-name">PACKET CHASER</span>
+          <span class="arc-card-desc">Pac-Man LAN Maze! Eat ACK dots & grab Golden MFA Orbs to quarantine ghosts!</span>
+          <span class="arc-card-best">BEST: ${scores.chaser} PTS</span>
         </button>
       </div>
     `;

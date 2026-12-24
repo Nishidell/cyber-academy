@@ -627,11 +627,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'ARCADE PODS',
-          text: '3 glowing Cyber Academy cabinets are on FREE PLAY: #3 Flappy Packet, #81 Cipherle, and #30 Entropy 2048!'
+          text: '6 glowing Cyber Academy cabinets are on FREE PLAY: Flappy Packet, Cipherle, Entropy 2048, Log Sweeper, Botnet Invaders, & Packet Chaser!'
         },
         {
           speaker: 'CADET',
-          text: 'Wait - the old top score says "PHANTOM_PKT - 99999"... Let\'s hop on the cabinets and test our reflexes and cyber vocab!'
+          text: 'Whoa, a full retro cyber arcade! Let\'s hop on the cabinets and set some new offline High Scores!'
         }
       ]
     };

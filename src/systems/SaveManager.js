@@ -93,7 +93,10 @@ export function createDefaultSave() {
       arcadeScores: {
         flappy: 0,
         cipherle: 0,
-        entropy: 0
+        entropy: 0,
+        sweeper: 0,
+        invaders: 0,
+        chaser: 0
       }
     },
     checksum: ''
@@ -194,6 +197,15 @@ function normalizeSave(raw) {
           : 0,
         entropy: Number.isFinite(raw.reviewer?.arcadeScores?.entropy)
           ? raw.reviewer.arcadeScores.entropy
+          : 0,
+        sweeper: Number.isFinite(raw.reviewer?.arcadeScores?.sweeper)
+          ? raw.reviewer.arcadeScores.sweeper
+          : 0,
+        invaders: Number.isFinite(raw.reviewer?.arcadeScores?.invaders)
+          ? raw.reviewer.arcadeScores.invaders
+          : 0,
+        chaser: Number.isFinite(raw.reviewer?.arcadeScores?.chaser)
+          ? raw.reviewer.arcadeScores.chaser
           : 0
       }
     },

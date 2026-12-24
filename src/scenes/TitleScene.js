@@ -438,7 +438,10 @@ export class TitleScene extends Phaser.Scene {
     this.registry.set('arcadeScores', {
       flappy: data.reviewer.arcadeScores?.flappy || 0,
       cipherle: data.reviewer.arcadeScores?.cipherle || 0,
-      entropy: data.reviewer.arcadeScores?.entropy || 0
+      entropy: data.reviewer.arcadeScores?.entropy || 0,
+      sweeper: data.reviewer.arcadeScores?.sweeper || 0,
+      invaders: data.reviewer.arcadeScores?.invaders || 0,
+      chaser: data.reviewer.arcadeScores?.chaser || 0
     });
     this.registry.set('playerName', data.player.name || 'Cadet');
     this.registry.set('playerGender', data.player.gender === 'female' ? 'female' : 'male');
