@@ -435,6 +435,11 @@ export class TitleScene extends Phaser.Scene {
     this.registry.set('masteryStars', data.reviewer.masteryStars || {});
     this.registry.set('triviaBestScore', data.reviewer.triviaBestScore || 0);
     this.registry.set('triviaBestStreak', data.reviewer.triviaBestStreak || 0);
+    this.registry.set('arcadeScores', {
+      flappy: data.reviewer.arcadeScores?.flappy || 0,
+      cipherle: data.reviewer.arcadeScores?.cipherle || 0,
+      entropy: data.reviewer.arcadeScores?.entropy || 0
+    });
     this.registry.set('playerName', data.player.name || 'Cadet');
     this.registry.set('playerGender', data.player.gender === 'female' ? 'female' : 'male');
     this.registry.set('playerAppearance', data.player.appearance);

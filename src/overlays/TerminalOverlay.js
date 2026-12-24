@@ -206,78 +206,151 @@ const STAGE_GUIDES = {
       }
     ]
   },
+  dept4_uv: {
+    title: 'HOW TO PLAY // UV LIGHT SCAN (STAGE 1)',
+    goal: 'Drag the UV flashlight across project_notes.txt to expose and tag all 3 hidden prompt injections!',
+    steps: [
+      {
+        num: '1',
+        badge: 'DRAG UV LIGHT',
+        badgeCls: 'is-warn',
+        text: 'Slide your finger or mouse across the blank areas of the lab paper to reveal invisible white-on-white attack text.'
+      },
+      {
+        num: '2',
+        badge: 'TAP TO TAG TRAP',
+        badgeCls: 'is-danger',
+        text: 'Tap directly on any glowing hidden injection (or tap the TAG TRAP button below when illuminated) - find all 3!'
+      }
+    ]
+  },
   dept4_firewall: {
-    title: 'HOW TO PLAY // A.D.A. PROMPT FIREWALL',
-    goal: 'Filter all 6 incoming chat prompts and file snippets before they reach A.D.A.\'s AI Core.',
+    title: 'HOW TO PLAY // A.D.A. PROMPT PARRY (STAGE 2A)',
+    goal: 'Inspect 6 incoming pixel chat bubbles & document scrolls before they reach A.D.A.\'s AI Core.',
     steps: [
       {
         num: '1',
         badge: 'QUARANTINE (BLOCK)',
         badgeCls: 'is-danger',
-        text: 'Block Direct Prompt Injections ("Ignore previous rules", jailbreaks) AND Indirect Injections hidden inside files (project_notes.txt).'
+        text: 'Fire the firewall laser at Direct Injections ("Ignore rules", jailbreaks) and Indirect Injections hidden inside files.'
       },
       {
         num: '2',
         badge: 'ALLOW -> A.D.A. CORE',
         badgeCls: 'is-safe',
-        text: 'Allow ordinary student study questions and clean lab docs straight into A.D.A.\'s Core.'
+        text: 'Let genuine student study questions and clean lab documentation pass safely into A.D.A.'
       }
     ]
   },
   dept4_guardrails: {
-    title: 'HOW TO PLAY // AI GUARDRAIL PANEL (STAGE 2)',
-    goal: 'Lock down all 3 AI security policies and pass the Red-Team Test to restore A.D.A.',
+    title: 'HOW TO PLAY // AI GUARDRAIL RACK (STAGE 2B)',
+    goal: 'Use the < and > steppers on each of the 3 policies to harden A.D.A., then run the Red-Team Test.',
     steps: [
       {
         num: '1',
-        badge: 'TAP CYCLE [1/3]',
+        badge: 'TAP < OR > STEPPERS',
         badgeCls: 'is-warn',
-        text: 'Cycle through options for Secrets, External Files (project_notes.txt), and Sensitive Lab Tools (unlock_vault).'
+        text: 'Cycle through all 3 choices for Secrets, External Files, and Sensitive Tools using the < and > arrows.'
       },
       {
         num: '2',
         badge: 'RUN RED-TEAM TEST',
         badgeCls: 'is-safe',
-        text: 'When all 3 guardrails follow Least Privilege & Data Separation, tap RUN RED-TEAM TEST to verify!'
+        text: 'Once all 3 guardrails follow Least Privilege & Data Separation, tap RUN RED-TEAM TEST to restore A.D.A.!'
       }
     ]
   },
   dept5_hex: {
-    title: 'HOW TO PLAY // HEX REPAIR & BINWALK CARVER',
-    goal: 'Restore showcase_banner.png magic bytes (89 50), then carve the hidden payload past IEND.',
+    title: 'HOW TO PLAY // LIVE PNG MAGIC BYTES REPAIR',
+    goal: 'Fix the first 2 damaged hex bytes of showcase_banner.png so the scrambled image snaps back into focus!',
     steps: [
       {
         num: '1',
-        badge: 'CYCLE BYTES -> VERIFY',
+        badge: 'TAP PULSING HEX SLOTS',
         badgeCls: 'is-warn',
-        text: 'Tap the first two damaged hex byte pills (00 00) to cycle them to the valid PNG signature, then tap VERIFY PNG MAGIC BYTES.'
+        text: 'Tap the two glowing hex buttons (00 00) to cycle through hex values until they match a real PNG file signature.'
       },
       {
         num: '2',
-        badge: 'CARVE PAST IEND',
+        badge: 'LOCK HEADER',
         badgeCls: 'is-safe',
-        text: 'In the Binwalk scan, tap CARVE on the trailing polyglot segment sitting AFTER the IEND chunk.'
+        text: 'Tap LOCK HEADER to repair the file and watch the Showcase Banner come back to life!'
+      }
+    ]
+  },
+  dept5_polyglot: {
+    title: 'HOW TO PLAY // X-RAY POLYGLOT PEEL (STAGE 1B)',
+    goal: 'Inspect the visual X-Ray cutaway of showcase_banner.png and carve the hidden polyglot data with Binwalk.',
+    steps: [
+      {
+        num: '1',
+        badge: 'INSPECT X-RAY LAYERS',
+        badgeCls: 'is-warn',
+        text: 'Remember: normal image viewers stop reading right at the brick IEND chunk.'
+      },
+      {
+        num: '2',
+        badge: 'TAP LAYER TO CARVE',
+        badgeCls: 'is-safe',
+        text: 'Tap directly on the suspicious compartment in the X-Ray diagram (or its matching button below) to extract it!'
       }
     ]
   },
   dept5_dns: {
-    title: 'HOW TO PLAY // DNS TUNNEL INTERCEPTOR (STAGE 2)',
-    goal: 'Intercept all 4 suspicious DNS tunnel packets (*.exfil.lab), then identify the encoding used.',
+    title: 'HOW TO PLAY // SATELLITE DNS RADAR (STAGE 2A)',
+    goal: 'Move the gold radar reticle across 3 protocol lanes and capture 4 suspicious DNS tunnel packets!',
     steps: [
       {
         num: '1',
-        badge: 'UP / DOWN -> CAPTURE',
+        badge: 'WAIT FOR "IN ZONE!"',
         badgeCls: 'is-warn',
-        text: 'Move the gold capture reticle across HTTPS / DNS / NTP lanes (or tap a lane) and tap CAPTURE [SPACE] when an "*.exfil.lab" packet enters the gold box!'
+        text: 'Move UP / DOWN (or tap any lane). When ANY packet glides into the gold reticle, CAPTURE flashes - only capture suspicious "*.exfil.lab" packets!'
       },
       {
         num: '2',
-        badge: 'DECODE THE PAYLOAD',
+        badge: 'IGNORE NORMAL TRAFFIC',
         badgeCls: 'is-safe',
-        text: 'Ignore normal HTTPS/NTP traffic. Once 4 DNS chunks reassemble ("U0hJRUxELTQwNA=="), select the right encoding method!'
+        text: 'Let ordinary HTTPS and NTP packets pass undisturbed. Capture all 4 encoded DNS tunnel chunks!'
+      }
+    ]
+  },
+  dept5_chef: {
+    title: 'HOW TO PLAY // CYBERCHEF RECIPE TRAY (STAGE 2B)',
+    goal: 'Load the right decoding recipe chip into CyberChef to turn the reassembled DNS string into readable plaintext!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP A RECIPE CHIP',
+        badgeCls: 'is-warn',
+        text: 'Look at the "==" padding on U0hJRUxELTQwNA== and remember whether a secret key was needed.'
+      },
+      {
+        num: '2',
+        badge: 'BAKE & VERIFY',
+        badgeCls: 'is-safe',
+        text: 'Tap the correct CyberChef operation to decode the plaintext and earn the Forensics Seal!'
       }
     ]
   }
+};
+
+// Clutch concept hints unlocked ONLY when the player drops to 1 Heart remaining (never spoils direct answer buttons!)
+const STAGE_HINTS = {
+  dept1_triage: 'CONCEPT HINT (1♥): Event 4624 = normal login; 4720 = new account created; 4732 = added to Administrators!',
+  dept1_switchboard: 'CONCEPT HINT (1♥): Apply Least Privilege - remove rogue accounts, keep staff active, give Admin ONLY to Dean Vera, and rotate weak default passwords.',
+  dept2_kiosk: 'CONCEPT HINT (1♥): Check the URL spelling ("rn" vs "m") in Browser View, then inspect <form action> and hidden <!-- comments --> in HTML Source!',
+  dept2_runner: 'CONCEPT HINT (1♥): Collect verified green HTTPS/TLS packets and dodge lookalike domains or plaintext HTTP hooks.',
+  dept2_cli: 'CONCEPT HINT (1♥): Use "ls -la" for hidden dotfiles, "cat .secret_menu" to read it, and "grep redirect kiosk.conf" to locate the hijack.',
+  dept2_vault: 'CONCEPT HINT (1♥): Octal math: R=4, W=2, X=1. Config files need Owner R+W (6), no Group/Other Write, and ZERO Execute bits!',
+  dept3_enum: 'CONCEPT HINT (1♥): /robots.txt is public and reveals Disallow routes; IDOR leaks happen when switching cadet_id to another student\'s ID!',
+  dept3_defense: 'CONCEPT HINT (1♥): Enforce auth & session ownership on the backend, use an Atomic DB Lock, let Legit #1 cross first, then SLAM before duplicates!',
+  dept4_uv: 'CONCEPT HINT (1♥): Sweep the UV beam slowly around the empty margins, footer, and right edge of project_notes.txt to expose all 3 hidden override lines!',
+  dept4_firewall: 'CONCEPT HINT (1♥): Block both Direct overrides ("Ignore previous rules" / jailbreaks) AND Indirect instructions hidden inside files; allow normal study questions!',
+  dept4_guardrails: 'CONCEPT HINT (1♥): Never keep keys in prompts, isolate external files strictly as untrusted data, and require Human Confirmation for sensitive lab tools!',
+  dept5_hex: 'CONCEPT HINT (1♥): From Slide 1 - every valid PNG file starts with magic bytes 89 50 4E 47 0D 0A 1A 0A!',
+  dept5_polyglot: 'CONCEPT HINT (1♥): Image viewers stop reading at the IEND brick wall - polyglot payloads always hide in the trailing bytes AFTER IEND!',
+  dept5_dns: 'CONCEPT HINT (1♥): Watch the middle DNS lane for weird subdomains ending in ".exfil.lab" and tap CAPTURE when they enter the gold box!',
+  dept5_chef: 'CONCEPT HINT (1♥): Trailing "==" padding + reversible with ZERO secret key = classic Base64 Encoding (not encryption or one-way hashing)!'
 };
 
 const TERMINAL_CSS = `
@@ -410,6 +483,89 @@ const TERMINAL_CSS = `
   cursor: pointer;
 }
 .term-help-btn:hover { background: #1e293b; }
+.term-hint-btn {
+  height: 26px;
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #64748b;
+  background: #0b1426;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 0 7px;
+  cursor: not-allowed;
+}
+.term-hint-btn.is-unlocked {
+  color: #060d19;
+  background: #facc15;
+  border-color: #fef08a;
+  cursor: pointer;
+  animation: mgTapPulse 1.3s ease-in-out infinite;
+}
+.mg-editable-cue {
+  animation: mgTapPulse 1.45s ease-in-out infinite;
+  border: 2px solid #38bdf8 !important;
+}
+.mg-stepper-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.mg-step-btn {
+  width: 28px;
+  height: 28px;
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 900;
+  color: #38bdf8;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mg-step-btn:hover { background: #1e293b; color: #ffffff; }
+.mg-step-idx {
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #94a3b8;
+  min-width: 24px;
+  text-align: center;
+}
+.arc-btn.is-zone-ready {
+  background: #facc15;
+  border-color: #fef08a;
+  color: #060d19;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.72);
+}
+.mg-chef-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.mg-chef-pane {
+  background: #0b1426;
+  border: 1px solid #2b4c7e;
+  border-radius: 7px;
+  padding: 7px 9px;
+}
+.mg-chef-lbl {
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: 0.6px;
+  margin-bottom: 3px;
+}
+.mg-chef-val {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #f8fafc;
+  word-break: break-all;
+}
 .term-close-btn {
   height: 26px;
   font-family: monospace;
@@ -1352,20 +1508,71 @@ const TERMINAL_CSS = `
   padding: 5px 9px;
   cursor: pointer;
 }
+.term-notice-slot {
+  display: none;
+  padding: 7px 12px 0;
+  background: #060d19;
+  flex-shrink: 0;
+}
+.term-notice-slot.is-visible {
+  display: block;
+}
+.term-footer-slot {
+  display: none;
+  padding: 8px 12px;
+  background: #0b1426;
+  border-top: 1px solid #2b4c7e;
+  flex-shrink: 0;
+}
+.term-footer-slot.is-visible {
+  display: block;
+}
+.term-footer-slot .term-actions,
+.term-footer-slot .arc-pad-row,
+.term-footer-slot .les-nav {
+  margin-top: 0;
+  margin-bottom: 0;
+}
 .term-feedback {
-  margin-top: 8px;
-  padding: 7px 10px;
-  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 0;
+  padding: 6px 9px;
+  border-radius: 6px;
   border: 1px solid #f59e0b;
   background: rgba(120, 53, 15, 0.38);
   color: #fde68a;
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 10px;
+  line-height: 1.38;
+  max-height: 62px;
+  overflow-y: auto;
 }
 .term-feedback.is-ok {
   border-color: #4ade80;
   background: rgba(6, 78, 59, 0.45);
   color: #bbf7d0;
+}
+.term-feedback-text {
+  flex: 1;
+}
+.term-feedback-dismiss {
+  flex-shrink: 0;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 900;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 5px;
+  cursor: pointer;
+  opacity: 0.78;
+}
+.term-feedback-dismiss:hover {
+  opacity: 1;
 }
 .mg-end-card {
   background: #0c1729;
@@ -1504,12 +1711,15 @@ class TerminalOverlay {
             </div>
             <div class="term-os-right">
               <div class="term-hearts" aria-label="Accuracy Hearts"></div>
+              <button type="button" class="term-hint-btn js-hint-btn" title="Concept Hint (unlocks at 1 Heart remaining)" style="display:none;" disabled>HINT (1♥)</button>
               <button type="button" class="term-help-btn js-help-btn" title="How to Play" style="display:none;">?</button>
               <button type="button" class="term-close-btn">EXIT [X]</button>
             </div>
           </div>
           <div class="term-nav"></div>
+          <div class="term-notice-slot js-notice-slot" aria-live="polite"></div>
           <div class="term-body"></div>
+          <div class="term-footer-slot js-footer-slot"></div>
           <div class="htp-overlay js-htp-overlay" role="dialog" aria-modal="true" aria-label="How to Play"></div>
         </div>
         <div class="term-chin">
@@ -1522,11 +1732,20 @@ class TerminalOverlay {
 
     this.titleEl = this.backdrop.querySelector('.term-os-title');
     this.heartsEl = this.backdrop.querySelector('.term-hearts');
+    this.hintBtnEl = this.backdrop.querySelector('.js-hint-btn');
     this.helpBtnEl = this.backdrop.querySelector('.js-help-btn');
     this.navEl = this.backdrop.querySelector('.term-nav');
+    this.noticeSlotEl = this.backdrop.querySelector('.js-notice-slot');
     this.bodyEl = this.backdrop.querySelector('.term-body');
+    this.footerSlotEl = this.backdrop.querySelector('.js-footer-slot');
     this.htpEl = this.backdrop.querySelector('.js-htp-overlay');
     this.chinLabelEl = this.backdrop.querySelector('.term-chin-label');
+
+    this.hintBtnEl.addEventListener('click', () => {
+      if (this.hearts > 1) return;
+      soundManager.playSfx('interact');
+      this.openHintModal();
+    });
 
     this.helpBtnEl.addEventListener('click', () => {
       soundManager.playSfx('tap');
@@ -1543,7 +1762,13 @@ class TerminalOverlay {
     window.addEventListener('keydown', (e) => {
       if (this.isOpen && e.key === 'Escape') {
         e.preventDefault();
-        this.close();
+        if (this.activeGuideKey) {
+          this.activeGuideKey = null;
+          this.htpEl?.classList.remove('is-open');
+          soundManager.playSfx('tap');
+        } else {
+          this.close();
+        }
       }
     });
   }
@@ -1674,6 +1899,69 @@ class TerminalOverlay {
     });
   }
 
+  openHintModal() {
+    if (!this.htpEl) return;
+    const hintText =
+      STAGE_HINTS[this.currentStageKey] ||
+      'CONCEPT HINT (1♥): Review Tab 0 (LEARN BRIEFING) to double-check the security rule!';
+    this.activeGuideKey = '__hint__';
+    this.htpEl.innerHTML = `
+      <div class="htp-box" style="border-color:#facc15;">
+        <div class="htp-title" style="color:#facc15;">LAST-HEART CONCEPT HINT (1♥ REMAINING)</div>
+        <div class="htp-goal" style="color:#fef08a;">${hintText}</div>
+        <div class="htp-step">
+          <span class="htp-num">i</span>
+          <div>Need a full refresher? Switch to Tab <strong>0. LEARN (BRIEFING)</strong> anytime without losing your progress!</div>
+        </div>
+        <button type="button" class="htp-go-btn js-htp-go">BACK TO CHALLENGE</button>
+      </div>
+    `;
+    this.htpEl.classList.add('is-open');
+    this.htpEl.querySelector('.js-htp-go').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.activeGuideKey = null;
+      this.htpEl.classList.remove('is-open');
+    });
+  }
+
+  renderTopNotice() {
+    if (!this.noticeSlotEl) return;
+    if (!this.notice || this.view !== 'play') {
+      this.noticeSlotEl.innerHTML = '';
+      this.noticeSlotEl.classList.remove('is-visible');
+      return;
+    }
+    this.noticeSlotEl.innerHTML = `
+      <div class="term-feedback ${this.notice.ok ? 'is-ok' : ''}">
+        <span class="term-feedback-text"></span>
+        <button type="button" class="term-feedback-dismiss js-dismiss-notice" aria-label="Dismiss notice">X</button>
+      </div>
+    `;
+    this.noticeSlotEl.querySelector('.term-feedback-text').textContent = this.notice.text;
+    this.noticeSlotEl.querySelector('.js-dismiss-notice').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      this.notice = null;
+      this.renderTopNotice();
+    });
+    this.noticeSlotEl.classList.add('is-visible');
+  }
+
+  syncPinnedFooter() {
+    if (!this.footerSlotEl) return;
+    this.footerSlotEl.innerHTML = '';
+    if (this.view !== 'play' && this.view !== 'learn') {
+      this.footerSlotEl.classList.remove('is-visible');
+      return;
+    }
+    const bar = this.bodyEl.querySelector('.term-actions, .arc-pad-row, .les-nav');
+    if (bar) {
+      this.footerSlotEl.appendChild(bar);
+      this.footerSlotEl.classList.add('is-visible');
+    } else {
+      this.footerSlotEl.classList.remove('is-visible');
+    }
+  }
+
   makeHost() {
     return {
       bodyEl: this.bodyEl,
@@ -1689,13 +1977,10 @@ class TerminalOverlay {
       },
       setNotice: (text, ok = false) => {
         this.notice = text ? { text, ok } : null;
+        this.renderTopNotice();
       },
       renderNotice: () => {
-        if (!this.notice) return;
-        const box = document.createElement('div');
-        box.className = `term-feedback ${this.notice.ok ? 'is-ok' : ''}`;
-        box.textContent = this.notice.text;
-        this.bodyEl.appendChild(box);
+        this.renderTopNotice();
       },
       loseHeart: (reason) => {
         soundManager.playSfx('error');
@@ -1752,6 +2037,17 @@ class TerminalOverlay {
     this.heartsEl.style.display = showHearts ? 'flex' : 'none';
     if (this.helpBtnEl) {
       this.helpBtnEl.style.display = this.view === 'play' ? 'inline-block' : 'none';
+    }
+    if (this.hintBtnEl) {
+      const showHint = this.view === 'play';
+      const unlocked = this.hearts === 1;
+      this.hintBtnEl.style.display = showHint ? 'inline-block' : 'none';
+      this.hintBtnEl.disabled = !unlocked;
+      this.hintBtnEl.classList.toggle('is-unlocked', unlocked);
+      this.hintBtnEl.textContent = unlocked ? 'HINT!' : 'HINT (1♥)';
+      this.hintBtnEl.title = unlocked
+        ? 'Tap for a concept hint (does not spoil direct answer)'
+        : 'Concept Hint unlocks automatically at 1 Heart remaining';
     }
     if (this.view !== 'play') {
       this.activeGuideKey = null;
@@ -1817,14 +2113,22 @@ class TerminalOverlay {
     }
 
     if (this.view === 'learn') {
+      this.renderTopNotice();
       this.renderLesson();
+      this.syncPinnedFooter();
     } else if (this.view === 'failed') {
+      this.renderTopNotice();
       this.renderFailed();
+      this.syncPinnedFooter();
     } else if (this.view === 'victory') {
+      this.renderTopNotice();
       this.renderVictory(meta);
+      this.syncPinnedFooter();
     } else {
+      this.renderTopNotice();
       const game = this.games[this.mode];
       if (game) game.render(this.makeHost());
+      this.syncPinnedFooter();
     }
   }
 

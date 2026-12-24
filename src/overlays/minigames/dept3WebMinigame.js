@@ -39,6 +39,7 @@ export class Dept3WebMinigame {
     this.packets = [];
     this.particles = [];
     this.gateLocked = false;
+    this.doorDrop = 0;
     this.legitDelivered = false;
     this.lastTs = 0;
   }
@@ -419,6 +420,7 @@ export class Dept3WebMinigame {
       g.staging === 'blocked' && g.auth === 'session_check' && g.lock === 'atomic_lock';
 
     this.gateLocked = false;
+    this.doorDrop = 0;
     this.legitDelivered = false;
     this.particles = [];
 
@@ -448,44 +450,80 @@ export class Dept3WebMinigame {
     ctx.fillStyle = '#040a16';
     ctx.fillRect(0, 0, W, H);
 
-    // 5 horizontal pipeline tracks
+    // Animate hydraulic steel blast door dropping smoothly when locked!
+    if (this.gateLocked) {
+      this.doorDrop = Math.min(1, (this.doorDrop || 0) + dt * 11);
+    } else {
+      this.doorDrop = 0;
+    }
+
+    // 5 glowing optical fiber request tubes
     for (let i = 0; i < 5; i += 1) {
       const ly = 26 + i * 22;
       ctx.fillStyle = '#0a1529';
-      ctx.fillRect(8, ly - 8, W - 56, 16);
+      ctx.fillRect(8, ly - 8, VAULT_X - 14, 16);
+      ctx.strokeStyle = '#16294a';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(8, ly - 8, VAULT_X - 14, 16);
       ctx.fillStyle = '#475569';
       ctx.font = 'bold 8px monospace';
       ctx.textAlign = 'left';
       ctx.fillText(`#${i + 1}`, 12, ly + 3);
     }
 
-    // Merch Vault DB box on far right
+    // Pixel Glass Merch Display Vault on Far Right with Cyber Academy Hoodie Sprite!
     ctx.fillStyle = '#0e243d';
-    ctx.fillRect(VAULT_X, 10, 42, H - 20);
+    ctx.fillRect(VAULT_X - 6, 8, 52, H - 16);
     ctx.strokeStyle = this.legitDelivered ? '#4ade80' : '#38bdf8';
     ctx.lineWidth = 2;
-    ctx.strokeRect(VAULT_X, 10, 42, H - 20);
+    ctx.strokeRect(VAULT_X - 6, 8, 52, H - 16);
+    // Lit display pedestal
+    ctx.fillStyle = '#1e3a5f';
+    ctx.fillRect(VAULT_X + 2, 74, 36, 6);
+    // Pixel Cyber Hoodie sprite!
+    const hx = VAULT_X + 8;
+    const hy = 34;
+    ctx.fillStyle = '#38bdf8';
+    ctx.fillRect(hx + 5, hy + 4, 14, 24); // torso
+    ctx.fillRect(hx, hy + 8, 5, 16); // left sleeve
+    ctx.fillRect(hx + 19, hy + 8, 5, 16); // right sleeve
+    ctx.fillStyle = '#0284c7';
+    ctx.fillRect(hx + 7, hy, 10, 6); // hood
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(hx + 10, hy + 11, 4, 5); // tiny gold shield logo on hoodie
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 8.5px monospace';
+    ctx.font = 'bold 7.5px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('MERCH', VAULT_X + 21, 56);
-    ctx.fillText('VAULT', VAULT_X + 21, 68);
+    ctx.fillText('HOODIE', VAULT_X + 20, 24);
     ctx.fillStyle = this.legitDelivered ? '#4ade80' : '#fde047';
-    ctx.fillText(this.legitDelivered ? '1 / 1' : '0 / 1', VAULT_X + 21, 84);
+    ctx.fillText(this.legitDelivered ? '1 / 1 OK' : 'STOCK: 1', VAULT_X + 20, 96);
 
-    // Atomic Lock Gate line at GATE_X
+    // Overhead Hydraulic Steel Blast Door Housing at GATE_X
+    ctx.fillStyle = '#334155';
+    ctx.fillRect(GATE_X - 11, 2, 22, 11);
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(GATE_X - 9, 4, 5, 5);
+    ctx.fillRect(GATE_X + 4, 4, 5, 5);
+
     if (this.gateLocked) {
-      ctx.fillStyle = 'rgba(74, 222, 128, 0.25)';
-      ctx.fillRect(GATE_X - 5, 8, 10, H - 16);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillRect(GATE_X - 2, 8, 4, H - 16);
+      // Heavy sliding steel blast door with hazard stripes!
+      const doorH = Math.round((H - 22) * this.doorDrop);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(GATE_X - 7, 12, 14, doorH);
+      ctx.strokeStyle = '#4ade80';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(GATE_X - 7, 12, 14, doorH);
+      ctx.fillStyle = '#facc15';
+      for (let sy = 16; sy < 12 + doorH - 6; sy += 14) {
+        ctx.fillRect(GATE_X - 5, sy, 10, 4);
+      }
     } else {
       ctx.strokeStyle = this.legitDelivered ? '#facc15' : '#475569';
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
-      ctx.moveTo(GATE_X, 10);
-      ctx.lineTo(GATE_X, H - 10);
+      ctx.moveTo(GATE_X, 13);
+      ctx.lineTo(GATE_X, H - 12);
       ctx.stroke();
       ctx.setLineDash([]);
     }
@@ -494,38 +532,49 @@ export class Dept3WebMinigame {
     ctx.font = 'bold 8px monospace';
     ctx.textAlign = 'center';
     ctx.fillText(
-      this.gateLocked ? 'LOCKED!' : this.legitDelivered ? 'SLAM NOW!' : 'LOCK GATE',
+      this.gateLocked ? 'BLAST DOOR LOCKED!' : this.legitDelivered ? 'SLAM NOW!' : 'BLAST DOOR',
       GATE_X,
       H - 2
     );
 
-    // Draw idle preview or live moving packets
+    // Draw idle preview or live moving pixel HTTP Request Parcels
     if (this.simState === 'idle') {
       ctx.fillStyle = '#64748b';
       ctx.font = 'bold 9.5px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('ARM ALL 3 GUARDS ABOVE -> LAUNCH TEST', 150, H / 2 + 3);
+      ctx.fillText('CONFIGURE 3 GUARDS ABOVE -> LAUNCH BURST', 152, H / 2 + 3);
     } else {
       for (const p of this.packets) {
-        if (p.x < -52 || p.x > W) continue;
-        const pw = 54;
-        const ph = 14;
+        if (p.x < -56 || p.x > W) continue;
+        const pw = 56;
+        const ph = 15;
         const px = Math.round(p.x - pw / 2);
         const py = Math.round(p.y - ph / 2);
+        // Motion speed trail behind active packet
+        if (!p.bounced) {
+          ctx.fillStyle = p.isLegit ? 'rgba(74, 222, 128, 0.25)' : 'rgba(248, 113, 113, 0.25)';
+          ctx.fillRect(px - 12, py + 3, 12, 9);
+        }
         if (p.isLegit) {
-          ctx.fillStyle = '#16a34a';
+          ctx.fillStyle = '#15803d';
           ctx.fillRect(px, py, pw, ph);
+          ctx.strokeStyle = '#86efac';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#ffffff';
         } else if (p.bounced) {
           ctx.fillStyle = '#1e293b';
           ctx.fillRect(px, py, pw, ph);
           ctx.strokeStyle = '#4ade80';
-          ctx.lineWidth = 1;
+          ctx.lineWidth = 1.5;
           ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#86efac';
         } else {
-          ctx.fillStyle = '#dc2626';
+          ctx.fillStyle = '#b91c1c';
           ctx.fillRect(px, py, pw, ph);
+          ctx.strokeStyle = '#fca5a5';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(px, py, pw, ph);
           ctx.fillStyle = '#ffffff';
         }
         ctx.font = 'bold 8px monospace';
@@ -543,7 +592,7 @@ export class Dept3WebMinigame {
       if (sp.life <= 0) this.particles.splice(i, 1);
       else {
         ctx.fillStyle = sp.color;
-        ctx.fillRect(sp.x, sp.y, 3, 3);
+        ctx.fillRect(Math.round(sp.x), Math.round(sp.y), 3, 3);
       }
     }
   }

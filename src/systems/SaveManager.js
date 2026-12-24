@@ -81,7 +81,12 @@ export function createDefaultSave() {
       drillBestTimesMs: {},
       masteryStars: {},
       triviaBestScore: 0,
-      triviaBestStreak: 0
+      triviaBestStreak: 0,
+      arcadeScores: {
+        flappy: 0,
+        cipherle: 0,
+        entropy: 0
+      }
     },
     checksum: ''
   };
@@ -171,7 +176,18 @@ function normalizeSave(raw) {
         : 0,
       triviaBestStreak: Number.isFinite(raw.reviewer?.triviaBestStreak)
         ? raw.reviewer.triviaBestStreak
-        : 0
+        : 0,
+      arcadeScores: {
+        flappy: Number.isFinite(raw.reviewer?.arcadeScores?.flappy)
+          ? raw.reviewer.arcadeScores.flappy
+          : 0,
+        cipherle: Number.isFinite(raw.reviewer?.arcadeScores?.cipherle)
+          ? raw.reviewer.arcadeScores.cipherle
+          : 0,
+        entropy: Number.isFinite(raw.reviewer?.arcadeScores?.entropy)
+          ? raw.reviewer.arcadeScores.entropy
+          : 0
+      }
     },
     checksum: typeof raw.checksum === 'string' ? raw.checksum : ''
   };
@@ -199,7 +215,15 @@ class SaveManager {
 
       const normalized = normalizeSave(parsed);
       const expected = computeChecksum(normalized);
-      if (normalized.checksum !== expected) {
+      let checksumOk = normalized.checksum === expected;
+      // Seamless backward-compat migration for saves written before arcadeScores existed
+      if (!checksumOk && parsed.reviewer && parsed.reviewer.arcadeScores === undefined) {
+        const legacyReviewer = { ...normalized.reviewer };
+        delete legacyReviewer.arcadeScores;
+        const legacyExpected = computeChecksum({ ...normalized, reviewer: legacyReviewer });
+        checksumOk = normalized.checksum === legacyExpected;
+      }
+      if (!checksumOk) {
         console.warn('[SaveManager] Save integrity checksum mismatch! Falling back to fresh save.');
         this.lastStatus = 'CHECKSUM MISMATCH';
         return { ok: false, isNew: true, data: createDefaultSave() };

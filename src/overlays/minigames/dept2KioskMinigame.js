@@ -417,73 +417,104 @@ export class Dept2KioskMinigame {
 
   drawRunnerFrame(ctx, W, H, dt) {
     ctx.imageSmoothingEnabled = false;
+    const now = performance.now();
     ctx.fillStyle = '#050c1b';
     ctx.fillRect(0, 0, W, H);
 
-    // 3 scrolling cyber highway lanes
+    // 3 glowing Fiber-Optic Highway lanes with animated light pulses
     for (let l = 0; l < 3; l += 1) {
       const ly = LANE_Y[l];
-      ctx.fillStyle = l === this.playerLane ? 'rgba(56, 189, 248, 0.12)' : 'rgba(15, 23, 42, 0.55)';
+      ctx.fillStyle = l === this.playerLane ? 'rgba(56, 189, 248, 0.14)' : 'rgba(11, 20, 38, 0.72)';
       ctx.fillRect(0, ly - 22, W, 44);
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, ly + 22);
-      ctx.lineTo(W, ly + 22);
-      ctx.stroke();
+      // Glowing fiber glass lane dividers
+      ctx.fillStyle = '#1e3a5f';
+      ctx.fillRect(0, ly + 21, W, 2);
 
-      // Scrolling dashed lane speed markers
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+      // Scrolling fiber-optic data streaks
+      ctx.fillStyle = l === this.playerLane ? 'rgba(56, 189, 248, 0.36)' : 'rgba(56, 189, 248, 0.16)';
       for (let sx = -this.scrollX; sx < W; sx += 36) {
-        ctx.fillRect(sx, ly - 1, 14, 2);
+        ctx.fillRect(Math.round(sx), ly - 1, 14, 2);
       }
     }
 
-    // Draw incoming Safe Packets (Green) & Phishing Hooks (Red)
+    // Draw incoming Safe Sealed Envelopes (Green + Padlock) & Metallic Fishing Hooks (Red Lure)!
     for (const ent of this.entities) {
       const ex = Math.round(ent.x - ent.w / 2);
       const ey = Math.round(ent.y - ent.h / 2);
       if (ent.kind === 'safe') {
-        ctx.fillStyle = '#064e3b';
+        // Pixel HTTPS Sealed Envelope + Golden Padlock Badge!
+        ctx.fillStyle = '#052e16';
         ctx.fillRect(ex, ey, ent.w, ent.h);
         ctx.strokeStyle = '#4ade80';
         ctx.lineWidth = 2;
         ctx.strokeRect(ex, ey, ent.w, ent.h);
+        // Tiny golden pixel padlock on left edge
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(ex + 5, ent.y - 3, 8, 7);
+        ctx.strokeStyle = '#fef08a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(ex + 9, ent.y - 3, 3, Math.PI, 0);
+        ctx.stroke();
         ctx.fillStyle = '#bbf7d0';
-        ctx.font = 'bold 9.5px monospace';
+        ctx.font = 'bold 8.5px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(ent.label, ent.x, ent.y + 3);
+        ctx.fillText(ent.label, ent.x + 6, ent.y + 3);
       } else {
+        // Dangling silver fishing line from ceiling + curved metallic barbed hook!
+        const bob = Math.round(Math.sin(now / 180 + ent.lane) * 2);
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(ex - 4, 0);
+        ctx.lineTo(ex - 4, ent.y + bob - 2);
+        ctx.stroke();
+
+        // Metallic barbed pixel hook J-curve!
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(ex - 6, ent.y + bob - 8, 3, 12);
+        ctx.fillRect(ex - 11, ent.y + bob + 2, 7, 3);
+        ctx.fillRect(ex - 12, ent.y + bob - 3, 3, 6);
+        ctx.fillStyle = '#facc15';
+        ctx.fillRect(ex - 14, ent.y + bob - 4, 3, 3);
+
+        // Red phishing bait tag attached to hook
         ctx.fillStyle = '#450a0a';
-        ctx.fillRect(ex, ey, ent.w, ent.h);
+        ctx.fillRect(ex, ey + bob, ent.w, ent.h);
         ctx.strokeStyle = '#f87171';
         ctx.lineWidth = 2;
-        ctx.strokeRect(ex, ey, ent.w, ent.h);
-        // Little pixel hook prong on left side
-        ctx.fillStyle = '#facc15';
-        ctx.fillRect(ex - 5, ent.y - 3, 5, 6);
+        ctx.strokeRect(ex, ey + bob, ent.w, ent.h);
         ctx.fillStyle = '#fecaca';
-        ctx.font = 'bold 9px monospace';
+        ctx.font = 'bold 8.5px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(ent.label, ent.x, ent.y + 3);
+        ctx.fillText(ent.label, ent.x, ent.y + bob + 3);
       }
     }
 
-    // Draw Cadet Shield Ship / Data Packet on left
+    // Animated BitBot Courier Drone on Left!
     const px = 48;
     const py = Math.round(this.playerY);
-    // Engine glow trail
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
-    ctx.fillRect(px - 22, py - 4, 10, 8);
-    ctx.fillStyle = '#0284c7';
-    ctx.fillRect(px - 14, py - 11, 28, 22);
-    ctx.strokeStyle = '#7dd3fc';
+    const flicker = Math.floor(now / 70) % 2 === 0;
+    // Animated twin plasma thruster flame
+    ctx.fillStyle = flicker ? '#facc15' : '#38bdf8';
+    ctx.fillRect(px - 24, py - 5, flicker ? 10 : 7, 4);
+    ctx.fillRect(px - 24, py + 1, flicker ? 10 : 7, 4);
+    // Drone wings
+    ctx.fillStyle = '#0369a1';
+    ctx.fillRect(px - 10, py - 14, 16, 4);
+    ctx.fillRect(px - 10, py + 10, 16, 4);
+    // Drone main body
+    ctx.fillStyle = '#0ea5e9';
+    ctx.fillRect(px - 14, py - 10, 28, 20);
+    ctx.strokeStyle = '#bae6fd';
     ctx.lineWidth = 2;
-    ctx.strokeRect(px - 14, py - 11, 28, 22);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 8.5px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('PKT', px, py + 3);
+    ctx.strokeRect(px - 14, py - 10, 28, 20);
+    // Dark glass visor + glowing cyan eyes
+    ctx.fillStyle = '#060d19';
+    ctx.fillRect(px - 4, py - 6, 14, 12);
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(px, py - 3, 3, 6);
+    ctx.fillRect(px + 6, py - 3, 3, 6);
 
     // Particles
     for (let i = this.particles.length - 1; i >= 0; i -= 1) {
@@ -494,7 +525,7 @@ export class Dept2KioskMinigame {
       if (p.life <= 0) this.particles.splice(i, 1);
       else {
         ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, 4, 4);
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
       }
     }
   }

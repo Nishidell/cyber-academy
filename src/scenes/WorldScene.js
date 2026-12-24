@@ -16,6 +16,7 @@ import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
+import { arcadeCabinet } from '../overlays/ArcadeCabinetOverlay.js';
 import { elevatorOverlay, ACADEMIC_FLOORS } from '../overlays/ElevatorOverlay.js';
 import {
   applyPlayerAppearance,
@@ -127,6 +128,9 @@ export class WorldScene extends Phaser.Scene {
     if (!this.registry.get('masteryStars')) this.registry.set('masteryStars', {});
     if (!this.registry.get('triviaBestScore')) this.registry.set('triviaBestScore', 0);
     if (!this.registry.get('triviaBestStreak')) this.registry.set('triviaBestStreak', 0);
+    if (!this.registry.get('arcadeScores')) {
+      this.registry.set('arcadeScores', { flappy: 0, cipherle: 0, entropy: 0 });
+    }
     if (!this.registry.get('playerName')) this.registry.set('playerName', 'Cadet');
     if (!this.registry.get('playerGender')) this.registry.set('playerGender', 'male');
     if (!this.registry.get('playerAppearance')) {
@@ -754,13 +758,14 @@ export class WorldScene extends Phaser.Scene {
     }
     if (this.isTransitioning) return;
 
-    // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, Elevator, or Tutorial is open
+    // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, Arcade, Elevator, or Tutorial is open
     const overlayActive =
       cyberDeck.isOpen ||
       terminalOverlay.isOpen ||
       tutorialOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
+      arcadeCabinet.isOpen ||
       elevatorOverlay.isOpen;
     if (this.input.keyboard) {
       this.input.keyboard.enabled = !overlayActive;
@@ -1161,6 +1166,9 @@ export class WorldScene extends Phaser.Scene {
       if (dialogue.openBitBotTrivia) {
         this.openBitBotTrivia();
       }
+      if (dialogue.openArcade) {
+        this.openArcade();
+      }
     });
   }
 
@@ -1193,6 +1201,27 @@ export class WorldScene extends Phaser.Scene {
         if (score > prevScore) this.registry.set('triviaBestScore', score);
         if (maxStreak > prevStreak) this.registry.set('triviaBestStreak', maxStreak);
         this.persistSave(true);
+      }
+    });
+  }
+
+  openArcade() {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    arcadeCabinet.open({
+      getScores: () => this.registry.get('arcadeScores') || { flappy: 0, cipherle: 0, entropy: 0 },
+      onRecordScore: (key, value) => {
+        const prev = {
+          flappy: 0,
+          cipherle: 0,
+          entropy: 0,
+          ...(this.registry.get('arcadeScores') || {})
+        };
+        if (value > (prev[key] || 0)) {
+          prev[key] = value;
+          this.registry.set('arcadeScores', prev);
+          this.persistSave(false);
+        }
       }
     });
   }
@@ -1429,7 +1458,8 @@ export class WorldScene extends Phaser.Scene {
         drillBestTimesMs: this.registry.get('drillBestTimesMs') || {},
         masteryStars: this.registry.get('masteryStars') || {},
         triviaBestScore: this.registry.get('triviaBestScore') || 0,
-        triviaBestStreak: this.registry.get('triviaBestStreak') || 0
+        triviaBestStreak: this.registry.get('triviaBestStreak') || 0,
+        arcadeScores: this.registry.get('arcadeScores') || { flappy: 0, cipherle: 0, entropy: 0 }
       }
     });
 
@@ -1456,6 +1486,7 @@ export class WorldScene extends Phaser.Scene {
       terminalOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
+      arcadeCabinet.isOpen ||
       elevatorOverlay.isOpen
     ) {
       return;

@@ -292,6 +292,80 @@ export class Dept2LinuxMinigame {
     };
   }
 
+  drawVaultDoor(ctx, W, H, octal, symbolic) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#060d19';
+    ctx.fillRect(0, 0, W, H);
+
+    // Steel Vault Frame with corner bolts
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(16, 6, W - 32, H - 12);
+    ctx.strokeStyle = '#475569';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(16, 6, W - 32, H - 12);
+
+    // Count turned-off bits to physically slide heavy steel locking bolts outward!
+    const { owner, group, others } = this.bits;
+    const offCount =
+      (group.w ? 0 : 1) +
+      (others.w ? 0 : 1) +
+      (owner.x ? 0 : 1) +
+      (group.x ? 0 : 1) +
+      (others.x ? 0 : 1);
+    const boltReach = Math.round((offCount / 5) * 14);
+
+    // Left & Right Mechanical Steel Bolts (slide into wall sockets as bits lock down!)
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillRect(16 - boltReach, 18, 12 + boltReach, 10);
+    ctx.fillRect(16 - boltReach, 46, 12 + boltReach, 10);
+    ctx.fillRect(W - 28, 18, 12 + boltReach, 10);
+    ctx.fillRect(W - 28, 46, 12 + boltReach, 10);
+
+    // Inner recessed dark control panel
+    ctx.fillStyle = '#0b1426';
+    ctx.fillRect(32, 12, W - 64, H - 24);
+    ctx.strokeStyle = '#2b4c7e';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(32, 12, W - 64, H - 24);
+
+    // 3 Physical Rotating Octal Tumbler Drums on Left
+    const digits = octal.split('');
+    const labels = ['OWN', 'GRP', 'OTH'];
+    for (let i = 0; i < 3; i += 1) {
+      const dx = 46 + i * 38;
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(dx, 17, 30, 36);
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(dx, 17, 30, 36);
+      // Mechanical gear teeth ridges top & bottom
+      ctx.fillStyle = '#1e3a5f';
+      ctx.fillRect(dx + 3, 19, 24, 3);
+      ctx.fillRect(dx + 3, 48, 24, 3);
+      ctx.fillStyle = '#facc15';
+      ctx.font = 'bold 17px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(digits[i], dx + 15, 41);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 7.5px monospace';
+      ctx.fillText(labels[i], dx + 15, 62);
+    }
+
+    // Live Terminal Readout Plate on Right
+    ctx.fillStyle = '#060d19';
+    ctx.fillRect(168, 17, 150, 44);
+    ctx.strokeStyle = '#2b4c7e';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(168, 17, 150, 44);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = 'bold 11px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`chmod ${octal} kiosk.conf`, 243, 34);
+    ctx.fillStyle = '#f8fafc';
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText(symbolic, 243, 52);
+  }
+
   renderVaultLock(host) {
     host.ensureStageGuide('dept2_vault');
     const { octal, symbolic } = this.computeOctal();
@@ -299,11 +373,10 @@ export class Dept2LinuxMinigame {
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: 9-BIT rwx PERMISSION VAULT</span>
-        <span>TAP R / W / X BITS TO DIAL MODE</span>
+        <span>TAP R / W / X BITS TO DIAL TUMBLERS</span>
       </div>
-      <div class="mg-vault-readout">
-        <div class="mg-vault-cmd">chmod <strong>${octal}</strong> kiosk.conf</div>
-        <div class="mg-vault-sym">${symbolic}</div>
+      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+        <canvas class="arc-canvas js-vault-canvas" width="360" height="76"></canvas>
       </div>
       <div class="mg-vault-grid"></div>
       <div class="term-actions">
@@ -313,6 +386,11 @@ export class Dept2LinuxMinigame {
         </button>
       </div>
     `;
+
+    const vaultCanvas = host.bodyEl.querySelector('.js-vault-canvas');
+    if (vaultCanvas) {
+      this.drawVaultDoor(vaultCanvas.getContext('2d'), vaultCanvas.width, vaultCanvas.height, octal, symbolic);
+    }
 
     const grid = host.bodyEl.querySelector('.mg-vault-grid');
     const groups = [

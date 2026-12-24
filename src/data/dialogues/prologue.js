@@ -620,6 +620,22 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  if (targetName === 'arcade_cabinets') {
+    return {
+      openArcade: true,
+      pages: [
+        {
+          speaker: 'ARCADE PODS',
+          text: '3 glowing Cyber Academy cabinets are on FREE PLAY: #3 Flappy Packet, #81 Cipherle, and #30 Entropy 2048!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Wait - the old top score says "PHANTOM_PKT - 99999"... Let\'s hop on the cabinets and test our reflexes and cyber vocab!'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'arcade_leaderboard') {
     return {
       setFlag: 'inspectedMerchBoard',

@@ -289,107 +289,144 @@ export class Dept1Minigame {
 
   drawSorterFrame(ctx, W, H, ev, dt) {
     ctx.imageSmoothingEnabled = false;
-    // Deep arcade grid background
-    ctx.fillStyle = '#050c1a';
+    const now = performance.now();
+
+    // Server Mailroom Wall Backdrop
+    ctx.fillStyle = '#060d19';
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle Tetris-style pixel grid
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.08)';
-    ctx.lineWidth = 1;
-    for (let gx = 0; gx < W; gx += 20) {
-      ctx.beginPath();
-      ctx.moveTo(gx, 0);
-      ctx.lineTo(gx, H - 36);
-      ctx.stroke();
-    }
-    for (let gy = 0; gy < H - 36; gy += 20) {
-      ctx.beginPath();
-      ctx.moveTo(0, gy);
-      ctx.lineTo(W, gy);
-      ctx.stroke();
+    // Background Pixel Server Racks (4 vertical racks with gently blinking LEDs)
+    const rackXs = [14, 102, 206, 294];
+    for (let r = 0; r < rackXs.length; r += 1) {
+      const rx = rackXs[r];
+      ctx.fillStyle = '#0c172b';
+      ctx.fillRect(rx, 6, 52, H - 44);
+      ctx.strokeStyle = '#1b3154';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(rx, 6, 52, H - 44);
+      for (let slot = 0; slot < 5; slot += 1) {
+        const sy = 12 + slot * 22;
+        ctx.fillStyle = '#13223b';
+        ctx.fillRect(rx + 4, sy, 44, 16);
+        const blink = Math.floor(now / 360 + r * 3 + slot * 2) % 3 === 0;
+        ctx.fillStyle = blink ? '#38bdf8' : '#1e3a5f';
+        ctx.fillRect(rx + 8, sy + 6, 4, 4);
+        ctx.fillStyle = (r + slot) % 2 === 0 ? '#4ade80' : '#38bdf8';
+        ctx.fillRect(rx + 15, sy + 6, 3, 4);
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(rx + 24, sy + 5, 20, 2);
+        ctx.fillRect(rx + 24, sy + 10, 14, 2);
+      }
     }
 
-    // Center lane divider
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(W / 2, 0);
-    ctx.lineTo(W / 2, H - 36);
-    ctx.stroke();
-    ctx.setLineDash([]);
+    // Center pneumatic rail divider
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(W / 2 - 2, 0, 4, H - 36);
+    ctx.fillStyle = '#334155';
+    for (let ry = 4; ry < H - 40; ry += 12) {
+      ctx.fillRect(W / 2 - 1, ry, 2, 6);
+    }
 
-    // Active chute target glow
+    // Active chute target light beam
     if (this.block?.lane === 'left') {
-      ctx.fillStyle = 'rgba(34, 197, 94, 0.14)';
-      ctx.fillRect(0, 0, W / 2, H - 36);
+      ctx.fillStyle = 'rgba(34, 197, 94, 0.16)';
+      ctx.fillRect(0, 0, W / 2 - 2, H - 36);
     } else if (this.block?.lane === 'right') {
-      ctx.fillStyle = 'rgba(239, 68, 68, 0.14)';
-      ctx.fillRect(W / 2, 0, W / 2, H - 36);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+      ctx.fillRect(W / 2 + 2, 0, W / 2 - 2, H - 36);
     }
 
-    // Bottom Left Chute: APPROVE (SAFE)
-    ctx.fillStyle = this.block?.lane === 'left' ? '#15803d' : '#0a2e1d';
-    ctx.fillRect(6, H - 34, W / 2 - 12, 28);
+    // Bottom Left Chute: PIXEL CAMPUS SERVER BAY (APPROVE)
+    ctx.fillStyle = this.block?.lane === 'left' ? '#14532d' : '#08261a';
+    ctx.fillRect(6, H - 36, W / 2 - 12, 30);
     ctx.strokeStyle = '#4ade80';
     ctx.lineWidth = 2;
-    ctx.strokeRect(6, H - 34, W / 2 - 12, 28);
+    ctx.strokeRect(6, H - 36, W / 2 - 12, 30);
+    // Tiny server bay rack icon on left
+    ctx.fillStyle = '#052e16';
+    ctx.fillRect(12, H - 31, 16, 20);
+    ctx.fillStyle = '#4ade80';
+    ctx.fillRect(15, H - 28, 10, 3);
+    ctx.fillRect(15, H - 22, 10, 3);
+    ctx.fillRect(15, H - 16, 6, 3);
     ctx.fillStyle = '#bbf7d0';
-    ctx.font = 'bold 10px monospace';
+    ctx.font = 'bold 9.5px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('APPROVE (SAFE SERVER)', W / 4, H - 17);
+    ctx.fillText('APPROVE (SERVER)', W / 4 + 8, H - 18);
 
-    // Bottom Right Chute: QUARANTINE (THREAT)
-    ctx.fillStyle = this.block?.lane === 'right' ? '#b91c1c' : '#331118';
-    ctx.fillRect(W / 2 + 6, H - 34, W / 2 - 12, 28);
+    // Bottom Right Chute: PIXEL STEEL QUARANTINE VAULT (THREAT)
+    ctx.fillStyle = this.block?.lane === 'right' ? '#991b1b' : '#2c0f16';
+    ctx.fillRect(W / 2 + 6, H - 36, W / 2 - 12, 30);
     ctx.strokeStyle = '#f87171';
     ctx.lineWidth = 2;
-    ctx.strokeRect(W / 2 + 6, H - 34, W / 2 - 12, 28);
+    ctx.strokeRect(W / 2 + 6, H - 36, W / 2 - 12, 30);
+    // Hazard stripes + pixel lock icon on right chute
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(W / 2 + 12, H - 30, 14, 18);
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(W / 2 + 15, H - 27, 8, 5);
+    ctx.fillRect(W / 2 + 17, H - 21, 4, 6);
     ctx.fillStyle = '#fecaca';
-    ctx.fillText('QUARANTINE (LOCKBOX)', (W * 3) / 4, H - 17);
+    ctx.fillText('QUARANTINE VAULT', (W * 3) / 4 + 8, H - 18);
 
-    // Falling Event Block!
+    // Falling Pixel Event Envelope / Log Badge!
     if (this.block) {
-      const bw = 136;
-      const bh = 46;
+      const bw = 138;
+      const bh = 48;
       const bx = Math.round(this.block.x - bw / 2);
       const by = Math.round(this.block.y);
 
-      // Drop shadow guide beam
+      // Pneumatic guide beam below block
       if (this.block.lane) {
         ctx.fillStyle =
-          this.block.lane === 'left' ? 'rgba(74, 222, 128, 0.14)' : 'rgba(248, 113, 113, 0.14)';
-        ctx.fillRect(bx + 12, by + bh, bw - 24, H - 36 - (by + bh));
+          this.block.lane === 'left' ? 'rgba(74, 222, 128, 0.16)' : 'rgba(248, 113, 113, 0.16)';
+        ctx.fillRect(bx + 14, by + bh, bw - 28, H - 36 - (by + bh));
       }
 
-      // Uniform neutral terminal styling for ALL falling logs (no red/blue answer giveaway!)
-      ctx.fillStyle = '#112240';
+      // Drop shadow
+      ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+      ctx.fillRect(bx + 3, by + 3, bw, bh);
+
+      // Uniform neutral pixel badge envelope styling (zero answer spoilers!)
+      ctx.fillStyle = '#13223b';
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 2;
       ctx.strokeRect(bx, by, bw, bh);
 
-      // Top header bar inside falling block
+      // Metal clip rivets at top corners
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillRect(bx + 4, by + 4, 4, 4);
+      ctx.fillRect(bx + bw - 8, by + 4, 4, 4);
+
+      // Top header strip inside badge card
       ctx.fillStyle = '#0f2b52';
-      ctx.fillRect(bx + 2, by + 2, bw - 4, 14);
+      ctx.fillRect(bx + 10, by + 2, bw - 20, 14);
       ctx.fillStyle = '#7dd3fc';
       ctx.font = 'bold 9.5px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`EVENT ${ev.eventId}  [${ev.time}]`, this.block.x, by + 12);
+      ctx.fillText(`EVENT ${ev.eventId} [${ev.time}]`, this.block.x, by + 12);
 
       // Account + Short event summary
       ctx.fillStyle = '#fde047';
       ctx.font = 'bold 10px monospace';
-      ctx.fillText(ev.account, this.block.x, by + 27);
+      ctx.fillText(ev.account, this.block.x, by + 28);
       ctx.fillStyle = '#e2e8f0';
       ctx.font = '9px monospace';
-      ctx.fillText(ev.short, this.block.x, by + 40);
+      ctx.fillText(ev.short, this.block.x, by + 41);
 
-      // Subtle steer arrows if still centered
-      if (!this.block.lane) {
+      // Subtle directional thruster flares when steered!
+      if (this.block.lane === 'left') {
+        ctx.fillStyle = '#4ade80';
+        ctx.fillRect(bx + bw + 2, by + 18, 6, 10);
+      } else if (this.block.lane === 'right') {
+        ctx.fillStyle = '#f87171';
+        ctx.fillRect(bx - 8, by + 18, 6, 10);
+      } else {
         ctx.fillStyle = '#facc15';
         ctx.font = 'bold 11px monospace';
-        ctx.fillText('<<', bx - 14, by + 26);
-        ctx.fillText('>>', bx + bw + 14, by + 26);
+        ctx.fillText('<<', bx - 14, by + 28);
+        ctx.fillText('>>', bx + bw + 14, by + 28);
       }
     }
 
@@ -403,7 +440,7 @@ export class Dept1Minigame {
         this.particles.splice(i, 1);
       } else {
         ctx.fillStyle = p.color;
-        ctx.fillRect(p.x, p.y, 4, 4);
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
       }
     }
 
@@ -414,13 +451,84 @@ export class Dept1Minigame {
     }
   }
 
+  drawSwitchboardRack(ctx, W, H) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#060d19';
+    ctx.fillRect(0, 0, W, H);
+
+    // Metallic Server Rack Frame
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(6, 5, W - 12, H - 10);
+    ctx.strokeStyle = '#2b4c7e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(6, 5, W - 12, H - 10);
+
+    // 4 Physical Account Server Blades (100% neutral hardware telemetry - zero spoilers!)
+    const shortLabels = ['VERA', 'KAI', this.crush.name.toUpperCase().slice(0, 5), 'GUEST'];
+    for (let i = 0; i < this.sw.accounts.length; i += 1) {
+      const acc = this.sw.accounts[i];
+      const bx = 14 + i * 68;
+      ctx.fillStyle = acc.active ? '#13223b' : '#090f1d';
+      ctx.fillRect(bx, 11, 62, 42);
+      ctx.strokeStyle = acc.active ? '#38bdf8' : '#334155';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx, 11, 62, 42);
+
+      // Power LED (Active ON = cyan, OFF = dark slate)
+      ctx.fillStyle = acc.active ? '#38bdf8' : '#334155';
+      ctx.fillRect(bx + 6, 17, 6, 6);
+      // Admin Crown / Key Slot LED (Admin ON = gold, OFF = slate)
+      ctx.fillStyle = acc.admin ? '#facc15' : '#1e293b';
+      ctx.fillRect(bx + 16, 17, 10, 6);
+      // Rack vent slots
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(bx + 32, 17, 24, 2);
+      ctx.fillRect(bx + 32, 21, 24, 2);
+
+      ctx.fillStyle = acc.active ? '#f8fafc' : '#64748b';
+      ctx.font = 'bold 8.5px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(shortLabels[i], bx + 31, 37);
+      ctx.fillStyle = acc.admin ? '#fde047' : '#94a3b8';
+      ctx.font = 'bold 7.5px monospace';
+      ctx.fillText(acc.admin ? 'ADMIN' : acc.active ? 'USER' : 'OFF', bx + 31, 48);
+    }
+
+    // Physical Padlock Hardware Module on far right for Onboarding Password
+    const lx = 290;
+    const rotated = this.sw.defaultPwdRotated;
+    ctx.fillStyle = '#13223b';
+    ctx.fillRect(lx, 11, 58, 42);
+    ctx.strokeStyle = rotated ? '#38bdf8' : '#475569';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(lx, 11, 58, 42);
+    // Pixel Padlock Shackle (open vs closed)
+    ctx.strokeStyle = rotated ? '#7dd3fc' : '#94a3b8';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(lx + 29, rotated ? 24 : 21, 6, Math.PI, rotated ? 0 : -0.35);
+    ctx.stroke();
+    // Padlock body
+    ctx.fillStyle = rotated ? '#0284c7' : '#475569';
+    ctx.fillRect(lx + 21, 24, 16, 13);
+    ctx.fillStyle = '#060d19';
+    ctx.fillRect(lx + 27, 28, 4, 6);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 7.5px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(rotated ? 'ROTATED' : 'DEFAULT', lx + 29, 48);
+  }
+
   renderSwitchboard(host) {
     host.ensureStageGuide('dept1_switchboard');
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: ACCOUNT PERMISSION SWITCHBOARD</span>
-        <span>TAP SWITCHES TO TOGGLE</span>
+        <span>LIVE SERVER BLADE RACK</span>
+      </div>
+      <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+        <canvas class="arc-canvas js-rack-canvas" width="360" height="64"></canvas>
       </div>
       <div class="mg-sw-list"></div>
       <div class="mg-sw-global"></div>
@@ -430,6 +538,11 @@ export class Dept1Minigame {
         </button>
       </div>
     `;
+
+    const rackCanvas = host.bodyEl.querySelector('.js-rack-canvas');
+    if (rackCanvas) {
+      this.drawSwitchboardRack(rackCanvas.getContext('2d'), rackCanvas.width, rackCanvas.height);
+    }
 
     const USER_SVG = `<svg class="mg-sw-avatar" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="5" y="2" width="6" height="5"/><rect x="3" y="9" width="10" height="5"/></svg>`;
     const listEl = host.bodyEl.querySelector('.mg-sw-list');
