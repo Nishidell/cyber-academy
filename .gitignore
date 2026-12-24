@@ -32,3 +32,9 @@ android/build/
 android/app/build/
 android/local.properties
 android/app/src/main/assets/public/
+
+# Android release signing keys (NEVER commit private signing keys to git!)
+*.keystore
+*.jks
+keystore.properties
+android/app/release.keystore

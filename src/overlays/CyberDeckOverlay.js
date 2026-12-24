@@ -5,6 +5,7 @@ import { soundManager } from '../systems/SoundManager.js';
 import { touchControls } from './TouchControls.js';
 import { getCrushProfile, normalizePlayerName } from '../systems/PlayerProfile.js';
 import { FREE_ACCESS_SOUTH_PLAZA, ENABLE_QA_QUICK_JUMP } from '../systems/QuestManager.js';
+import { updateChecker, APP_VERSION } from '../systems/UpdateChecker.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -1508,6 +1509,7 @@ class CyberDeckOverlay {
     this.activeApp = initialApp;
     this.activeThreadId = null;
     this.saveMessage = null;
+    this.isCheckingUpdate = false;
     this.confirmReset = false;
 
     const st = this.getState ? this.getState() : {};
@@ -2683,6 +2685,49 @@ class CyberDeckOverlay {
         <div class="ph-save-row"><span>Saved:</span><strong>${formattedTime}</strong></div>
         <div class="ph-save-row"><span>Integrity:</span><strong>${state.saveStatus || 'READY'}</strong></div>
       </div>
+      ${(() => {
+        const upd = updateChecker.getCachedResult();
+        let statusTxt = 'TAP TO CHECK';
+        let statusCol = '#94a3b8';
+        if (this.isCheckingUpdate) {
+          statusTxt = 'CHECKING...';
+          statusCol = '#38bdf8';
+        } else if (upd?.status === 'update_available') {
+          statusTxt = `UPDATE v${upd.latestVersion} READY!`;
+          statusCol = '#4ade80';
+        } else if (upd?.status === 'up_to_date') {
+          statusTxt = 'UP TO DATE';
+          statusCol = '#4ade80';
+        } else if (upd?.status === 'no_releases') {
+          statusTxt = 'UP TO DATE (v' + APP_VERSION + ')';
+          statusCol = '#7dd3fc';
+        } else if (upd?.status === 'offline') {
+          statusTxt = 'OFFLINE (LOCAL MODE)';
+          statusCol = '#facc15';
+        }
+        return `
+          <div class="ph-card" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="ph-save-row">
+              <span>App Version:</span>
+              <strong style="color:#38bdf8;">v${APP_VERSION}</strong>
+            </div>
+            <div class="ph-save-row">
+              <span>Update Status:</span>
+              <strong style="color:${statusCol};">${statusTxt}</strong>
+            </div>
+            ${
+              upd?.status === 'update_available'
+                ? `<button type="button" class="ph-qa-btn is-wide js-dl-update" style="background:#4ade80;color:#052e16;border-color:#86efac;">
+                     DOWNLOAD v${upd.latestVersion} APK (IN-PLACE)
+                   </button>`
+                : ''
+            }
+            <button type="button" class="ph-qa-btn is-wide js-check-update" ${this.isCheckingUpdate ? 'disabled' : ''}>
+              ${this.isCheckingUpdate ? 'CHECKING GITHUB RELEASES...' : 'CHECK FOR UPDATES'}
+            </button>
+          </div>
+        `;
+      })()}
       ${
         ENABLE_QA_QUICK_JUMP
           ? `<div class="ph-qa-card">
@@ -2705,6 +2750,30 @@ class CyberDeckOverlay {
           : ''
       }
     `;
+
+    this.contentEl.querySelector('.js-check-update')?.addEventListener('click', () => {
+      if (this.isCheckingUpdate) return;
+      soundManager.playSfx('tap');
+      this.isCheckingUpdate = true;
+      this.render();
+      updateChecker.check({ force: true }).then((res) => {
+        this.isCheckingUpdate = false;
+        if (res?.status === 'update_available') {
+          soundManager.playSfx('chime');
+        }
+        if (this.isOpen && this.activeApp === 'settings') {
+          this.render();
+        }
+      });
+    });
+
+    this.contentEl.querySelector('.js-dl-update')?.addEventListener('click', () => {
+      soundManager.playSfx('interact');
+      const upd = updateChecker.getCachedResult();
+      if (upd?.downloadUrl) {
+        updateChecker.openDownload(upd.downloadUrl);
+      }
+    });
 
     this.contentEl.querySelectorAll('.js-qa-jump').forEach((btn) => {
       btn.addEventListener('click', () => {

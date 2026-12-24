@@ -1,4 +1,29 @@
+import groovy.json.JsonSlurper
+
 apply plugin: 'com.android.application'
+
+// Single-source Semantic Versioning synced directly from root package.json
+def pkgFile = file("../../package.json")
+def pkgJson = pkgFile.exists() ? new JsonSlurper().parseText(pkgFile.text) : [:]
+def appVersionName = (pkgJson.version ?: "1.0.0").toString()
+def cleanSemVer = appVersionName.replaceAll(/[^0-9.].*/, "")
+def verParts = cleanSemVer.tokenize('.')
+def verMajor = verParts.size() > 0 ? verParts[0].toInteger() : 1
+def verMinor = verParts.size() > 1 ? verParts[1].toInteger() : 0
+def verPatch = verParts.size() > 2 ? verParts[2].toInteger() : 0
+// Strictly increasing Android versionCode (e.g. 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100)
+def computedVersionCode = (verMajor * 10000) + (verMinor * 100) + verPatch
+
+def releaseStorePath = System.getenv("CYBER_KEYSTORE_PATH") ?: ""
+def releaseStorePass = System.getenv("CYBER_KEYSTORE_PASSWORD") ?: ""
+def releaseKeyAlias = System.getenv("CYBER_KEY_ALIAS") ?: ""
+def releaseKeyPass = System.getenv("CYBER_KEY_PASSWORD") ?: ""
+def hasReleaseSigning =
+    releaseStorePath &&
+    file(releaseStorePath).exists() &&
+    releaseStorePass &&
+    releaseKeyAlias &&
+    releaseKeyPass
 
 android {
     namespace = "com.cyberacademy.app"
@@ -7,8 +32,8 @@ android {
         applicationId "com.cyberacademy.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode computedVersionCode
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +41,21 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseStorePath)
+                storePassword releaseStorePass
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPass
+            }
+        }
+    }
     buildTypes {
         release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

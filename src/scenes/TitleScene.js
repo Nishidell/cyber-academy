@@ -5,6 +5,7 @@ import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { prologueOverlay } from '../overlays/PrologueOverlay.js';
+import { updateChecker, APP_VERSION } from '../systems/UpdateChecker.js';
 
 // Crisp 5x7 Retro GBA Pixel-Art Bitmap Font (100% offline, zero external fonts)
 const PIXEL_FONT_5X7 = {
@@ -311,6 +312,125 @@ const TITLE_SCREEN_CSS = `
     padding: 6px 10px;
   }
 }
+.title-ver-tag {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  z-index: 2;
+  padding: 3px 6px;
+  background: rgba(6, 13, 25, 0.76);
+  border: 1px solid #2b4c7e;
+  opacity: 0.9;
+}
+.title-upd-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #facc15;
+  border: 2px solid #040b18;
+  box-shadow:
+    inset 0 2px 0 #fef08a,
+    inset 0 -2px 0 #ca8a04,
+    0 3px 0 0 #040b18;
+  cursor: pointer;
+}
+.title-upd-pill.is-visible {
+  display: inline-flex;
+}
+.title-upd-pill:active {
+  transform: translateY(2px);
+}
+.title-upd-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(4, 8, 16, 0.86);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  font-family: monospace;
+}
+.title-upd-modal.is-open {
+  display: flex;
+}
+.title-upd-box {
+  width: min(440px, 94vw);
+  background: #060d19;
+  border: 2px solid #38bdf8;
+  box-shadow:
+    0 0 0 3px #1e293b,
+    0 18px 40px rgba(0, 0, 0, 0.9);
+  padding: 14px 16px;
+  text-align: left;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.title-upd-head {
+  font-size: 12px;
+  font-weight: 900;
+  color: #facc15;
+  letter-spacing: 0.7px;
+}
+.title-upd-vers {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0f172a;
+  border: 1px solid #2b4c7e;
+  padding: 6px 9px;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.title-upd-notes {
+  background: #0b1426;
+  border: 1px solid #1e3a5f;
+  padding: 8px 10px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  max-height: 110px;
+  overflow-y: auto;
+}
+.title-upd-tip {
+  font-size: 9.5px;
+  color: #86efac;
+  line-height: 1.38;
+}
+.title-upd-actions {
+  display: flex;
+  gap: 8px;
+}
+.title-upd-dl {
+  flex: 1;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 900;
+  color: #052e16;
+  background: #4ade80;
+  border: 2px solid #040b18;
+  box-shadow: 0 3px 0 0 #040b18;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.title-upd-close {
+  font-family: monospace;
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #cbd5e1;
+  background: #0f172a;
+  border: 2px solid #2b4c7e;
+  padding: 8px 12px;
+  cursor: pointer;
+}
 `;
 
 export class TitleScene extends Phaser.Scene {
@@ -608,6 +728,10 @@ export class TitleScene extends Phaser.Scene {
     const el = document.createElement('div');
     el.className = 'title-overlay';
     el.innerHTML = `
+      <button type="button" class="title-upd-pill js-upd-pill" aria-label="New Update Available">
+        <canvas class="px-label js-upd-lbl"></canvas>
+      </button>
+
       <header class="title-hero" aria-label="Cyber Academy Title">
         <canvas class="title-pixel-logo js-logo" width="224" height="86" role="img" aria-label="Cyber Academy - The Badge Trial"></canvas>
       </header>
@@ -659,6 +783,26 @@ export class TitleScene extends Phaser.Scene {
           </button>
         </div>
       </nav>
+
+      <div class="title-ver-tag" aria-label="Version ${APP_VERSION}">
+        <canvas class="px-label js-ver-lbl"></canvas>
+      </div>
+
+      <div class="title-upd-modal js-upd-modal" role="dialog" aria-modal="true" aria-label="App Update">
+        <div class="title-upd-box">
+          <div class="title-upd-head">NEW UPDATE AVAILABLE!</div>
+          <div class="title-upd-vers">
+            <span style="color:#94a3b8;">INSTALLED: v${APP_VERSION}</span>
+            <span class="js-upd-latest" style="color:#4ade80;">LATEST: v${APP_VERSION}</span>
+          </div>
+          <div class="title-upd-notes js-upd-notes"></div>
+          <div class="title-upd-tip">Signed release APK installs right over your current app - no uninstall needed and your local save stays intact!</div>
+          <div class="title-upd-actions">
+            <button type="button" class="title-upd-dl js-upd-dl">DOWNLOAD APK</button>
+            <button type="button" class="title-upd-close js-upd-close">LATER</button>
+          </div>
+        </div>
+      </div>
     `;
     document.body.appendChild(el);
     this.overlayEl = el;
@@ -700,6 +844,51 @@ export class TitleScene extends Phaser.Scene {
       color: '#fde047',
       shadow: '#040b18',
       gap: 1
+    });
+
+    renderPixelLabelCanvas(el.querySelector('.js-ver-lbl'), `V${APP_VERSION}`, {
+      scale: 1,
+      color: '#7dd3fc',
+      shadow: '#040b18',
+      gap: 1
+    });
+
+    // Silent offline-safe background update check (lights up top-right pill ONLY when newer GitHub Release exists!)
+    const updPill = el.querySelector('.js-upd-pill');
+    const updLbl = el.querySelector('.js-upd-lbl');
+    const updModal = el.querySelector('.js-upd-modal');
+    const updLatestEl = el.querySelector('.js-upd-latest');
+    const updNotesEl = el.querySelector('.js-upd-notes');
+    let latestUpdateInfo = null;
+
+    updPill.addEventListener('click', () => {
+      if (!latestUpdateInfo) return;
+      soundManager.playSfx('interact');
+      updLatestEl.textContent = `LATEST: v${latestUpdateInfo.latestVersion}`;
+      updNotesEl.textContent = latestUpdateInfo.notes;
+      updModal.classList.add('is-open');
+    });
+    el.querySelector('.js-upd-close').addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      updModal.classList.remove('is-open');
+    });
+    el.querySelector('.js-upd-dl').addEventListener('click', () => {
+      soundManager.playSfx('interact');
+      if (latestUpdateInfo?.downloadUrl) {
+        updateChecker.openDownload(latestUpdateInfo.downloadUrl);
+      }
+    });
+
+    updateChecker.check().then((res) => {
+      if (!this.overlayEl || res?.status !== 'update_available') return;
+      latestUpdateInfo = res;
+      renderPixelLabelCanvas(updLbl, `UPDATE V${res.latestVersion}!`, {
+        scale: 1,
+        color: '#040b18',
+        shadow: null,
+        gap: 1
+      });
+      updPill.classList.add('is-visible');
     });
 
     const soundBtn = el.querySelector('.js-sound');
