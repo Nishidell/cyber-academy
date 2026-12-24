@@ -5,7 +5,12 @@ import { saveManager } from '../systems/SaveManager.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js';
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
-import { CYBER101_A_DATA, CYBER101_B_DATA } from '../data/chapters/cyber101_fundamentals.js';
+import {
+  CYBER101_A_DATA,
+  CYBER101_B_DATA,
+  CYBER101_C_DATA,
+  CYBER101_D_DATA
+} from '../data/chapters/cyber101_fundamentals.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
@@ -1620,6 +1625,53 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
+  // --- ACT 1 -> ACT 2 LIVE ALARM CUTSCENE (FRESHMAN ROOKIE PASS -> PHANTOM PACKET HITS ORIENTATION HALL!) ---
+  playAct1AlarmCutscene() {
+    if (!this.cutscene || this.cutscene.isPlaying) return;
+    const playerActor = this.makePlayerActor();
+
+    this.cutscene.run(async (cs) => {
+      touchControls.reset();
+      cs.face(playerActor, 'down');
+
+      soundManager.playSfx('seal');
+      cs.spawnWorldConfetti(playerActor.x, playerActor.y - 8, 22);
+      await cs.wait(560);
+
+      // Emergency campus alarm rings!
+      soundManager.playSfx('error');
+      this.cameras.main.shake(220, 0.004);
+      await cs.showEmote(playerActor, '!', '#ef4444', 650);
+
+      await cs.say([
+        {
+          speaker: 'SYSTEM',
+          text: '*BEEP-BEEP!* CAMPUS ALERT: Orientation Hall 1F Welcome Screen was just locked out by an unknown group signing themselves "THE PHANTOM PACKET"!'
+        },
+        {
+          speaker: 'DEAN VERA',
+          text: '[COMMS] Cadet! You just earned your Freshman Rookie Pass with perfect timing! Freshman Bootcamp is officially complete!'
+        },
+        {
+          speaker: 'DEAN VERA',
+          text: '[COMMS] Welcome to Act 2: The Badge Trial! Head downstairs to Orientation Hall 1F, inspect the Notice Board & Roster for clues, and audit the Event Logs!'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Passwords, MFA, Scams, Ports, Malware, and Crypto - I actually know the fundamentals now! Heading down to 1F for Act 2!'
+        }
+      ]);
+
+      const flags = {
+        ...(this.registry.get('storyFlags') || {}),
+        seenAct1AlarmCutscene: true
+      };
+      this.registry.set('storyFlags', flags);
+      this.refreshQuestHud();
+      this.persistSave(true);
+    });
+  }
+
   openBlueShieldCeremony() {
     if (this.isTransitioning || this.dialogueBox?.isOpen) return;
     touchControls.reset();
@@ -1708,6 +1760,62 @@ export class WorldScene extends Phaser.Scene {
           this.addJournalEntry(CYBER101_B_DATA.journalEntry);
           this.refreshQuestHud();
           this.persistSave(true);
+        }
+      });
+      return;
+    }
+
+    if (terminalId === 'cyber101_network') {
+      terminalOverlay.open({
+        mode: 'cyber101_network',
+        getState: readState,
+        onSkipBootcamp: skipBootcamp,
+        onCyber101CSolved: () => {
+          const flags = { ...(this.registry.get('storyFlags') || {}), cleared101C: true };
+          this.registry.set('storyFlags', flags);
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(CYBER101_C_DATA.guideCard.id)) {
+            cardIds.push(CYBER101_C_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(CYBER101_C_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+      return;
+    }
+
+    if (terminalId === 'cyber101_malware_crypto') {
+      let justFinished101D = false;
+      terminalOverlay.open({
+        mode: 'cyber101_malware_crypto',
+        getState: readState,
+        onSkipBootcamp: skipBootcamp,
+        onCyber101DSolved: () => {
+          const curFlags = this.registry.get('storyFlags') || {};
+          if (!curFlags.cleared101D) justFinished101D = true;
+          const flags = { ...curFlags, cleared101D: true };
+          this.registry.set('storyFlags', flags);
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(CYBER101_D_DATA.guideCard.id)) {
+            cardIds.push(CYBER101_D_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+          this.addJournalEntry(CYBER101_D_DATA.journalEntry);
+          this.refreshQuestHud();
+          this.persistSave(true);
+        },
+        onClose: () => {
+          const flags = this.registry.get('storyFlags') || {};
+          const seals = this.registry.get('earnedSeals') || [];
+          if (justFinished101D && !flags.seenAct1AlarmCutscene && seals.length === 0) {
+            this.time.delayedCall(260, () => {
+              this.playAct1AlarmCutscene();
+            });
+          }
         }
       });
       return;
@@ -2053,6 +2161,9 @@ export class WorldScene extends Phaser.Scene {
       gotCyberDeck: true,
       cleared101A: presetId !== 'act1',
       cleared101B: presetId !== 'act1',
+      cleared101C: presetId !== 'act1',
+      cleared101D: presetId !== 'act1',
+      seenAct1AlarmCutscene: presetId !== 'act1',
       skippedBootcamp: false,
       inspectedOsintBoard: false,
       inspectedRosterBook: false,

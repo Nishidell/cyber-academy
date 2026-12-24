@@ -240,18 +240,19 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     }
 
     const bootcampReady = Boolean(
-      flags.skippedBootcamp || (flags.cleared101A && flags.cleared101B)
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D)
     );
     if (!bootcampReady) {
+      const nextStep = !flags.cleared101A
+        ? 'Head back to your Dorm Desk PC for Cyber 101-A (Passwords, MFA & Least Privilege)!'
+        : !flags.cleared101B
+          ? 'Head up to Academic Hall 2F Study Desk for Cyber 101-B (CIA Triad, Scams & Public Wi-Fi)!'
+          : !flags.cleared101C
+            ? 'Check the Port Whiteboard on Academic Hall 2F for Cyber 101-C (IP, MAC, DNS & Ports)!'
+            : 'Take the stairs or elevator up to Academic Hall 3F Radar Console for Cyber 101-D (Malware Zoo & Crypto) to earn your Rookie Pass!';
       return {
-        pages: [
-          {
-            speaker: 'DEAN VERA',
-            text: !flags.cleared101A
-              ? 'Head back to your Dorm Desk PC to complete Cyber 101-A (Passwords, MFA & Least Privilege)!'
-              : 'Great job on 101-A! Head into Academic Hall 1F -> take the stairs or elevator up to 2F -> open the Study Desk for Cyber 101-B (CIA Triad, Scams & Wi-Fi)!'
-          }
-        ]
+        pages: [{ speaker: 'DEAN VERA', text: nextStep }]
       };
     }
 
@@ -1106,10 +1107,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'office_whiteboard') {
     return {
+      openTerminal: 'cyber101_network',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[2F WHITEBOARD] Common Port Cheat Sheet: 22 = SSH (Encrypted), 23 = Telnet (Plaintext - Avoid!), 80 = HTTP, 443 = HTTPS.'
+          text: '[2F PORT WHITEBOARD] Launching Act 1: Cyber 101-C (How the Internet Works - IP, MAC, DNS, HTTPS & Ports)...'
         }
       ]
     };
@@ -1174,23 +1176,21 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'campus_radar_3f') {
+    const hasSocSeal = earnedSeals.includes('soc_seal');
     return {
+      openTerminal: 'cyber101_malware_crypto',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: `[3F NETWORK RADAR] Academic 1F: ${
-            hasIdentitySeal ? 'SECURED' : 'ALERT (4720)'
-          } | Cafe 1F: ${hasShellSeal ? 'SECURED' : 'PENDING'} | Arcade API: ${
-            hasWebSeal ? 'SECURED' : 'PENDING'
-          } | Dept 4 A.D.A.: ${hasGuardrailSeal ? 'GUARDRAILED' : 'PIRATED!'} | Dept 5 DNS: ${
-            hasForensicsSeal ? 'CLEAN' : 'TUNNELING!'
-          }`
+          text: `[3F NETWORK RADAR] D1: ${hasIdentitySeal ? 'OK' : 'PENDING'} | D2: ${
+            hasShellSeal ? 'OK' : 'PENDING'
+          } | D3: ${hasWebSeal ? 'OK' : 'PENDING'} | D4: ${hasGuardrailSeal ? 'OK' : 'PENDING'} | D5: ${
+            hasForensicsSeal ? 'OK' : 'PENDING'
+          } | D6 SOC: ${hasSocSeal ? 'CERTIFIED' : 'PENDING'}`
         },
         {
           speaker: 'SYSTEM',
-          text: `[SIDE-QUEST SENSORS] Academic 2F Rack: ${
-            flags.patchedLabServer2F ? 'SSH SECURED' : 'PORT 23 OPEN!'
-          } | Cafe 2F Wi-Fi: ${flags.clearedCafe2fWifiQuest ? 'WPA3 CLEAN' : 'EVIL TWIN AP DETECTED!'}`
+          text: 'Launching Act 1 Finale: Cyber 101-D (Malware Zoo & Encoding vs. Hashing vs. Encryption)...'
         }
       ]
     };

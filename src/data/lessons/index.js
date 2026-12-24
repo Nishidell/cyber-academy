@@ -81,6 +81,90 @@ export const PRE_LESSONS = {
     ]
   },
 
+  cyber101_network: {
+    heading: 'CYBER 101-C // STREET MAP OF THE INTERNET (IP, MAC, DNS, PORTS)',
+    slides: [
+      {
+        badge: 'BASICS 1 OF 3 - IP VS. MAC',
+        title: 'IP = Street Address | MAC = Permanent Serial Plate',
+        analogy:
+          'When your laptop connects to Wi-Fi, it gets a local IP Address (like 192.168.1.25) so packets know which room to deliver to. Meanwhile, your Wi-Fi chip has a permanent factory MAC Address (like AA:42:7C...) stamped on the hardware!',
+        visual: [
+          '  IP ADDRESS:   192.168.1.25  (Changes per Wi-Fi network = Street Address)',
+          '  MAC ADDRESS:  AA:42:7C:...  (Stays on hardware chip    = Serial Plate)'
+        ],
+        takeaway: 'IP routes packets on a network; MAC identifies the physical device!'
+      },
+      {
+        badge: 'BASICS 2 OF 3 - DNS & HTTPS',
+        title: 'DNS = The Internet Phonebook | HTTPS = Locked Envelope',
+        analogy:
+          'Nobody memorizes IP numbers like 104.21.48.9! DNS translates "cyber-academy.edu" into the right IP automatically. And HTTPS adds a TLS padlock so nobody on the cafe Wi-Fi can read your packets like an open postcard!',
+        visual: [
+          '  DNS PHONEBOOK:  "cyber-academy.edu"  --->  104.21.48.9',
+          '  HTTP vs HTTPS:  http:// = Open Postcard  |  https:// = Locked Envelope!'
+        ],
+        takeaway: 'DNS looks up website names; HTTPS encrypts your connection with a browser padlock!'
+      },
+      {
+        badge: 'BASICS 3 OF 3 - PORT DOORS',
+        title: 'Network Ports = Numbered Doors on Every Server',
+        analogy:
+          'One campus server runs multiple apps at once, so each service listens behind its own numbered door (Port)! Learn these 4 essential doors and you will recognize network logs instantly:',
+        visual: [
+          '  PORT 22  = SSH   (Encrypted admin shell - safe!)',
+          '  PORT 53  = DNS   (Internet phonebook lookups)',
+          '  PORT 80  = HTTP  (Old plaintext web - avoid logins!)',
+          '  PORT 443 = HTTPS (Encrypted padlock websites!)'
+        ],
+        takeaway: 'Memorize the Big 4 Ports: 22 (SSH), 53 (DNS), 80 (HTTP), 443 (HTTPS)!'
+      }
+    ]
+  },
+
+  cyber101_malware_crypto: {
+    heading: 'CYBER 101-D // MALWARE ZOO & ENCODE VS. HASH VS. ENCRYPT',
+    slides: [
+      {
+        badge: 'BASICS 1 OF 3 - MALWARE ZOO',
+        title: 'Know the 5 Classic Malware Types in Plain English',
+        analogy:
+          'Not all malware acts the same! Knowing HOW each threat behaves helps you spot and stop it fast:',
+        visual: [
+          '  TROJAN:     Disguised as a "free app" to trick you into running it',
+          '  RANSOMWARE: Locks/encrypts your files and demands money to unlock',
+          '  SPYWARE:    Silently logs keys & steals passwords in the background',
+          '  WORM:       Spreads automatically over networks with ZERO clicks',
+          '  LOGIC BOMB: Sleeps until a trigger date/event, then activates!'
+        ],
+        takeaway: 'Stay patched, keep offline backups, avoid shady free downloads, and turn on MFA!'
+      },
+      {
+        badge: 'BASICS 2 OF 3 - 3 SECRET BOXES',
+        title: 'Encoding vs. Hashing vs. Encryption (Never Mix Them Up!)',
+        analogy:
+          'Even advanced students mix these up! Picture 3 completely different lab boxes:',
+        visual: [
+          '  1. ENCODING (Base64):   Pig Latin / format swap - reversible, NO key!',
+          '  2. HASHING (SHA-256):   One-way fingerprint - checks file integrity!',
+          '  3. ENCRYPTION (AES):    Locked steel safe - reversible WITH a secret key!'
+        ],
+        takeaway: 'Encoding = Format (no key) | Hashing = One-way fingerprint | Encryption = Secret key lock!'
+      },
+      {
+        badge: 'BASICS 3 OF 3 - FINAL BOOTCAMP STAMP',
+        title: 'Earn Your Freshman Rookie Pass -> Unlock Act 2!',
+        analogy:
+          'Also watch out for double extensions like "notes.pdf.exe" - always inspect true file types! Clear the Malware Zoo & 3-Box Decoder below to finish Freshman Bootcamp!',
+        visual: [
+          '  STAGE 1: Classify 5 Malware Zoo specimens by their behavior.',
+          '  STAGE 2: Sort Encoding, Hashing, & Encryption into the 3 Lab Boxes!'
+        ],
+        takeaway: 'Finish Cyber 101-D to earn your Freshman Rookie Pass and launch Act 2: The Badge Trial!'
+      }
+    ]
+  },
+
   dept1_terminal: {
     heading: 'ACADEMY BRIEFING: EVENT LOGS & LEAST PRIVILEGE',
     slides: [

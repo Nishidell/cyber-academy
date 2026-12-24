@@ -87,6 +87,46 @@ export const TRIVIA_BANK = [
     answer: 0,
     why: 'Stick to verified WPA3 networks, mobile data, or a trusted VPN, and always check for the HTTPS padlock!'
   },
+  {
+    chapter: 0,
+    tag: '101 - NETWORK',
+    q: 'Which networking system acts like the "Internet Phonebook", turning "cyber-academy.edu" into an IP address?',
+    options: ['DNS (Domain Name System)', 'MAC Address', 'Ransomware'],
+    answer: 0,
+    why: 'DNS translates human-friendly domain names into numeric IP addresses automatically!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - PORTS',
+    q: 'Which numbered server port is used by default for encrypted HTTPS websites (browser padlock)?',
+    options: ['Port 80', 'Port 443', 'Port 23'],
+    answer: 1,
+    why: 'Port 443 = HTTPS (encrypted web), Port 80 = plain HTTP, Port 53 = DNS, and Port 22 = SSH!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - MALWARE',
+    q: 'Malware disguised as a free "Cool Wallpaper Pack" that secretly opens a backdoor when installed is a:',
+    options: ['Trojan', 'Firewall', 'Checksum'],
+    answer: 0,
+    why: 'Like the wooden Trojan Horse, a Trojan hides malicious code inside an innocent-looking download!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - MALWARE',
+    q: 'Malware that locks all your documents and demands payment to unlock them is called:',
+    options: ['Ransomware', 'DNS', 'Base64'],
+    answer: 0,
+    why: 'Ransomware holds files hostage via encryption - offline backups are your #1 defense!'
+  },
+  {
+    chapter: 0,
+    tag: '101 - CRYPTO',
+    q: 'Which of the three is a ONE-WAY digital fingerprint used to verify a file has not been tampered with?',
+    options: ['Base64 Encoding', 'SHA-256 Hashing', 'Plain HTTP'],
+    answer: 1,
+    why: 'Hashing (SHA-256) is one-way for Integrity; Encoding (Base64) needs no key; Encryption (AES) uses a secret key!'
+  },
 
   // --- CHAPTER 1: IDENTITY, WINDOWS EVENT LOGS & OSINT ---
   {

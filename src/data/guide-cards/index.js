@@ -1,5 +1,10 @@
 // Central Analyst Field Guide card registry (maps saved card IDs to study content)
-import { CYBER101_A_DATA, CYBER101_B_DATA } from '../chapters/cyber101_fundamentals.js';
+import {
+  CYBER101_A_DATA,
+  CYBER101_B_DATA,
+  CYBER101_C_DATA,
+  CYBER101_D_DATA
+} from '../chapters/cyber101_fundamentals.js';
 import { DEPT1_DATA } from '../chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../chapters/dept3_arcade_merch.js';
@@ -10,6 +15,8 @@ import { DEPT6_DATA } from '../chapters/dept6_soc_command.js';
 const ALL_GUIDE_CARDS = [
   CYBER101_A_DATA.guideCard,
   CYBER101_B_DATA.guideCard,
+  CYBER101_C_DATA.guideCard,
+  CYBER101_D_DATA.guideCard,
   DEPT1_DATA.guideCard,
   DEPT2_DATA.guideCard,
   DEPT3_DATA.guideCard,

@@ -1,6 +1,11 @@
 // Authentic Workstation Monitor Shell hosting Pre-Mission Visual Lessons (0. LEARN + Skip),
 // 3-Heart Accuracy Meter (Try Again / Review Lesson), Mastery Stars, & Playable Minigames
-import { CYBER101_A_DATA, CYBER101_B_DATA } from '../data/chapters/cyber101_fundamentals.js';
+import {
+  CYBER101_A_DATA,
+  CYBER101_B_DATA,
+  CYBER101_C_DATA,
+  CYBER101_D_DATA
+} from '../data/chapters/cyber101_fundamentals.js';
 import { DEPT1_DATA } from '../data/chapters/dept1_orientation.js';
 import { DEPT2_DATA } from '../data/chapters/dept2_cafe_linux.js';
 import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
@@ -12,6 +17,8 @@ import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
 import { Cyber101AccessMinigame } from './minigames/cyber101AccessMinigame.js';
 import { Cyber101ThreatsMinigame } from './minigames/cyber101ThreatsMinigame.js';
+import { Cyber101NetworkMinigame } from './minigames/cyber101NetworkMinigame.js';
+import { Cyber101MalwareMinigame } from './minigames/cyber101MalwareMinigame.js';
 import { Dept1Minigame } from './minigames/dept1Minigame.js';
 import { Dept2KioskMinigame } from './minigames/dept2KioskMinigame.js';
 import { Dept2LinuxMinigame } from './minigames/dept2LinuxMinigame.js';
@@ -37,7 +44,25 @@ const MODE_META = {
     flagKey: CYBER101_B_DATA.flagKey,
     isBootcamp: true,
     victoryMsg:
-      'Cyber 101-B Stamp earned! CIA Triad, Scam Spotting, & Public Wi-Fi Safety unlocked in your Field Guide. You are now ready for Act 2: The Badge Trial in Orientation Hall 1F!'
+      'Cyber 101-B Stamp earned! CIA Triad, Scam Spotting, & Public Wi-Fi Safety unlocked in your Field Guide. Walk across Academic 2F to the Port Whiteboard for Cyber 101-C!'
+  },
+  cyber101_network: {
+    title: 'Cyber 101-C // How the Internet Works (IP, MAC, DNS & Ports)',
+    chin: 'FRESHMAN BOOTCAMP // ACADEMIC 2F WHITEBOARD',
+    sealId: null,
+    flagKey: CYBER101_C_DATA.flagKey,
+    isBootcamp: true,
+    victoryMsg:
+      'Cyber 101-C Stamp earned! IP/MAC, DNS, HTTPS, & the Big 4 Ports unlocked in your Field Guide. Take the stairs/elevator up to Academic Hall 3F Radar Console for Cyber 101-D!'
+  },
+  cyber101_malware_crypto: {
+    title: 'Cyber 101-D // Malware Zoo & 3-Box Decoder',
+    chin: 'FRESHMAN BOOTCAMP // ACADEMIC 3F RADAR',
+    sealId: null,
+    flagKey: CYBER101_D_DATA.flagKey,
+    isBootcamp: true,
+    victoryMsg:
+      'FRESHMAN ROOKIE PASS EARNED! Malware Zoo & Encoding/Hashing/Encryption unlocked in your Field Guide! Close the monitor to kick off Act 2: The Badge Trial!'
   },
   dept1_terminal: {
     title: 'AcademyOS // Orientation Event Viewer',
@@ -161,6 +186,78 @@ const STAGE_GUIDES = {
         badge: 'VERIFY OFFICIAL SIGNS',
         badgeCls: 'is-safe',
         text: 'Official WPA3 Wi-Fi + exact HTTPS domain padlock = SAFE / LEGITIMATE!'
+      }
+    ]
+  },
+  c101_net: {
+    title: 'HOW TO PLAY // STREET MAP OF THE INTERNET (101-C)',
+    goal: 'Match 4 everyday real-life analogies to IP Address, MAC Address, DNS Phonebook, and HTTPS!',
+    steps: [
+      {
+        num: '1',
+        badge: 'IP VS. MAC',
+        badgeCls: 'is-warn',
+        text: 'IP = Street Address on a network; MAC = permanent hardware serial plate on the chip.'
+      },
+      {
+        num: '2',
+        badge: 'DNS & HTTPS',
+        badgeCls: 'is-safe',
+        text: 'DNS translates domain names to IP numbers; HTTPS wraps web traffic in a TLS padlock!'
+      }
+    ]
+  },
+  c101_ports: {
+    title: 'HOW TO PLAY // NUMBERED SERVER PORT DOORS',
+    goal: 'Route 4 incoming visitors to the matching numbered Server Port Door (22, 53, 80, or 443)!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP THE DOOR',
+        badgeCls: 'is-warn',
+        text: 'Tap directly on any numbered steel door above (or its button at the bottom).'
+      },
+      {
+        num: '2',
+        badge: 'BIG 4 PORTS',
+        badgeCls: 'is-safe',
+        text: '22 = SSH (secure shell), 53 = DNS (phonebook), 80 = HTTP (plaintext), 443 = HTTPS (padlock)!'
+      }
+    ]
+  },
+  c101_malware: {
+    title: 'HOW TO PLAY // THE MALWARE ZOO LAB (101-D)',
+    goal: 'Read each specimen\'s behavior inside the containment tank and classify all 5 classic malware types!',
+    steps: [
+      {
+        num: '1',
+        badge: 'READ BEHAVIOR',
+        badgeCls: 'is-warn',
+        text: 'Disguised gift = Trojan | Locks files = Ransomware | Secretly watches = Spyware | Self-spreads = Worm | Waits for trigger = Logic Bomb.'
+      },
+      {
+        num: '2',
+        badge: 'TAP MALWARE NAME',
+        badgeCls: 'is-safe',
+        text: 'Pick the matching threat label at the bottom to seal the specimen!'
+      }
+    ]
+  },
+  c101_crypto: {
+    title: 'HOW TO PLAY // 3 SECRET-BOXES DECODER',
+    goal: 'Sort 4 examples into Encoding (no key), Hashing (one-way fingerprint), or Encryption (secret key)!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP THE BOX',
+        badgeCls: 'is-warn',
+        text: 'Tap directly on the matching lab box above or its matching button pinned at the bottom.'
+      },
+      {
+        num: '2',
+        badge: 'EARN ROOKIE PASS',
+        badgeCls: 'is-safe',
+        text: 'Clear all 4 cases to finish Freshman Bootcamp and launch Act 2: The Badge Trial!'
       }
     ]
   },
@@ -496,6 +593,10 @@ const STAGE_HINTS = {
   c101_priv: 'CONCEPT HINT (1♥): Least Privilege = Standard Guest Pass for visitors/helpers/printers; Admin Master Key ONLY for System Director Dean Vera!',
   c101_cia: 'CONCEPT HINT (1♥): Private/Encryption = C (Confidentiality) | Checksum/Hash/Untampered = I (Integrity) | Backups/Online Uptime = A (Availability)!',
   c101_scams: 'CONCEPT HINT (1♥): Only the official CyberAcademy-WPA3 + exact https:// portal is SAFE! Fake urgency, delivery texts, virus pop-ups, open Wi-Fi, & MFA phone calls are scams!',
+  c101_net: 'CONCEPT HINT (1♥): IP = House street address | MAC = Permanent factory chip plate | DNS = Internet phonebook | HTTPS = TLS encrypted padlock!',
+  c101_ports: 'CONCEPT HINT (1♥): Big 4 Server Doors -> 22 = SSH, 53 = DNS, 80 = plain HTTP, 443 = encrypted HTTPS!',
+  c101_malware: 'CONCEPT HINT (1♥): Trojan = disguised download | Ransomware = locks files for money | Spyware = silent stealer | Worm = auto-spreads | Logic Bomb = waits for a trigger!',
+  c101_crypto: 'CONCEPT HINT (1♥): Base64 (no key) = ENCODING | SHA-256 one-way fingerprint = HASHING | AES/HTTPS with secret key = ENCRYPTION!',
   dept1_triage: 'CONCEPT HINT (1♥): Event 4624 = normal login; 4720 = new account created; 4732 = added to Administrators!',
   dept1_switchboard: 'CONCEPT HINT (1♥): Apply Least Privilege - remove rogue accounts, keep staff active, give Admin ONLY to Dean Vera, and rotate weak default passwords.',
   dept2_kiosk: 'CONCEPT HINT (1♥): Check the URL spelling ("rn" vs "m") in Browser View, then inspect <form action> and hidden <!-- comments --> in HTML Source!',
@@ -1831,6 +1932,8 @@ class TerminalOverlay {
     this.getState = null;
     this.onCyber101ASolved = null;
     this.onCyber101BSolved = null;
+    this.onCyber101CSolved = null;
+    this.onCyber101DSolved = null;
     this.onSkipBootcamp = null;
     this.onDept1Solved = null;
     this.onDept2KioskVerified = null;
@@ -1843,6 +1946,8 @@ class TerminalOverlay {
     this.games = {
       cyber101_access: new Cyber101AccessMinigame(),
       cyber101_threats: new Cyber101ThreatsMinigame(),
+      cyber101_network: new Cyber101NetworkMinigame(),
+      cyber101_malware_crypto: new Cyber101MalwareMinigame(),
       dept1_terminal: new Dept1Minigame(),
       dept2_cafe_kiosk: new Dept2KioskMinigame(),
       dept2_linux_cli: new Dept2LinuxMinigame(),
@@ -1970,6 +2075,8 @@ class TerminalOverlay {
     getState,
     onCyber101ASolved,
     onCyber101BSolved,
+    onCyber101CSolved,
+    onCyber101DSolved,
     onSkipBootcamp,
     onDept1Solved,
     onDept2KioskVerified,
@@ -1987,6 +2094,8 @@ class TerminalOverlay {
     this.getState = getState;
     this.onCyber101ASolved = onCyber101ASolved;
     this.onCyber101BSolved = onCyber101BSolved;
+    this.onCyber101CSolved = onCyber101CSolved;
+    this.onCyber101DSolved = onCyber101DSolved;
     this.onSkipBootcamp = onSkipBootcamp;
     this.onDept1Solved = onDept1Solved;
     this.onDept2KioskVerified = onDept2KioskVerified;
@@ -2191,6 +2300,13 @@ class TerminalOverlay {
           this.onCyber101ASolved();
         } else if (this.mode === 'cyber101_threats' && typeof this.onCyber101BSolved === 'function') {
           this.onCyber101BSolved();
+        } else if (this.mode === 'cyber101_network' && typeof this.onCyber101CSolved === 'function') {
+          this.onCyber101CSolved();
+        } else if (
+          this.mode === 'cyber101_malware_crypto' &&
+          typeof this.onCyber101DSolved === 'function'
+        ) {
+          this.onCyber101DSolved();
         } else if (this.mode === 'dept1_terminal' && typeof this.onDept1Solved === 'function') {
           this.onDept1Solved(this.earnedStars);
         } else if (this.mode === 'dept2_cafe_kiosk' && typeof this.onDept2KioskVerified === 'function') {
