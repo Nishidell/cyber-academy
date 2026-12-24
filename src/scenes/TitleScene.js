@@ -126,13 +126,14 @@ const TITLE_SCREEN_CSS = `
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 14px 12px 18px;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px 12px 16px;
   background: linear-gradient(
     to bottom,
     rgba(4, 10, 24, 0.52) 0%,
     rgba(4, 10, 24, 0.14) 44%,
-    rgba(4, 10, 24, 0.7) 100%
+    rgba(4, 10, 24, 0.68) 100%
   );
   font-family: monospace;
   text-align: center;
@@ -153,33 +154,24 @@ const TITLE_SCREEN_CSS = `
 .title-hero {
   position: relative;
   z-index: 1;
-  width: min(560px, 95vw);
+  width: min(720px, 96vw);
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 2px;
 }
 .title-pixel-logo {
-  width: min(520px, 94vw);
+  width: min(680px, 93vw);
   height: auto;
-  max-height: 44vh;
+  max-height: 41vh;
   object-fit: contain;
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  filter: drop-shadow(0 6px 14px rgba(2, 6, 23, 0.88));
+  filter: drop-shadow(0 8px 16px rgba(2, 6, 23, 0.92));
 }
-.title-menu-stack {
+.title-status-strip {
   position: relative;
   z-index: 1;
-  width: min(520px, 95vw);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-/* Stepped 8-bit Pixel Status Pill (zero smooth rounding) */
-.title-status-strip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -197,24 +189,25 @@ const TITLE_SCREEN_CSS = `
   box-shadow: 0 0 6px #4ade80;
   flex-shrink: 0;
 }
-.title-cta-wrap {
-  width: min(296px, 84vw);
-}
-.title-secondary-row {
+.title-menu-stack {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 68vw);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: stretch;
   gap: 10px;
-  width: 100%;
 }
 /* Authentic Stepped 8-Bit Pixel-Art Buttons (zero rounded corners, hard pixel shadows!) */
 .title-px-btn {
   position: relative;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 9px;
   border-radius: 0;
   cursor: pointer;
   outline: none;
@@ -224,9 +217,6 @@ const TITLE_SCREEN_CSS = `
   transform: translateY(3px);
 }
 .title-px-btn.is-primary {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 18px;
   background: #4ade80;
   border: 2px solid #040b18;
   box-shadow:
@@ -244,8 +234,6 @@ const TITLE_SCREEN_CSS = `
     0 1px 0 0 #040b18;
 }
 .title-px-btn.is-ghost {
-  min-height: 36px;
-  padding: 8px 13px;
   background: rgba(11, 20, 38, 0.9);
   border: 2px solid #38bdf8;
   box-shadow:
@@ -261,8 +249,6 @@ const TITLE_SCREEN_CSS = `
   box-shadow: 0 1px 0 0 #040b18;
 }
 .title-px-btn.is-gold {
-  min-height: 36px;
-  padding: 8px 13px;
   background: rgba(11, 20, 38, 0.9);
   border: 2px solid #facc15;
   box-shadow:
@@ -290,26 +276,23 @@ const TITLE_SCREEN_CSS = `
 }
 @media (max-height: 440px) {
   .title-overlay {
-    padding: 7px 10px 10px;
+    gap: 7px;
+    padding: 6px 10px 8px;
   }
   .title-pixel-logo {
-    width: min(410px, 80vw);
-    max-height: 45vh;
-  }
-  .title-menu-stack {
-    gap: 6px;
+    width: min(520px, 86vw);
+    max-height: 38vh;
   }
   .title-status-strip {
     padding: 4px 9px;
   }
-  .title-px-btn.is-primary {
-    min-height: 36px;
-    padding: 7px 14px;
+  .title-menu-stack {
+    width: min(232px, 54vw);
+    gap: 6px;
   }
-  .title-px-btn.is-ghost,
-  .title-px-btn.is-gold {
-    min-height: 31px;
-    padding: 6px 10px;
+  .title-px-btn {
+    min-height: 33px;
+    padding: 6px 12px;
   }
 }
 .title-ver-tag {
@@ -505,7 +488,7 @@ export class TitleScene extends Phaser.Scene {
     }
   }
 
-  // Draws the frameless arched GBA pixel-art cyber logo onto a crisp 224x86 integer pixel canvas!
+  // Draws the top Shield Crest (aligned dead-center over 'A') + Curved Pixel Circuit Arc + HUGE 3x Arched "CYBER ACADEMY" (246x82)
   drawPixelArchLogo(canvas, pulsePhase = 0) {
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
@@ -515,31 +498,67 @@ export class TitleScene extends Phaser.Scene {
 
     const midX = Math.floor(W / 2);
 
-    // 1. Stepped 45-degree Pixel Circuit Traces radiating symmetrically from the Shield Crest
+    // Precompute exact "CYBER ACADEMY" glyph positions so the curved circuit line & Shield align pixel-perfectly!
+    const titleStr = 'CYBER ACADEMY';
+    const scale = 3;
+    const charW = 5 * scale; // 15px
+    const step = 18; // 15px glyph + 3px spacing
+    const spaceStep = 11;
+
+    const positions = [];
+    let cursor = 0;
+    for (let i = 0; i < titleStr.length; i += 1) {
+      const ch = titleStr[i];
+      positions.push({ ch, x: cursor });
+      cursor += ch === ' ' ? spaceStep : step;
+    }
+    const totalW = cursor - 3;
+    const startX = Math.floor((W - totalW) / 2);
+    const endX = startX + totalW;
+    const baseTopY = 30;
+    const archDepth = 17;
+
+    // Exact parabolic arch function shared by BOTH the text and the top curved circuit line!
+    const archY = (px) => {
+      const norm = (px - midX) / (totalW / 2);
+      return baseTopY + Math.round(archDepth * norm * norm);
+    };
+
+    // Align Shield Crest dead-center above the first letter 'A' in ACADEMY!
+    const firstA = positions[6]; // index 6 = 'A' of ACADEMY
+    const firstACenterX = startX + firstA.x + Math.floor(charW / 2);
+    const sx = firstACenterX - 10; // 20px-wide shield centered squarely over 'A'
+    const sy = 5;
+
+    // 1. Curved Pixel Circuit Line matching the exact arch & span (from 'C' to 'Y') of CYBER ACADEMY!
     const traceCol = '#38bdf8';
     const nodeLit = pulsePhase % 2 === 0 ? '#4ade80' : '#7dd3fc';
     const nodeAlt = pulsePhase % 2 === 1 ? '#4ade80' : '#38bdf8';
+    const traceY = (px) => archY(px) - 15;
 
-    // Dark pixel backing behind traces for readability over sunlit trees
-    ctx.fillStyle = '#040b18';
-    ctx.fillRect(26, 20, 40, 4);
-    ctx.fillRect(64, 14, 34, 4);
-    ctx.fillRect(158, 20, 40, 4);
-    ctx.fillRect(126, 14, 34, 4);
+    const drawCurvedSegment = (xFrom, xTo) => {
+      // Pass 1: 1px dark pixel outline backing along every 2px horizontal pixel step
+      ctx.fillStyle = '#040b18';
+      for (let x = xFrom; x <= xTo; x += 2) {
+        const y = traceY(x);
+        ctx.fillRect(x - 1, y - 1, 4, 4);
+      }
+      // Pass 2: Bright cyan 2px pixel core trace following the exact arch curve
+      ctx.fillStyle = traceCol;
+      for (let x = xFrom; x <= xTo; x += 2) {
+        const y = traceY(x);
+        ctx.fillRect(x, y, 2, 2);
+      }
+    };
 
-    // Left stepped trace
-    ctx.fillStyle = traceCol;
-    ctx.fillRect(28, 21, 36, 2);
-    ctx.fillRect(62, 19, 4, 2);
-    ctx.fillRect(64, 17, 4, 2);
-    ctx.fillRect(66, 15, 32, 2);
-    // Right stepped trace
-    ctx.fillRect(160, 21, 36, 2);
-    ctx.fillRect(158, 19, 4, 2);
-    ctx.fillRect(156, 17, 4, 2);
-    ctx.fillRect(126, 15, 32, 2);
+    const leftStart = startX + 2;
+    const leftEnd = sx - 6;
+    const rightStart = sx + 24;
+    const rightEnd = endX - 4;
+    drawCurvedSegment(leftStart, leftEnd);
+    drawCurvedSegment(rightStart, rightEnd);
 
-    // Blinking square pixel circuit nodes
+    // Blinking square pixel circuit nodes riding cleanly along the curved arc!
     const drawNode = (nx, ny, col) => {
       ctx.fillStyle = '#040b18';
       ctx.fillRect(nx - 1, ny - 1, 6, 6);
@@ -548,84 +567,59 @@ export class TitleScene extends Phaser.Scene {
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(nx, ny, 1, 1);
     };
-    drawNode(24, 20, nodeLit);
-    drawNode(64, 14, nodeAlt);
-    drawNode(156, 14, nodeAlt);
-    drawNode(196, 20, nodeLit);
+    const leftMidX = Math.round((leftStart + leftEnd) / 2);
+    const rightMidX = Math.round((rightStart + rightEnd) / 2);
+    drawNode(leftStart - 1, traceY(leftStart) - 1, nodeLit);
+    drawNode(leftMidX - 1, traceY(leftMidX) - 1, nodeAlt);
+    drawNode(rightMidX - 1, traceY(rightMidX) - 1, nodeAlt);
+    drawNode(rightEnd - 1, traceY(rightEnd) - 1, nodeLit);
 
-    // 2. Pixel-Art Blue Shield Cyber Crest at Top Center (x: midX - 11 .. midX + 11, y: 3..25)
-    const sx = midX - 10;
-    const sy = 4;
-    // Hard 1px dark outline silhouette
+    // 2. Pixel-Art Blue Shield Cyber Crest aligned squarely above letter 'A'
     ctx.fillStyle = '#040b18';
     ctx.fillRect(sx + 2, sy - 1, 16, 2);
     ctx.fillRect(sx, sy + 1, 20, 12);
     ctx.fillRect(sx + 2, sy + 13, 16, 3);
     ctx.fillRect(sx + 4, sy + 16, 12, 3);
     ctx.fillRect(sx + 7, sy + 19, 6, 2);
-    // Bright cyan shield outer plate
     ctx.fillStyle = '#38bdf8';
     ctx.fillRect(sx + 2, sy + 1, 16, 11);
     ctx.fillRect(sx + 4, sy + 12, 12, 3);
     ctx.fillRect(sx + 6, sy + 15, 8, 3);
     ctx.fillRect(sx + 8, sy + 18, 4, 1);
-    // Dark navy inner core
     ctx.fillStyle = '#0c1c36';
     ctx.fillRect(sx + 4, sy + 3, 12, 8);
     ctx.fillRect(sx + 6, sy + 11, 8, 3);
     ctx.fillRect(sx + 8, sy + 14, 4, 2);
-    // Bright top-left pixel specular gleam
     ctx.fillStyle = '#f8fafc';
     ctx.fillRect(sx + 3, sy + 2, 4, 1);
     ctx.fillRect(sx + 3, sy + 3, 1, 3);
-    // Crisp emerald pixel checkmark inside shield
     ctx.fillStyle = '#4ade80';
     ctx.fillRect(sx + 6, sy + 8, 2, 2);
     ctx.fillRect(sx + 8, sy + 10, 2, 2);
     ctx.fillRect(sx + 10, sy + 8, 2, 2);
     ctx.fillRect(sx + 12, sy + 6, 2, 2);
 
-    // 3. Arched Chunky 2x Pixel-Art Title: "CYBER ACADEMY"
-    const titleStr = 'CYBER ACADEMY';
-    const scale = 2;
-    const charW = 5 * scale; // 10px
-    const step = 12; // 10px glyph + 2px spacing
-    const spaceStep = 8;
-
-    // Precompute exact horizontal widths so the arch is perfectly symmetric!
-    const positions = [];
-    let cursor = 0;
-    for (let i = 0; i < titleStr.length; i += 1) {
-      const ch = titleStr[i];
-      positions.push({ ch, x: cursor });
-      cursor += ch === ' ' ? spaceStep : step;
-    }
-    const totalW = cursor - 2;
-    const startX = Math.floor((W - totalW) / 2);
-    const baseTopY = 30;
-    const archDepth = 12; // Outer letters drop 12px along a crisp pixel arch!
-
+    // 3. Big Chunky 3x Pixel-Art Arched Title: "CYBER ACADEMY"
     for (const item of positions) {
       if (item.ch === ' ') continue;
       const gx = startX + item.x;
       const centerX = gx + charW / 2;
-      const norm = (centerX - midX) / (totalW / 2); // -1 .. +1
-      const gy = baseTopY + Math.round(archDepth * norm * norm);
+      const gy = archY(centerX);
 
-      // Pass A: Thick 2px dark navy outline + hard 3D bottom drop shadow
+      // Pass A: Bold 3px dark navy pixel outline + deep hard 3D drop shadow
       const outlineOffsets = [
-        [-2, 0], [2, 0], [0, -2], [0, 2],
-        [-2, -2], [2, -2], [-2, 2], [2, 2],
-        [-2, 4], [0, 4], [2, 4]
+        [-3, 0], [3, 0], [0, -3], [0, 3],
+        [-3, -3], [3, -3], [-3, 3], [3, 3],
+        [-3, 6], [0, 6], [3, 6]
       ];
       for (const [ox, oy] of outlineOffsets) {
         drawPixelGlyph(ctx, item.ch, gx + ox, gy + oy, scale, '#040b18');
       }
 
       // Pass B: Deep steel-blue 3D pixel extrusion block
-      drawPixelGlyph(ctx, item.ch, gx, gy + 2, scale, '#0c3562');
+      drawPixelGlyph(ctx, item.ch, gx, gy + 3, scale, '#0c3562');
 
-      // Pass C: Multi-band cyber-metallic pixel fill (white top -> sky -> electric cyan -> deep blue)
+      // Pass C: Multi-band cyber-metallic pixel fill (ice-white top -> sky -> electric cyan -> cyber blue)
       drawPixelGlyph(ctx, item.ch, gx, gy, scale, (row) => {
         if (row <= 1) return '#f8fafc';
         if (row === 2) return '#bae6fd';
@@ -634,51 +628,20 @@ export class TitleScene extends Phaser.Scene {
       });
     }
 
-    // Subtle animated pixel sparkles flanking the arched title!
+    // Subtle animated pixel sparkles floating cleanly above the curved arc (never touching letters!)
     const drawSparkle = (px, py, active) => {
       if (!active) return;
+      ctx.fillStyle = '#040b18';
+      ctx.fillRect(px - 1, py - 3, 4, 8);
+      ctx.fillRect(px - 3, py - 1, 8, 4);
       ctx.fillStyle = '#fef08a';
-      ctx.fillRect(px, py - 2, 1, 5);
-      ctx.fillRect(px - 2, py, 5, 1);
+      ctx.fillRect(px, py - 2, 2, 6);
+      ctx.fillRect(px - 2, py, 6, 2);
       ctx.fillStyle = '#ffffff';
-      ctx.fillRect(px, py, 1, 1);
+      ctx.fillRect(px, py, 2, 2);
     };
-    drawSparkle(24, 38, pulsePhase === 0 || pulsePhase === 1);
-    drawSparkle(200, 38, pulsePhase === 2 || pulsePhase === 3);
-    drawSparkle(midX, 27, pulsePhase === 1 || pulsePhase === 3);
-
-    // 4. Stepped Pixel-Art Subtitle Banner: "THE BADGE TRIAL"
-    const subText = 'THE BADGE TRIAL';
-    const subW = measurePixelText(subText, 1, 1);
-    const barW = subW + 26;
-    const barX = Math.floor((W - barW) / 2);
-    const barY = 66;
-    const barH = 15;
-
-    // Stepped pixel border box
-    ctx.fillStyle = '#040b18';
-    ctx.fillRect(barX - 1, barY + 1, barW + 2, barH - 2);
-    ctx.fillRect(barX + 1, barY - 1, barW - 2, barH + 2);
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(barX, barY + 1, barW, barH - 2);
-    ctx.fillRect(barX + 1, barY, barW - 2, barH);
-    ctx.fillStyle = '#081428';
-    ctx.fillRect(barX + 1, barY + 1, barW - 2, barH - 2);
-    // Emerald pixel diamond end-caps
-    ctx.fillStyle = '#4ade80';
-    ctx.fillRect(barX + 5, barY + 6, 3, 3);
-    ctx.fillRect(barX + barW - 8, barY + 6, 3, 3);
-
-    drawPixelTextLine(
-      ctx,
-      subText,
-      Math.floor((W - subW) / 2),
-      barY + 4,
-      1,
-      '#bae6fd',
-      '#040b18',
-      1
-    );
+    drawSparkle(42, 10, pulsePhase === 0 || pulsePhase === 1);
+    drawSparkle(W - 44, 10, pulsePhase === 2 || pulsePhase === 3);
   }
 
   buildOverlayUi() {
@@ -720,10 +683,9 @@ export class TitleScene extends Phaser.Scene {
     const cadetLabel =
       rawName.toUpperCase() === 'CADET' ? 'CADET' : `CADET ${rawName.toUpperCase()}`;
     const statusText = `${cadetLabel} | ${sealsCount}/6 SEALS | ${locLabel}`;
-    const isNarrow = window.innerWidth < 480;
-    const ctaScale = 2;
-    const subScale = isNarrow ? 1 : 2;
-    const statusScale = window.innerWidth < 560 ? 1 : 2;
+
+    const btnScale = 2;
+    const statusScale = window.innerWidth < 560 || window.innerHeight <= 440 ? 1 : 2;
 
     const el = document.createElement('div');
     el.className = 'title-overlay';
@@ -733,55 +695,40 @@ export class TitleScene extends Phaser.Scene {
       </button>
 
       <header class="title-hero" aria-label="Cyber Academy Title">
-        <canvas class="title-pixel-logo js-logo" width="224" height="86" role="img" aria-label="Cyber Academy - The Badge Trial"></canvas>
+        <canvas class="title-pixel-logo js-logo" width="246" height="82" role="img" aria-label="Cyber Academy"></canvas>
       </header>
+
+      ${
+        this.hasSave
+          ? `<div class="title-status-strip" aria-label="${statusText}">
+               <span class="title-save-dot" aria-hidden="true"></span>
+               <canvas class="px-label js-status-lbl"></canvas>
+             </div>`
+          : ''
+      }
 
       <nav class="title-menu-stack" aria-label="Main Menu">
         ${
           this.hasSave
-            ? `<div class="title-status-strip" aria-label="${statusText}">
-                 <span class="title-save-dot" aria-hidden="true"></span>
-                 <canvas class="px-label js-status-lbl"></canvas>
-               </div>
-               <div class="title-cta-wrap">
-                 <button type="button" class="title-px-btn is-primary js-continue" aria-label="Continue Trial">
-                   <svg viewBox="0 0 16 16" fill="#040b18" aria-hidden="true"><path d="M4 2H6V4H8V6H10V7H12V9H10V10H8V12H6V14H4V2Z"/></svg>
-                   <canvas class="px-label js-cont-lbl"></canvas>
-                 </button>
-               </div>`
-            : `<div class="title-cta-wrap">
-                 <button type="button" class="title-px-btn is-primary js-new" aria-label="Start Trial">
-                   <svg viewBox="0 0 16 16" fill="#040b18" aria-hidden="true"><path d="M4 2H6V4H8V6H10V7H12V9H10V10H8V12H6V14H4V2Z"/></svg>
-                   <canvas class="px-label js-new-lbl"></canvas>
-                 </button>
-               </div>`
+            ? `<button type="button" class="title-px-btn is-primary js-continue" aria-label="Continue">
+                 <svg viewBox="0 0 16 16" fill="#040b18" aria-hidden="true"><path d="M4 2H6V4H8V6H10V7H12V9H10V10H8V12H6V14H4V2Z"/></svg>
+                 <canvas class="px-label js-cont-lbl"></canvas>
+               </button>
+               <button type="button" class="title-px-btn is-ghost js-new" aria-label="New Game">
+                 <svg viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true"><path d="M7 2H9V7H14V9H9V14H7V9H2V7H7V2Z"/></svg>
+                 <canvas class="px-label js-new-lbl"></canvas>
+               </button>`
+            : `<button type="button" class="title-px-btn is-primary js-new" aria-label="Start Trial">
+                 <svg viewBox="0 0 16 16" fill="#040b18" aria-hidden="true"><path d="M4 2H6V4H8V6H10V7H12V9H10V10H8V12H6V14H4V2Z"/></svg>
+                 <canvas class="px-label js-new-lbl"></canvas>
+               </button>`
         }
-
-        <div class="title-secondary-row">
-          ${
-            this.hasSave
-              ? `<button type="button" class="title-px-btn is-ghost js-new" aria-label="New Game">
-                   <svg viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true"><path d="M7 2H9V7H14V9H9V14H7V9H2V7H7V2Z"/></svg>
-                   <canvas class="px-label js-new-lbl"></canvas>
-                 </button>`
-              : ''
-          }
-          <button type="button" class="title-px-btn is-gold js-howto" aria-label="How to Play">
-            <svg viewBox="0 0 16 16" fill="#facc15" aria-hidden="true">
-              <path d="M5 2H11V4H13V7H11V9H9V10H7V8H9V6H11V4H5V6H3V4H5V2ZM7 12H9V14H7V12Z"/>
-            </svg>
-            <canvas class="px-label js-howto-lbl"></canvas>
-          </button>
-          <button type="button" class="title-px-btn is-ghost js-sound" aria-label="Toggle Sound">
-            <svg class="js-snd-on" viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true">
-              <path d="M2 6H5V4H7V2H9V14H7V12H5V10H2V6ZM11 5H13V11H11V5ZM14 3H16V13H14V3Z"/>
-            </svg>
-            <svg class="js-snd-off" viewBox="0 0 16 16" fill="#94a3b8" style="display:none;" aria-hidden="true">
-              <path d="M2 6H5V4H7V2H9V14H7V12H5V10H2V6ZM11 5H13V7H15V5H16V7H14V9H16V11H15V9H13V11H11V9H13V7H11V5Z"/>
-            </svg>
-            <canvas class="px-label js-snd-lbl"></canvas>
-          </button>
-        </div>
+        <button type="button" class="title-px-btn is-gold js-howto" aria-label="How to Play">
+          <svg viewBox="0 0 16 16" fill="#facc15" aria-hidden="true">
+            <path d="M5 2H11V4H13V7H11V9H9V10H7V8H9V6H11V4H5V6H3V4H5V2ZM7 12H9V14H7V12Z"/>
+          </svg>
+          <canvas class="px-label js-howto-lbl"></canvas>
+        </button>
       </nav>
 
       <div class="title-ver-tag" aria-label="Version ${APP_VERSION}">
@@ -810,7 +757,7 @@ export class TitleScene extends Phaser.Scene {
     this.lastPulsePhase = -1;
     this.drawPixelArchLogo(this.logoCanvas, 0);
 
-    // Draw crisp pixel-art bitmap text onto every menu button & status strip!
+    // Draw crisp pixel-art bitmap text onto save status strip & vertical menu buttons!
     if (this.hasSave) {
       renderPixelLabelCanvas(el.querySelector('.js-status-lbl'), statusText, {
         scale: statusScale,
@@ -819,20 +766,20 @@ export class TitleScene extends Phaser.Scene {
         gap: 1
       });
       renderPixelLabelCanvas(el.querySelector('.js-cont-lbl'), 'CONTINUE', {
-        scale: ctaScale,
+        scale: btnScale,
         color: '#040b18',
         shadow: null,
         gap: 1
       });
       renderPixelLabelCanvas(el.querySelector('.js-new-lbl'), 'NEW GAME', {
-        scale: subScale,
+        scale: btnScale,
         color: '#f8fafc',
         shadow: '#040b18',
         gap: 1
       });
     } else {
       renderPixelLabelCanvas(el.querySelector('.js-new-lbl'), 'START TRIAL', {
-        scale: ctaScale,
+        scale: btnScale,
         color: '#040b18',
         shadow: null,
         gap: 1
@@ -840,7 +787,7 @@ export class TitleScene extends Phaser.Scene {
     }
 
     renderPixelLabelCanvas(el.querySelector('.js-howto-lbl'), 'HOW TO PLAY', {
-      scale: subScale,
+      scale: btnScale,
       color: '#fde047',
       shadow: '#040b18',
       gap: 1
@@ -891,28 +838,6 @@ export class TitleScene extends Phaser.Scene {
       updPill.classList.add('is-visible');
     });
 
-    const soundBtn = el.querySelector('.js-sound');
-    const sndLblCanvas = el.querySelector('.js-snd-lbl');
-    const sndOnIcon = el.querySelector('.js-snd-on');
-    const sndOffIcon = el.querySelector('.js-snd-off');
-    const syncSoundLabel = () => {
-      const muted = soundManager.muted;
-      renderPixelLabelCanvas(sndLblCanvas, muted ? 'SOUND: OFF' : 'SOUND: ON', {
-        scale: subScale,
-        color: muted ? '#94a3b8' : '#f8fafc',
-        shadow: '#040b18',
-        gap: 1
-      });
-      sndOnIcon.style.display = muted ? 'none' : 'block';
-      sndOffIcon.style.display = muted ? 'block' : 'none';
-    };
-    syncSoundLabel();
-
-    soundBtn.addEventListener('click', () => {
-      soundManager.toggleMute();
-      syncSoundLabel();
-    });
-
     el.querySelector('.js-howto').addEventListener('click', () => {
       soundManager.playSfx('tap');
       tutorialOverlay.open();
@@ -933,7 +858,7 @@ export class TitleScene extends Phaser.Scene {
       if (this.hasSave && !this.confirmNewGame) {
         this.confirmNewGame = true;
         renderPixelLabelCanvas(newLblCanvas, 'TAP TO RESET', {
-          scale: subScale,
+          scale: btnScale,
           color: '#fecaca',
           shadow: '#040b18',
           gap: 1
