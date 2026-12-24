@@ -1849,34 +1849,6 @@
           "width": 16,
           "x": 112,
           "y": 72
-        },
-        {
-          "height": 16,
-          "id": 14,
-          "name": "npc_mika_tower",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "MIKA"
-            },
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "npc_amelia"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "left"
-            }
-          ],
-          "rotation": 0,
-          "type": "npc",
-          "visible": true,
-          "width": 16,
-          "x": 208,
-          "y": 116
         }
       ],
       "opacity": 1,

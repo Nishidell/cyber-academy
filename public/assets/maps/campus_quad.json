@@ -9617,39 +9617,6 @@
           ]
         },
         {
-          "id": 121,
-          "rotation": 0,
-          "visible": true,
-          "name": "npc_mika",
-          "type": "npc",
-          "x": 152,
-          "y": 232,
-          "width": 16,
-          "height": 16,
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "MIKA"
-            },
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "npc_amelia"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "left"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "MIKA: The duck in the eco-pond is so peaceful today. Good luck on the trial!"
-            }
-          ]
-        },
-        {
           "id": 122,
           "rotation": 0,
           "visible": true,

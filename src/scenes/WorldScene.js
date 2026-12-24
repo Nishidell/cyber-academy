@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { DialogueBox } from '../systems/DialogueBox.js';
+import { CutsceneDirector } from '../systems/CutsceneDirector.js';
 import { saveManager } from '../systems/SaveManager.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js';
@@ -200,6 +201,7 @@ export class WorldScene extends Phaser.Scene {
     this.createQuestMarker();
     this.refreshQuestHud();
     this.dialogueBox = new DialogueBox(this, DEPTH_HUD + 10);
+    this.cutscene = new CutsceneDirector(this);
 
     this.handleResize = () => {
       this.updateCameraLayout();
@@ -213,9 +215,15 @@ export class WorldScene extends Phaser.Scene {
       this.persistSave(false);
     }
 
+    // Trigger Pokemon-style live Mika / Ren story cutscenes on arrival in Chapters 2 & 4
+    this.time.delayedCall(340, () => {
+      this.checkArrivalCutscenes();
+    });
+
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off('resize', this.handleResize);
       touchControls.setDialogueMode(false);
+      this.cutscene?.destroy();
       this.dialogueBox?.destroy();
     });
   }
@@ -401,7 +409,10 @@ export class WorldScene extends Phaser.Scene {
 
     // Dynamically swap childhood-friend NPC (Mika for Male Cadet, Ren for Female Cadet)
     const isCrushNpc =
-      obj.name === 'npc_mika' || obj.name === 'npc_mika_tower' || obj.name === 'npc_mika_soc';
+      obj.name === 'npc_mika' ||
+      obj.name === 'npc_mika_tower' ||
+      obj.name === 'npc_mika_soc' ||
+      obj.name === 'npc_mika_soc2f';
     const crush = isCrushNpc ? getCrushProfile(this.registry.get('playerGender')) : null;
     const spriteKey = isCrushNpc ? crush.spriteKey : props.sprite || 'npc_bob';
     const npcLabel = isCrushNpc ? crush.name : props.label || obj.name;
@@ -447,10 +458,9 @@ export class WorldScene extends Phaser.Scene {
     };
     this.interactables.push(interactable);
 
-    if (obj.name === 'npc_mika_soc') {
+    if (obj.name === 'npc_mika_soc' || obj.name === 'npc_mika_soc2f') {
       const flags = this.registry.get('storyFlags') || {};
-      const seals = this.registry.get('earnedSeals') || [];
-      const showReveal = Boolean(flags.unmaskedPhantomPacket || seals.includes(DEPT6_DATA.sealId));
+      const showReveal = Boolean(flags.completedBlueShieldCeremony);
       npcSprite.setVisible(showReveal);
       if (bodyBox.body) bodyBox.body.enable = showReveal;
       interactable.hidden = !showReveal;
@@ -813,6 +823,18 @@ export class WorldScene extends Phaser.Scene {
 
     const actionPressed = this.isActionJustPressed();
 
+    // During live Pokemon-style cutscenes, lock player movement & hide D-pad while letting taps advance dialogue
+    if (this.cutscene?.isPlaying) {
+      this.player.setVelocity(0, 0);
+      this.pauseWalkingNpcAnims();
+      this.nearHint.setVisible(false);
+      touchControls.setDialogueMode(true);
+      if (this.dialogueBox.isOpen && actionPressed) {
+        this.dialogueBox.advance();
+      }
+      return;
+    }
+
     // Auto-hide D-pad and lock movement while retro dialogue box is open
     touchControls.setDialogueMode(this.dialogueBox.isOpen);
     if (this.dialogueBox.isOpen) {
@@ -1166,6 +1188,16 @@ export class WorldScene extends Phaser.Scene {
       this.activeTarget.sprite.play(`${this.activeTarget.spriteKey}-idle-${dir}`, true);
     }
 
+    // If Ch 6 SIEM is solved and player talks to Dean Vera before seeing the Reveal Cutscene, run the full live cutscene!
+    if (
+      this.activeTarget.name === 'npc_vera_soc' &&
+      earnedSeals.includes(DEPT6_DATA.sealId) &&
+      !flags.completedBlueShieldCeremony
+    ) {
+      this.playCh6RevealCutscene();
+      return;
+    }
+
     const dialogue = getDialogueForTarget(
       this.activeTarget.name,
       flags,
@@ -1266,16 +1298,307 @@ export class WorldScene extends Phaser.Scene {
   }
 
   syncSocRevealNpc() {
-    const mikaNpc = this.interactables.find((i) => i.name === 'npc_mika_soc');
-    if (!mikaNpc) return;
+    for (const key of ['npc_mika_soc', 'npc_mika_soc2f']) {
+      const mikaNpc = this.interactables.find((i) => i.name === key);
+      if (!mikaNpc) continue;
+      const flags = this.registry.get('storyFlags') || {};
+      const show = Boolean(flags.completedBlueShieldCeremony);
+      mikaNpc.hidden = !show;
+      mikaNpc.sprite?.setVisible(show);
+      if (mikaNpc.colliderBody?.body) {
+        mikaNpc.colliderBody.body.enable = show;
+      }
+    }
+  }
+
+  makePlayerActor() {
+    const animPrefix = this.anims.exists(`${CUSTOM_PLAYER_ANIM_PREFIX}-walk-down`)
+      ? CUSTOM_PLAYER_ANIM_PREFIX
+      : 'player';
+    return {
+      sprite: this.player,
+      animPrefix,
+      x: this.player.x,
+      y: this.player.y,
+      yOffset: 0,
+      facing: this.facing,
+      isPlayer: true
+    };
+  }
+
+  makeNpcActor(name) {
+    const npc = this.interactables.find((i) => i.name === name);
+    if (!npc?.sprite) return null;
+    return {
+      ref: npc,
+      sprite: npc.sprite,
+      animPrefix: npc.spriteKey,
+      x: npc.x,
+      y: npc.y,
+      yOffset: -8,
+      facing: 'down'
+    };
+  }
+
+  checkArrivalCutscenes() {
+    if (this.isTransitioning || !this.cutscene || this.cutscene.isPlaying) return;
     const flags = this.registry.get('storyFlags') || {};
     const seals = this.registry.get('earnedSeals') || [];
-    const show = Boolean(flags.unmaskedPhantomPacket || seals.includes(DEPT6_DATA.sealId));
-    mikaNpc.hidden = !show;
-    mikaNpc.sprite?.setVisible(show);
-    if (mikaNpc.colliderBody?.body) {
-      mikaNpc.colliderBody.body.enable = show;
+
+    // Chapter 2 Arrival Cutscene (Dept 2: Campus Cafe & Linux Lab)
+    if (
+      this.mapKey === 'cafe_linux_lab' &&
+      !flags.seenMikaCh2Cutscene &&
+      !seals.includes(DEPT2_DATA.sealId)
+    ) {
+      this.playCh2MikaCutscene();
+      return;
     }
+
+    // Chapter 4 Arrival Cutscene (Dept 4: AI & Robotics Studio)
+    if (
+      this.mapKey === 'ai_robotics_studio' &&
+      !flags.seenMikaCh4Cutscene &&
+      !seals.includes(DEPT4_DATA.sealId)
+    ) {
+      this.playCh4MikaCutscene();
+    }
+  }
+
+  // --- CHAPTER 2 POKEMON-STYLE LIVE CUTSCENE: MIKA / REN AT CAMPUS CAFE ---
+  playCh2MikaCutscene() {
+    if (!this.cutscene || this.cutscene.isPlaying) return;
+    const crush = getCrushProfile(this.registry.get('playerGender'));
+    const playerActor = this.makePlayerActor();
+
+    this.cutscene.run(async (cs) => {
+      touchControls.reset();
+      cs.face(playerActor, 'up');
+
+      const mika = cs.spawnTempActor({
+        x: 128,
+        y: 86,
+        spriteKey: crush.spriteKey,
+        facing: 'right'
+      });
+
+      await cs.wait(260);
+      cs.face(mika, 'down');
+      await cs.showEmote(mika, '!', '#facc15', 620);
+      await cs.walkActor(mika, [{ x: 156, y: 86 }, { x: 156, y: 108 }], 60);
+      cs.face(mika, 'down');
+
+      await cs.say([
+        {
+          speaker: 'MIKA',
+          text: 'Oh! Hey, Cadet! Didn\'t expect to bump into you here at the Campus Cafe!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'Wait - you already earned the Identity Seal in Orientation Hall?! Seriously impressive... just watch out for that sketchy "free coffee" kiosk over there!'
+        }
+      ]);
+
+      await cs.showEmote(mika, '...', '#38bdf8', 580);
+      await cs.say([
+        {
+          speaker: 'MIKA',
+          text: 'Oops, my phone just pinged for a club meeting! Gotta run - good luck in Dept 2, Cadet!'
+        }
+      ]);
+
+      await cs.walkActor(mika, [{ x: 178, y: 108 }, { x: 178, y: 136 }, { x: 160, y: 146 }], 68);
+      soundManager.playSfx('door');
+      await cs.fadeOutActor(mika, 200);
+
+      const flags = { ...(this.registry.get('storyFlags') || {}), seenMikaCh2Cutscene: true };
+      this.registry.set('storyFlags', flags);
+      this.persistSave(false);
+    });
+  }
+
+  // --- CHAPTER 4 POKEMON-STYLE LIVE CUTSCENE: MIKA / REN AT AI & ROBOTICS STUDIO ---
+  playCh4MikaCutscene() {
+    if (!this.cutscene || this.cutscene.isPlaying) return;
+    const crush = getCrushProfile(this.registry.get('playerGender'));
+    const playerActor = this.makePlayerActor();
+
+    this.cutscene.run(async (cs) => {
+      touchControls.reset();
+      cs.face(playerActor, 'up');
+
+      const mika = cs.spawnTempActor({
+        x: 192,
+        y: 82,
+        spriteKey: crush.spriteKey,
+        facing: 'up'
+      });
+
+      await cs.wait(220);
+      await cs.say([
+        {
+          speaker: 'A.D.A.',
+          text: 'ARRR!! Ahoy mateys! Hand over the Academy treasure map or walk the digital plank!'
+        }
+      ]);
+
+      cs.face(mika, 'down');
+      await cs.showEmote(mika, '!', '#facc15', 620);
+      await cs.walkActor(mika, [{ x: 160, y: 82 }, { x: 160, y: 106 }], 60);
+      cs.face(mika, 'down');
+
+      await cs.say([
+        {
+          speaker: 'MIKA',
+          text: 'Whoa, hey Cadet! Good timing - poor A.D.A. suddenly turned into a pirate right after someone uploaded project_notes.txt!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'You\'re already at 3 Seals?! Honestly, watching you lock in this hard is kinda awesome. Dr. Solis needs a hand - catch you later!'
+        }
+      ]);
+
+      await cs.walkActor(mika, [{ x: 180, y: 106 }, { x: 180, y: 136 }, { x: 160, y: 146 }], 68);
+      soundManager.playSfx('door');
+      await cs.fadeOutActor(mika, 200);
+
+      const flags = { ...(this.registry.get('storyFlags') || {}), seenMikaCh4Cutscene: true };
+      this.registry.set('storyFlags', flags);
+      this.persistSave(false);
+    });
+  }
+
+  // --- CHAPTER 6 FINALE POKEMON-STYLE REVEAL & BLUE SHIELD CEREMONY CUTSCENE ---
+  playCh6RevealCutscene() {
+    if (!this.cutscene || this.cutscene.isPlaying) return;
+    const crush = getCrushProfile(this.registry.get('playerGender'));
+    const playerActor = this.makePlayerActor();
+    const veraActor = this.makeNpcActor('npc_vera_soc');
+    const kaiActor = this.makeNpcActor('npc_kai_soc');
+
+    this.cutscene.run(async (cs) => {
+      touchControls.reset();
+
+      // Move Player & Dean Vera cleanly into War Room center stage
+      await Promise.all([
+        cs.walkActor(playerActor, [{ x: 176, y: 84 }], 72),
+        veraActor ? cs.walkActor(veraActor, [{ x: 136, y: 84 }], 56) : Promise.resolve()
+      ]);
+      cs.face(playerActor, 'down');
+      if (veraActor) cs.face(veraActor, 'down');
+
+      // Pan camera toward the southern entrance -> Door chime -> Mika / Ren walks in!
+      await cs.panCamera(160, 114, 420);
+      soundManager.playSfx('door');
+
+      const mika = cs.spawnTempActor({
+        x: 160,
+        y: 146,
+        spriteKey: crush.spriteKey,
+        facing: 'up'
+      });
+      await cs.walkActor(mika, [{ x: 160, y: 114 }], 56);
+      await cs.showEmote(mika, '...', '#38bdf8', 620);
+
+      await cs.say([
+        {
+          speaker: 'DEAN VERA',
+          text: 'Remarkable work, Cadet! You filtered authorized maintenance, ignored noisy typos, and correlated MAC AA:42:7C + Study Annex Badge 09:41 + PhantomCrew-Run/1.0!'
+        },
+        {
+          speaker: 'MIKA',
+          text: '...Heh. Busted fair and square! Hey, Cadet... I guess I owe you the real explanation for my text this morning.'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'I wasn\'t trying to ghost you. I secretly led the Phantom Packet student Red-Team crew to stress-test sloppy campus configs before the Showcase - and I didn\'t want to drag you into trouble before your Trial!'
+        }
+      ]);
+
+      // Kai runs across the room with a dramatic "!" emote!
+      if (kaiActor) {
+        await cs.showEmote(kaiActor, '!', '#4ade80', 540);
+        await cs.walkActor(kaiActor, [{ x: 126, y: 114 }], 98);
+        cs.face(kaiActor, 'right');
+      }
+      cs.face(mika, 'left');
+
+      await cs.say([
+        {
+          speaker: 'KAI',
+          text: 'WAIT A SECOND!! YOU WERE PHANTOM PACKET?! You almost stole my free latte password AND turned A.D.A. into a pirate!!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'Relax Kai, we never kept a single password - every prank had a safe exit!'
+        }
+      ]);
+
+      cs.face(mika, 'up');
+      await cs.showEmote(mika, '♪', '#f472b6', 540);
+      await cs.say([
+        {
+          speaker: 'MIKA',
+          text: 'Still, I never imagined you would clear all 5 wings AND track my Annex laptop by MAC and badge logs, Cadet...'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Honestly? Locking in on cybersecurity was the best thing I ever did. I didn\'t pass this Trial just to impress you - I actually love defending these systems!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'Haha... THAT is the Cadet I grew up with! Next semester, how about we skip the secret pranks and run an official Purple Team club together?'
+        }
+      ]);
+
+      if (veraActor) cs.face(veraActor, 'right');
+      cs.face(playerActor, 'left');
+      await cs.say([
+        {
+          speaker: 'DEAN VERA',
+          text: 'Now THAT is the spirit of Cyber Academy! With all 6 Department Seals verified, I hereby award you the official BLUE SHIELD LICENSE!'
+        }
+      ]);
+
+      // In-world celebration confetti + fanfare!
+      soundManager.playSfx('seal');
+      cs.spawnWorldConfetti(playerActor.x, playerActor.y - 8, 30);
+      await cs.wait(780);
+
+      // Return NPCs smoothly to their home spots & persist completion
+      await Promise.all([
+        cs.walkActor(mika, [{ x: 208, y: 116 }], 68),
+        kaiActor ? cs.walkActor(kaiActor, [{ x: 48, y: 116 }], 76) : Promise.resolve(),
+        veraActor ? cs.walkActor(veraActor, [{ x: 112, y: 72 }], 60) : Promise.resolve()
+      ]);
+      if (kaiActor) cs.face(kaiActor, 'right');
+      if (veraActor) cs.face(veraActor, 'down');
+      await cs.returnCamera(340);
+
+      const flags = {
+        ...(this.registry.get('storyFlags') || {}),
+        unmaskedPhantomPacket: true,
+        completedBlueShieldCeremony: true
+      };
+      this.registry.set('storyFlags', flags);
+      const pName = this.registry.get('playerName') || 'Cadet';
+      const pGender = this.registry.get('playerGender') || 'male';
+      this.addJournalEntry(
+        personalizeText(
+          'BLUE SHIELD LICENSE AWARDED! Unmasked Mika as the secret Red-Team leader of Phantom Packet, turned heartbreak into real cybersecurity mastery, and became a Certified Blue Shield Defender!',
+          pName,
+          pGender
+        )
+      );
+      this.syncSocRevealNpc();
+      this.refreshQuestHud();
+      this.persistSave(true);
+
+      // Launch the official holographic Blue Shield License Certificate!
+      this.time.delayedCall(180, () => {
+        this.openBlueShieldCeremony();
+      });
+    });
   }
 
   openBlueShieldCeremony() {
@@ -1488,14 +1811,17 @@ export class WorldScene extends Phaser.Scene {
     }
 
     if (terminalId === 'dept6_soc_command') {
+      let justSolvedCh6 = false;
       terminalOverlay.open({
         mode: 'dept6_soc_command',
         getState: readState,
         onDept6Solved: (stars = 3) => {
           const seals = this.registry.get('earnedSeals') || [];
-          if (!seals.includes(DEPT6_DATA.sealId)) {
+          const wasSolved = seals.includes(DEPT6_DATA.sealId);
+          if (!wasSolved) {
             seals.push(DEPT6_DATA.sealId);
             this.registry.set('earnedSeals', seals);
+            justSolvedCh6 = true;
           }
           recordStars(DEPT6_DATA.sealId, stars);
           const puzzles = this.registry.get('completedPuzzles') || [];
@@ -1514,9 +1840,16 @@ export class WorldScene extends Phaser.Scene {
           const pName = this.registry.get('playerName') || 'Cadet';
           const pGender = this.registry.get('playerGender') || 'male';
           this.addJournalEntry(personalizeText(DEPT6_DATA.journalEntry, pName, pGender));
-          this.syncSocRevealNpc();
           this.refreshQuestHud();
           this.persistSave(true);
+        },
+        onClose: () => {
+          const flags = this.registry.get('storyFlags') || {};
+          if (justSolvedCh6 && !flags.completedBlueShieldCeremony) {
+            this.time.delayedCall(260, () => {
+              this.playCh6RevealCutscene();
+            });
+          }
         }
       });
     }
@@ -1588,6 +1921,7 @@ export class WorldScene extends Phaser.Scene {
   openCyberDeck() {
     if (
       this.isTransitioning ||
+      this.cutscene?.isPlaying ||
       this.dialogueBox?.isOpen ||
       terminalOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
@@ -1668,6 +2002,8 @@ export class WorldScene extends Phaser.Scene {
       inspectedSocCaseWall: false,
       inspectedSocBadgeLog: false,
       completedBlueShieldCeremony: false,
+      seenMikaCh2Cutscene: false,
+      seenMikaCh4Cutscene: false,
       talkedMilo2F: false,
       foundStickyTicket2F: false,
       patchedLabServer2F: false,
@@ -1697,6 +2033,7 @@ export class WorldScene extends Phaser.Scene {
       journal.push(DEPT1_DATA.journalEntry);
     };
     const clearCh2 = () => {
+      baseFlags.seenMikaCh2Cutscene = true;
       baseFlags.talkedKaiCafe = true;
       baseFlags.inspectedCafePhishing = true;
       baseFlags.reportedDept2Complete = true;
@@ -1717,6 +2054,7 @@ export class WorldScene extends Phaser.Scene {
       journal.push(DEPT3_DATA.journalEntry);
     };
     const clearCh4 = () => {
+      baseFlags.seenMikaCh4Cutscene = true;
       baseFlags.talkedDrSolisLab = true;
       baseFlags.inspectedAiPolicyBoard = true;
       baseFlags.inspectedProjectNotes = true;

@@ -72,6 +72,8 @@ export function createDefaultSave() {
         inspectedSocCaseWall: false,
         inspectedSocBadgeLog: false,
         completedBlueShieldCeremony: false,
+        seenMikaCh2Cutscene: false,
+        seenMikaCh4Cutscene: false,
         talkedMilo2F: false,
         foundStickyTicket2F: false,
         patchedLabServer2F: false,
@@ -220,15 +222,9 @@ class SaveManager {
       }
 
       const normalized = normalizeSave(parsed);
-      const expected = computeChecksum(normalized);
-      let checksumOk = normalized.checksum === expected;
-      // Seamless backward-compat migration for saves written before arcadeScores existed
-      if (!checksumOk && parsed.reviewer && parsed.reviewer.arcadeScores === undefined) {
-        const legacyReviewer = { ...normalized.reviewer };
-        delete legacyReviewer.arcadeScores;
-        const legacyExpected = computeChecksum({ ...normalized, reviewer: legacyReviewer });
-        checksumOk = normalized.checksum === legacyExpected;
-      }
+      const rawExpected = computeChecksum(parsed);
+      const normExpected = computeChecksum(normalized);
+      const checksumOk = parsed.checksum === rawExpected || normalized.checksum === normExpected;
       if (!checksumOk) {
         console.warn('[SaveManager] Save integrity checksum mismatch! Falling back to fresh save.');
         this.lastStatus = 'CHECKSUM MISMATCH';

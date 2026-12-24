@@ -1790,6 +1790,34 @@
           "width": 16,
           "x": 224,
           "y": 96
+        },
+        {
+          "height": 16,
+          "id": 21,
+          "name": "npc_mika_soc2f",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "MIKA"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_amelia"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 184,
+          "y": 52
         }
       ],
       "opacity": 1,
@@ -1800,7 +1828,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 20,
+  "nextobjectid": 22,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

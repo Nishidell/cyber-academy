@@ -1871,6 +1871,21 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  if (targetName === 'npc_mika_soc2f') {
+    return {
+      pages: [
+        {
+          speaker: 'MIKA',
+          text: 'Hey, partner! Checking out the Purple Team Roadmap? Now that the Grand Showcase is locked down, we can run real authorized drills together!'
+        },
+        {
+          speaker: 'MIKA',
+          text: 'Next up: SQL Injection vaults, Sysmon LOLBins, Port Knocking, and offline CTFs. Whenever you\'re ready for the next challenge, I\'ve got your back, Cadet!'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'soc_case_wall') {
     return {
       setFlag: 'inspectedSocCaseWall',

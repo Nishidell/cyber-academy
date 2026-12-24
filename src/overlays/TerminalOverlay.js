@@ -1870,7 +1870,8 @@ class TerminalOverlay {
     onDept3Solved,
     onDept4Solved,
     onDept5Solved,
-    onDept6Solved
+    onDept6Solved,
+    onClose
   }) {
     this.init();
     this.cleanupActiveGame();
@@ -1884,6 +1885,7 @@ class TerminalOverlay {
     this.onDept4Solved = onDept4Solved;
     this.onDept5Solved = onDept5Solved;
     this.onDept6Solved = onDept6Solved;
+    this.onClose = onClose || null;
 
     this.lessonSlide = 0;
     this.hearts = 3;
@@ -1920,6 +1922,9 @@ class TerminalOverlay {
     this.isOpen = false;
     this.backdrop?.classList.remove('is-open');
     soundManager.setTaskMusicActive(false);
+    const cb = this.onClose;
+    this.onClose = null;
+    if (typeof cb === 'function') cb();
   }
 
   startFreshAttempt() {
