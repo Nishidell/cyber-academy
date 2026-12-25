@@ -433,6 +433,26 @@ export class WorldScene extends Phaser.Scene {
         dir: 1,
         speed: 10
       });
+    } else if (props.critter === 'traffic_car') {
+      const dir = props.dir ?? 1;
+      sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      this.critters.push({
+        kind: 'traffic_car',
+        sprite,
+        width: obj.width || 80,
+        baseY: obj.y,
+        dir,
+        lane: props.lane || (dir === 1 ? 'south' : 'north'),
+        speed: props.speed || 42,
+        curSpeed: props.stopX != null && Math.abs(topLeftX - props.stopX) < 10 ? 0 : (props.speed || 42),
+        minX: props.minX ?? -140,
+        maxX: props.maxX ?? 600,
+        stopX: props.stopX ?? null,
+        stopDuration: props.stopDuration ?? 4.5,
+        stopTimer: props.stopX != null && Math.abs(topLeftX - props.stopX) < 10 ? 3.5 : 0,
+        stopCooldown: 0,
+        animKey: props.anim || null
+      });
     } else if (props.flat) {
       sprite.setDepth(DEPTH_DECAL);
     } else {
@@ -633,7 +653,13 @@ export class WorldScene extends Phaser.Scene {
       { key: 'hf-duck-right', sheet: 'hf_duck_right', end: 3, frameRate: 4 },
       { key: 'hf-sparrow-peck-left', sheet: 'hf_sparrow_peck_left', end: 3, frameRate: 4 },
       { key: 'hf-sparrow-peck-right', sheet: 'hf_sparrow_peck_right', end: 3, frameRate: 4 },
-      { key: 'bitbot-hover', sheet: 'bitbot', end: 3, frameRate: 5 }
+      { key: 'bitbot-hover', sheet: 'bitbot', end: 3, frameRate: 5 },
+      { key: 'veh-bus-left-drive', sheet: 'veh_bus_left_drive', end: 5, frameRate: 8 },
+      { key: 'veh-car-red-drive', sheet: 'veh_car_red_drive', end: 5, frameRate: 10 },
+      { key: 'veh-car-blue-drive', sheet: 'veh_car_blue_drive', end: 5, frameRate: 10 },
+      { key: 'veh-car-yellow-drive', sheet: 'veh_car_yellow_drive', end: 5, frameRate: 10 },
+      { key: 'veh-car-green-left', sheet: 'veh_car_green_left', end: 5, frameRate: 10 },
+      { key: 'veh-car-white-left', sheet: 'veh_car_white_left', end: 5, frameRate: 10 }
     ];
 
     for (const spec of natureSpecs) {
@@ -1126,6 +1152,77 @@ export class WorldScene extends Phaser.Scene {
         } else if (c.sprite.x < c.originX - 4) {
           c.dir = 1;
           c.sprite.play('hf-duck-right', true);
+        }
+      } else if (c.kind === 'traffic_car') {
+        let targetSpeed = c.speed;
+
+        // Optional scheduled bus stop pause at the yellow BUS bay!
+        if (c.stopCooldown > 0) c.stopCooldown = Math.max(0, c.stopCooldown - dt);
+        if (c.stopTimer > 0) {
+          c.stopTimer = Math.max(0, c.stopTimer - dt);
+          targetSpeed = 0;
+          if (c.stopTimer === 0) c.stopCooldown = 10;
+        } else if (c.stopX != null && c.stopCooldown <= 0) {
+          const distToStop = (c.stopX - c.sprite.x) * c.dir;
+          if (distToStop >= -6 && distToStop <= 8) {
+            c.stopTimer = c.stopDuration;
+            targetSpeed = 0;
+          }
+        }
+
+        // Politely brake whenever the player crosses the road or crosswalk ahead in this lane!
+        if (targetSpeed > 0 && this.player) {
+          const px = this.player.x;
+          const py = this.player.y + 8;
+          const laneMatch = Math.abs(py - (c.baseY - 11)) < 18;
+          if (laneMatch) {
+            if (c.dir === 1 && px >= c.sprite.x - 8 && px <= c.sprite.x + c.width + 44) {
+              targetSpeed = 0;
+            } else if (c.dir === -1 && px <= c.sprite.x + c.width + 8 && px >= c.sprite.x - 44) {
+              targetSpeed = 0;
+            }
+          }
+        }
+
+        // Keep a polite bumper-to-bumper following distance behind any vehicle ahead in the SAME lane!
+        if (targetSpeed > 0) {
+          for (const other of this.critters) {
+            if (other === c || other.kind !== 'traffic_car' || other.lane !== c.lane) continue;
+            const gap =
+              c.dir === 1
+                ? other.sprite.x - (c.sprite.x + c.width)
+                : c.sprite.x - (other.sprite.x + other.width);
+            if (gap > -10 && gap < 48) {
+              targetSpeed = Math.min(targetSpeed, other.curSpeed);
+              if (gap < 24) targetSpeed = 0;
+            }
+          }
+        }
+
+        c.curSpeed += (targetSpeed - c.curSpeed) * Math.min(1, dt * 8);
+        if (c.curSpeed < 2 && targetSpeed === 0) c.curSpeed = 0;
+        c.sprite.x += c.dir * c.curSpeed * dt;
+
+        // Wrap cleanly off-screen only when the entry end of the lane is clear (no car stacking!)
+        if (c.dir === 1 && c.sprite.x > c.maxX) {
+          const entryBlocked = this.critters.some(
+            (o) => o !== c && o.kind === 'traffic_car' && o.lane === c.lane && o.sprite.x < c.minX + c.width + 64
+          );
+          if (!entryBlocked) c.sprite.x = c.minX;
+        } else if (c.dir === -1 && c.sprite.x < c.minX) {
+          const entryBlocked = this.critters.some(
+            (o) => o !== c && o.kind === 'traffic_car' && o.lane === c.lane && o.sprite.x > c.maxX - o.width - 64
+          );
+          if (!entryBlocked) c.sprite.x = c.maxX;
+        }
+
+        if (c.curSpeed < 4) {
+          if (c.sprite.anims.isPlaying) {
+            c.sprite.anims.pause();
+            c.sprite.setFrame(0);
+          }
+        } else if (c.animKey && (!c.sprite.anims.isPlaying || c.sprite.anims.isPaused)) {
+          c.sprite.play(c.animKey, true);
         }
       }
     }

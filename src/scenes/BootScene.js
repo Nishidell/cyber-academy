@@ -39,7 +39,16 @@ export class BootScene extends Phaser.Scene {
     this.load.image('kitchen_more', 'assets/tilesets/kitchen_more_16x16.png');
     this.load.image('west_street_tiles', 'assets/tilesets/west_street_16x16.png');
 
-    // Box 4 Bespoke Landmark Building Facades & Urban Street Props
+    // Box 2 & Box 5 LimeZu Modern Exteriors Campus Buildings
+    this.load.image('campus_dorm', 'assets/buildings/campus_dorm.png');
+    this.load.image('campus_academic', 'assets/buildings/campus_academic.png');
+    this.load.image('campus_cafe', 'assets/buildings/campus_cafe.png');
+    this.load.image('south_arcade', 'assets/buildings/south_arcade.png');
+    this.load.image('south_ai_studio', 'assets/buildings/south_ai_studio.png');
+    this.load.image('south_forensics_tower', 'assets/buildings/south_forensics_tower.png');
+    this.load.image('south_soc_hq', 'assets/buildings/south_soc_hq.png');
+
+    // Box 4 LimeZu Modern Exteriors Landmark Buildings, Urban Street Props & Vehicles
     this.load.image('bldg_gymnasium', 'assets/buildings/bldg_gymnasium.png');
     this.load.image('bldg_archives', 'assets/buildings/bldg_archives.png');
     this.load.image('bldg_annex', 'assets/buildings/bldg_annex.png');
@@ -47,9 +56,35 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_bus_shelter', 'assets/props/prop_bus_shelter.png');
     this.load.image('prop_vending_duo', 'assets/props/prop_vending_duo.png');
     this.load.image('prop_bike_rack', 'assets/props/prop_bike_rack.png');
+    this.load.image('prop_scooter_duo', 'assets/props/prop_scooter_duo.png');
     this.load.image('prop_street_lamp', 'assets/props/prop_street_lamp.png');
     this.load.image('prop_city_tree', 'assets/props/prop_city_tree.png');
     this.load.image('prop_crosswalk_signal', 'assets/props/prop_crosswalk_signal.png');
+    this.load.image('prop_phone_booth', 'assets/props/prop_phone_booth.png');
+    this.load.spritesheet('veh_bus_left_drive', 'assets/props/veh_bus_left_drive.png', {
+      frameWidth: 124,
+      frameHeight: 66
+    });
+    this.load.spritesheet('veh_car_red_drive', 'assets/props/veh_car_red_drive.png', {
+      frameWidth: 80,
+      frameHeight: 42
+    });
+    this.load.spritesheet('veh_car_blue_drive', 'assets/props/veh_car_blue_drive.png', {
+      frameWidth: 80,
+      frameHeight: 42
+    });
+    this.load.spritesheet('veh_car_yellow_drive', 'assets/props/veh_car_yellow_drive.png', {
+      frameWidth: 96,
+      frameHeight: 42
+    });
+    this.load.spritesheet('veh_car_green_left', 'assets/props/veh_car_green_left.png', {
+      frameWidth: 80,
+      frameHeight: 42
+    });
+    this.load.spritesheet('veh_car_white_left', 'assets/props/veh_car_white_left.png', {
+      frameWidth: 96,
+      frameHeight: 42
+    });
 
     // Honeyfield Core Nature (CC0) terrain tilesets
     this.load.image('honey_grass', 'assets/nature/tilesets/fill_detailed_grass.png');

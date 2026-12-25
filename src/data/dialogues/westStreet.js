@@ -93,6 +93,32 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     };
   }
 
+  if (targetName === 'west_campus_bus') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[CAMPUS SHUTTLE #44] Teal University Express parked in the West Street BUS bay. Next departure to Sector 1 Harbor in 12 mins.'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Whoa, a real shuttle bus! Once the North Overpass opens up, riding Route 44 straight to the Observatory is going to be awesome.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'west_phone_booth') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[CLASSIC RED PAYPHONE] A crisp dial tone hums inside. A tiny Cyber Club sticker reads: "Never reuse passwords across portals!"'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'npc_west_commuter') {
     return {
       pages: [
@@ -102,7 +128,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         },
         {
           speaker: 'JULES',
-          text: 'Check out the domed Gymnasium for focused single-topic study booths, or cross over to Metro Archives for SQL detective cases!'
+          text: 'Check out the Fitness Gymnasium for focused single-topic study booths, or cross over to Metro Archives for SQL detective cases!'
         }
       ]
     };
@@ -117,7 +143,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         },
         {
           speaker: 'RENZO',
-          text: 'Wait, are you heading into the dark glass Annex across the pocket park? Good luck surviving Prof. Vance!'
+          text: 'Wait, are you heading into the charcoal stone Annex across the pocket park? Good luck surviving Prof. Vance!'
         }
       ]
     };
