@@ -10,6 +10,7 @@ export const WEST_SPEAKER_COLORS = {
   'LINUX MENTOR': '#4ade80',
   'CLOUD MENTOR': '#60a5fa',
   'BYTE MART': '#fb923c',
+  'CLERK HANA': '#fb923c',
   JULES: '#34d399',
   RENZO: '#fbbf24',
   STROLLER: '#93c5fd',
@@ -40,6 +41,118 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasWebSeal = earnedSeals.includes('web_seal');
   const hasBlueShield = earnedSeals.includes('soc_seal') || sealCount >= 6;
+
+  // --- BYTE MART 24H CONVENIENCE STORE (INTERIOR: west_konbini) ---
+  if (targetName === 'npc_konbini_clerk') {
+    if (flags.clearedSqlQuest1) {
+      return {
+        pages: [
+          {
+            speaker: 'CLERK HANA',
+            text: 'Welcome back to Byte Mart 24H, {PLAYER}! GreenLeaf Tea Mill already confirmed our 7AM TLS Matcha Latte delivery thanks to your SQL restock order!'
+          },
+          {
+            speaker: 'CLERK HANA',
+            text: 'Feel free to grab snacks from the cooler or replay our Store Inventory PC right beside the counter (or anytime from Metro Archives\' SQL Replay Archive!).'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedSql101) {
+      return {
+        pages: [
+          {
+            speaker: 'CLERK HANA',
+            text: 'Irasshaimase! Welcome to Byte Mart 24H, {PLAYER}! Feel free to check out our chilled drinks cooler and hot onigiri aisle!'
+          },
+          {
+            speaker: 'CLERK HANA',
+            text: 'Our shelf tally spreadsheet needs a quick SQL restock check on the Store Inventory PC right beside me, since our receipt printer jammed this morning.'
+          },
+          {
+            speaker: 'CLERK HANA',
+            text: 'Have you tried SQL 101 yet? Head across West Street to Metro Archives & Library first so Archivist Iris can teach you SELECT, WHERE, and ORDER BY, then come right back!'
+          }
+        ]
+      };
+    }
+
+    return {
+      pages: [
+        {
+          speaker: 'CLERK HANA',
+          text: 'Oh awesome, {PLAYER}! Archivist Iris told me you cleared SQL 101 across the street!'
+        },
+        {
+          speaker: 'CLERK HANA',
+          text: 'Could you hop on the Store Inventory PC right next to my counter? Check which DRINK is lowest in stock (under 5 left) and look up its supplier so we can order fresh stock!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'konbini_pos_pc') {
+    if (!flags.clearedSql101) {
+      return {
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: 'BYTE MART 24H // STORE INVENTORY PC (SQL Quest: Byte Mart Snack Restock).'
+          },
+          {
+            speaker: 'SYSTEM',
+            text: 'PREREQUISITE: [ ] Clear SQL 101 at Metro Archives & Library (northwest across West Street) first so you know SELECT, WHERE, and ORDER BY!'
+          }
+        ]
+      };
+    }
+    return {
+      openTerminal: 'sql_quest_store',
+      pages: [
+        {
+          speaker: 'CLERK HANA',
+          text: 'Opening the Byte Mart Store Inventory PC! Let\'s see which drink needs a morning restock!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'konbini_drinks_cooler') {
+    const drink = WEST_DRINKS[westVendIdx % WEST_DRINKS.length];
+    westVendIdx += 1;
+    return {
+      playSfx: 'coffee',
+      pages: [
+        { speaker: 'SYSTEM', text: `Byte Mart Chilled Cooler: ${drink}` },
+        {
+          speaker: 'CADET',
+          text: 'Whoa, the TLS Matcha Latte row in the cooler is almost totally empty! Only a couple bottles left!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'konbini_snack_aisle') {
+    const line = KONBINI_ITEMS[konbiniIdx % KONBINI_ITEMS.length];
+    konbiniIdx += 1;
+    return {
+      playSfx: 'coffee',
+      pages: [{ speaker: 'SYSTEM', text: line }]
+    };
+  }
+
+  if (targetName === 'konbini_microwave') {
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[BENTO & ONIGIRI WARMER] Ding! Freshly warmed Hash-Brown Onigiri smells amazing in here!'
+        }
+      ]
+    };
+  }
 
   // --- UNIVERSITY WEST STREET (OUTDOOR) ---
   if (targetName === 'door_konbini') {
@@ -128,7 +241,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         },
         {
           speaker: 'JULES',
-          text: 'Check out the Fitness Gymnasium for focused single-topic study booths, or cross over to Metro Archives to try the cozy SQL Helper Desk!'
+          text: 'Check out the Fitness Gymnasium for focused single-topic study booths, learn SQL at Metro Archives, or step inside Byte Mart 24H to help Clerk Hana!'
         }
       ]
     };
@@ -171,18 +284,15 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     };
   }
 
-  // --- ACADEMY GYMNASIUM & CYBER EXPO HALL ---
+  // --- ACADEMY GYMNASIUM & CYBER EXPO HALL (5 SPECIALIST STUDY TRACKS) ---
   if (targetName === 'gym_expo_board') {
     return {
       playSfx: 'page',
+      openGymTrack: 'overview',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: 'CYBER EXPO STUDY TRACKS: Pick any Specialist Mentor booth to study ONE category deeply instead of jumping between chapters!'
-        },
-        {
-          speaker: 'SYSTEM',
-          text: 'TRACKS ON COURT: Cryptography (NW) | OSINT (NE) | Digital Forensics (SW) | Linux & Ops (SE) | Network & Cloud (North Stage).'
+          text: 'CYBER EXPO STUDY TRACKS: Opening the live 5-Track Specialist Board (Cryptography, OSINT, Forensics, Linux & Ops, Network & Cloud)!'
         }
       ]
     };
@@ -190,14 +300,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'mentor_crypto') {
     return {
+      openGymTrack: 'crypto',
       pages: [
         {
           speaker: 'CRYPTO MENTOR',
-          text: 'Want to focus strictly on Cryptography, {PLAYER}? Hashing vs. Encryption, Caesar/XOR, RSA keys, and TLS certificates all live right here!'
-        },
-        {
-          speaker: 'CRYPTO MENTOR',
-          text: 'Tiered Crypto Study Drills (Tier 1 -> Tier 3) are being loaded onto this booth for Phase C. Come back soon to lock in!'
+          text: 'Ready to focus strictly on Cryptography, {PLAYER}? Clear Tier 1 (Encoding vs. Hashing) to unlock our live Caesar & XOR Decoder Dial and the Tier 3 TLS Sprint!'
         }
       ]
     };
@@ -205,14 +312,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'mentor_osint') {
     return {
+      openGymTrack: 'osint',
       pages: [
         {
           speaker: 'OSINT MENTOR',
-          text: 'OSINT is the art of spotting what people accidentally leave public: metadata, DNS records, exposed repos, and social footprints.'
-        },
-        {
-          speaker: 'OSINT MENTOR',
-          text: 'Our dedicated OSINT Track Drills (Tier 1 -> Tier 3) go live in Phase C. Bring your sharpest eyes!'
+          text: 'Welcome to the OSINT Booth, {PLAYER}! Spot leaked EXIF GPS tags in Tier 1, audit public Git & DNS records in Tier 2, and race the Passive Recon Sprint in Tier 3!'
         }
       ]
     };
@@ -220,14 +324,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'mentor_forensics') {
     return {
+      openGymTrack: 'forensics',
       pages: [
         {
           speaker: 'FORENSICS MENTOR',
-          text: 'Magic bytes, corrupted headers, hidden polyglot payloads, and PCAP packet streams: if it left a trace on disk, we prove it here.'
-        },
-        {
-          speaker: 'FORENSICS MENTOR',
-          text: 'Dedicated Forensics Track Drills unlock in Phase C once our evidence bench finishes syncing!'
+          text: 'Step up to the Evidence Bench, {PLAYER}! Inspect raw Hex Magic Bytes in Tier 1, flag polyglot & PCAP tampering in Tier 2, and master Chain-of-Custody in Tier 3!'
         }
       ]
     };
@@ -235,14 +336,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'mentor_linux') {
     return {
+      openGymTrack: 'linux',
       pages: [
         {
           speaker: 'LINUX MENTOR',
-          text: 'Permissions, grep pipelines, hidden dotfiles, systemd services, and cron jobs. Master the shell and half of cybersecurity opens up!'
-        },
-        {
-          speaker: 'LINUX MENTOR',
-          text: 'Our progressive Linux & Ops Track Drills are prepping for Phase C launch right on this booth!'
+          text: 'Master the shell right here, {PLAYER}! Build real Linux commands in Tier 1, dial live chmod octal bit locks in Tier 2, and triage rogue host alerts in Tier 3!'
         }
       ]
     };
@@ -250,37 +348,33 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'mentor_cloud') {
     return {
+      openGymTrack: 'cloud',
       pages: [
         {
           speaker: 'CLOUD MENTOR',
-          text: 'Firewalls, ports, IAM policies, public storage buckets, and Zero-Trust architecture: welcome to the Network & Cloud Track!'
-        },
-        {
-          speaker: 'CLOUD MENTOR',
-          text: 'Tier 1 starts with network fundamentals and scales up to Cloud IAM drills in Phase C!'
+          text: 'Welcome to the Network & Cloud Stage, {PLAYER}! Harden Firewall ports in Tier 1, fix public Cloud S3 & IAM wildcards in Tier 2, and conquer the Zero-Trust Sprint in Tier 3!'
         }
       ]
     };
   }
 
-  // --- METRO ARCHIVES & PUBLIC LIBRARY (COZY SQL HELPER WING) ---
+  // --- METRO ARCHIVES & PUBLIC LIBRARY (LIBRARY SQL WING + REPLAY ARCHIVE) ---
   if (targetName === 'npc_archivist_iris') {
     const sqlCount =
       (flags.clearedSql101 ? 1 : 0) +
       (flags.clearedSqlQuest1 ? 1 : 0) +
-      (flags.clearedSqlQuest2 ? 1 : 0) +
       (flags.clearedSqlQuest3 ? 1 : 0);
 
-    if (sqlCount >= 4) {
+    if (sqlCount >= 3) {
       return {
         pages: [
           {
             speaker: 'ARCHIVIST IRIS',
-            text: 'You cleared all 4 SQL Helper Quests, {PLAYER}! Byte Mart has fresh Matcha Lattes, Sora got her fragile lens kit, and the Club Fair ran without a single glitch!'
+            text: 'You cleared every West Street SQL quest, {PLAYER}! Our Library catalog & Club Fair portal are spotless, and Clerk Hana over at Byte Mart says her Matcha Lattes are restocked!'
           },
           {
             speaker: 'ARCHIVIST IRIS',
-            text: 'Whenever we open new neighborhood facilities up north, I am calling you first! Feel free to replay any errand on the SQL Helper PC anytime.'
+            text: 'Anytime you want to replay a finished SQL errand from anywhere in the world, they are all backed up right on our Library SQL PC beside me!'
           }
         ]
       };
@@ -291,15 +385,30 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'ARCHIVIST IRIS',
-            text: 'Welcome to Metro Archives & Public Library, {PLAYER}! Quiet study stacks on the west, and our sunny Neighborhood SQL Helper Desk right here on the east!'
+            text: 'Welcome to Metro Archives & Public Library, {PLAYER}! Quiet study stacks on the west, and our Library SQL Desk right here on the east!'
           },
           {
             speaker: 'ARCHIVIST IRIS',
-            text: 'Byte Mart, the Campus Post Office, and the Club Fair all send us spreadsheets when they need quick data help. New to SQL? No worries at all!'
+            text: 'New to SQL? Start with our prerequisite quest "SQL 101: Library Database Basics" at the Archive Stacks or Library SQL PC, and I will teach you SELECT, WHERE, and ORDER BY step by step!'
           },
           {
             speaker: 'ARCHIVIST IRIS',
-            text: 'Start with our quick prerequisite quest "SQL 101: Library Database Basics" at the Archive Stacks or the SQL Helper PC, and I will teach you SELECT, WHERE, and ORDER BY step by step!'
+            text: 'Once you finish SQL 101, you can tackle our Library Club Fair quest here AND walk across West Street into Byte Mart 24H to help Clerk Hana with her store inventory!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedSqlQuest1) {
+      return {
+        pages: [
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'Nice job clearing SQL 101, {PLAYER}! You can try our Library\'s "Club Fair & Safe Search" quest right on the Library SQL PC!'
+          },
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'And do not forget to walk into Byte Mart 24H across the street! Clerk Hana needs help on her Store Inventory PC, and once you finish it, you can replay it right here in our Archive too!'
           }
         ]
       };
@@ -309,11 +418,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
       pages: [
         {
           speaker: 'ARCHIVIST IRIS',
-          text: `Great work on SQL so far, {PLAYER}! You have finished ${sqlCount} of 4 Metro Archives SQL Helper Quests!`
+          text: `Awesome progress on SQL, {PLAYER}! (${sqlCount}/3 West Street SQL Quests cleared!)`
         },
         {
           speaker: 'ARCHIVIST IRIS',
-          text: 'Hop onto the SQL Helper PC right beside me to pick your next neighborhood errand (Byte Mart Store, Campus Post Office, or Club Fair Portal)!'
+          text: 'Check the Library SQL PC right beside me for our Library quest and your World SQL Replay Archive!'
         }
       ]
     };
@@ -323,14 +432,13 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     const doneCount =
       (flags.clearedSql101 ? 1 : 0) +
       (flags.clearedSqlQuest1 ? 1 : 0) +
-      (flags.clearedSqlQuest2 ? 1 : 0) +
       (flags.clearedSqlQuest3 ? 1 : 0);
     return {
       openSqlHub: true,
       pages: [
         {
           speaker: 'SYSTEM',
-          text: `METRO ARCHIVES SQL HELPER PC (${doneCount}/4 Quests Cleared): Opening the live SQL Quest Desk!`
+          text: `METRO ARCHIVES // LIBRARY SQL PC & REPLAY ARCHIVE (${doneCount}/3 West Street SQL Quests Cleared).`
         }
       ]
     };
@@ -338,16 +446,15 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'sql_case_board') {
     const q0 = flags.clearedSql101 ? '[X]' : '[ ]';
-    const q1 = flags.clearedSqlQuest1 ? '[X]' : '[ ]';
-    const q2 = flags.clearedSqlQuest2 ? '[X]' : '[ ]';
-    const q3 = flags.clearedSqlQuest3 ? '[X]' : '[ ]';
+    const q1 = flags.clearedSqlQuest3 ? '[X]' : '[ ]';
+    const q2 = flags.clearedSqlQuest1 ? '[X]' : '[ ]';
     return {
       playSfx: 'page',
       openSqlHub: true,
       pages: [
         {
           speaker: 'SYSTEM',
-          text: `NEIGHBORHOOD SQL BOARD: ${q0} SQL 101 (Prereq) | ${q1} Byte Mart Restock | ${q2} Post Office Parcels | ${q3} Club Fair & Safe Search.`
+          text: `WEST STREET SQL TRACKER: ${q0} SQL 101 (Library) | ${q1} Club Fair & Safe Search (Library) | ${q2} Byte Mart Restock (Inside Byte Mart 24H!).`
         }
       ]
     };

@@ -1,6 +1,10 @@
-// Metro Archives SQL Helper Desk Hub Modal (Cozy Quest Selector + Clear Prerequisite Tracker)
-// Zero border-left CSS, unified pixel fonts, high-contrast white text, one fixed mobile screen!
-import { SQL_QUEST_ORDER, ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
+// Metro Archives Library SQL Desk + Global Completed SQL Replay Archive
+// Clean light/white studio palette, zero border-left CSS, unified pixel fonts, one fixed mobile screen!
+import {
+  LIBRARY_SQL_QUESTS,
+  WORLD_SQL_SIDE_QUESTS,
+  ALL_SQL_QUESTS
+} from '../data/chapters/sqlHelperQuests.js';
 import { ENABLE_QA_QUICK_JUMP } from '../systems/QuestManager.js';
 import { soundManager } from '../systems/SoundManager.js';
 
@@ -113,6 +117,13 @@ const HUB_CSS = `
   overflow-y: auto;
   background: #ffffff;
 }
+.sqlhub-sec-label {
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #0369a1;
+  letter-spacing: 0.5px;
+  padding-top: 2px;
+}
 .sqlhub-card {
   display: flex;
   align-items: center;
@@ -139,7 +150,7 @@ const HUB_CSS = `
 .sqlhub-card.is-locked {
   border-color: #e2e8f0;
   background: #f1f5f9;
-  opacity: 0.72;
+  opacity: 0.78;
   cursor: not-allowed;
 }
 .sqlhub-card-info {
@@ -206,6 +217,15 @@ const HUB_CSS = `
   background: #e2e8f0;
   color: #475569;
 }
+.sqlhub-discover-note {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 10.5px;
+  color: #0f172a;
+  line-height: 1.4;
+}
 `;
 
 class SqlHubOverlay {
@@ -258,44 +278,71 @@ class SqlHubOverlay {
     this.backdrop?.classList.remove('is-open');
   }
 
+  renderCard(id, flags, starsMap, { forceReplayOnly = false } = {}) {
+    const q = ALL_SQL_QUESTS[id];
+    const cleared = Boolean(flags[q.flagKey]);
+    const prereqMet = forceReplayOnly
+      ? cleared || this.qaUnlockAll
+      : !q.prereqFlag || Boolean(flags[q.prereqFlag]) || this.qaUnlockAll;
+    const stars = cleared ? Math.max(1, Math.min(3, starsMap[q.starKey] || 3)) : 0;
+    const starStr = cleared ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
+    const cls = cleared ? 'is-cleared' : prereqMet ? '' : 'is-locked';
+    const ctaText = cleared ? 'REPLAY' : prereqMet ? 'START ->' : 'VISIT SITE';
+    const subText = cleared
+      ? `${q.locationLabel} | ${q.subtitle}`
+      : prereqMet
+        ? q.subtitle
+        : forceReplayOnly
+          ? `Discover & complete inside ${q.locationLabel} to unlock replay here!`
+          : `LOCKED: ${q.prereqLabel} first!`;
+
+    return `
+      <button type="button" class="sqlhub-card ${cls} js-hub-quest" data-qid="${id}" ${
+        prereqMet ? '' : 'disabled'
+      }>
+        <div class="sqlhub-card-info">
+          <div class="sqlhub-badge-row">
+            <span class="sqlhub-badge">${q.badge}</span>
+            ${starStr ? `<span class="sqlhub-stars">${starStr}</span>` : ''}
+          </div>
+          <div class="sqlhub-card-title">${q.shortTitle}</div>
+          <div class="sqlhub-card-sub">${subText}</div>
+        </div>
+        <span class="sqlhub-cta">${ctaText}</span>
+      </button>
+    `;
+  }
+
   render() {
     const state = this.getState ? this.getState() : { storyFlags: {}, masteryStars: {} };
     const flags = state.storyFlags || {};
     const starsMap = state.masteryStars || {};
 
-    const clearedCount = SQL_QUEST_ORDER.filter((id) => Boolean(flags[ALL_SQL_QUESTS[id].flagKey])).length;
+    const allActiveIds = [...LIBRARY_SQL_QUESTS, ...WORLD_SQL_SIDE_QUESTS];
+    const clearedCount = allActiveIds.filter((id) => Boolean(flags[ALL_SQL_QUESTS[id].flagKey])).length;
 
-    const cardsHtml = SQL_QUEST_ORDER.map((id) => {
-      const q = ALL_SQL_QUESTS[id];
-      const cleared = Boolean(flags[q.flagKey]);
-      const prereqMet = !q.prereqFlag || Boolean(flags[q.prereqFlag]) || this.qaUnlockAll;
-      const stars = cleared ? Math.max(1, Math.min(3, starsMap[q.starKey] || 3)) : 0;
-      const starStr = cleared ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '';
-      const cls = cleared ? 'is-cleared' : prereqMet ? '' : 'is-locked';
-      const ctaText = cleared ? 'REPLAY' : prereqMet ? 'START ->' : 'LOCKED';
-      const subText = prereqMet ? q.subtitle : `LOCKED: ${q.prereqLabel} first!`;
+    const libHtml = LIBRARY_SQL_QUESTS.map((id) => this.renderCard(id, flags, starsMap)).join('');
 
-      return `
-        <button type="button" class="sqlhub-card ${cls} js-hub-quest" data-qid="${id}" ${
-          prereqMet ? '' : 'disabled'
-        }>
-          <div class="sqlhub-card-info">
-            <div class="sqlhub-badge-row">
-              <span class="sqlhub-badge">${q.badge}</span>
-              ${starStr ? `<span class="sqlhub-stars">${starStr}</span>` : ''}
-            </div>
-            <div class="sqlhub-card-title">${q.shortTitle}</div>
-            <div class="sqlhub-card-sub">${subText}</div>
+    const clearedWorldIds = WORLD_SQL_SIDE_QUESTS.filter(
+      (id) => Boolean(flags[ALL_SQL_QUESTS[id].flagKey]) || this.qaUnlockAll
+    );
+
+    const replayHtml =
+      clearedWorldIds.length > 0
+        ? clearedWorldIds
+            .map((id) => this.renderCard(id, flags, starsMap, { forceReplayOnly: true }))
+            .join('')
+        : `
+          <div class="sqlhub-discover-note">
+            <strong>No completed off-site SQL errands archived yet!</strong><br/>
+            After clearing SQL 101, visit <strong>Byte Mart 24H</strong> (lower-right West Street) and help Clerk Hana on her Store Inventory PC. Every neighborhood SQL quest you finish across the world unlocks right here for 1-tap replay!
           </div>
-          <span class="sqlhub-cta">${ctaText}</span>
-        </button>
-      `;
-    }).join('');
+        `;
 
     this.backdrop.innerHTML = `
-      <div class="sqlhub-panel" role="dialog" aria-modal="true" aria-label="Metro Archives SQL Helper Desk">
+      <div class="sqlhub-panel" role="dialog" aria-modal="true" aria-label="Metro Archives Library SQL PC">
         <div class="sqlhub-head">
-          <div class="sqlhub-title">METRO ARCHIVES // SQL HELPER DESK</div>
+          <div class="sqlhub-title">METRO ARCHIVES // LIBRARY SQL &amp; REPLAY ARCHIVE</div>
           <div class="sqlhub-head-right">
             ${
               ENABLE_QA_QUICK_JUMP
@@ -308,10 +355,15 @@ class SqlHubOverlay {
           </div>
         </div>
         <div class="sqlhub-sub">
-          <span>Clear SQL 101 first, then help campus &amp; West Street neighbors with live SQL queries!</span>
-          <span class="sqlhub-count">${clearedCount} / ${SQL_QUEST_ORDER.length} DONE</span>
+          <span>Complete Library SQL quests here, and replay any finished neighborhood SQL errand from across the world!</span>
+          <span class="sqlhub-count">${clearedCount} / ${allActiveIds.length} DONE</span>
         </div>
-        <div class="sqlhub-list">${cardsHtml}</div>
+        <div class="sqlhub-list">
+          <div class="sqlhub-sec-label">THIS BUILDING // METRO ARCHIVES LIBRARY QUESTS</div>
+          ${libHtml}
+          <div class="sqlhub-sec-label">WORLD SQL REPLAY ARCHIVE // COMPLETED NEIGHBORHOOD ERRANDS</div>
+          ${replayHtml}
+        </div>
       </div>
     `;
 

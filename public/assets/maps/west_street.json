@@ -6521,7 +6521,7 @@
           "rotation": 0,
           "visible": true,
           "name": "door_konbini",
-          "type": "interactable",
+          "type": "door",
           "x": 344,
           "y": 320,
           "width": 32,
@@ -6533,9 +6533,14 @@
               "value": "BYTE MART 24H"
             },
             {
-              "name": "promptText",
+              "name": "targetMap",
               "type": "string",
-              "value": "[BYTE MART 24H] Welcome! Fresh onigiri, iced matcha, and street rumors."
+              "value": "west_konbini"
+            },
+            {
+              "name": "targetSpawn",
+              "type": "string",
+              "value": "from_street"
             }
           ]
         },
@@ -6762,6 +6767,25 @@
               "value": 30
             }
           ]
+        },
+        {
+          "height": 0,
+          "id": 48,
+          "name": "from_konbini",
+          "point": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "spawn",
+          "visible": true,
+          "width": 0,
+          "x": 360,
+          "y": 344
         }
       ],
       "opacity": 1,
@@ -6772,7 +6796,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 48,
+  "nextobjectid": 49,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

@@ -125,43 +125,43 @@ const MODE_META = {
   },
   sql_101_basics: {
     title: 'ArchivesSQL // SQL 101: Library Database Basics',
-    chin: 'METRO ARCHIVES // SQL TRAINING DESK',
+    chin: 'METRO ARCHIVES // LIBRARY TRAINING DESK',
     sealId: null,
     flagKey: SQL_101_DATA.flagKey,
     starKey: SQL_101_DATA.starKey,
     isSqlQuest: true,
     victoryMsg:
-      'SQL 101 Complete! You mastered SELECT, WHERE, ORDER BY, and LIMIT, unlocked the SQL 101 Field Guide Card, and opened Errand #1 (Byte Mart Snack Restock) on the SQL Helper PC!'
+      'SQL 101 Complete! You unlocked the SQL 101 Field Guide Card, the Library\'s Club Fair & Safe Search quest right here, AND Clerk Hana\'s Store Inventory PC inside Byte Mart 24H across West Street!'
   },
   sql_quest_store: {
-    title: 'ArchivesSQL // Errand #1: Byte Mart Snack Restock',
-    chin: 'METRO ARCHIVES // NEIGHBORHOOD SQL DESK',
+    title: 'ByteMartPOS // Byte Mart Snack Restock',
+    chin: 'BYTE MART 24H // STORE INVENTORY PC',
     sealId: null,
     flagKey: SQL_QUEST_STORE.flagKey,
     starKey: SQL_QUEST_STORE.starKey,
     isSqlQuest: true,
     victoryMsg:
-      'Byte Mart restock order sent! GreenLeaf Tea Mill is delivering fresh TLS Matcha Lattes at 7AM, and Errand #2 (Post Office Parcel Match) is now unlocked!'
+      'Byte Mart restock order sent! GreenLeaf Tea Mill is delivering fresh TLS Matcha Lattes at 7AM, and this errand is now saved in Metro Archives\' World SQL Replay Archive!'
   },
   sql_quest_post: {
-    title: 'ArchivesSQL // Errand #2: Post Office Parcel Match',
-    chin: 'METRO ARCHIVES // NEIGHBORHOOD SQL DESK',
+    title: 'PostSQL // Post Office Parcel Match',
+    chin: 'CAMPUS POST OFFICE // PARCEL DESK PC',
     sealId: null,
     flagKey: SQL_QUEST_POST.flagKey,
     starKey: SQL_QUEST_POST.starKey,
     isSqlQuest: true,
     victoryMsg:
-      'Pickup slip dispatched to Sora Tan at Dorm 2F-204! Your INNER JOIN saved the fragile Glass Lens Kit, and Errand #3 (Club Fair & Safe Search) is now unlocked!'
+      'Pickup slip dispatched to Sora Tan at Dorm 2F-204! Your INNER JOIN saved the fragile Glass Lens Kit, and this quest is now saved in Metro Archives\' World SQL Replay Archive!'
   },
   sql_quest_fair: {
-    title: 'ArchivesSQL // Errand #3: Club Fair & Safe Search',
-    chin: 'METRO ARCHIVES // NEIGHBORHOOD SQL DESK',
+    title: 'ArchivesSQL // Library Club Fair & Safe Search',
+    chin: 'METRO ARCHIVES // LIBRARY SQL DESK',
     sealId: null,
     flagKey: SQL_QUEST_FAIR.flagKey,
     starKey: SQL_QUEST_FAIR.starKey,
     isSqlQuest: true,
     victoryMsg:
-      'All 4 Metro Archives SQL Quests Complete! Robotics Club got extra chairs, Retro Arcade\'s search box is protected with Parameterized Queries (?), and the SQL Helper Pro Field Guide Card is unlocked!'
+      'Library Club Fair & Safe Search Complete! Robotics Club got extra chairs, Retro Arcade\'s search box is protected with Parameterized Queries (?), and the SQL Helper Pro Field Guide Card is unlocked!'
   }
 };
 

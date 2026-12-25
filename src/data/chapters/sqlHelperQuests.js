@@ -4,9 +4,15 @@
 export const SQL_QUEST_ORDER = [
   'sql_101_basics',
   'sql_quest_store',
-  'sql_quest_post',
   'sql_quest_fair'
 ];
+
+// Quests hosted directly inside Metro Archives & Public Library
+export const LIBRARY_SQL_QUESTS = ['sql_101_basics', 'sql_quest_fair'];
+
+// Quests hosted in other neighborhood facilities (appear in Library Replay Archive once finished!)
+// Future world boxes (like the Campus Post Office: sql_quest_post) plug cleanly into this list!
+export const WORLD_SQL_SIDE_QUESTS = ['sql_quest_store'];
 
 export const SQL_101_DATA = {
   id: 'sql_101_basics',
@@ -14,6 +20,7 @@ export const SQL_101_DATA = {
   starKey: 'sql_101_basics',
   prereqFlag: null,
   prereqLabel: 'OPEN TO ALL CADETS',
+  locationLabel: 'Metro Archives & Library',
   badge: 'PREREQUISITE',
   shortTitle: 'SQL 101: Library Database Basics',
   subtitle: 'SELECT, WHERE, ORDER BY & LIMIT with Archivist Iris',
@@ -166,8 +173,9 @@ export const SQL_QUEST_STORE = {
   flagKey: 'clearedSqlQuest1',
   starKey: 'sql_quest_store',
   prereqFlag: 'clearedSql101',
-  prereqLabel: 'Requires SQL 101',
-  badge: 'ERRAND #1 (EASY)',
+  prereqLabel: 'Requires SQL 101 (Metro Archives)',
+  locationLabel: 'Byte Mart 24H (West Street)',
+  badge: 'BYTE MART 24H',
   shortTitle: 'Byte Mart Snack Restock',
   subtitle: 'Neighborhood Store | WHERE, AND & ORDER BY',
   stageKey: 'sql_quest_store',
@@ -257,8 +265,10 @@ export const SQL_QUEST_POST = {
   flagKey: 'clearedSqlQuest2',
   starKey: 'sql_quest_post',
   prereqFlag: 'clearedSqlQuest1',
-  prereqLabel: 'Requires Errand #1 (Byte Mart)',
-  badge: 'ERRAND #2 (MEDIUM)',
+  prereqLabel: 'Future Post Office Expansion',
+  locationLabel: 'Campus Post Office (Future Sector)',
+  comingSoon: true,
+  badge: 'POST OFFICE (COMING SOON)',
   shortTitle: 'Post Office Parcel Match',
   subtitle: 'Campus Mailroom | INNER JOIN ... ON & WHERE',
   stageKey: 'sql_quest_post',
@@ -351,9 +361,10 @@ export const SQL_QUEST_FAIR = {
   id: 'sql_quest_fair',
   flagKey: 'clearedSqlQuest3',
   starKey: 'sql_quest_fair',
-  prereqFlag: 'clearedSqlQuest2',
-  prereqLabel: 'Requires Errand #2 (Post Office)',
-  badge: 'ERRAND #3 (FINALE)',
+  prereqFlag: 'clearedSql101',
+  prereqLabel: 'Requires SQL 101',
+  locationLabel: 'Metro Archives & Library',
+  badge: 'LIBRARY QUEST',
   shortTitle: 'Club Fair & Safe Search',
   subtitle: 'Campus Fair | GROUP BY, COUNT, LIKE & Safe SQL',
   tables: {

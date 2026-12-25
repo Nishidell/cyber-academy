@@ -12,6 +12,7 @@ import { DEPT4_DATA } from '../chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../chapters/dept6_soc_command.js';
 import { SQL_101_DATA, SQL_QUEST_FAIR } from '../chapters/sqlHelperQuests.js';
+import { ALL_GYM_GUIDE_CARDS } from '../drills/gymTracks.js';
 
 const ALL_GUIDE_CARDS = [
   CYBER101_A_DATA.guideCard,
@@ -25,7 +26,8 @@ const ALL_GUIDE_CARDS = [
   DEPT5_DATA.guideCard,
   DEPT6_DATA.guideCard,
   SQL_101_DATA.guideCard,
-  SQL_QUEST_FAIR.guideCard
+  SQL_QUEST_FAIR.guideCard,
+  ...ALL_GYM_GUIDE_CARDS
 ];
 
 const CARDS_BY_ID = Object.fromEntries(ALL_GUIDE_CARDS.map((card) => [card.id, card]));

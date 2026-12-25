@@ -23,6 +23,7 @@ import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
 import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { sqlHubOverlay } from '../overlays/SqlHubOverlay.js';
+import { gymTrackOverlay } from '../overlays/GymTrackOverlay.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
@@ -62,7 +63,8 @@ const MAP_TITLES = {
   west_street: 'UNIVERSITY WEST STREET',
   west_gymnasium: 'GYMNASIUM & CYBER EXPO',
   west_archives: 'METRO ARCHIVES & LIBRARY',
-  west_annex: 'SECURITY DEFENSE ANNEX'
+  west_annex: 'SECURITY DEFENSE ANNEX',
+  west_konbini: 'BYTE MART 24H'
 };
 
 const CHARACTER_KEYS = [
@@ -921,6 +923,7 @@ export class WorldScene extends Phaser.Scene {
       cyberDeck.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
+      gymTrackOverlay.isOpen ||
       tutorialOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
@@ -1356,7 +1359,18 @@ export class WorldScene extends Phaser.Scene {
       ].includes(tName)
     ) {
       soundManager.playSfx('page');
-    } else if (['snack_fridge', 'cafe_counter', 'office_coffee', 'cafe_2f_espresso', 'vending_arcade'].includes(tName)) {
+    } else if (
+      [
+        'snack_fridge',
+        'cafe_counter',
+        'office_coffee',
+        'cafe_2f_espresso',
+        'vending_arcade',
+        'konbini_drinks_cooler',
+        'konbini_snack_aisle',
+        'konbini_microwave'
+      ].includes(tName)
+    ) {
       soundManager.playSfx('coffee');
     } else {
       soundManager.playSfx('interact');
@@ -1420,6 +1434,9 @@ export class WorldScene extends Phaser.Scene {
       }
       if (dialogue.openSqlHub) {
         this.openSqlHub();
+      }
+      if (dialogue.openGymTrack) {
+        this.openGymTrack(dialogue.openGymTrack);
       }
       if (dialogue.openWardrobe) {
         this.openWardrobe();
@@ -2299,6 +2316,50 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
+  openGymTrack(trackKey) {
+    touchControls.reset();
+    gymTrackOverlay.open({
+      trackId: trackKey === 'overview' ? null : trackKey,
+      getState: () => ({
+        completedPuzzles: this.registry.get('completedPuzzles') || [],
+        masteryStars: this.registry.get('masteryStars') || {},
+        drillBestTimesMs: this.registry.get('drillBestTimesMs') || {}
+      }),
+      onDrillCleared: ({ drillId, stars, elapsedMs, guideCardId, journalEntry }) => {
+        const puzzles = this.registry.get('completedPuzzles') || [];
+        if (!puzzles.includes(drillId)) {
+          puzzles.push(drillId);
+          this.registry.set('completedPuzzles', puzzles);
+        }
+        const starsMap = { ...(this.registry.get('masteryStars') || {}) };
+        starsMap[drillId] = Math.max(starsMap[drillId] || 0, Math.max(1, Math.min(3, stars || 3)));
+        this.registry.set('masteryStars', starsMap);
+
+        if (Number.isFinite(elapsedMs) && elapsedMs > 0) {
+          const timesMap = { ...(this.registry.get('drillBestTimesMs') || {}) };
+          if (!timesMap[drillId] || elapsedMs < timesMap[drillId]) {
+            timesMap[drillId] = Math.round(elapsedMs);
+            this.registry.set('drillBestTimesMs', timesMap);
+          }
+        }
+
+        if (guideCardId) {
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(guideCardId)) {
+            cardIds.push(guideCardId);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+        }
+
+        if (journalEntry) {
+          this.addJournalEntry(journalEntry);
+        }
+        this.persistSave(true);
+      }
+    });
+  }
+
   persistSave(showToast = false, overridePlayer = null) {
     const playerPayload = overridePlayer || {
       name: this.registry.get('playerName') || 'Cadet',
@@ -2369,6 +2430,7 @@ export class WorldScene extends Phaser.Scene {
       this.dialogueBox?.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
+      gymTrackOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||

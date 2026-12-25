@@ -680,7 +680,8 @@ export class TitleScene extends Phaser.Scene {
       west_street: 'WEST STREET',
       west_gymnasium: 'GYM & EXPO',
       west_archives: 'ARCHIVES',
-      west_annex: 'DEFENSE ANNEX'
+      west_annex: 'DEFENSE ANNEX',
+      west_konbini: 'BYTE MART'
     };
     const locLabel = mapLabels[data.player.currentMap] || 'CADET DORM';
     const sealsCount = data.progress.earnedSeals.length;

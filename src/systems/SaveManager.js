@@ -24,7 +24,8 @@ const VALID_MAPS = new Set([
   'west_street',
   'west_gymnasium',
   'west_archives',
-  'west_annex'
+  'west_annex',
+  'west_konbini'
 ]);
 
 export function createDefaultSave() {

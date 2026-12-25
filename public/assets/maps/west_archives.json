@@ -2786,7 +2786,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "SQL HELPER PC"
+              "value": "LIBRARY SQL PC"
             }
           ]
         },
@@ -2804,7 +2804,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "SQL ERRAND BOARD"
+              "value": "LIBRARY QUEST BOARD"
             }
           ]
         },

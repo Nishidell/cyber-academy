@@ -28,6 +28,7 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('west_gymnasium', 'assets/maps/west_gymnasium.json');
     this.load.tilemapTiledJSON('west_archives', 'assets/maps/west_archives.json');
     this.load.tilemapTiledJSON('west_annex', 'assets/maps/west_annex.json');
+    this.load.tilemapTiledJSON('west_konbini', 'assets/maps/west_konbini.json');
 
     // Unified 16x16 3/4 top-down tilesets
     this.load.image('dorm_tiles', 'assets/tilesets/dorm_tiles.png');
