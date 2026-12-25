@@ -12,6 +12,7 @@ import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
+import { ACT3_OSI_DATA } from '../data/chapters/act3_crucible.js';
 import {
   SQL_101_DATA,
   SQL_QUEST_STORE,
@@ -32,6 +33,7 @@ import { Dept3WebMinigame } from './minigames/dept3WebMinigame.js';
 import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
 import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
 import { Dept6SocMinigame } from './minigames/dept6SocMinigame.js';
+import { Act3OsiMinigame } from './minigames/act3OsiMinigame.js';
 import { SqlHelperMinigame } from './minigames/sqlHelperMinigame.js';
 import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
@@ -122,6 +124,15 @@ const MODE_META = {
     sealId: DEPT6_DATA.sealId,
     victoryMsg:
       'SIEM triaged, Red-String Correlation Board locked, and Phantom Packet unmasked! SOC Seal (#6/6) earned & Field Guide Card #6 unlocked! Talk to Dean Vera now for the Reveal & Blue Shield Ceremony!'
+  },
+  act3_osi_tower: {
+    title: 'Crucible // Trial 1: OSI 7-Layer Tower & Fiber L1',
+    chin: 'CAMPUS CAFE 2F // PROF. VANCE CRUCIBLE NODE-01',
+    sealId: null,
+    flagKey: ACT3_OSI_DATA.flagKey,
+    starKey: ACT3_OSI_DATA.starKey,
+    victoryMsg:
+      'Act 3 Trial 1 Clear! All 7 OSI layers encapsulated, Layer 1 fiber bend-tap pinned on the optical meter, and root-cause outages isolated! Return to Prof. Vance on Academic Hall 3F!'
   },
   sql_101_basics: {
     title: 'ArchivesSQL // SQL 101: Library Database Basics',
@@ -651,6 +662,60 @@ const STAGE_GUIDES = {
         text: 'Tap SUBMIT FINAL SOC REPORT at the bottom to unmask Phantom Packet and earn your 6th Department Seal!'
       }
     ]
+  },
+  act3_osi_encap: {
+    title: 'HOW TO PLAY // ENCAP ONION (#102)',
+    goal: 'Wrap the Cafe drink order down all 7 OSI floors (L7 Application down to L1 Physical)!',
+    steps: [
+      {
+        num: '1',
+        badge: 'READ FLOOR CLUE',
+        badgeCls: 'is-info',
+        text: 'Check which floor (L7 down to L1) is glowing on the Signal Tower and read its role.'
+      },
+      {
+        num: '2',
+        badge: 'SNAP LAYER MODULE',
+        badgeCls: 'is-safe',
+        text: 'Tap the matching networking module to wrap another colored shell around the live packet onion!'
+      }
+    ]
+  },
+  act3_osi_fiber: {
+    title: 'HOW TO PLAY // FIBER LIGHT METER (#104)',
+    goal: 'Find the hidden Layer 1 fiber-optic bend-tap causing a sudden red dBm signal drop!',
+    steps: [
+      {
+        num: '1',
+        badge: 'SWEEP THE PROBE',
+        badgeCls: 'is-info',
+        text: 'Drag directly on the oscilloscope or use the slider / -5m / +5m buttons to scan from 2F to the Core Switch.'
+      },
+      {
+        num: '2',
+        badge: 'LOCK THE RED DIP',
+        badgeCls: 'is-safe',
+        text: 'When the meter crashes below -10 dBm and flashes ALERT: BEND-TAP DIP, tap LOCK FIBER BEND-TAP at the bottom!'
+      }
+    ]
+  },
+  act3_osi_fault: {
+    title: 'HOW TO PLAY // OSI ROOT-CAUSE X-RAY',
+    goal: 'Diagnose 4 real campus outages by picking the exact OSI layer that failed!',
+    steps: [
+      {
+        num: '1',
+        badge: 'READ SYMPTOM TICKET',
+        badgeCls: 'is-warn',
+        text: 'Check whether the failure is cable/light (L1), MAC/switch (L2), IP/router (L3), TCP port (L4), or TLS cipher (L6).'
+      },
+      {
+        num: '2',
+        badge: 'TAP FAILING LAYER',
+        badgeCls: 'is-safe',
+        text: 'Tap directly on the matching floor in the 7-layer tower (or the buttons at the bottom) to verify root cause!'
+      }
+    ]
   }
 };
 
@@ -689,7 +754,10 @@ const STAGE_HINTS = {
   sql_quest_store: 'CONCEPT HINT (1♥): Filter store_inventory with WHERE category = \'Drinks\' AND stock < 5 ORDER BY stock ASC, then query SELECT * FROM suppliers to match SUP-3!',
   sql_quest_post: 'CONCEPT HINT (1♥): Combine tables with FROM parcels JOIN students ON parcels.student_id = students.student_id WHERE status = \'HOLD\' AND fragile = \'YES\'!',
   sql_quest_fair_group: 'CONCEPT HINT (1♥): Tally each club with SELECT club, COUNT(*) FROM club_signups GROUP BY club ORDER BY COUNT(*) DESC!',
-  sql_quest_fair_safe: 'CONCEPT HINT (1♥): Inspect search_logs with WHERE query_text LIKE \'%OR%\', and pick Parameterized Queries (?) so user input never becomes SQL code!'
+  sql_quest_fair_safe: 'CONCEPT HINT (1♥): Inspect search_logs with WHERE query_text LIKE \'%OR%\', and pick Parameterized Queries (?) so user input never becomes SQL code!',
+  act3_osi_encap: 'CONCEPT HINT (1♥): Bottom-to-top mnemonic: "Please Do Not Throw Sausage Pizza Away" (1 Physical, 2 Data Link, 3 Network, 4 Transport, 5 Session, 6 Presentation, 7 Application)!',
+  act3_osi_fiber: 'CONCEPT HINT (1♥): Sweep the optical probe slowly from left to right until the blue wave crashes below the red -10 dBm line and turns RED, then hit LOCK!',
+  act3_osi_fault: 'CONCEPT HINT (1♥): Cable/Light = L1 Physical | Switch/MAC = L2 Data Link | IP/Gateway = L3 Network | TCP Port 443 = L4 Transport | TLS Encryption = L6 Presentation!'
 };
 
 const TERMINAL_CSS = `
@@ -3816,6 +3884,7 @@ class TerminalOverlay {
     this.onDept4Solved = null;
     this.onDept5Solved = null;
     this.onDept6Solved = null;
+    this.onAct3OsiSolved = null;
     this.onSqlQuestSolved = null;
 
     this.games = {
@@ -3830,6 +3899,7 @@ class TerminalOverlay {
       dept4_ai_guardrail: new Dept4AiMinigame(),
       dept5_forensics: new Dept5ForensicsMinigame(),
       dept6_soc_command: new Dept6SocMinigame(),
+      act3_osi_tower: new Act3OsiMinigame(),
       sql_101_basics: new SqlHelperMinigame('sql_101_basics'),
       sql_quest_store: new SqlHelperMinigame('sql_quest_store'),
       sql_quest_post: new SqlHelperMinigame('sql_quest_post'),
@@ -3989,6 +4059,7 @@ class TerminalOverlay {
     onDept4Solved,
     onDept5Solved,
     onDept6Solved,
+    onAct3OsiSolved,
     onSqlQuestSolved,
     onClose
   }) {
@@ -4009,6 +4080,7 @@ class TerminalOverlay {
     this.onDept4Solved = onDept4Solved;
     this.onDept5Solved = onDept5Solved;
     this.onDept6Solved = onDept6Solved;
+    this.onAct3OsiSolved = onAct3OsiSolved || null;
     this.onSqlQuestSolved = onSqlQuestSolved || null;
     this.onClose = onClose || null;
 
@@ -4365,6 +4437,8 @@ class TerminalOverlay {
           this.onDept5Solved(this.earnedStars);
         } else if (this.mode === 'dept6_soc_command' && typeof this.onDept6Solved === 'function') {
           this.onDept6Solved(this.earnedStars);
+        } else if (this.mode === 'act3_osi_tower' && typeof this.onAct3OsiSolved === 'function') {
+          this.onAct3OsiSolved(this.earnedStars);
         } else if (meta?.isSqlQuest && typeof this.onSqlQuestSolved === 'function') {
           this.onSqlQuestSolved(this.mode, this.earnedStars);
         }

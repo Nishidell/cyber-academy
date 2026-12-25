@@ -715,12 +715,49 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
     };
   }
 
+  // --- ACT 3: PROF. VANCE'S "THE CRUCIBLE" (INSIDE CAMPUS UPPER FLOORS) ---
+  if (!flags.startedAct3Crucible) {
+    return {
+      id: 'q26_meet_vance_act3',
+      title: 'Act 3: Meet Prof. Vance (3F)',
+      detail:
+        'Blue Shield earned! Take the Academic Hall Elevator or Stairs up to 3F to report to Prof. Vance for Act 3: The Crucible.',
+      targetsByMap: {
+        academic_3f: 'npc_prof_vance_3f'
+      }
+    };
+  }
+
+  if (!flags.clearedAct3Osi) {
+    return {
+      id: 'q27_act3_osi',
+      title: 'Act 3 (1/3): OSI Signal Tower',
+      detail:
+        'Head upstairs to Dept 2: Campus Cafe 2F and inspect the 2F Wi-Fi Router Rack to complete Prof. Vance\'s OSI 7-Layer & Fiber Trial!',
+      targetsByMap: {
+        cafe_2f: 'cafe_wifi_router'
+      }
+    };
+  }
+
+  if (!flags.reportedAct3Osi) {
+    return {
+      id: 'q28_report_vance_osi',
+      title: 'Report OSI Trial to Vance',
+      detail:
+        'OSI 7-Layer & Fiber Bend-Tap cleared! Return to Academic Hall 3F and show Prof. Vance your root-cause diagnostics.',
+      targetsByMap: {
+        academic_3f: 'npc_prof_vance_3f'
+      }
+    };
+  }
+
   return {
-    id: 'q26_blue_shield_certified',
+    id: 'q29_act3_batch1_done',
     isCompleted: true,
-    title: 'All Main Story Quests Completed!',
+    title: 'All Current Main Quests Completed!',
     detail:
-      'All 6 Seals earned & Blue Shield License awarded! Check Side Quests or your Completed archive, or explore campus freely.',
+      '6/6 Seals & Act 3 Trial 1 (OSI & Fiber) cleared! Check Side Quests or Completed archive while Prof. Vance preps Trials 2 (Firewalls) & 3 (Encryption)!',
     targetsByMap: {}
   };
 }

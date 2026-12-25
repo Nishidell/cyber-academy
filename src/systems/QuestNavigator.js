@@ -125,7 +125,10 @@ const MAIN_QUEST_DEST_MAP = {
   q22_enter_dept6: { mapKey: 'soc_command', targetName: 'npc_vera_soc' },
   q23_gather_soc_clues: { mapKey: 'soc_command', dynamicFromTargets: true },
   q24_run_soc_siem: { mapKey: 'soc_command', targetName: 'soc_siem_terminal' },
-  q25_blue_shield_ceremony: { mapKey: 'soc_command', targetName: 'npc_vera_soc' }
+  q25_blue_shield_ceremony: { mapKey: 'soc_command', targetName: 'npc_vera_soc' },
+  q26_meet_vance_act3: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' },
+  q27_act3_osi: { mapKey: 'cafe_2f', targetName: 'cafe_wifi_router' },
+  q28_report_vance_osi: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' }
 };
 
 export function resolveMainQuestDestination(quest) {

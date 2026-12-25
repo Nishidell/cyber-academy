@@ -1857,6 +1857,34 @@
           "y": 112
         },
         {
+          "height": 16,
+          "id": 28,
+          "name": "npc_prof_vance_3f",
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "PROF. VANCE"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_bob"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ],
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 128,
+          "y": 64
+        },
+        {
           "id": 23,
           "name": "col_3f_desk_left",
           "type": "collider",
@@ -1920,7 +1948,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 28,
+  "nextobjectid": 29,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

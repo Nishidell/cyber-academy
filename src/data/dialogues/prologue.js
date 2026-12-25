@@ -1411,6 +1411,117 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  // --- ACT 3: PROF. VANCE'S "THE CRUCIBLE" (ACADEMIC HALL 3F HQ) ---
+  if (targetName === 'npc_prof_vance_3f') {
+    const hasSocSeal = earnedSeals.includes('soc_seal');
+    const blueShieldReady = hasSocSeal && Boolean(flags.completedBlueShieldCeremony);
+
+    if (!blueShieldReady) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Halt, {PLAYER}. I am Professor Vance, Senior Network & Defense Instructor.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Do not step onto my Crucible roster until you have earned all 6 Department Seals and completed Dean Vera\'s Blue Shield Ceremony.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Finish Act 2 first. When you have your Blue Shield License, come right back up here to Academic Hall 3F and we will see if your fundamentals hold up under real pressure.'
+          }
+        ]
+      };
+    }
+
+    if (!flags.startedAct3Crucible) {
+      return {
+        setFlag: 'startedAct3Crucible',
+        playSfx: 'interact',
+        journalEntry:
+          'Act 3 Started! Prof. Vance enrolled you in "The Crucible" on Academic Hall 3F. Trial 1: Head to Campus Cafe 2F and inspect the 2F Wi-Fi Router Rack for OSI 7-Layer & Fiber Optic diagnostics!',
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: 'So you are {PLAYER}. Dean Vera sent your Blue Shield file upstairs. Clean work unmasking Phantom Packet.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Now put that shiny badge away. Campus pranks are over. Three years ago, a brilliant graduate rushed a network outage fix without checking which OSI layer failed, left a firewall rule shadowed, and lost an entire lab archive.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Everyone calls me the "Terror Professor" because I refuse to let any student of mine make that mistake in production. You will learn WHY every layer, rule, and key works.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Welcome to Act 3: THE CRUCIBLE. Trial 1 is live right now inside Campus Cafe 2F. Head upstairs at Dept 2, open the 2F Wi-Fi Router Rack, trace all 7 OSI layers, and locate a Layer 1 fiber bend-tap!'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'No blind rebooting. Isolate the exact root cause and report back to me here on 3F. Move!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedAct3Osi) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Still standing on 3F, {PLAYER}? Trial 1 (OSI 7-Layer Signal Tower & Layer 1 Fiber Scan) is waiting inside Dept 2: Campus Cafe 2F at the Wi-Fi Router Rack.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Remember: troubleshoot bottom-up (L1 Physical -> L7 Application), never guess, and tap GO on your Quest Banner if you want the navigation arrow!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.reportedAct3Osi) {
+      return {
+        setFlag: 'reportedAct3Osi',
+        playSfx: 'seal',
+        journalEntry:
+          'Act 3 Trial 1 Cleared! Reported OSI 7-Layer Encapsulation & Layer 1 Fiber Bend-Tap diagnostics to Prof. Vance on Academic Hall 3F.',
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: '...Hmph. Let me review your Cafe 2F diagnostic log, {PLAYER}.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'All 7 encapsulation shells wrapped in exact order (Data -> Segment -> Packet -> Frame -> Bits), optical dBm drop pinned to the exact meter, and zero blind router reboots on the outage tickets.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Not bad at all, Cadet. Most seniors still confuse Layer 2 MAC switches with Layer 3 IP routers under stress. You actually thought like a real engineer.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Catch your breath and review your new OSI Field Guide Card. Next up in The Crucible: Trial 2 (Firewalls & Rule Order) upstairs at SOC Command 2F, followed by Trial 3 (Encryption & Decryption) at Forensics 2F!'
+          }
+        ]
+      };
+    }
+
+    return {
+      pages: [
+        {
+          speaker: 'PROF. VANCE',
+          text: 'Solid discipline on Trial 1, {PLAYER}. You can replay the OSI 7-Layer Signal Tower anytime on the Cafe 2F Router Rack to keep the 7 floors sharp.'
+        },
+        {
+          speaker: 'PROF. VANCE',
+          text: 'I am configuring the live packet firewall rack upstairs in SOC Command 2F for Trial 2 next. Stay sharp!'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'npc_aria') {
     return {
       pages: [
@@ -1869,6 +1980,23 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'cafe_wifi_router') {
+    if (flags.startedAct3Crucible) {
+      return {
+        openTerminal: 'act3_osi_tower',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[CAFE 2F ROUTER RACK // PROF. VANCE CRUCIBLE NODE] Act 3 Trial 1: OSI 7-Layer Signal Tower & Layer 1 Fiber Light Meter.'
+          },
+          {
+            speaker: 'CADET',
+            text: flags.clearedAct3Osi
+              ? 'Opening the OSI Signal Tower & Optical Meter console for another practice run!'
+              : 'Time to prove my OSI fundamentals to Prof. Vance: wrap all 7 layers, trace the optical bend-tap, and isolate the failing floors!'
+          }
+        ]
+      };
+    }
     if (flags.clearedCafe2fWifiQuest) {
       return {
         pages: [

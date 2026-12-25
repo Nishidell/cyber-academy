@@ -618,5 +618,55 @@ export const STAGE_TOURS = {
       title: 'PATCH THE SEARCH BOX',
       text: 'After checking the log row, tap PATCH SEARCH BOX down here to pick the safe SQL fix and finish Errand #3!'
     }
+  ],
+
+  // --- ACT 3: PROF. VANCE'S THE CRUCIBLE (TRIAL 1: OSI & FIBER L1) ---
+  act3_osi_encap: [
+    {
+      selector: '.js-osi-encap-cv',
+      prefer: 'right',
+      title: '7-FLOOR TOWER & ENCAP ONION',
+      text: 'Watch the yellow elevator ride from Floor 7 (Application) down to Floor 1 (Physical) while colored shells wrap your packet!'
+    },
+    {
+      selector: '.js-encap-opts',
+      prefer: 'left',
+      title: 'SNAP THE LAYER MODULE',
+      text: 'Read the active floor clue above and tap the matching networking module to wrap that OSI shell!'
+    }
+  ],
+  act3_osi_fiber: [
+    {
+      selector: '.js-fiber-cv',
+      prefer: 'right',
+      title: 'OPTICAL POWER OSCILLOSCOPE',
+      text: 'Drag directly across this live fiber trace (or use the slider) to hunt for a sudden RED signal drop below -10 dBm!'
+    },
+    {
+      selector: '.js-fiber-slider-row',
+      prefer: 'left',
+      title: 'FINE-TUNE THE PROBE',
+      text: 'Use the slider or -5m / +5m buttons to center your scanner right inside the bend-tap dip.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK THE LAYER 1 FAULT',
+      text: 'Once the scope flashes ALERT: BEND-TAP DIP, tap LOCK FIBER BEND-TAP down here!'
+    }
+  ],
+  act3_osi_fault: [
+    {
+      selector: '.js-fault-cv',
+      prefer: 'right',
+      title: 'INTERACTIVE 7-LAYER TOWER',
+      text: 'Tap directly on the failing OSI floor right here on the tower to verify root cause without blind reboots!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'OR TAP LAYER BUTTONS',
+      text: 'You can also pick L1 through L7 down here to resolve all 4 campus outage tickets!'
+    }
   ]
 };

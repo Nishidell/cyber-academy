@@ -582,5 +582,50 @@ export const PRE_LESSONS = {
         takeaway: 'Always use Parameterized Queries (?) so user text stays strictly data, never SQL code!'
       }
     ]
+  },
+  act3_osi_tower: {
+    heading: 'ACT 3 CRUCIBLE // TRIAL 1: OSI 7-LAYER TOWER & FIBER L1',
+    slides: [
+      {
+        badge: 'TRIAL 1 BRIEFING 1 OF 3 - THE 7-FLOOR SIGNAL TOWER',
+        title: 'Every Network Message Rides Down 7 Vertical Floors (L7 -> L1)',
+        analogy:
+          'Picture a 7-floor Campus Signal Tower! When the Cafe tablet sends an order, it starts at Floor 7 (User App) and gets wrapped floor-by-floor down to Floor 1 (Raw Fiber Laser Bits):',
+        visual: [
+          '  [L7] APPLICATION   -> User apps & protocols (HTTPS, DNS, SSH)',
+          '  [L6] PRESENTATION  -> TLS encryption, JSON / UTF-8 format',
+          '  [L5] SESSION       -> Opens & keeps the active dialogue alive',
+          '  [L4] TRANSPORT     -> TCP/UDP Segments + Port # (443, 22, 53)',
+          '  [L3] NETWORK       -> IP Addresses & Campus Routers (Packets)',
+          '  [L2] DATA LINK     -> Local MAC Addresses & Switches (Frames)',
+          '  [L1] PHYSICAL      -> Copper Cat 6, Fiber Laser, Wi-Fi (Bits)'
+        ],
+        takeaway: 'Easy memory hook (L1 -> L7): "Please Do Not Throw Sausage Pizza Away"!'
+      },
+      {
+        badge: 'TRIAL 1 BRIEFING 2 OF 3 - ENCAP ONION (#102)',
+        title: 'Encapsulation Wraps Shells Going Down, Peels Them Going Up',
+        analogy:
+          'Just like an onion, each OSI floor wraps its own header shell around the message as it rides down L7 -> L1 to leave the device. When the server receives those bits, it peels every layer right back up L1 -> L7!',
+        visual: [
+          '  SEND (L7 -> L1): DATA -> SEGMENT (L4) -> PACKET (L3) -> FRAME (L2) -> BITS (L1)',
+          '  [ L2 MAC [ L3 IP [ L4 TCP:443 [ L6 TLS [ L7 Cafe Order ] ] ] ] ]',
+          '  RECV (L1 -> L7): BITS -> FRAME -> PACKET -> SEGMENT -> READABLE DATA!'
+        ],
+        takeaway: 'Remember the unit order down the tower: Data -> Segment -> Packet -> Frame -> Bits!'
+      },
+      {
+        badge: 'TRIAL 1 BRIEFING 3 OF 3 - FIBER LIGHT METER (#104) & ROOT CAUSE',
+        title: 'Spotting Layer 1 Fiber Bend-Taps & Troubleshooting Bottom-Up',
+        analogy:
+          'Fiber-optic cables transmit light pulses. Bending a fiber cable lets an attacker siphon light out of the glass core, causing a sudden optical power drop (below -10 dBm) on a Fiber Light Meter! Prof. Vance demands checking L1 cable before blaming apps:',
+        visual: [
+          '  NORMAL FIBER:  ====== -2.2 dBm (Strong Green Optical Signal) ======',
+          '  BEND-TAP L1:   ====\\/ -14.8 dBm (RED LIGHT LOSS DIP!) ==========',
+          '  VANCE RULE: Isolate L1 Cable -> L2 MAC -> L3 IP -> L4 Port -> L6 TLS!'
+        ],
+        takeaway: 'Never blindly reboot routers! Pinpoint the exact failing OSI floor first!'
+      }
+    ]
   }
 };

@@ -3,6 +3,7 @@
 
 export const WEST_SPEAKER_COLORS = {
   'PROF. VANCE': '#f87171',
+  'TA MARCUS': '#fb923c',
   'ARCHIVIST IRIS': '#a78bfa',
   'CRYPTO MENTOR': '#38bdf8',
   'OSINT MENTOR': '#fbbf24',
@@ -701,26 +702,22 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     };
   }
 
-  // --- PROF. VANCE'S SECURITY DEFENSE ANNEX (ACT 3 TEASER) ---
-  if (targetName === 'npc_prof_vance') {
+  // --- WEST STREET STUDENT CTF & PRACTICE ANNEX (TA MARCUS) ---
+  if (targetName === 'npc_annex_ta' || targetName === 'npc_prof_vance') {
     if (hasBlueShield) {
       return {
         pages: [
           {
-            speaker: 'PROF. VANCE',
-            text: 'So you are {PLAYER}. Dean Vera sent over your Blue Shield file. Clean SOC correlation on that Phantom Packet crew.'
+            speaker: 'TA MARCUS',
+            text: 'Hey {PLAYER}, congrats on your Blue Shield License! Looking for Prof. Vance?'
           },
           {
-            speaker: 'PROF. VANCE',
-            text: 'Do not let a shiny badge make you sloppy. Campus pranks are over. Out in production, an attacker does not leave friendly hints or give you a second heart.'
+            speaker: 'TA MARCUS',
+            text: 'He relocated his Act 3 Crucible HQ back onto Main Campus inside Academic Hall 3F! He said real network defense drills belong right on live campus infrastructure.'
           },
           {
-            speaker: 'PROF. VANCE',
-            text: 'Three years ago, a top graduate rushed a fix without verifying root cause, and an entire lab lost its thesis archive. That will NEVER happen to a student under my watch.'
-          },
-          {
-            speaker: 'PROF. VANCE',
-            text: 'Sharpen your fundamentals at the Gym and Archives. When my Act 3 Crucible opens, I expect airtight evidence only.'
+            speaker: 'TA MARCUS',
+            text: 'We turned this West Street Annex into our Student CTF & Practice Lounge. Take the Campus Quad elevator or stairs up to Academic Hall 3F whenever you are ready for his drills!'
           }
         ]
       };
@@ -728,16 +725,16 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     return {
       pages: [
         {
-          speaker: 'PROF. VANCE',
-          text: 'Halt, Cadet. You are standing inside the Advanced Defense Annex without a Blue Shield License.'
+          speaker: 'TA MARCUS',
+          text: 'Welcome to the West Street Student Practice Annex, {PLAYER}! I am Marcus, Prof. Vance\'s teaching assistant.'
         },
         {
-          speaker: 'PROF. VANCE',
-          text: 'I do not run a daycare, {PLAYER}. Finish Dean Vera\'s 6 Department Seals across Campus Quad and South Plaza first, then come back ready to prove every claim with hard evidence.'
+          speaker: 'TA MARCUS',
+          text: 'Prof. Vance is stationed inside Academic Hall 3F on Main Campus. Once you earn all 6 Department Seals and your Blue Shield License, he will put you through his Act 3 Crucible!'
         },
         {
-          speaker: 'PROF. VANCE',
-          text: 'Until then, go drill at the Gymnasium Expo or study SQL tables over at Metro Archives. Dismissed.'
+          speaker: 'TA MARCUS',
+          text: 'Until then, feel free to drill at the Cyber Expo Gymnasium or learn SQL across the street at Metro Archives!'
         }
       ]
     };
@@ -780,11 +777,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: 'ACT 3: THE CRUCIBLE (Prof. Vance\'s Advanced Defense Scenarios - Coming in Phase D!).'
+          text: 'WEST STREET PRACTICE ANNEX // NOTICE: Prof. Vance\'s Act 3 Crucible HQ is now live inside Academic Hall 3F on Main Campus!'
         },
         {
           speaker: 'SYSTEM',
-          text: `PREREQUISITE CHECK: ${reqBlue} Earn Blue Shield License (Complete Act 2: 6/6 Department Seals).`
+          text: `PREREQUISITE CHECK: ${reqBlue} Complete Act 2 (6/6 Department Seals + Blue Shield Ceremony), then report to Prof. Vance on Academic Hall 3F.`
         }
       ]
     };

@@ -19,6 +19,7 @@ import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
+import { ACT3_OSI_DATA } from '../data/chapters/act3_crucible.js';
 import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
@@ -2548,6 +2549,43 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       });
+      return;
+    }
+
+    if (terminalId === 'act3_osi_tower') {
+      terminalOverlay.open({
+        mode: 'act3_osi_tower',
+        getState: readState,
+        onAct3OsiSolved: (stars = 3) => {
+          const flags = { ...(this.registry.get('storyFlags') || {}) };
+          flags.clearedAct3Osi = true;
+          this.registry.set('storyFlags', flags);
+
+          const mastery = { ...(this.registry.get('masteryStars') || {}) };
+          mastery[ACT3_OSI_DATA.starKey] = Math.max(mastery[ACT3_OSI_DATA.starKey] || 0, stars);
+          this.registry.set('masteryStars', mastery);
+
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(ACT3_OSI_DATA.id)) {
+            puzzles.push(ACT3_OSI_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(ACT3_OSI_DATA.guideCard.id)) {
+            cardIds.push(ACT3_OSI_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+
+          this.addJournalEntry(
+            'Act 3 Trial 1 Cleared! Completed OSI 7-Layer Signal Tower (#102 Encap Onion) & Layer 1 Fiber Light Meter (#104) on Cafe 2F. Report back to Prof. Vance on Academic Hall 3F!'
+          );
+          this.syncStoryNpcs();
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
     }
   }
 
@@ -2944,6 +2982,18 @@ export class WorldScene extends Phaser.Scene {
       clearCh6();
       targetMap = 'soc_2f';
       targetSpawn = 'player_spawn';
+    } else if (presetId === 'act3') {
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      clearCh4();
+      clearCh5();
+      clearCh6();
+      baseFlags.startedAct3Crucible = false;
+      baseFlags.clearedAct3Osi = false;
+      baseFlags.reportedAct3Osi = false;
+      targetMap = 'academic_3f';
+      targetSpawn = 'from_elevator';
     }
 
     this.registry.set('storyFlags', baseFlags);

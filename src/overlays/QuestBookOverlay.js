@@ -705,6 +705,23 @@ class QuestBookOverlay {
         done: hasSoc && Boolean(flags.completedBlueShieldCeremony),
         active: hasFn && Boolean(flags.reportedDept5Complete) && (!hasSoc || !flags.completedBlueShieldCeremony),
         stars: hasSoc ? stars.soc_seal || 3 : 0
+      },
+      {
+        act: 'ACT 3: THE CRUCIBLE',
+        title: 'Act 3 Intro: Meet Prof. Vance (3F)',
+        loc: 'Academic Hall 3F (Senior Office)',
+        desc: 'Report to the academy\'s strictest defense instructor on Academic Hall 3F to begin The Crucible.',
+        done: Boolean(flags.startedAct3Crucible),
+        active: hasSoc && Boolean(flags.completedBlueShieldCeremony) && !flags.startedAct3Crucible
+      },
+      {
+        act: 'ACT 3: THE CRUCIBLE',
+        title: 'Act 3 Trial 1: OSI 7-Layer Signal Tower',
+        loc: 'Dept 2: Campus Cafe 2F (Wi-Fi Router)',
+        desc: 'Wrap all 7 OSI layers (#102 Encap Onion), hunt a Layer 1 fiber bend-tap (#104 Light Meter), and diagnose 4 campus outages.',
+        done: Boolean(flags.clearedAct3Osi && flags.reportedAct3Osi),
+        active: Boolean(flags.startedAct3Crucible && (!flags.clearedAct3Osi || !flags.reportedAct3Osi)),
+        stars: flags.clearedAct3Osi ? stars.act3_osi_tower || 3 : 0
       }
     ];
 

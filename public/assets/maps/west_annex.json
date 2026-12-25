@@ -2472,7 +2472,7 @@
         {
           "height": 16,
           "id": 9,
-          "name": "npc_prof_vance",
+          "name": "npc_annex_ta",
           "rotation": 0,
           "type": "npc",
           "visible": true,
@@ -2483,12 +2483,12 @@
             {
               "name": "sprite",
               "type": "string",
-              "value": "npc_bob"
+              "value": "npc_stu_09"
             },
             {
               "name": "label",
               "type": "string",
-              "value": "PROF. VANCE"
+              "value": "TA MARCUS"
             },
             {
               "name": "facing",
