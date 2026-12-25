@@ -4339,8 +4339,8 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -4353,10 +4353,10 @@
         0,
         0,
         0,
-        1,
         1,
         1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -4375,8 +4375,6 @@
         0,
         0,
         0,
-        1,
-        1,
         1,
         1,
         1,
@@ -4384,9 +4382,11 @@
         1,
         1,
         1,
-        1,
-        1,
+        0,
+        0,
+        0,
         0,
+        0,
         1,
         1,
         0,
@@ -4403,14 +4403,12 @@
         1,
         1,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
         0,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         1,
@@ -4418,6 +4416,8 @@
         1,
         1,
         1,
+        0,
+        0,
         0,
         0,
         0,
@@ -4437,12 +4437,12 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         0,
@@ -4463,13 +4463,10 @@
         0,
         0,
         0,
-        1,
         0,
         0,
-        1,
         0,
         0,
-        1,
         0,
         0,
         0,
@@ -4479,7 +4476,6 @@
         0,
         0,
         0,
-        1,
         0,
         0,
         0,
@@ -4487,9 +4483,13 @@
         0,
         0,
         0,
-        1,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
+        0,
         1,
         1,
         0,
@@ -4663,7 +4663,6 @@
         1,
         0,
         0,
-        1,
         1,
         1,
         1,
@@ -4680,7 +4679,8 @@
         0,
         0,
         0,
-        1,
+        0,
+        0,
         0,
         0,
         0,
@@ -4742,10 +4742,10 @@
         0,
         1,
         1,
-        1,
-        1,
-        1,
+        0,
+        0,
         0,
+        0,
         1,
         1,
         0,
@@ -4792,8 +4792,8 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
         0,
         1,
         1,
@@ -4811,20 +4811,20 @@
         1,
         1,
         0,
-        1,
-        1,
         0,
-        1,
-        1,
         0,
-        1,
+        0,
         1,
         1,
+        0,
         1,
         1,
         1,
         1,
         1,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -4856,9 +4856,9 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -5602,6 +5602,31 @@
               "name": "anchorY",
               "type": "int",
               "value": 48
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 72
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 38
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -5611,7 +5636,7 @@
           "visible": true,
           "name": "prop_phone_booth_1",
           "type": "nature",
-          "x": 452,
+          "x": 467,
           "y": 128,
           "width": 38,
           "height": 62,
@@ -5624,12 +5649,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 19
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 62
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 28
             }
           ]
         },
@@ -5639,7 +5679,7 @@
           "visible": true,
           "name": "prop_vending_duo_1",
           "type": "nature",
-          "x": 418,
+          "x": 446,
           "y": 336,
           "width": 56,
           "height": 44,
@@ -5652,12 +5692,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 28
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 44
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 54
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 34
             }
           ]
         },
@@ -5667,7 +5722,7 @@
           "visible": true,
           "name": "prop_bike_rack_1",
           "type": "nature",
-          "x": 232,
+          "x": 256,
           "y": 288,
           "width": 48,
           "height": 20,
@@ -5680,12 +5735,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 24
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 20
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 44
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
             }
           ]
         },
@@ -5695,7 +5765,7 @@
           "visible": true,
           "name": "prop_scooter_duo_1",
           "type": "nature",
-          "x": 238,
+          "x": 256,
           "y": 320,
           "width": 36,
           "height": 22,
@@ -5708,12 +5778,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 18
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 22
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 16
             }
           ]
         },
@@ -5723,7 +5808,7 @@
           "visible": true,
           "name": "prop_city_tree_1",
           "type": "nature",
-          "x": 9,
+          "x": 32,
           "y": 116,
           "width": 46,
           "height": 66,
@@ -5736,12 +5821,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5751,7 +5851,7 @@
           "visible": true,
           "name": "prop_city_tree_2",
           "type": "nature",
-          "x": 169,
+          "x": 192,
           "y": 100,
           "width": 46,
           "height": 66,
@@ -5764,12 +5864,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5779,7 +5894,7 @@
           "visible": true,
           "name": "prop_city_tree_3",
           "type": "nature",
-          "x": 297,
+          "x": 320,
           "y": 100,
           "width": 46,
           "height": 66,
@@ -5792,12 +5907,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5807,7 +5937,7 @@
           "visible": true,
           "name": "prop_city_tree_4",
           "type": "nature",
-          "x": 473,
+          "x": 502,
           "y": 116,
           "width": 46,
           "height": 66,
@@ -5820,12 +5950,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5835,7 +5980,7 @@
           "visible": true,
           "name": "prop_city_tree_5",
           "type": "nature",
-          "x": 185,
+          "x": 208,
           "y": 308,
           "width": 46,
           "height": 66,
@@ -5848,12 +5993,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5863,7 +6023,7 @@
           "visible": true,
           "name": "prop_city_tree_6",
           "type": "nature",
-          "x": 281,
+          "x": 304,
           "y": 308,
           "width": 46,
           "height": 66,
@@ -5876,12 +6036,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5891,7 +6066,7 @@
           "visible": true,
           "name": "prop_city_tree_7",
           "type": "nature",
-          "x": 473,
+          "x": 496,
           "y": 308,
           "width": 46,
           "height": 66,
@@ -5904,12 +6079,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 23
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 66
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 20
             }
           ]
         },
@@ -5919,8 +6109,8 @@
           "visible": true,
           "name": "prop_lamp_1",
           "type": "nature",
-          "x": 160,
-          "y": 160,
+          "x": 168,
+          "y": 162,
           "width": 16,
           "height": 48,
           "properties": [
@@ -5932,12 +6122,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 48
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -5947,8 +6152,8 @@
           "visible": true,
           "name": "prop_lamp_2",
           "type": "nature",
-          "x": 208,
-          "y": 160,
+          "x": 216,
+          "y": 162,
           "width": 16,
           "height": 48,
           "properties": [
@@ -5960,12 +6165,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 48
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -5975,8 +6195,8 @@
           "visible": true,
           "name": "prop_lamp_3",
           "type": "nature",
-          "x": 160,
-          "y": 256,
+          "x": 504,
+          "y": 162,
           "width": 16,
           "height": 48,
           "properties": [
@@ -5988,12 +6208,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 48
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -6003,8 +6238,8 @@
           "visible": true,
           "name": "prop_lamp_4",
           "type": "nature",
-          "x": 320,
-          "y": 256,
+          "x": 168,
+          "y": 242,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6016,12 +6251,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 48
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -6031,8 +6281,8 @@
           "visible": true,
           "name": "prop_lamp_5",
           "type": "nature",
-          "x": 496,
-          "y": 160,
+          "x": 328,
+          "y": 242,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6044,12 +6294,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 48
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -6059,8 +6324,8 @@
           "visible": true,
           "name": "prop_signal_1",
           "type": "nature",
-          "x": 112,
-          "y": 160,
+          "x": 120,
+          "y": 162,
           "width": 16,
           "height": 56,
           "properties": [
@@ -6072,12 +6337,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 56
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -6087,8 +6367,8 @@
           "visible": true,
           "name": "prop_signal_2",
           "type": "nature",
-          "x": 368,
-          "y": 160,
+          "x": 376,
+          "y": 162,
           "width": 16,
           "height": 56,
           "properties": [
@@ -6100,12 +6380,27 @@
             {
               "name": "anchorX",
               "type": "int",
-              "value": 0
+              "value": 8
             },
             {
               "name": "anchorY",
               "type": "int",
               "value": 56
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 6
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 6
             }
           ]
         },
@@ -6250,9 +6545,9 @@
           "visible": true,
           "name": "west_vending",
           "type": "interactable",
-          "x": 420,
+          "x": 418,
           "y": 320,
-          "width": 48,
+          "width": 56,
           "height": 16,
           "properties": [
             {
@@ -6399,7 +6694,7 @@
           "name": "npc_west_walker_1",
           "type": "npc",
           "x": 160,
-          "y": 152,
+          "y": 150,
           "width": 16,
           "height": 16,
           "properties": [
@@ -6421,7 +6716,7 @@
             {
               "name": "patrol",
               "type": "string",
-              "value": "72,154;448,154"
+              "value": "72,150;464,150"
             },
             {
               "name": "walkSpeed",
@@ -6437,7 +6732,7 @@
           "name": "npc_west_walker_2",
           "type": "npc",
           "x": 320,
-          "y": 236,
+          "y": 248,
           "width": 16,
           "height": 16,
           "properties": [
@@ -6459,7 +6754,7 @@
             {
               "name": "patrol",
               "type": "string",
-              "value": "56,236;468,236"
+              "value": "184,248;476,248"
             },
             {
               "name": "walkSpeed",

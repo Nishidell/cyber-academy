@@ -462,7 +462,9 @@ export class WorldScene extends Phaser.Scene {
     if (props.solid) {
       const hitW = props.hitboxW || 14;
       const hitH = props.hitboxH || 10;
-      const box = this.add.rectangle(obj.x, obj.y - hitH / 2 + 2, hitW, hitH, 0x000000, 0);
+      const hitOffX = props.hitboxOffsetX || 0;
+      const hitOffY = props.hitboxOffsetY || 0;
+      const box = this.add.rectangle(obj.x + hitOffX, obj.y - hitH / 2 + 2 + hitOffY, hitW, hitH, 0x000000, 0);
       this.physics.add.existing(box, true);
       this.colliders.add(box);
     }
