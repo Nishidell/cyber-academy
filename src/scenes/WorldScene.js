@@ -215,6 +215,7 @@ export class WorldScene extends Phaser.Scene {
 
     this.interactables = [];
     this.zones = [];
+    this.occluders = [];
     this.loadObjects(map);
 
     this.createPlayer(map);
@@ -439,11 +440,27 @@ export class WorldScene extends Phaser.Scene {
       });
     } else if (props.critter === 'traffic_car') {
       const dir = props.dir ?? 1;
+      const vehW = obj.width || 80;
+      const boxW = Math.max(24, vehW - 10);
+      const boxH = vehW > 100 ? 16 : 14;
       sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      const bodyBox = this.add.rectangle(
+        topLeftX + vehW / 2,
+        obj.y - boxH / 2,
+        boxW,
+        boxH,
+        0x000000,
+        0
+      );
+      this.physics.add.existing(bodyBox, true);
+      this.colliders.add(bodyBox);
       this.critters.push({
         kind: 'traffic_car',
         sprite,
-        width: obj.width || 80,
+        bodyBox,
+        boxW,
+        boxH,
+        width: vehW,
         baseY: obj.y,
         dir,
         lane: props.lane || (dir === 1 ? 'south' : 'north'),
@@ -461,6 +478,10 @@ export class WorldScene extends Phaser.Scene {
       sprite.setDepth(DEPTH_DECAL);
     } else {
       sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      // Register tall outdoor props/buildings/trees/lamps for smooth behind-prop opacity fading!
+      if (sprite.height >= 24) {
+        this.occluders.push({ sprite });
+      }
     }
 
     if (props.solid) {
@@ -913,6 +934,7 @@ export class WorldScene extends Phaser.Scene {
 
   update(time, delta) {
     this.updateCritters(time, delta);
+    this.updateOccluders(delta);
     if (this.questMarker?.visible) {
       this.questMarker.y = this.questMarkerBaseY + Math.sin(time / 220) * 2.5;
     }
@@ -1178,15 +1200,16 @@ export class WorldScene extends Phaser.Scene {
           }
         }
 
-        // Politely brake whenever the player crosses the road or crosswalk ahead in this lane!
+        // Politely brake whenever the player is crossing in front of or touching this vehicle's lane!
         if (targetSpeed > 0 && this.player) {
           const px = this.player.x;
           const py = this.player.y + 8;
-          const laneMatch = Math.abs(py - (c.baseY - 11)) < 18;
+          const laneCenterY = c.baseY - c.boxH / 2;
+          const laneMatch = Math.abs(py - laneCenterY) < 17;
           if (laneMatch) {
-            if (c.dir === 1 && px >= c.sprite.x - 8 && px <= c.sprite.x + c.width + 44) {
+            if (c.dir === 1 && px >= c.sprite.x - 10 && px <= c.sprite.x + c.width + 46) {
               targetSpeed = 0;
-            } else if (c.dir === -1 && px <= c.sprite.x + c.width + 8 && px >= c.sprite.x - 44) {
+            } else if (c.dir === -1 && px <= c.sprite.x + c.width + 10 && px >= c.sprite.x - 46) {
               targetSpeed = 0;
             }
           }
@@ -1224,6 +1247,12 @@ export class WorldScene extends Phaser.Scene {
           if (!entryBlocked) c.sprite.x = c.maxX;
         }
 
+        // Sync solid chassis collider cleanly to moving vehicle sprite!
+        if (c.bodyBox) {
+          c.bodyBox.setPosition(c.sprite.x + c.width / 2, c.baseY - c.boxH / 2);
+          c.bodyBox.body?.updateFromGameObject();
+        }
+
         if (c.curSpeed < 4) {
           if (c.sprite.anims.isPlaying) {
             c.sprite.anims.pause();
@@ -1232,6 +1261,33 @@ export class WorldScene extends Phaser.Scene {
         } else if (c.animKey && (!c.sprite.anims.isPlaying || c.sprite.anims.isPaused)) {
           c.sprite.play(c.animKey, true);
         }
+      }
+    }
+  }
+
+  updateOccluders(delta) {
+    if (!this.occluders || this.occluders.length === 0 || !this.player) return;
+    const pLeft = this.player.x - 6;
+    const pRight = this.player.x + 6;
+    const pTop = this.player.y - 12;
+    const pBot = this.player.y + 8;
+    const pDepth = this.player.depth;
+    const rate = Math.min(1, (delta / 1000) * 11);
+
+    for (const item of this.occluders) {
+      const s = item.sprite;
+      if (!s || !s.active) continue;
+      const occluded =
+        s.depth > pDepth &&
+        pRight > s.x + 2 &&
+        pLeft < s.x + s.displayWidth - 2 &&
+        pBot > s.y + 2 &&
+        pTop < s.y + s.displayHeight - 2;
+      const targetAlpha = occluded ? 0.42 : 1;
+      if (Math.abs(s.alpha - targetAlpha) > 0.01) {
+        s.alpha += (targetAlpha - s.alpha) * rate;
+      } else {
+        s.alpha = targetAlpha;
       }
     }
   }

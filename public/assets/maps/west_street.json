@@ -4663,13 +4663,6 @@
         1,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
         0,
         0,
         0,
@@ -4693,6 +4686,13 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         0,
@@ -4715,11 +4715,11 @@
         1,
         1,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -5664,12 +5664,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 34
+              "value": 32
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 28
+              "value": 18
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": 0
             }
           ]
         },
@@ -6110,7 +6120,7 @@
           "name": "prop_lamp_1",
           "type": "nature",
           "x": 168,
-          "y": 162,
+          "y": 158,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6153,7 +6163,7 @@
           "name": "prop_lamp_2",
           "type": "nature",
           "x": 216,
-          "y": 162,
+          "y": 158,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6196,7 +6206,7 @@
           "name": "prop_lamp_3",
           "type": "nature",
           "x": 504,
-          "y": 162,
+          "y": 158,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6239,7 +6249,7 @@
           "name": "prop_lamp_4",
           "type": "nature",
           "x": 168,
-          "y": 242,
+          "y": 254,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6282,7 +6292,7 @@
           "name": "prop_lamp_5",
           "type": "nature",
           "x": 328,
-          "y": 242,
+          "y": 254,
           "width": 16,
           "height": 48,
           "properties": [
@@ -6325,7 +6335,7 @@
           "name": "prop_signal_1",
           "type": "nature",
           "x": 120,
-          "y": 162,
+          "y": 158,
           "width": 16,
           "height": 56,
           "properties": [
@@ -6368,7 +6378,7 @@
           "name": "prop_signal_2",
           "type": "nature",
           "x": 376,
-          "y": 162,
+          "y": 158,
           "width": 16,
           "height": 56,
           "properties": [
@@ -6474,7 +6484,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "GYMNASIUM & EXPO"
+              "value": "CYBER EXPO HALL"
             },
             {
               "name": "targetMap",
@@ -6642,8 +6652,8 @@
           "visible": true,
           "name": "npc_west_commuter",
           "type": "npc",
-          "x": 324,
-          "y": 146,
+          "x": 226,
+          "y": 128,
           "width": 16,
           "height": 16,
           "properties": [
@@ -6698,8 +6708,8 @@
           "visible": true,
           "name": "npc_west_walker_1",
           "type": "npc",
-          "x": 160,
-          "y": 150,
+          "x": 248,
+          "y": 82,
           "width": 16,
           "height": 16,
           "properties": [
@@ -6727,6 +6737,16 @@
               "name": "walkSpeed",
               "type": "int",
               "value": 26
+            },
+            {
+              "name": "patrolMinX",
+              "type": "int",
+              "value": 220
+            },
+            {
+              "name": "patrolMaxX",
+              "type": "int",
+              "value": 292
             }
           ]
         },
@@ -6736,8 +6756,8 @@
           "visible": true,
           "name": "npc_west_walker_2",
           "type": "npc",
-          "x": 320,
-          "y": 248,
+          "x": 240,
+          "y": 348,
           "width": 16,
           "height": 16,
           "properties": [
@@ -6765,6 +6785,16 @@
               "name": "walkSpeed",
               "type": "int",
               "value": 30
+            },
+            {
+              "name": "patrolMinX",
+              "type": "int",
+              "value": 172
+            },
+            {
+              "name": "patrolMaxX",
+              "type": "int",
+              "value": 330
             }
           ]
         },
