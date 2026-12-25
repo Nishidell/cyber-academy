@@ -470,6 +470,21 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     };
   }
 
+  if (targetName === 'gym_stairs_2f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F EXPO BALCONY - RESTRICTED ACCESS] Cordoned off while staff calibrate the Finals Spectator Deck and Tournament Scoreboard.'
+        },
+        {
+          speaker: 'CADET',
+          text: 'All five Specialist Mentor Booths are open right here on 1F anyway!'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'mentor_crypto') {
     return {
       openGymTrack: 'crypto',
@@ -639,7 +654,48 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
       pages: [
         {
           speaker: 'ARCHIVIST IRIS',
-          text: 'Opening the Library Catalog Practice Desk (SQL 101: SELECT, WHERE, ORDER BY & LIMIT)!'
+          text: 'Opening the Library Catalog Practice Desk (SQL 101: SELECT, WHERE, ORDER BY & LIMIT)! You can also climb the stairs to our quiet 2F Rare Stacks anytime!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'archives_2f_rare_shelf') {
+    return {
+      playSfx: 'page',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Bound editions: "The Morris Worm (1988)", "Relational Databases & Safe Queries", and "Foundations of Zero Trust".'
+        },
+        {
+          speaker: 'CADET',
+          text: 'Someone tucked a neat margin note inside: "Always verify inputs with parameterized queries instead of gluing strings together!"'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'archives_2f_catalog') {
+    return {
+      openSqlHub: true,
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'METRO ARCHIVES 2F // DIGITAL CATALOG KIOSK: Linked directly to the Library SQL Hub & World SQL Replay Archive.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'archives_2f_study_desk') {
+    return {
+      playSfx: 'page',
+      openTerminal: 'sql_101_basics',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[2F QUIET STUDY CARREL] Opening the offline SQL 101 Reference Workbench (SELECT, WHERE, ORDER BY & LIMIT)!'
         }
       ]
     };
@@ -729,6 +785,21 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         {
           speaker: 'SYSTEM',
           text: `PREREQUISITE CHECK: ${reqBlue} Earn Blue Shield License (Complete Act 2: 6/6 Department Seals).`
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'annex_stairs_2f') {
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[DEFENSE ANNEX 2F - KEYCARD LOCKED] Upper-floor Live Incident Ranges are sealed while Prof. Vance prepares the Act 3 Crucible labs.'
+        },
+        {
+          speaker: 'PROF. VANCE',
+          text: 'Eyes front, Cadet. Clear your fundamentals downstairs before you even think about stepping onto my second floor.'
         }
       ]
     };

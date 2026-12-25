@@ -102,30 +102,249 @@ const PROLOGUE_CSS = `
 .pro-skip-btn:hover {
   background: rgba(19, 34, 59, 0.96);
 }
-/* Floating Sent Message Bubble on Step 3 (Last Night) */
-.pro-float-msg {
+/* Mobile Device Chat Frame on Step 3 (Last Night - Beat 4 of 5) */
+.pro-phone-stage {
   position: absolute;
-  right: clamp(14px, 5vw, 48px);
-  bottom: clamp(118px, 31vh, 160px);
+  top: 44px;
+  right: clamp(14px, 5vw, 56px);
+  bottom: 136px;
   z-index: 4;
-  max-width: min(360px, 76vw);
-  background: rgba(37, 99, 235, 0.94);
-  border: 2px solid #93c5fd;
-  border-radius: 12px;
-  border-bottom-right-radius: 3px;
-  padding: 7px 11px;
-  font-size: 10.5px;
-  line-height: 1.38;
-  color: #ffffff;
-  box-shadow: 0 8px 22px rgba(2, 6, 23, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   pointer-events: none;
 }
-.pro-float-meta {
+.pro-phone-device {
+  width: min(334px, 84vw);
+  max-height: 100%;
+  background: linear-gradient(165deg, #1e293b 0%, #0b1120 100%);
+  border: 2.5px solid #64748b;
+  border-radius: 22px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 36px rgba(2, 6, 23, 0.88),
+    0 0 26px rgba(56, 189, 248, 0.22);
+}
+.pro-phone-screen {
+  background: #071020;
+  border: 1.5px solid #2b4c7e;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.pro-phone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 11px 3px;
+  background: #0b1528;
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 700;
+  color: #cbd5e1;
+  position: relative;
+}
+.pro-phone-notch {
+  width: 44px;
+  height: 5px;
+  border-radius: 99px;
+  background: #020617;
+  border: 1px solid #334155;
+}
+.pro-phone-signals {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pro-phone-bat {
+  display: inline-flex;
+  align-items: center;
+  width: 18px;
+  height: 9px;
+  padding: 1px;
+  border: 1px solid #94a3b8;
+  border-radius: 2px;
+}
+.pro-phone-bat-fill {
+  width: 80%;
+  height: 100%;
+  background: #4ade80;
+  border-radius: 1px;
+}
+.pro-phone-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #0f1b33;
+  border-top: 1px solid #1e293b;
+  border-bottom: 1.5px solid #2b4c7e;
+}
+.pro-phone-back {
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 700;
+  color: #38bdf8;
+}
+.pro-phone-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel-head);
+  font-size: 11px;
+  font-weight: 700;
+  color: #060d19;
+  border: 2px solid #ffffff;
+  flex-shrink: 0;
+}
+.pro-phone-contact {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+.pro-phone-name {
+  font-family: var(--font-pixel-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #ffffff;
+}
+.pro-phone-handle {
+  font-family: var(--font-code);
   font-size: 8.5px;
-  font-weight: 900;
-  color: #bfdbfe;
-  margin-bottom: 2px;
+  color: #93c5fd;
+}
+.pro-phone-app-tag {
+  margin-left: auto;
+  font-family: var(--font-code);
+  font-size: 8px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(6, 78, 59, 0.55);
+  border: 1px solid #22c55e;
+  border-radius: 99px;
+  padding: 1px 6px;
+}
+.pro-phone-chat {
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: linear-gradient(180deg, #060d19 0%, #091326 100%);
+}
+.pro-chat-divider {
+  align-self: center;
+  font-family: var(--font-code);
+  font-size: 8.5px;
+  font-weight: 700;
   letter-spacing: 0.4px;
+  color: #cbd5e1;
+  background: #13223b;
+  border: 1px solid #334155;
+  border-radius: 99px;
+  padding: 2px 9px;
+}
+.pro-chat-divider.is-now {
+  color: #e0f2fe;
+  background: #0c4a6e;
+  border-color: #38bdf8;
+}
+.pro-chat-msg {
+  max-width: 88%;
+  padding: 6px 9px;
+  border-radius: 10px;
+  font-family: var(--font-pixel);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 rgba(2, 6, 23, 0.72);
+}
+.pro-chat-msg.is-old-in {
+  align-self: flex-start;
+  background: #1a2942;
+  border: 1.5px solid #475569;
+  border-bottom-left-radius: 3px;
+  color: #e2e8f0;
+}
+.pro-chat-msg.is-old-out {
+  align-self: flex-end;
+  background: #16335b;
+  border: 1.5px solid #3b82f6;
+  border-bottom-right-radius: 3px;
+  color: #e0f2fe;
+}
+@keyframes proMsgPop {
+  0% { opacity: 0.25; transform: translateY(6px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pro-chat-msg.is-new-out {
+  align-self: flex-end;
+  background: #2563eb;
+  border: 2px solid #93c5fd;
+  border-bottom-right-radius: 3px;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.48);
+  animation: proMsgPop 0.36s ease-out both;
+}
+.pro-chat-meta {
+  margin-top: 2px;
+  font-family: var(--font-code);
+  font-size: 8px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-align: right;
+}
+.pro-chat-msg.is-old-in .pro-chat-meta {
+  text-align: left;
+  color: #93c5fd;
+}
+.pro-chat-msg.is-new-out .pro-chat-meta {
+  color: #dbeafe;
+}
+.pro-phone-composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  background: #0b1528;
+  border-top: 1px solid #1e293b;
+}
+.pro-phone-input-mock {
+  flex: 1;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  color: #94a3b8;
+  background: #060d19;
+  border: 1px solid #2b4c7e;
+  border-radius: 99px;
+  padding: 3px 9px;
+}
+.pro-phone-send-mock {
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #060d19;
+  background: #38bdf8;
+  border-radius: 99px;
+  padding: 3px 8px;
+}
+.pro-phone-homebar {
+  width: 58px;
+  height: 3.5px;
+  margin: 5px auto 1px;
+  border-radius: 99px;
+  background: #475569;
 }
 /* Pokemon-Style Bottom Dialogue Box matching WorldScene DialogueBox */
 .pro-dlg-wrap {
@@ -171,9 +390,13 @@ const PROLOGUE_CSS = `
 }
 .pro-dlg-text {
   min-height: 46px;
-  font-size: 13.5px;
-  line-height: 1.5;
+  font-family: var(--font-pixel);
+  font-size: clamp(16px, 2.5vw, 19px);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: 0.35px;
   color: #ffffff;
+  text-shadow: 1.5px 1.5px 0 rgba(2, 6, 23, 0.92);
   white-space: pre-wrap;
 }
 .pro-dlg-foot {
@@ -434,11 +657,93 @@ const PROLOGUE_CSS = `
   box-shadow: 0 2px 0 0 #060d19;
   cursor: pointer;
 }
+@media (max-width: 580px) {
+  .pro-phone-stage {
+    left: 10px;
+    right: 10px;
+    justify-content: center;
+  }
+  .pro-phone-device {
+    width: min(330px, 94vw);
+  }
+}
+@media (max-height: 540px) {
+  .pro-phone-stage {
+    top: 36px;
+    bottom: 108px;
+  }
+  .pro-phone-device {
+    width: min(326px, 66vw);
+    padding: 5px;
+    border-radius: 16px;
+  }
+  .pro-phone-screen {
+    border-radius: 11px;
+  }
+  .pro-phone-status {
+    padding: 2px 9px;
+    font-size: 8px;
+  }
+  .pro-phone-head {
+    padding: 3px 8px;
+    gap: 6px;
+  }
+  .pro-phone-avatar {
+    width: 20px;
+    height: 20px;
+    font-size: 9px;
+  }
+  .pro-phone-name { font-size: 9.5px; }
+  .pro-phone-handle { font-size: 7.8px; }
+  .pro-phone-chat {
+    padding: 5px 7px;
+    gap: 3.5px;
+  }
+  .pro-chat-divider {
+    font-size: 7.8px;
+    padding: 1px 7px;
+  }
+  .pro-chat-msg {
+    padding: 3.5px 7px;
+    font-size: 10.8px;
+    line-height: 1.22;
+  }
+  .pro-chat-meta {
+    margin-top: 1px;
+    font-size: 7.4px;
+  }
+  .pro-phone-composer {
+    display: none;
+  }
+  .pro-phone-homebar {
+    width: 44px;
+    height: 3px;
+    margin: 3px auto 0;
+  }
+}
 @media (max-height: 440px) {
-  .pro-dlg-wrap { bottom: 8px; }
-  .pro-dlg-frame { padding: 12px 13px 8px; }
-  .pro-dlg-text { min-height: 36px; font-size: 12px; line-height: 1.44; }
-  .pro-float-msg { bottom: 104px; font-size: 9.5px; padding: 6px 9px; }
+  .pro-dlg-wrap { bottom: 7px; }
+  .pro-dlg-frame { padding: 11px 13px 7px; }
+  .pro-dlg-text { min-height: 34px; font-size: 14px; line-height: 1.32; }
+  .pro-phone-stage {
+    top: 32px;
+    bottom: 92px;
+    right: clamp(10px, 3vw, 28px);
+  }
+  .pro-phone-device {
+    width: min(318px, 64vw);
+    padding: 4px;
+    border-radius: 14px;
+  }
+  .pro-phone-chat {
+    padding: 4px 6px;
+    gap: 3px;
+  }
+  .pro-chat-msg {
+    padding: 3px 6px;
+    font-size: 10.2px;
+    line-height: 1.18;
+  }
   .pro-id-canvas { width: 58px; height: 74px; }
   .pro-reg-main { padding: 6px 10px; gap: 9px; grid-template-columns: 168px 1fr; }
   .pro-reg-top { padding: 5px 12px; }
@@ -888,18 +1193,59 @@ class PrologueOverlay {
   renderNightText() {
     const playerName = normalizePlayerName(this.nameDraft);
     const crush = getCrushProfile(this.gender);
+    const initial = crush.name.charAt(0).toUpperCase();
 
     const floatBubbleHtml = `
-      <div class="pro-float-msg">
-        <div class="pro-float-meta">${playerName.toUpperCase()} -> ${crush.name.toUpperCase()} (22:48)</div>
-        "Hey ${crush.name}! I finally made it to Cyber Academy too! Want to grab iced coffee after Orientation tomorrow? Just the two of us?"
+      <div class="pro-phone-stage" aria-label="Chat history with ${crush.name}">
+        <div class="pro-phone-device">
+          <div class="pro-phone-screen">
+            <div class="pro-phone-status">
+              <span>22:48</span>
+              <span class="pro-phone-notch"></span>
+              <span class="pro-phone-signals">
+                <span>5G</span>
+                <span class="pro-phone-bat"><span class="pro-phone-bat-fill"></span></span>
+              </span>
+            </div>
+            <div class="pro-phone-head">
+              <span class="pro-phone-back">&lt;</span>
+              <span class="pro-phone-avatar" style="background:${crush.accent};">${initial}</span>
+              <div class="pro-phone-contact">
+                <span class="pro-phone-name">${crush.name}</span>
+                <span class="pro-phone-handle">${crush.handle}</span>
+              </div>
+              <span class="pro-phone-app-tag">CHAT</span>
+            </div>
+            <div class="pro-phone-chat">
+              <div class="pro-chat-divider">1 YEAR AGO | SEP 12</div>
+              <div class="pro-chat-msg is-old-in">
+                <div>First week at Cyber Academy! Study hard so you can join me next year, ${playerName}!</div>
+                <div class="pro-chat-meta">${crush.name} | 16:04</div>
+              </div>
+              <div class="pro-chat-msg is-old-out">
+                <div>Deal! I'll pass the entrance exam and see you on campus next fall!</div>
+                <div class="pro-chat-meta">Read | 16:09</div>
+              </div>
+              <div class="pro-chat-divider is-now">TONIGHT | 22:48</div>
+              <div class="pro-chat-msg is-new-out">
+                <div>Hey ${crush.name}! I finally made it to Cyber Academy too! Want to grab iced coffee after Orientation tomorrow? Just the two of us?</div>
+                <div class="pro-chat-meta">Delivered | 22:48</div>
+              </div>
+            </div>
+            <div class="pro-phone-composer">
+              <span class="pro-phone-input-mock">Message ${crush.name}...</span>
+              <span class="pro-phone-send-mock">SEND</span>
+            </div>
+          </div>
+          <div class="pro-phone-homebar"></div>
+        </div>
       </div>
     `;
 
     this.renderCinemaScene({
       speaker: 'LAST NIGHT // DORM #04',
       accent: '#38bdf8',
-      text: `Right after unpacking your bags, you worked up the courage to send ${crush.name} a message before Orientation. Delivered... You set your phone on the desk and went to sleep.`,
+      text: `Right after unpacking your bags, you scrolled past last year's messages and worked up the courage to text ${crush.name} before Orientation. Delivered... You set your phone on the desk and went to sleep.`,
       nextLabel: 'DAY 1 MORNING',
       backStep: 2,
       floatBubbleHtml,

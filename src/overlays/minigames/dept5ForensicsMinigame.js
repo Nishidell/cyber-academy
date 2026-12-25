@@ -6,6 +6,37 @@
 import { DEPT5_DATA } from '../../data/chapters/dept5_forensics.js';
 import { soundManager } from '../../systems/SoundManager.js';
 
+const MAGIC_SAMPLE_FILES = [
+  {
+    id: 'pdf',
+    name: 'syllabus.pdf',
+    kind: 'PDF Document',
+    bytes: '25 50 44 46 2D 31 2E 37',
+    ascii: '%PDF-1.7'
+  },
+  {
+    id: 'png',
+    name: 'campus_map.png',
+    kind: 'PNG Image',
+    bytes: '89 50 4E 47 0D 0A 1A 0A',
+    ascii: '.PNG....'
+  },
+  {
+    id: 'jpg',
+    name: 'dorm_photo.jpg',
+    kind: 'JPEG / JFIF Image',
+    bytes: 'FF D8 FF E0 00 10 4A 46',
+    ascii: '....JFIF'
+  },
+  {
+    id: 'zip',
+    name: 'lab_bundle.zip',
+    kind: 'ZIP Archive',
+    bytes: '50 4B 03 04 14 00 00 00',
+    ascii: 'PK......'
+  }
+];
+
 export class Dept5ForensicsMinigame {
   constructor() {
     this.reset();
@@ -16,6 +47,7 @@ export class Dept5ForensicsMinigame {
     this.stage = 1; // 1 = Live Hex Repair, 2 = X-Ray Polyglot Peel, 3 = DNS Dish Radar, 4 = CyberChef Tray
     this.b0Idx = 0;
     this.b1Idx = 0;
+    this.refSampleId = null;
     this.bannerRestored = false;
     this.advanceTimer = null;
 
@@ -75,6 +107,7 @@ export class Dept5ForensicsMinigame {
     host.ensureStageGuide('dept5_hex');
     const b0 = DEPT5_DATA.hexByte0Options[this.b0Idx];
     const b1 = DEPT5_DATA.hexByte1Options[this.b1Idx];
+    const activeSample = MAGIC_SAMPLE_FILES.find((s) => s.id === this.refSampleId) || null;
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
@@ -84,19 +117,42 @@ export class Dept5ForensicsMinigame {
       <div class="mg-split">
         <div class="mg-split-vis">
           <div class="arc-canvas-wrap">
-            <canvas class="arc-canvas js-png-canvas" width="380" height="106"></canvas>
+            <canvas class="arc-canvas js-png-canvas" width="380" height="100"></canvas>
           </div>
         </div>
         <div class="mg-split-ctrl">
+          <div class="mg-ref-tray">
+            <div class="mg-ref-head">
+              <span>REFERENCE FOLDER (TAP ANY SAMPLE TO INSPECT MAGIC BYTES)</span>
+            </div>
+            <div class="mg-ref-files">
+              ${MAGIC_SAMPLE_FILES.map(
+                (sf) => `
+                <button
+                  type="button"
+                  class="mg-ref-file ${this.refSampleId === sf.id ? 'is-active' : ''} js-ref-file js-tool-btn"
+                  data-ref="${sf.id}"
+                >${sf.name}</button>
+              `
+              ).join('')}
+            </div>
+            <div class="mg-ref-viewer font-code">
+              ${
+                activeSample
+                  ? `<span>${activeSample.kind}:</span> <strong>${activeSample.bytes}</strong> <span class="mg-ref-ascii">[${activeSample.ascii}]</span>`
+                  : '<span class="mg-ref-placeholder">Tap any sample file above to inspect its real header bytes.</span>'
+              }
+            </div>
+          </div>
           <div class="mg-ticket" style="margin-bottom:0;padding:7px 10px;">
             <div class="mg-ticket-head" style="margin-bottom:6px;">
               <span class="mg-code">TAP PULSING BYTES TO CYCLE</span>
               <span class="mg-time">SIZE: 184 KB</span>
             </div>
             <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-              <button type="button" class="mg-toggle is-on mg-editable-cue js-b0" style="min-width:54px;font-size:13px;">${b0}</button>
-              <button type="button" class="mg-toggle is-on mg-editable-cue js-b1" style="min-width:54px;font-size:13px;">${b1}</button>
-              <span style="font-size:12px;font-weight:900;color:#ffffff;letter-spacing:1.2px;">4E  47  0D  0A  1A  0A</span>
+              <button type="button" class="mg-toggle is-on mg-editable-cue font-code js-b0" style="min-width:54px;font-size:14px;font-weight:800;">${b0}</button>
+              <button type="button" class="mg-toggle is-on mg-editable-cue font-code js-b1" style="min-width:54px;font-size:14px;font-weight:800;">${b1}</button>
+              <span class="font-code" style="font-size:13px;font-weight:800;color:#ffffff;letter-spacing:1.4px;">4E  47  0D  0A  1A  0A</span>
             </div>
           </div>
         </div>
@@ -109,6 +165,14 @@ export class Dept5ForensicsMinigame {
 
     const canvas = host.bodyEl.querySelector('.js-png-canvas');
     const ctx = canvas.getContext('2d');
+
+    host.bodyEl.querySelectorAll('.js-ref-file').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        soundManager.playSfx('tap');
+        this.refSampleId = this.refSampleId === btn.dataset.ref ? null : btn.dataset.ref;
+        host.render();
+      });
+    });
 
     host.bodyEl.querySelector('.js-b0').addEventListener('click', () => {
       if (this.bannerRestored) return;
@@ -211,7 +275,7 @@ export class Dept5ForensicsMinigame {
       ctx.lineWidth = 2;
       ctx.strokeRect(72, 22, 236, 62);
       ctx.fillStyle = '#4ade80';
-      ctx.font = 'bold 9px "Pixelify Sans", monospace';
+      ctx.font = 'bold 10px "Roboto Mono", Consolas, "DejaVu Sans Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText('HEADER VERIFIED: 89 50 4E 47', W / 2, 40);
       ctx.fillStyle = '#f8fafc';
@@ -239,15 +303,23 @@ export class Dept5ForensicsMinigame {
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 4: BINWALK X-RAY POLYGLOT PEEL</span>
-        <span>TAP A FILE COMPARTMENT TO CARVE</span>
+        <span>TAP A ZONE TO EXTRACT / PEEL</span>
+      </div>
+      <div class="mg-prompt-head">
+        OBJECTIVE: Find hidden appended data inside this polyglot PNG (184 KB for a 12 KB image). Tap a zone below to extract it!
       </div>
       <div class="arc-canvas-wrap mg-editable-cue">
-        <canvas class="arc-canvas js-xray-canvas" width="380" height="122" style="cursor:pointer;"></canvas>
+        <canvas class="arc-canvas js-xray-canvas" width="380" height="118" style="cursor:pointer;"></canvas>
+      </div>
+      <div class="mg-zone-legend">
+        <div class="mg-zone-item"><strong class="font-code">0x0000</strong> Start / visible PNG image pixel data</div>
+        <div class="mg-zone-item"><strong class="font-code">IEND</strong> Standard PNG end-of-file marker</div>
+        <div class="mg-zone-item"><strong class="font-code">TRAILING</strong> Extra bytes appended past IEND</div>
       </div>
       <div class="arc-pad-row">
-        <button type="button" class="arc-btn is-nav js-seg" data-idx="0" style="font-size:9.5px;">0x0000: IMAGE</button>
-        <button type="button" class="arc-btn is-nav js-seg" data-idx="1" style="font-size:9.5px;">0x2E80: IEND</button>
-        <button type="button" class="arc-btn is-nav js-seg" data-idx="2" style="font-size:9.5px;">0x2E8C: TRAILING</button>
+        <button type="button" class="arc-btn is-nav font-code js-seg" data-idx="0" style="font-size:9.5px;">EXTRACT 0x0000</button>
+        <button type="button" class="arc-btn is-nav font-code js-seg" data-idx="1" style="font-size:9.5px;">EXTRACT IEND</button>
+        <button type="button" class="arc-btn is-nav font-code js-seg" data-idx="2" style="font-size:9.5px;">EXTRACT TRAILING</button>
       </div>
     `;
     host.renderNotice();
@@ -309,7 +381,7 @@ export class Dept5ForensicsMinigame {
     ctx.fillStyle = '#facc15';
     ctx.fillRect(96, 42, 8, 8);
     ctx.fillStyle = '#f8fafc';
-    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
+    ctx.font = 'bold 9px "Roboto Mono", Consolas, "DejaVu Sans Mono", monospace';
     ctx.fillText('0x0000: PNG PIXELS', 74, 82);
     ctx.fillStyle = '#f1f5f9';
     ctx.fillText('(12 KB Visible)', 74, 94);
@@ -352,7 +424,7 @@ export class Dept5ForensicsMinigame {
 
     ctx.fillStyle = '#f1f5f9';
     ctx.font = 'bold 8px "Pixelify Sans", monospace';
-    ctx.fillText('TAP ANY COMPARTMENT ABOVE OR BUTTON BELOW TO SCAN', W / 2, 114);
+    ctx.fillText('TAP A COMPARTMENT ABOVE OR EXTRACT BUTTON BELOW', W / 2, 112);
   }
 
   // --- STAGE 2A: ANIMATED ROOFTOP SATELLITE DISH DNS RADAR ARCADE ---
@@ -368,11 +440,14 @@ export class Dept5ForensicsMinigame {
         <span>STAGE 3 / 4: SATELLITE DISH DNS RADAR</span>
         <span>CAPTURED: ${this.caughtChunks.length} / 4</span>
       </div>
-      <div class="arc-canvas-wrap">
-        <canvas class="arc-canvas js-dns-canvas" width="380" height="156"></canvas>
+      <div class="mg-dns-brief">
+        <strong>DNS EXFIL TARGET:</strong> Catch 4 chunked subdomains sent to unknown external suffix <code class="font-code">*.exfil.lab</code> on the <strong>DNS</strong> lane. Ignore normal campus traffic (<code class="font-code">*.academy.edu</code> / <code class="font-code">*.local</code>).
       </div>
-      <div style="font-size:10px;color:#7dd3fc;margin-bottom:6px;text-align:center;font-weight:800;">
-        REASSEMBLED: <span class="js-dns-buf">${caughtStr}</span>
+      <div class="arc-canvas-wrap">
+        <canvas class="arc-canvas js-dns-canvas" width="380" height="148"></canvas>
+      </div>
+      <div style="font-size:10px;color:#7dd3fc;margin-bottom:5px;text-align:center;font-weight:800;">
+        REASSEMBLED: <span class="font-code js-dns-buf">${caughtStr}</span>
       </div>
       <div class="arc-pad-row">
         <button type="button" class="arc-btn is-nav js-up">UP ^</button>
@@ -586,7 +661,7 @@ export class Dept5ForensicsMinigame {
       ctx.fillRect(px + 4, py - 5, 3, 10);
       ctx.fillRect(px + 8, py - 2, 3, 7);
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
+      ctx.font = 'bold 9px "Roboto Mono", Consolas, "DejaVu Sans Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(p.label, px + 62, py + 3);
     }

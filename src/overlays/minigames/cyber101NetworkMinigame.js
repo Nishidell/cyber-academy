@@ -1,6 +1,7 @@
 // Act 1 Station 101-C: How the Internet Works (IP, MAC, DNS, HTTPS & Numbered Port Doors 22/53/80/443!)
 import { CYBER101_C_DATA } from '../../data/chapters/cyber101_fundamentals.js';
 import { soundManager } from '../../systems/SoundManager.js';
+import { shuffleArray, shuffleNoRepeat } from '../../utils/shuffle.js';
 
 const PORT_DOORS = [
   { port: '22', proto: 'SSH' },
@@ -11,6 +12,9 @@ const PORT_DOORS = [
 
 export class Cyber101NetworkMinigame {
   constructor() {
+    this.lastStreetSig = '';
+    this.lastVisitorSig = '';
+    this.lastDoorSig = '';
     this.reset();
   }
 
@@ -20,6 +24,29 @@ export class Cyber101NetworkMinigame {
     this.portIdx = 0;
     this.solvedLandmarks = new Set();
     this.openedPorts = new Set();
+
+    const streetRes = shuffleNoRepeat(
+      CYBER101_C_DATA.streetItems,
+      (x) => x.answer,
+      this.lastStreetSig
+    );
+    this.lastStreetSig = streetRes.signature;
+    this.streetDeck = streetRes.list.map((item) => ({
+      ...item,
+      options: shuffleArray(item.options)
+    }));
+
+    const visitorRes = shuffleNoRepeat(
+      CYBER101_C_DATA.portVisitors,
+      (x) => x.port,
+      this.lastVisitorSig
+    );
+    this.lastVisitorSig = visitorRes.signature;
+    this.visitorDeck = visitorRes.list;
+
+    const doorRes = shuffleNoRepeat(PORT_DOORS, (d) => d.port, this.lastDoorSig);
+    this.lastDoorSig = doorRes.signature;
+    this.portDoors = doorRes.list;
   }
 
   cleanup() {}
@@ -32,7 +59,7 @@ export class Cyber101NetworkMinigame {
   // --- STAGE 1 / 2: CYBER STREET-MAP OF THE INTERNET ---
   renderStreetMap(host) {
     host.ensureStageGuide('c101_net');
-    const items = CYBER101_C_DATA.streetItems;
+    const items = this.streetDeck;
     const cur = items[this.streetIdx];
     if (!cur) {
       this.stage = 2;
@@ -139,7 +166,7 @@ export class Cyber101NetworkMinigame {
   // --- STAGE 2 / 2: NUMBERED PORT DOORS (22 / 53 / 80 / 443) ---
   renderPortHallway(host) {
     host.ensureStageGuide('c101_ports');
-    const visitors = CYBER101_C_DATA.portVisitors;
+    const visitors = this.visitorDeck;
     const cur = visitors[this.portIdx];
     if (!cur) {
       host.complete(host.getHearts());
@@ -147,12 +174,20 @@ export class Cyber101NetworkMinigame {
     }
 
     const pct = Math.round((this.portIdx / visitors.length) * 100);
+    const doorBtnsHtml = this.portDoors
+      .map(
+        (d) =>
+          `<button type="button" class="arc-btn is-nav font-code js-door" data-p="${d.port}" style="font-size:10px;">PORT ${d.port}</button>`
+      )
+      .join('');
+
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: NUMBERED SERVER PORT DOORS</span>
         <span>VISITOR ${this.portIdx + 1} / ${visitors.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
+      <div class="mg-prompt-head">Which port should this case scenario go to?</div>
       <div class="mg-split">
         <div class="mg-split-vis">
           <div class="arc-canvas-wrap mg-editable-cue" style="margin-bottom:7px;">
@@ -170,12 +205,7 @@ export class Cyber101NetworkMinigame {
           </div>
         </div>
       </div>
-      <div class="arc-pad-row">
-        <button type="button" class="arc-btn is-nav js-door" data-p="22" style="font-size:9.5px;">PORT 22</button>
-        <button type="button" class="arc-btn is-nav js-door" data-p="53" style="font-size:9.5px;">PORT 53</button>
-        <button type="button" class="arc-btn is-nav js-door" data-p="80" style="font-size:9.5px;">PORT 80</button>
-        <button type="button" class="arc-btn is-nav js-door" data-p="443" style="font-size:9.5px;">PORT 443</button>
-      </div>
+      <div class="arc-pad-row">${doorBtnsHtml}</div>
     `;
     host.renderNotice();
 
@@ -207,7 +237,7 @@ export class Cyber101NetworkMinigame {
       const rect = cv.getBoundingClientRect();
       const rx = ((e.clientX - rect.left) / rect.width) * cv.width;
       const idx = Math.max(0, Math.min(3, Math.floor((rx - 14) / 90)));
-      pickDoor(PORT_DOORS[idx].port);
+      pickDoor(this.portDoors[idx].port);
     });
   }
 
@@ -219,7 +249,7 @@ export class Cyber101NetworkMinigame {
     ctx.fillStyle = '#0f172a';
     ctx.fillRect(0, H - 12, W, 12);
 
-    PORT_DOORS.forEach((d, idx) => {
+    this.portDoors.forEach((d, idx) => {
       const dx = 18 + idx * 90;
       const opened = this.openedPorts.has(d.port);
       // Door frame
@@ -239,7 +269,7 @@ export class Cyber101NetworkMinigame {
 
       // Door number label (100% neutral - player picks from memory of the Big 4 Ports!)
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 13px "Pixelify Sans", monospace';
+      ctx.font = 'bold 13px "Roboto Mono", Consolas, "DejaVu Sans Mono", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(`:${d.port}`, dx + 36, 46);
       ctx.fillStyle = opened ? '#86efac' : '#94a3b8';

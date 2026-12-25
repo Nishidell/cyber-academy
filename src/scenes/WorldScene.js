@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { DialogueBox } from '../systems/DialogueBox.js';
+import { WorldHud } from '../systems/WorldHud.js';
 import { CutsceneDirector } from '../systems/CutsceneDirector.js';
 import { saveManager } from '../systems/SaveManager.js';
 import { soundManager } from '../systems/SoundManager.js';
@@ -62,7 +63,8 @@ const MAP_TITLES = {
   soc_2f: 'DEPT 6 2F: BLUE SHIELD CEREMONY HALL',
   west_street: 'UNIVERSITY WEST STREET',
   west_gymnasium: 'GYMNASIUM & CYBER EXPO',
-  west_archives: 'METRO ARCHIVES & LIBRARY',
+  west_archives: 'METRO ARCHIVES 1F: LIBRARY',
+  west_archives_2f: 'METRO ARCHIVES 2F: RARE STACKS',
   west_annex: 'SECURITY DEFENSE ANNEX',
   west_konbini: 'BYTE MART 24H'
 };
@@ -112,6 +114,7 @@ export class WorldScene extends Phaser.Scene {
     this.walkingNpcs = [];
     this.activeTarget = null;
     this.dialogueBox = null;
+    this.worldHud = null;
     this.savedPosition = null;
     this.saveToastTimer = null;
     this.isTransitioning = false;
@@ -178,13 +181,15 @@ export class WorldScene extends Phaser.Scene {
     touchControls.setGameplayHudVisible(true);
     touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
 
-    // Play selected Campus Radio track + subtle sunlit outdoor birdsong on open plazas
-    const isOutdoor =
-      this.mapKey === 'campus_quad' ||
-      this.mapKey === 'south_campus' ||
-      this.mapKey === 'west_street';
+    // Play selected Campus Radio track + zone-specific outdoor ambience (birdsong on campus, city mix on West Street)
+    const ambienceMode =
+      this.mapKey === 'west_street'
+        ? 'city'
+        : this.mapKey === 'campus_quad' || this.mapKey === 'south_campus'
+          ? 'campus'
+          : 'none';
     soundManager.playBgm();
-    soundManager.setOutdoorAmbience(isOutdoor);
+    soundManager.setZoneAmbience(ambienceMode);
 
     if (!this.cache.tilemap.exists(this.mapKey)) {
       console.warn(`[WorldScene] Map "${this.mapKey}" not yet cached; reloading BootScene.`);
@@ -257,6 +262,7 @@ export class WorldScene extends Phaser.Scene {
       touchControls.setDialogueMode(false);
       this.cutscene?.destroy();
       this.dialogueBox?.destroy();
+      this.worldHud?.destroy();
     });
   }
 
@@ -325,6 +331,15 @@ export class WorldScene extends Phaser.Scene {
 
     for (const obj of objectLayer.objects) {
       const props = extractProperties(obj.properties);
+
+      if (obj.type === 'collider') {
+        const cw = Math.max(2, obj.width || 8);
+        const ch = Math.max(2, obj.height || 8);
+        const box = this.add.rectangle(obj.x + cw / 2, obj.y + ch / 2, cw, ch, 0x000000, 0);
+        this.physics.add.existing(box, true);
+        this.colliders.add(box);
+        continue;
+      }
 
       if (obj.type === 'nature') {
         this.spawnNatureObject(obj, props);
@@ -544,7 +559,7 @@ export class WorldScene extends Phaser.Scene {
       npcSprite.play(`${spriteKey}-idle-${facing}`);
     }
 
-    const bodyBox = this.add.rectangle(cx, cy + 2, 12, 10, 0x000000, 0);
+    const bodyBox = this.add.rectangle(cx, cy + 4, 10, 6, 0x000000, 0);
     this.physics.add.existing(bodyBox, true);
     this.colliders.add(bodyBox);
 
@@ -608,7 +623,7 @@ export class WorldScene extends Phaser.Scene {
         npcSprite.setDepth(DEPTH_Y_BASE + startY + 8);
         interactable.x = startX;
         interactable.y = startY;
-        bodyBox.setPosition(startX, startY + 2);
+        bodyBox.setPosition(startX, startY + 4);
         bodyBox.body?.updateFromGameObject();
         npcSprite.play(
           checkingPhone ? `${spriteKey}-phone` : `${spriteKey}-idle-${initFacing}`,
@@ -786,91 +801,8 @@ export class WorldScene extends Phaser.Scene {
 
   createHud() {
     const title = MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase();
-    this.locationBg = this.add
-      .rectangle(6, 4, 80, 10, 0x060d19, 0.86)
-      .setOrigin(0, 0)
-      .setStrokeStyle(1, 0x2b4c7e)
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD - 1);
-
-    this.locationBadge = this.add
-      .text(10, 5, title, {
-        fontFamily: "'Pixelify Sans', monospace",
-        fontSize: '7.5px',
-        fontStyle: 'bold',
-        color: '#7dd3fc'
-      })
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD);
-    this.locationBg.setSize(this.locationBadge.width + 8, 10);
-
-    // Top-center building banner shown automatically when walking near a building sign
-    const centerX = Math.round(this.scale.width / 2);
-    this.zoneBannerBg = this.add
-      .rectangle(centerX, 13, 180, 14, 0x060d19, 0.94)
-      .setStrokeStyle(1, 0x38bdf8)
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD + 2)
-      .setVisible(false);
-
-    this.zoneBannerText = this.add
-      .text(centerX, 13, '', {
-        fontFamily: "'Pixelify Sans', monospace",
-        fontSize: '8px',
-        fontStyle: 'bold',
-        color: '#ffffff'
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD + 3)
-      .setVisible(false);
-
-    // Bottom-center interaction prompt (plain outlined text, opposite the top-center zone banner)
-    this.nearHint = this.add
-      .text(centerX, Math.round(this.scale.height - 12), '[E] INTERACT', {
-        fontFamily: "'Pixelify Sans', monospace",
-        fontSize: '9px',
-        fontStyle: 'bold',
-        color: '#ffffff',
-        stroke: '#060d19',
-        strokeThickness: 2.5
-      })
-      .setOrigin(0.5)
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD + 3)
-      .setVisible(false);
-
-    // Ultra-compact Current Quest tracker pill right beneath the location badge (total HUD height = 26px)
-    this.questBg = this.add
-      .rectangle(6, 15, 100, 10, 0x0f172a, 0.88)
-      .setOrigin(0, 0)
-      .setStrokeStyle(1, 0x2b4c7e)
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD - 1);
-
-    this.questBadge = this.add
-      .text(10, 16, '', {
-        fontFamily: "'Pixelify Sans', monospace",
-        fontSize: '7.5px',
-        color: '#fef08a'
-      })
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD);
-
-    // Brief offline save toast badge neatly beneath the quest pill
-    this.saveToast = this.add
-      .text(6, 27, 'SAVED', {
-        fontFamily: "'Silkscreen', 'Pixelify Sans', monospace",
-        fontSize: '6.5px',
-        fontStyle: 'bold',
-        color: '#052e16',
-        backgroundColor: '#4ade80',
-        padding: { x: 4, y: 1 }
-      })
-      .setScrollFactor(0)
-      .setDepth(DEPTH_HUD + 1)
-      .setVisible(false);
-
+    this.worldHud = new WorldHud();
+    this.worldHud.setLocation(title);
     this.layoutHud();
   }
 
@@ -904,9 +836,8 @@ export class WorldScene extends Phaser.Scene {
     const seals = this.registry.get('earnedSeals') || [];
     const quest = getActiveQuest(flags, seals);
 
-    if (this.questBadge) {
-      this.questBadge.setText(`QUEST: ${quest.title}`);
-      this.questBg?.setSize(this.questBadge.width + 8, 10);
+    if (this.worldHud) {
+      this.worldHud.setQuest(`QUEST: ${quest.title}`);
     }
 
     if (!this.questMarker) return;
@@ -926,10 +857,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   layoutHud() {
-    const centerX = Math.round(this.scale.width / 2);
-    this.zoneBannerBg?.setPosition(centerX, 14);
-    this.zoneBannerText?.setPosition(centerX, 14);
-    this.nearHint?.setPosition(centerX, Math.round(this.scale.height - 14));
+    // Native DOM WorldHud responds directly to CSS viewport safe areas
   }
 
   update(time, delta) {
@@ -958,7 +886,7 @@ export class WorldScene extends Phaser.Scene {
     if (overlayActive) {
       this.player.setVelocity(0, 0);
       this.pauseWalkingNpcAnims();
-      this.nearHint.setVisible(false);
+      this.worldHud?.setNearHint('');
       touchControls.setDialogueMode(false);
       touchControls.consumeAction();
       return;
@@ -970,7 +898,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.cutscene?.isPlaying) {
       this.player.setVelocity(0, 0);
       this.pauseWalkingNpcAnims();
-      this.nearHint.setVisible(false);
+      this.worldHud?.setNearHint('');
       touchControls.setDialogueMode(true);
       if (this.dialogueBox.isOpen && actionPressed) {
         this.dialogueBox.advance();
@@ -983,7 +911,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.dialogueBox.isOpen) {
       this.player.setVelocity(0, 0);
       this.pauseWalkingNpcAnims();
-      this.nearHint.setVisible(false);
+      this.worldHud?.setNearHint('');
       const animPrefix = this.anims.exists(`${CUSTOM_PLAYER_ANIM_PREFIX}-idle-${this.facing}`)
         ? CUSTOM_PLAYER_ANIM_PREFIX
         : 'player';
@@ -1034,14 +962,9 @@ export class WorldScene extends Phaser.Scene {
     this.activeZoneTitle = matched;
 
     if (matched) {
-      this.zoneBannerText.setText(matched);
-      const boxWidth = Math.max(96, this.zoneBannerText.width + 16);
-      this.zoneBannerBg.setSize(boxWidth, 16);
-      this.zoneBannerBg.setVisible(true);
-      this.zoneBannerText.setVisible(true);
+      this.worldHud?.setZoneBanner(matched);
     } else {
-      this.zoneBannerBg.setVisible(false);
-      this.zoneBannerText.setVisible(false);
+      this.worldHud?.setZoneBanner('');
     }
   }
 
@@ -1347,10 +1270,9 @@ export class WorldScene extends Phaser.Scene {
 
     if (closest) {
       const prefix = closest.kind === 'door' ? '[E] GO:' : '[E]';
-      this.nearHint.setText(`${prefix} ${closest.label}`);
-      this.nearHint.setVisible(true);
+      this.worldHud?.setNearHint(`${prefix} ${closest.label}`);
     } else {
-      this.nearHint.setVisible(false);
+      this.worldHud?.setNearHint('');
     }
   }
 
@@ -2466,12 +2388,12 @@ export class WorldScene extends Phaser.Scene {
     if (result.ok) {
       this.registry.set('savedAt', result.data.savedAt);
       this.registry.set('saveChecksum', result.data.checksum);
-      if (showToast && this.saveToast) {
+      if (showToast && this.worldHud) {
         soundManager.playSfx('save');
-        this.saveToast.setVisible(true);
+        this.worldHud.setSaveToastVisible(true);
         if (this.saveToastTimer) this.saveToastTimer.remove(false);
         this.saveToastTimer = this.time.delayedCall(1500, () => {
-          this.saveToast?.setVisible(false);
+          this.worldHud?.setSaveToastVisible(false);
         });
       }
     }
@@ -2733,7 +2655,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.isTransitioning) return;
     this.isTransitioning = true;
     this.player?.setVelocity(0, 0);
-    this.nearHint?.setVisible(false);
+    this.worldHud?.setNearHint('');
     touchControls.reset();
 
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {

@@ -2,9 +2,23 @@
 // Teaches Confidentiality/Integrity/Availability, Phishing, Smishing, Vishing, Scareware, & Public Wi-Fi!
 import { CYBER101_B_DATA } from '../../data/chapters/cyber101_fundamentals.js';
 import { soundManager } from '../../systems/SoundManager.js';
+import { shuffleArray, shuffleNoRepeat } from '../../utils/shuffle.js';
+
+const CIA_BUTTONS = [
+  { pillar: 'C', label: '[C] CONFIDENTIAL' },
+  { pillar: 'I', label: '[I] INTEGRITY' },
+  { pillar: 'A', label: '[A] AVAILABILITY' }
+];
+
+const SCAM_BUTTONS = [
+  { id: 'safe', label: 'SAFE / LEGITIMATE', isScam: false, cls: 'is-safe' },
+  { id: 'scam', label: 'SCAM / UNSAFE WI-FI', isScam: true, cls: 'is-danger' }
+];
 
 export class Cyber101ThreatsMinigame {
   constructor() {
+    this.lastCiaSig = '';
+    this.lastThreatSig = '';
     this.reset();
   }
 
@@ -13,6 +27,28 @@ export class Cyber101ThreatsMinigame {
     this.ciaIdx = 0;
     this.threatIdx = 0;
     this.lastPillarFlash = null;
+
+    const ciaShuffled = shuffleNoRepeat(
+      CYBER101_B_DATA.ciaItems,
+      (x) => x.title,
+      this.lastCiaSig
+    );
+    this.lastCiaSig = ciaShuffled.signature;
+    this.ciaDeck = ciaShuffled.list.map((item) => ({
+      ...item,
+      btnOrder: shuffleArray(CIA_BUTTONS)
+    }));
+
+    const threatShuffled = shuffleNoRepeat(
+      CYBER101_B_DATA.threatCards,
+      (x) => x.headline,
+      this.lastThreatSig
+    );
+    this.lastThreatSig = threatShuffled.signature;
+    this.threatDeck = threatShuffled.list.map((card) => ({
+      ...card,
+      btnOrder: shuffleArray(SCAM_BUTTONS)
+    }));
   }
 
   cleanup() {}
@@ -25,7 +61,7 @@ export class Cyber101ThreatsMinigame {
   // --- STAGE 1 / 2: CIA TRIAD 3-SHIELD SORTER ---
   renderCiaSorter(host) {
     host.ensureStageGuide('c101_cia');
-    const items = CYBER101_B_DATA.ciaItems;
+    const items = this.ciaDeck;
     const cur = items[this.ciaIdx];
     if (!cur) {
       this.stage = 2;
@@ -34,6 +70,13 @@ export class Cyber101ThreatsMinigame {
     }
 
     const pct = Math.round((this.ciaIdx / items.length) * 100);
+    const ciaBtnsHtml = cur.btnOrder
+      .map(
+        (b) =>
+          `<button type="button" class="arc-btn is-nav js-cia" data-p="${b.pillar}" style="font-size:9.5px;">${b.label}</button>`
+      )
+      .join('');
+
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 1 / 2: THE CIA TRIAD (3 GOLDEN SHIELDS)</span>
@@ -57,11 +100,7 @@ export class Cyber101ThreatsMinigame {
           </div>
         </div>
       </div>
-      <div class="arc-pad-row">
-        <button type="button" class="arc-btn is-nav js-cia" data-p="C" style="font-size:9.5px;">[C] CONFIDENTIAL</button>
-        <button type="button" class="arc-btn is-nav js-cia" data-p="I" style="font-size:9.5px;">[I] INTEGRITY</button>
-        <button type="button" class="arc-btn is-nav js-cia" data-p="A" style="font-size:9.5px;">[A] AVAILABILITY</button>
-      </div>
+      <div class="arc-pad-row">${ciaBtnsHtml}</div>
     `;
     host.renderNotice();
 
@@ -132,7 +171,7 @@ export class Cyber101ThreatsMinigame {
   // --- STAGE 2 / 2: INTERNET SCAMS & PUBLIC WI-FI SAFETY DECK ---
   renderThreatDeck(host) {
     host.ensureStageGuide('c101_scams');
-    const deck = CYBER101_B_DATA.threatCards;
+    const deck = this.threatDeck;
     const card = deck[this.threatIdx];
     if (!card) {
       host.complete(host.getHearts());
@@ -140,6 +179,15 @@ export class Cyber101ThreatsMinigame {
     }
 
     const pct = Math.round((this.threatIdx / deck.length) * 100);
+    const scamBtnsHtml = card.btnOrder
+      .map(
+        (b) =>
+          `<button type="button" class="arc-btn ${b.cls} js-scam-opt" data-scam="${
+            b.isScam ? '1' : '0'
+          }">${b.label}</button>`
+      )
+      .join('');
+
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: INTERNET SCAMS &amp; WI-FI SAFETY</span>
@@ -163,10 +211,7 @@ export class Cyber101ThreatsMinigame {
           </div>
         </div>
       </div>
-      <div class="arc-pad-row">
-        <button type="button" class="arc-btn is-safe js-safe">SAFE / LEGITIMATE</button>
-        <button type="button" class="arc-btn is-danger js-scam">SCAM / UNSAFE WI-FI</button>
-      </div>
+      <div class="arc-pad-row">${scamBtnsHtml}</div>
     `;
     host.renderNotice();
 
@@ -188,8 +233,9 @@ export class Cyber101ThreatsMinigame {
       }
     };
 
-    host.bodyEl.querySelector('.js-safe').addEventListener('click', () => judge(false));
-    host.bodyEl.querySelector('.js-scam').addEventListener('click', () => judge(true));
+    host.bodyEl.querySelectorAll('.js-scam-opt').forEach((btn) => {
+      btn.addEventListener('click', () => judge(btn.dataset.scam === '1'));
+    });
   }
 
   drawChannelVisual(ctx, W, H, card) {

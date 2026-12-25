@@ -57,6 +57,17 @@ function makeTriageEvents(crush) {
   ];
 }
 
+const ROTATED_PASSWORDS = [
+  'K1osk!Sh1eld#84Vx',
+  'C4mpus!Vault#92Mz',
+  'Or1ent!Guard#67Qp',
+  'Blue!Sh1eld#53Nw'
+];
+
+function pickRotatedPassword() {
+  return ROTATED_PASSWORDS[Math.floor(Math.random() * ROTATED_PASSWORDS.length)];
+}
+
 function makeInitialSwitches(crush) {
   return {
     accounts: [
@@ -65,7 +76,8 @@ function makeInitialSwitches(crush) {
       { id: crush.account, role: 'Cadet Student', active: true, admin: false, wantActive: true, wantAdmin: false },
       { id: 'phantom_guest', role: 'Unknown Setup Acct', active: true, admin: true, wantActive: false, wantAdmin: false }
     ],
-    defaultPwdRotated: false
+    defaultPwdRotated: false,
+    rotatedPwd: ''
   };
 }
 
@@ -78,7 +90,8 @@ export class Dept1Minigame {
 
   reset() {
     this.cleanup();
-    this.stage = 'triage'; // 'triage' -> 'switchboard'
+    this.stage = 'intro'; // 'intro' -> 'triage' -> 'switchboard'
+    this.introFlagged = false;
     this.eventIdx = 0;
     this.crush = null;
     this.events = null;
@@ -127,11 +140,118 @@ export class Dept1Minigame {
   render(host) {
     this.cleanup();
     this.ensureSynced(host);
-    if (this.stage === 'triage') {
+    if (this.stage === 'intro') {
+      this.renderLogIntro(host);
+    } else if (this.stage === 'triage') {
       this.renderFallingSorter(host);
     } else {
       this.renderSwitchboard(host);
     }
+  }
+
+  // --- PRE-GAME BRIEFING: SPOT UNVERIFIED ACCOUNT BEFORE FALLING LOGS ---
+  renderLogIntro(host) {
+    host.ensureStageGuide('dept1_intro');
+    const roster = [
+      {
+        id: 'dean.vera',
+        role: 'Academy Director',
+        meta: 'Verified Staff | Enrolled 2019 | Normal logins (4624)',
+        isSuspect: false,
+        safeNote: 'dean.vera is the verified Academy Director on the official roster. Normal logins for dean.vera go LEFT (Approve).'
+      },
+      {
+        id: 'kai.chen',
+        role: 'Freshman Cadet',
+        meta: 'Verified Student | Dorm #04 | 1x password typo (4625) is harmless',
+        isSuspect: false,
+        safeNote: 'kai.chen is a verified Freshman Cadet on the official roster. A single login typo (4625) is ordinary human error.'
+      },
+      {
+        id: this.crush.account,
+        role: 'Upperclassman Cadet',
+        meta: `Verified Student | Year 2 | Normal campus login (4624)`,
+        isSuspect: false,
+        safeNote: `${this.crush.account} (${this.crush.name}) is a verified Year 2 student on the official campus roster.`
+      },
+      {
+        id: 'phantom_guest',
+        role: 'Unknown Setup Account',
+        meta: 'UNVERIFIED! Created today 08:14 (Event 4720) + Added to Admins (4732)',
+        isSuspect: true
+      }
+    ];
+
+    host.bodyEl.innerHTML = `
+      <div class="mg-stage-bar">
+        <span>PRE-CHECK: CAMPUS ACCOUNT DIRECTORY</span>
+        <span>${this.introFlagged ? 'RED FLAG IDENTIFIED!' : 'TAP THE UNVERIFIED ACCOUNT'}</span>
+      </div>
+      <div class="mg-prompt-head">
+        Before sorting live logs, compare the verified Campus Roster against today's new entries. Tap the suspicious entry to flag it:
+      </div>
+      <div class="mg-roster-grid js-roster-grid"></div>
+      ${
+        this.introFlagged
+          ? `<div class="mg-callout-ok">
+              <strong>RED FLAG CONFIRMED (phantom_guest):</strong> Not on the Campus Roster! Silently created via Event <strong>4720</strong> and escalated to Admins via <strong>4732</strong>. In the chute next: steer verified users <strong>LEFT (APPROVE)</strong> and <strong>phantom_guest RIGHT (QUARANTINE)</strong>!
+            </div>`
+          : ''
+      }
+      <div class="term-actions">
+        <button type="button" class="term-submit-btn ${this.introFlagged ? 'mg-tap-cue' : ''} js-start-triage" ${
+          this.introFlagged ? '' : 'disabled'
+        }>
+          ${
+            this.introFlagged
+              ? 'LAUNCH FALLING LOG SORTER -&gt;'
+              : 'TAP THE SUSPICIOUS ENTRY ABOVE FIRST'
+          }
+        </button>
+      </div>
+    `;
+
+    const grid = host.bodyEl.querySelector('.js-roster-grid');
+    for (const acc of roster) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const flagged = this.introFlagged && acc.isSuspect;
+      btn.className = `mg-roster-card ${flagged ? 'is-flagged' : ''}`;
+      btn.innerHTML = `
+        <div class="mg-roster-top">
+          <strong class="font-code">${acc.id}</strong>
+          <span class="mg-roster-role">${acc.role}</span>
+        </div>
+        <div class="mg-roster-meta">${acc.meta}</div>
+        ${flagged ? '<span class="mg-caught-tag">[RED FLAG -> QUARANTINE!]</span>' : ''}
+      `;
+      btn.addEventListener('click', () => {
+        if (acc.isSuspect) {
+          soundManager.playSfx('interact');
+          this.introFlagged = true;
+          host.setNotice(
+            'Red flag spotted! phantom_guest is an unauthorized account created via 4720 & 4732. Tap LAUNCH FALLING LOG SORTER below!',
+            true
+          );
+          host.render();
+        } else {
+          soundManager.playSfx('tap');
+          host.setNotice(acc.safeNote, false);
+          host.render();
+        }
+      });
+      grid.appendChild(btn);
+    }
+
+    host.bodyEl.querySelector('.js-start-triage').addEventListener('click', () => {
+      if (!this.introFlagged) return;
+      soundManager.playSfx('interact');
+      this.stage = 'triage';
+      host.setNotice(null);
+      host.render();
+    });
+
+    host.renderNotice();
   }
 
   renderFallingSorter(host) {
@@ -588,21 +708,44 @@ export class Dept1Minigame {
     }
 
     const globalEl = host.bodyEl.querySelector('.mg-sw-global');
+    const rotated = this.sw.defaultPwdRotated;
+    const newPwd = this.sw.rotatedPwd || ROTATED_PASSWORDS[0];
     globalEl.innerHTML = `
-      <div class="mg-sw-row">
-        <div class="mg-sw-meta">
-          <strong>kiosk_setup Password ("Welcome2026!")</strong>
-          <span>Onboarding credential setting</span>
+      <div class="mg-sw-row ${rotated ? 'is-pwd-rotated' : ''}">
+        <div class="mg-sw-meta" style="gap:2px;">
+          <strong>
+            kiosk_setup Password:
+            ${
+              rotated
+                ? `<span class="mg-pwd-old font-code">Welcome2026!</span> -&gt; <span class="mg-pwd-new font-code">${newPwd}</span>`
+                : `<span class="mg-pwd-warn font-code">Welcome2026!</span> (Factory Default)`
+            }
+          </strong>
+          <span>
+            ${
+              rotated
+                ? 'Rotated to a unique 16-char password so attackers cannot reuse shared setup credentials.'
+                : 'Shared factory default password! Rotate to replace it with a strong unique credential.'
+            }
+          </span>
         </div>
-        <button type="button" class="mg-toggle ${this.sw.defaultPwdRotated ? 'is-on' : 'is-off'} js-pwd">
-          ${this.sw.defaultPwdRotated ? 'ROTATED' : 'DEFAULT'}
+        <button type="button" class="mg-toggle ${rotated ? 'is-on' : 'is-off'} js-pwd">
+          ${rotated ? 'ROTATED' : 'ROTATE'}
         </button>
       </div>
     `;
     globalEl.querySelector('.js-pwd').addEventListener('click', () => {
-      soundManager.playSfx('tap');
+      soundManager.playSfx('interact');
       this.sw.defaultPwdRotated = !this.sw.defaultPwdRotated;
-      host.setNotice(null);
+      if (this.sw.defaultPwdRotated && !this.sw.rotatedPwd) {
+        this.sw.rotatedPwd = pickRotatedPassword();
+      }
+      host.setNotice(
+        this.sw.defaultPwdRotated
+          ? `Rotated kiosk_setup from weak default "Welcome2026!" to unique strong password "${this.sw.rotatedPwd}"!`
+          : 'Reverted kiosk_setup back to factory default "Welcome2026!" (unsafe!).',
+        this.sw.defaultPwdRotated
+      );
       host.render();
     });
 

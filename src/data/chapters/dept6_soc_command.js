@@ -59,74 +59,89 @@ export const DEPT6_DATA = {
   evidencePairs: [
     {
       id: 'p_mac',
-      leftCode: 'A1 // HOST MAC',
-      leftTitle: 'PC #04 -> AA:42:7C',
-      leftSub: '09:46 Script Source',
-      rightCode: 'B1 // DHCP LEASE',
-      rightTitle: 'AA:42:7C -> {CRUSH_ACCT}',
-      rightSub: 'Campus Wi-Fi Registry',
-      okMsg: 'String #1 Linked! MAC AA:42:7C ties the Study Annex script directly to {CRUSH}\'s registered laptop!',
-      wrongHint: 'Match Host MAC AA:42:7C with the DHCP Lease record carrying that exact same hardware MAC!'
+      leftCode: 'ARTIFACT 1 | NETWORK ALERT',
+      leftTitle: 'Host: Study Annex PC #04',
+      leftSub: 'MAC: AA:42:7C | Time: 09:46',
+      rightCode: 'RECORD A | WI-FI DHCP LEASE',
+      rightTitle: 'MAC: AA:42:7C',
+      rightSub: 'Laptop Owner: {CRUSH_ACCT}',
+      okMsg: 'Linked! Hardware MAC AA:42:7C ties Study Annex PC #04 directly to {CRUSH}\'s registered laptop!',
+      wrongHint: 'Look for the matching shared hardware ID: find the Campus Wi-Fi DHCP Lease carrying MAC: AA:42:7C!'
     },
     {
       id: 'p_badge',
-      leftCode: 'A2 // DOOR SENSOR',
-      leftTitle: 'Study Annex Swipe',
-      leftSub: '09:41 - 09:50 Window',
-      rightCode: 'B2 // BADGE LOG',
-      rightTitle: 'ID #{CRUSH_ACCT}',
-      rightSub: 'Solo Annex Entry 09:41',
-      okMsg: 'String #2 Linked! Physical Badge Log confirms {CRUSH} was the ONLY student inside Study Annex at 09:46!',
-      wrongHint: 'Match the Study Annex Door Sensor timestamp (09:41-09:50) with the physical Student ID Badge Swipe!'
+      leftCode: 'ARTIFACT 2 | DOOR SENSOR',
+      leftTitle: 'Room: Study Annex',
+      leftSub: 'Time: 09:41 - 09:50 Window',
+      rightCode: 'RECORD B | ID BADGE LOG',
+      rightTitle: 'Room: Study Annex (Solo Entry)',
+      rightSub: 'Time: 09:41 | ID: {CRUSH_ACCT}',
+      okMsg: 'Linked! Physical ID Badge Log confirms {CRUSH} was the ONLY student inside Study Annex at 09:41 - 09:50!',
+      wrongHint: 'Look for the matching room and timestamp: find the ID Badge Log showing Study Annex entry at Time: 09:41!'
     },
     {
       id: 'p_ua',
-      leftCode: 'A3 // 5-WING SIG',
-      leftTitle: 'PhantomCrew-Run/1.0',
-      leftSub: 'Depts 1-5 Audit Trail',
-      rightCode: 'B3 // DRAFT MEMO',
-      rightTitle: 'Red-Team Stress Test',
-      rightSub: 'Fix Sloppy Configs!',
-      okMsg: 'String #3 Linked! All 3 host, badge, and network artifacts converge -> Phantom Packet Leader is {CRUSH}!',
-      wrongHint: 'Match the 5-wing User-Agent signature "PhantomCrew-Run/1.0" with the Red-Team Showcase Stress-Test memo!'
+      leftCode: 'ARTIFACT 3 | SCRIPT TRAIL',
+      leftTitle: 'UA: PhantomCrew-Run/1.0',
+      leftSub: 'Seen in Depts 1-5 audit logs',
+      rightCode: 'RECORD C | RED-TEAM MEMO',
+      rightTitle: 'UA: PhantomCrew-Run/1.0',
+      rightSub: 'Draft: Campus Config Stress-Test',
+      okMsg: 'All 3 evidence pairs linked! MAC + Badge + User-Agent all converge on {CRUSH} ({CRUSH_ACCT}). File your Final SOC Report!',
+      wrongHint: 'Look for the matching User-Agent string: pair UA: PhantomCrew-Run/1.0 with the Red-Team Stress-Test memo carrying the same UA!'
     }
   ],
   reportPolicies: [
     {
       id: 'trueLead',
       label: '1. TRUE LEAD TO ESCALATE',
+      recap: 'Stage 2 Recap: Ticket #402 and Kai\'s 1x typo were benign noise. Only Study Annex PC #04 ran unapproved UA: PhantomCrew-Run/1.0.',
       answer: 'annex_pc04',
       options: [
         { value: 'media_scan', label: 'Media Club Scheduled Scan (Ticket #402)' },
         { value: 'kai_typo', label: 'Kai Chen 1x Event 4625 Login Typo' },
         { value: 'annex_pc04', label: 'Study Annex PC #04 (PhantomCrew-Run/1.0)' }
       ],
+      optionHints: {
+        media_scan: 'Wrong classification on #1: Media Club Scan matched approved Ticket #402 (benign maintenance). Escalate Study Annex PC #04 instead!',
+        kai_typo: 'Wrong classification on #1: Kai Chen\'s single Event 4625 typo succeeded 4 seconds later (benign human error). Escalate Study Annex PC #04!'
+      },
       wrongHint:
-        'Check Report #1: Scheduled scans (Ticket #402) and single typos are benign noise - escalate Study Annex PC #04!'
+        'Check Finding #1: Scheduled scans (Ticket #402) and single typos are benign noise - escalate Study Annex PC #04!'
     },
     {
       id: 'attribution',
-      label: '2. VERIFIED LEADER (CORRELATED EVIDENCE)',
+      label: '2. VERIFIED LEADER (CORRELATED)',
+      recap: 'Stage 2 Recap: Linked MAC AA:42:7C + 09:41 Study Annex Badge + UA: PhantomCrew-Run/1.0 all point directly to {CRUSH} ({CRUSH_ACCT}).',
       answer: 'crush',
       options: [
-        { value: 'kai', label: 'Kai Chen (kai.chen) - Guess from typo' },
+        { value: 'kai', label: 'Kai Chen (kai.chen) - Guess from 1x typo' },
         { value: 'vera', label: 'Dean Vera (dean.vera) - Director account' },
         { value: 'crush', label: '{CRUSH} ({CRUSH_ACCT}) - MAC + Badge + UA' }
       ],
+      optionHints: {
+        kai: 'Wrong attribution on #2: Kai Chen only had a harmless login typo and zero links on the Evidence Board. Follow your Stage 2 MAC + Badge + UA proof!',
+        vera: 'Wrong attribution on #2: Dean Vera had no MAC, badge, or User-Agent link to Study Annex PC #04. Match your verified Stage 2 correlation!'
+      },
       wrongHint:
-        'Check Report #2: Never guess! Your Red-String Board correlated MAC AA:42:7C + Annex Badge 09:41 + PhantomCrew-Run/1.0 directly to {CRUSH}!'
+        'Check Finding #2: Never guess! Your Evidence Board correlated MAC AA:42:7C + Annex Badge 09:41 + PhantomCrew-Run/1.0 directly to {CRUSH}!'
     },
     {
       id: 'action',
       label: '3. EVIDENCE-BASED SOC RESPONSE',
+      recap: 'Stage 2 Recap: Proper SOC response preserves audit trails, escalates correlated evidence, and patches root-cause config flaws.',
       answer: 'escalate_fix',
       options: [
         { value: 'wipe_logs', label: 'Delete SIEM logs to hide the incident' },
         { value: 'escalate_fix', label: 'Escalate correlated report & harden configs' },
         { value: 'ban_all', label: 'Ban all students without checking logs' }
       ],
+      optionHints: {
+        wipe_logs: 'Wrong response on #3: Deleting SIEM logs destroys forensic evidence and violates incident response policy. Preserve logs and escalate!',
+        ban_all: 'Wrong response on #3: Banning all students ignores your targeted evidence and disrupts innocent cadets. Escalate the verified report and harden configs!'
+      },
       wrongHint:
-        'Check Report #3: Professional SOC analysts preserve logs, escalate correlated evidence to leadership, and fix root-cause weaknesses!'
+        'Check Finding #3: Professional SOC analysts preserve logs, escalate correlated evidence to leadership, and fix root-cause weaknesses!'
     }
   ],
   guideCard: {

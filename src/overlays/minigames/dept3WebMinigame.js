@@ -35,6 +35,7 @@ export class Dept3WebMinigame {
       auth: 'trust_url', // 'trust_url' | 'session_check'
       lock: 'none' // 'none' | 'hide_css' | 'atomic_lock'
     };
+    this.cycledGuards = new Set();
     this.simState = 'idle'; // 'idle' | 'live' | 'breach_anim' | 'defended'
     this.packets = [];
     this.particles = [];
@@ -111,34 +112,59 @@ export class Dept3WebMinigame {
     if (this.routePath === '/') {
       const r0 = DEPT3_DATA.routes[0];
       pane.innerHTML = `
-        <div class="browser-bar">
-          <span class="browser-badge is-safe">200 OK</span>
-          <span class="browser-url">https://merch.cyber-academy.local/</span>
+        <div class="web-browser-shell">
+          <div class="web-browser-tabs">
+            <span class="web-browser-tab">Academy Merch Store</span>
+            <span class="web-browser-tab-meta">AcademyBrowser</span>
+          </div>
+          <div class="web-browser-toolbar">
+            <span class="web-nav-glyphs" aria-hidden="true">&lt; &gt; R</span>
+            <div class="web-browser-omnibox">
+              <span class="web-lock-badge is-safe">HTTPS 200</span>
+              <span class="web-omnibox-url">https://merch.cyber-academy.local/</span>
+            </div>
+          </div>
+          <div class="web-browser-page">
+            <div class="web-page-pre web-resp-box"></div>
+          </div>
         </div>
-        <div class="web-resp-box"></div>
       `;
       pane.querySelector('.web-resp-box').textContent = r0.body.join('\n');
     } else if (this.routePath === '/robots.txt') {
       pane.innerHTML = `
-        <div class="browser-bar">
-          <span class="browser-badge is-danger">PUBLIC FILE</span>
-          <span class="browser-url">https://merch.cyber-academy.local/robots.txt</span>
-        </div>
-        <div class="term-banner">
-          Tap the hidden staging route leaked inside /robots.txt to unlock it!
-        </div>
-        <div class="mg-scan-area">
-          <div class="mg-static-line">User-agent: *</div>
-          <div class="mg-static-line">Allow: /shop</div>
-          <button type="button" class="mg-scan-btn is-code ${
-            this.foundDevRoute ? 'is-caught' : 'mg-tap-cue'
-          } js-unlock-dev">
-            <span>Disallow: /dev-vouchers</span>
-            <span class="mg-caught-tag">${
-              this.foundDevRoute ? '[UNLOCKED!]' : '<span class="mg-tap-pill">TAP</span>'
-            }</span>
-          </button>
-          <div class="mg-static-line"># TODO (dev): remove staging panel before Showcase!</div>
+        <div class="web-browser-shell">
+          <div class="web-browser-tabs">
+            <span class="web-browser-tab">robots.txt</span>
+            <span class="web-browser-tab-meta">merch.cyber-academy.local</span>
+          </div>
+          <div class="web-browser-toolbar">
+            <span class="web-nav-glyphs" aria-hidden="true">&lt; &gt; R</span>
+            <div class="web-browser-omnibox">
+              <span class="web-lock-badge is-warn">PUBLIC FILE</span>
+              <span class="web-omnibox-url">https://merch.cyber-academy.local/robots.txt</span>
+            </div>
+          </div>
+          <div class="web-browser-page">
+            <div class="web-page-banner">
+              Tap the hidden staging route leaked inside /robots.txt to unlock it!
+            </div>
+            <div class="web-page-callout">
+              <strong>Why is this a leak?</strong> <code>robots.txt</code> is a public file meant to tell search engine bots which pages not to index. Listing secret staging or admin routes under <code>Disallow:</code> does NOT hide or lock them - it advertises their exact path to anyone who looks!
+            </div>
+            <div class="mg-scan-area">
+              <div class="web-page-line">User-agent: *</div>
+              <div class="web-page-line">Allow: /shop</div>
+              <button type="button" class="mg-scan-btn is-code is-web-light ${
+                this.foundDevRoute ? 'is-caught' : 'mg-tap-cue'
+              } js-unlock-dev">
+                <span>Disallow: /dev-vouchers</span>
+                <span class="mg-caught-tag">${
+                  this.foundDevRoute ? '[UNLOCKED!]' : '<span class="mg-tap-pill">TAP</span>'
+                }</span>
+              </button>
+              <div class="web-page-line is-comment"># TODO (dev): remove staging panel before Showcase!</div>
+            </div>
+          </div>
         </div>
       `;
       pane.querySelector('.js-unlock-dev').addEventListener('click', () => {
@@ -146,19 +172,33 @@ export class Dept3WebMinigame {
         this.foundDevRoute = true;
         this.routePath = '/dev-vouchers';
         host.setNotice(
-          'Discovered unprotected staging route /dev-vouchers! Now tamper with cadet_id and CAPTURE an IDOR leak!',
+          'Discovered unprotected staging route /dev-vouchers! Now test another student\'s cadet_id and CAPTURE an IDOR leak!',
           true
         );
         host.render();
       });
     } else {
       pane.innerHTML = `
-        <div class="browser-bar">
-          <span class="browser-badge is-safe">${rec.status}</span>
-          <span class="browser-url">GET /api/order?cadet_id=${rec.id}</span>
+        <div class="web-browser-shell">
+          <div class="web-browser-tabs">
+            <span class="web-browser-tab">Dev Vouchers (Staging)</span>
+            <span class="web-browser-tab-meta">Logged in as Cadet #1042</span>
+          </div>
+          <div class="web-browser-toolbar">
+            <span class="web-nav-glyphs" aria-hidden="true">&lt; &gt; R</span>
+            <div class="web-browser-omnibox">
+              <span class="web-lock-badge ${rec.status.startsWith('404') ? 'is-warn' : 'is-safe'}">${rec.status}</span>
+              <span class="web-omnibox-url">https://merch.cyber-academy.local/api/order?cadet_id=${rec.id}</span>
+            </div>
+          </div>
+          <div class="web-browser-page">
+            <div class="web-page-banner">
+              <strong>GOAL (IDOR PROOF):</strong> You are logged in as <strong>Cadet #1042</strong>. IDOR happens when changing an ID in the URL exposes another student's private record. Pick an active other student's ID below and tap <strong>CAPTURE IDOR EVIDENCE</strong>!
+            </div>
+            <div class="term-filters js-idor-ids"></div>
+            <div class="web-page-pre web-resp-box"></div>
+          </div>
         </div>
-        <div class="term-filters js-idor-ids"></div>
-        <div class="web-resp-box"></div>
         <div class="term-actions">
           <button type="button" class="term-submit-btn js-capture">
             CAPTURE IDOR EVIDENCE (cadet_id=${rec.id})
@@ -170,7 +210,7 @@ export class Dept3WebMinigame {
       for (const item of allIdor) {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = `term-chip ${rec.id === item.id ? 'is-active' : ''}`;
+        b.className = `web-page-chip ${rec.id === item.id ? 'is-active' : ''}`;
         b.textContent = item.label;
         b.addEventListener('click', () => {
           soundManager.playSfx('tap');
@@ -186,20 +226,21 @@ export class Dept3WebMinigame {
       pane.querySelector('.js-capture').addEventListener('click', () => {
         if (rec.isLeak) {
           soundManager.playSfx('interact');
+          const ownerLabel = rec.id === '1001' ? 'Alex Rivera' : 'Kai Chen';
           this.stage = 'defense';
           this.simState = 'idle';
           host.setNotice(
-            `IDOR Evidence Captured (${rec.id})! Arm the 3 Server Guards, then time your Atomic Lock during the 5-packet burst!`,
+            `IDOR PROVEN on cadet_id=${rec.id}! The server leaked ${ownerLabel}'s private voucher to your #1042 session without checking ownership. Now configure the 3 Server Guards!`,
             true
           );
           host.render();
         } else if (rec.id === '1042') {
           host.loseHeart(
-            'cadet_id=1042 is YOUR own voucher! Accessing your own order is normal - switch to another student\'s ID to prove IDOR!'
+            'cadet_id=1042 is YOUR own logged-in voucher! Viewing your own order is normal. Switch to another student\'s active ID (like 1001 or 1002) to prove IDOR!'
           );
         } else {
           host.loseHeart(
-            'cadet_id=1099 returned 404 Not Found! Test active IDs like 1001 or 1002 to capture a leaked voucher.'
+            'cadet_id=1099 returned 404 Not Found (no student exists at ID 1099), so no private voucher leaked! Test active IDs like 1001 or 1002 to capture real IDOR proof.'
           );
         }
       });
@@ -227,27 +268,53 @@ export class Dept3WebMinigame {
           ? 'HIDE CSS BUTTON ONLY'
           : 'NO LOCK (FAST READ)';
 
+    const stagingIdx = this.guards.staging === 'open' ? '1/2' : '2/2';
+    const authIdx = this.guards.auth === 'trust_url' ? '1/2' : '2/2';
+    const lockOrder = ['none', 'hide_css', 'atomic_lock'];
+    const lockIdx = `${lockOrder.indexOf(this.guards.lock) + 1}/3`;
+
+    const stagingCue = !isRunning && !this.cycledGuards.has('staging') ? 'mg-guard-cue' : '';
+    const authCue = !isRunning && !this.cycledGuards.has('auth') ? 'mg-guard-cue' : '';
+    const lockCue = !isRunning && !this.cycledGuards.has('lock') ? 'mg-guard-cue' : '';
+
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: ATOMIC LOCK TIMING SHIELD</span>
-        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : 'TAP CARDS TO CONFIGURE -> LAUNCH'}</span>
+        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : 'TAP EACH GUARD CARD TO CYCLE'}</span>
       </div>
       <div class="mg-guards-grid">
-        <button type="button" class="mg-guard-btn js-g-staging" ${isRunning ? 'disabled' : ''}>
-          <span class="mg-guard-k">1. STAGING ROUTE [CYCLE]</span>
+        <button type="button" class="mg-guard-btn ${stagingCue} js-g-staging" ${isRunning ? 'disabled' : ''}>
+          <div class="mg-guard-top">
+            <span class="mg-guard-k">1. STAGING ROUTE</span>
+            <span class="mg-guard-cycle">TAP ${stagingIdx} &gt;</span>
+          </div>
           <span class="mg-guard-v">${stagingLabel}</span>
         </button>
-        <button type="button" class="mg-guard-btn js-g-auth" ${isRunning ? 'disabled' : ''}>
-          <span class="mg-guard-k">2. API OWNERSHIP [CYCLE]</span>
+        <button type="button" class="mg-guard-btn ${authCue} js-g-auth" ${isRunning ? 'disabled' : ''}>
+          <div class="mg-guard-top">
+            <span class="mg-guard-k">2. API OWNERSHIP</span>
+            <span class="mg-guard-cycle">TAP ${authIdx} &gt;</span>
+          </div>
           <span class="mg-guard-v">${authLabel}</span>
         </button>
-        <button type="button" class="mg-guard-btn js-g-lock" ${isRunning ? 'disabled' : ''}>
-          <span class="mg-guard-k">3. REDEEM LOCK [CYCLE]</span>
+        <button type="button" class="mg-guard-btn ${lockCue} js-g-lock" ${isRunning ? 'disabled' : ''}>
+          <div class="mg-guard-top">
+            <span class="mg-guard-k">3. REDEEM LOCK</span>
+            <span class="mg-guard-cycle">TAP ${lockIdx} &gt;</span>
+          </div>
           <span class="mg-guard-v">${lockLabel}</span>
         </button>
       </div>
+      <div class="mg-race-legend">
+        <span class="mg-leg-item is-green">GREEN #1: Let pass</span>
+        <span class="mg-leg-item is-gold">GOLD LINE: Lock gate</span>
+        <span class="mg-leg-item is-red">RED #2-#5: Slam Lock!</span>
+        <span class="mg-leg-status js-race-status">${
+          isRunning ? 'HOLD: WAIT FOR GREEN #1...' : 'STATUS: READY'
+        }</span>
+      </div>
       <div class="arc-canvas-wrap">
-        <canvas class="arc-canvas js-race-canvas" width="360" height="136"></canvas>
+        <canvas class="arc-canvas js-race-canvas" width="360" height="130"></canvas>
       </div>
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-enum" ${isRunning ? 'disabled' : ''}>&lt;- ROUTES</button>
@@ -267,24 +334,28 @@ export class Dept3WebMinigame {
 
     const canvas = host.bodyEl.querySelector('.js-race-canvas');
     const ctx = canvas.getContext('2d');
+    const statusEl = host.bodyEl.querySelector('.js-race-status');
 
     if (!isRunning) {
       this.drawRaceFrame(ctx, canvas.width, canvas.height, 0);
 
       host.bodyEl.querySelector('.js-g-staging').addEventListener('click', () => {
         soundManager.playSfx('tap');
+        this.cycledGuards.add('staging');
         this.guards.staging = this.guards.staging === 'open' ? 'blocked' : 'open';
         host.setNotice(null);
         host.render();
       });
       host.bodyEl.querySelector('.js-g-auth').addEventListener('click', () => {
         soundManager.playSfx('tap');
+        this.cycledGuards.add('auth');
         this.guards.auth = this.guards.auth === 'trust_url' ? 'session_check' : 'trust_url';
         host.setNotice(null);
         host.render();
       });
       host.bodyEl.querySelector('.js-g-lock').addEventListener('click', () => {
         soundManager.playSfx('tap');
+        this.cycledGuards.add('lock');
         const order = ['none', 'hide_css', 'atomic_lock'];
         this.guards.lock = order[(order.indexOf(this.guards.lock) + 1) % order.length];
         host.setNotice(null);
@@ -346,6 +417,11 @@ export class Dept3WebMinigame {
           });
         }
       }
+      if (statusEl) {
+        statusEl.textContent = 'LOCKED! 409 HELD!';
+        statusEl.classList.remove('is-slam-now');
+        statusEl.classList.add('is-locked');
+      }
       if (slamBtn) {
         slamBtn.textContent = '409 CONFLICT! ATOMIC LOCK HELD!';
         slamBtn.disabled = true;
@@ -379,6 +455,10 @@ export class Dept3WebMinigame {
           p.x += p.vx * dt;
           if (p.isLegit && p.x >= GATE_X + 10) {
             this.legitDelivered = true;
+            if (statusEl && !this.gateLocked) {
+              statusEl.textContent = 'SLAM LOCK NOW!';
+              statusEl.classList.add('is-slam-now');
+            }
             if (slamBtn && !this.gateLocked) {
               slamBtn.classList.add('mg-tap-cue');
             }

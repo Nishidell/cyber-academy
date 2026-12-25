@@ -103,6 +103,9 @@ const WAV_SFX_URLS = {
 };
 
 const BIRDSONG_URL = 'assets/audio/sfx/birdsong.wav';
+// Drop a recorded loop at public/assets/audio/sfx/city_ambience.mp3 and flip this flag to true to stream it instead of the procedural street mix
+const CITY_AMBIENCE_URL = 'assets/audio/sfx/city_ambience.mp3';
+const HAS_CITY_AMBIENCE_FILE = false;
 const TRACK_MAP = Object.fromEntries(BGM_TRACKS.map((t) => [t.id, t]));
 
 class SoundManager {
@@ -114,6 +117,9 @@ class SoundManager {
     this.bgmAudio = null;
     this.loadedBgmUrl = null;
     this.ambienceAudio = null;
+    this.cityAudio = null;
+    this.citySynthNodes = null;
+    this.ambienceMode = 'none'; // 'none' | 'campus' | 'city'
     this.isOutdoor = false;
 
     this.muted = false;
@@ -188,6 +194,103 @@ class SoundManager {
       this.ambienceAudio.volume = 0.13;
     }
     return this.ambienceAudio;
+  }
+
+  ensureCityAudio() {
+    if (!HAS_CITY_AMBIENCE_FILE || typeof Audio === 'undefined') return null;
+    if (!this.cityAudio) {
+      this.cityAudio = new Audio(CITY_AMBIENCE_URL);
+      this.cityAudio.loop = true;
+      this.cityAudio.preload = 'none';
+      this.cityAudio.volume = 0.18;
+    }
+    return this.cityAudio;
+  }
+
+  startCitySynth() {
+    if (this.citySynthNodes) return;
+    if (!this.ensureContext() || !this.ctx || !this.masterGain) return;
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+
+    const sr = this.ctx.sampleRate;
+    const len = sr * 3;
+    const buf = this.ctx.createBuffer(1, len, sr);
+    const ch = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i += 1) {
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.03 * white) / 1.03;
+      ch[i] = Math.max(-1, Math.min(1, last * 2.8));
+    }
+
+    const src = this.ctx.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+
+    // Warm low-passed distant traffic rumble + gentle passing-vehicle swell
+    const lowpass = this.ctx.createBiquadFilter();
+    lowpass.type = 'lowpass';
+    lowpass.frequency.value = 240;
+    lowpass.Q.value = 0.8;
+
+    const lfo = this.ctx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 0.16;
+    const lfoGain = this.ctx.createGain();
+    lfoGain.gain.value = 85;
+    lfo.connect(lfoGain);
+    lfoGain.connect(lowpass.frequency);
+
+    // Subtle mid-band distant pedestrian/street air murmur
+    const midBand = this.ctx.createBiquadFilter();
+    midBand.type = 'bandpass';
+    midBand.frequency.value = 680;
+    midBand.Q.value = 1.6;
+    const midGain = this.ctx.createGain();
+    midGain.gain.value = 0.16;
+
+    const outGain = this.ctx.createGain();
+    const now = this.ctx.currentTime;
+    outGain.gain.setValueAtTime(0.0001, now);
+    outGain.gain.linearRampToValueAtTime(0.085, now + 0.45);
+
+    src.connect(lowpass);
+    lowpass.connect(outGain);
+    src.connect(midBand);
+    midBand.connect(midGain);
+    midGain.connect(outGain);
+    outGain.connect(this.masterGain);
+
+    src.start(now);
+    lfo.start(now);
+
+    this.citySynthNodes = { src, lfo, outGain };
+  }
+
+  stopCitySynth() {
+    if (!this.citySynthNodes) return;
+    const { src, lfo, outGain } = this.citySynthNodes;
+    this.citySynthNodes = null;
+    try {
+      const now = this.ctx?.currentTime || 0;
+      outGain.gain.cancelScheduledValues(now);
+      outGain.gain.setTargetAtTime(0.0001, now, 0.08);
+      setTimeout(() => {
+        try {
+          src.stop();
+          lfo.stop();
+          src.disconnect();
+          lfo.disconnect();
+          outGain.disconnect();
+        } catch {
+          // Ignore already stopped Web Audio nodes
+        }
+      }, 260);
+    } catch {
+      // Ignore cleanup failures
+    }
   }
 
   onMuteChange(fn) {
@@ -301,23 +404,49 @@ class SoundManager {
     }
   }
 
-  setOutdoorAmbience(isOutdoor) {
-    this.isOutdoor = Boolean(isOutdoor);
+  setZoneAmbience(mode = 'none') {
+    const valid = mode === 'campus' || mode === 'city' ? mode : 'none';
+    this.ambienceMode = valid;
+    this.isOutdoor = valid !== 'none';
     this.syncAmbiencePlayback();
   }
 
+  setOutdoorAmbience(isOutdoor) {
+    this.setZoneAmbience(isOutdoor ? 'campus' : 'none');
+  }
+
   syncAmbiencePlayback() {
-    const shouldPlay = this.isOutdoor && !this.prologueJazzActive && !this.muted;
-    if (!shouldPlay) {
-      if (this.ambienceAudio && !this.ambienceAudio.paused) {
-        this.ambienceAudio.pause();
+    const canPlay = !this.prologueJazzActive && !this.muted;
+    const wantCampus = canPlay && this.ambienceMode === 'campus';
+    const wantCity = canPlay && this.ambienceMode === 'city';
+
+    if (!wantCampus && this.ambienceAudio && !this.ambienceAudio.paused) {
+      this.ambienceAudio.pause();
+    }
+    if (wantCampus) {
+      const el = this.ensureAmbienceAudio();
+      if (el && el.paused) {
+        const p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       }
+    }
+
+    if (!wantCity) {
+      if (this.cityAudio && !this.cityAudio.paused) {
+        this.cityAudio.pause();
+      }
+      this.stopCitySynth();
       return;
     }
-    const el = this.ensureAmbienceAudio();
-    if (el && el.paused) {
-      const p = el.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
+
+    const cityEl = this.ensureCityAudio();
+    if (cityEl) {
+      if (cityEl.paused) {
+        const p = cityEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    } else {
+      this.startCitySynth();
     }
   }
 

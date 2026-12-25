@@ -177,8 +177,10 @@ const GYM_CSS = `
   flex-shrink: 0;
 }
 .gym-timer {
-  font-size: 10px;
-  font-weight: 900;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
+  font-weight: 800;
   color: #fde047;
   background: #13223b;
   border: 1px solid #facc15;
@@ -244,24 +246,62 @@ const GYM_CSS = `
 .gym-notice-slot.is-visible {
   display: block;
 }
+@keyframes gymWrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.gym-shell.is-wrong-flash {
+  animation: gymWrongShake 0.36s ease-in-out;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.55) !important;
+}
+.gym-shell.is-wrong-cooldown .gym-body button,
+.gym-shell.is-wrong-cooldown .gym-footer button {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.35);
+}
 .gym-notice {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 5px 9px;
+  padding: 6px 9px;
   border-radius: 6px;
   border: 1px solid #f59e0b;
   background: rgba(120, 53, 15, 0.42);
   color: #fef3c7;
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
 }
 .gym-notice.is-ok {
   border-color: #4ade80;
   background: rgba(6, 78, 59, 0.48);
   color: #dcfce7;
+}
+.gym-notice.is-wrong {
+  border: 2px solid #ef4444;
+  background: rgba(127, 29, 29, 0.94);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.38);
+}
+.gym-wrong-badge {
+  display: inline-block;
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 6px;
+  vertical-align: middle;
 }
 .gym-body {
   padding: 9px 11px;
@@ -304,11 +344,12 @@ const GYM_CSS = `
   background: #0c182e;
   border: 1px solid #2b4c7e;
   border-radius: 6px;
-  padding: 5px 9px;
-  font-size: 10px;
+  padding: 6px 9px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
   font-weight: 700;
   color: #fef08a;
-  line-height: 1.3;
+  line-height: 1.38;
   flex-shrink: 0;
 }
 .gym-track-grid {
@@ -435,8 +476,10 @@ const GYM_CSS = `
   color: #7dd3fc;
 }
 .gym-item-title {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
   font-size: 13px;
-  font-weight: 900;
+  font-weight: 800;
   color: #ffffff;
   background: #050c19;
   border: 1px solid #1e3a5f;
@@ -445,9 +488,10 @@ const GYM_CSS = `
   word-break: break-word;
 }
 .gym-item-det {
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 12px;
   color: #f1f5f9;
-  line-height: 1.4;
+  line-height: 1.44;
 }
 /* Cipher Dial */
 .gym-cipher-screen {
@@ -465,14 +509,17 @@ const GYM_CSS = `
   color: #7dd3fc;
 }
 .gym-cipher-raw {
-  font-size: 11px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11.5px;
   color: #cbd5e1;
   letter-spacing: 1px;
 }
 .gym-cipher-out {
-  font-family: var(--font-pixel-head);
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
   font-size: 16px;
-  font-weight: 900;
+  font-weight: 800;
   color: #ffffff;
   background: #0c182e;
   border: 1px solid #38bdf8;
@@ -525,8 +572,9 @@ const GYM_CSS = `
   gap: 4px;
 }
 .gym-spot-btn {
-  font-family: var(--font-pixel);
-  font-size: 10px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
   font-weight: 700;
   color: #ffffff;
   background: #0c172b;
@@ -553,8 +601,10 @@ const GYM_CSS = `
 }
 .gym-cmd-line {
   flex: 1;
-  font-size: 11.5px;
-  font-weight: 900;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 12px;
+  font-weight: 800;
   color: #4ade80;
 }
 .gym-chip-wrap {
@@ -591,8 +641,10 @@ const GYM_CSS = `
   color: #ffffff;
 }
 .gym-chmod-live {
-  font-size: 11px;
-  font-weight: 900;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11.5px;
+  font-weight: 800;
   color: #4ade80;
 }
 .gym-chmod-grid {
@@ -790,9 +842,10 @@ const GYM_CSS = `
   border: 1px solid #1e3a5f;
   border-radius: 6px;
   padding: 7px 9px;
-  font-size: 10.5px;
+  font-family: var(--font-body);
+  font-size: 12px;
   color: #ffffff;
-  line-height: 1.4;
+  line-height: 1.46;
 }
 `;
 
@@ -839,6 +892,9 @@ class GymTrackOverlay {
     this.hearts = 3;
     this.notice = null;
     this.noticeTimer = null;
+    this.wrongCooldownUntil = 0;
+    this.wrongCooldownInterval = null;
+    this.wrongFlashTimer = null;
     this.lastFailReason = '';
     this.runStartMs = 0;
     this.runElapsedMs = 0;
@@ -876,6 +932,19 @@ class GymTrackOverlay {
     this.backdrop.className = 'gym-backdrop';
     document.body.appendChild(this.backdrop);
 
+    // Block accidental double-taps inside drill body/footer during 3s wrong-answer cooldown
+    this.backdrop.addEventListener(
+      'click',
+      (e) => {
+        if (Date.now() >= this.wrongCooldownUntil) return;
+        const inLockZone = Boolean(e.target?.closest?.('.gym-body button, .gym-footer button'));
+        if (!inLockZone) return;
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true
+    );
+
     window.addEventListener('keydown', (e) => {
       if (!this.isOpen || e.key !== 'Escape') return;
       if (spotlightTour.isOpen) return;
@@ -891,6 +960,7 @@ class GymTrackOverlay {
 
   open({ trackId = null, getState, onDrillCleared }) {
     this.init();
+    this.clearWrongCooldown();
     this.stopClock();
     this.closeNotesModal();
     spotlightTour.close();
@@ -914,6 +984,7 @@ class GymTrackOverlay {
 
   close() {
     if (!this.isOpen) return;
+    this.clearWrongCooldown();
     this.stopClock();
     this.closeNotesModal();
     spotlightTour.close();
@@ -957,6 +1028,20 @@ class GymTrackOverlay {
     }
   }
 
+  clearWrongCooldown() {
+    this.wrongCooldownUntil = 0;
+    if (this.wrongCooldownInterval) {
+      clearInterval(this.wrongCooldownInterval);
+      this.wrongCooldownInterval = null;
+    }
+    if (this.wrongFlashTimer) {
+      clearTimeout(this.wrongFlashTimer);
+      this.wrongFlashTimer = null;
+    }
+    const shell = this.backdrop?.querySelector('.gym-shell');
+    shell?.classList.remove('is-wrong-cooldown', 'is-wrong-flash');
+  }
+
   syncNoticeDom() {
     const slot = this.backdrop?.querySelector('.gym-notice-slot');
     if (!slot) return;
@@ -965,7 +1050,11 @@ class GymTrackOverlay {
       slot.classList.remove('is-visible');
       return;
     }
-    slot.innerHTML = `<div class="gym-notice ${this.notice.ok ? 'is-ok' : ''}"><span>${escapeHtml(
+    const cls = this.notice.isWrong ? 'is-wrong' : this.notice.ok ? 'is-ok' : '';
+    const badgeHtml = this.notice.badge
+      ? `<span class="gym-wrong-badge">${escapeHtml(this.notice.badge)}</span>`
+      : '';
+    slot.innerHTML = `<div class="gym-notice ${cls}"><span>${badgeHtml}${escapeHtml(
       this.notice.text
     )}</span></div>`;
     slot.classList.add('is-visible');
@@ -978,6 +1067,7 @@ class GymTrackOverlay {
   }
 
   startTier(tierObj) {
+    this.clearWrongCooldown();
     this.stopClock();
     this.activeTier = tierObj;
     this.hearts = 3;
@@ -1034,18 +1124,76 @@ class GymTrackOverlay {
   }
 
   loseHeart(reason) {
+    if (Date.now() < this.wrongCooldownUntil) return;
     soundManager.playSfx('error');
     this.hearts = Math.max(0, this.hearts - 1);
     this.lastFailReason = reason;
     if (this.hearts <= 0) {
+      this.clearWrongCooldown();
       this.stopClock();
       this.view = 'failed';
       this.notice = null;
       this.render();
-    } else {
-      this.setNotice(`[-1 HEART | ${this.hearts} left] ${reason}`, false);
-      this.renderHeartsOnly();
+      return;
     }
+
+    this.wrongCooldownUntil = Date.now() + 3000;
+    this.renderHeartsOnly();
+
+    const shell = this.backdrop?.querySelector('.gym-shell');
+    if (shell) {
+      shell.classList.remove('is-wrong-flash');
+      void shell.offsetWidth;
+      shell.classList.add('is-wrong-flash', 'is-wrong-cooldown');
+    }
+    if (this.wrongFlashTimer) clearTimeout(this.wrongFlashTimer);
+    this.wrongFlashTimer = setTimeout(() => {
+      this.backdrop?.querySelector('.gym-shell')?.classList.remove('is-wrong-flash');
+      this.wrongFlashTimer = null;
+    }, 420);
+
+    if (this.wrongCooldownInterval) clearInterval(this.wrongCooldownInterval);
+    if (this.noticeTimer) {
+      clearTimeout(this.noticeTimer);
+      this.noticeTimer = null;
+    }
+
+    const tick = () => {
+      const remMs = this.wrongCooldownUntil - Date.now();
+      if (remMs > 0) {
+        const sec = Math.max(1, Math.ceil(remMs / 1000));
+        this.notice = {
+          ok: false,
+          isWrong: true,
+          badge: `WRONG! -1 HEART (${this.hearts} left) | WAIT ${sec}s`,
+          text: reason
+        };
+        this.syncNoticeDom();
+      } else {
+        clearInterval(this.wrongCooldownInterval);
+        this.wrongCooldownInterval = null;
+        this.wrongCooldownUntil = 0;
+        this.backdrop?.querySelector('.gym-shell')?.classList.remove('is-wrong-cooldown');
+        if (this.isOpen && this.view === 'play' && this.notice?.isWrong) {
+          this.notice = {
+            ok: false,
+            isWrong: true,
+            badge: `WRONG! -1 HEART (${this.hearts} left)`,
+            text: reason
+          };
+          this.syncNoticeDom();
+          this.noticeTimer = setTimeout(() => {
+            if (this.isOpen && this.notice && Date.now() >= this.wrongCooldownUntil) {
+              this.notice = null;
+              this.syncNoticeDom();
+            }
+          }, 2600);
+        }
+      }
+    };
+
+    tick();
+    this.wrongCooldownInterval = setInterval(tick, 250);
   }
 
   renderHeartsOnly() {
@@ -1060,6 +1208,7 @@ class GymTrackOverlay {
   }
 
   completeTier() {
+    this.clearWrongCooldown();
     this.stopClock();
     this.runElapsedMs = Math.max(500, Date.now() - this.runStartMs);
     const tier = this.activeTier;

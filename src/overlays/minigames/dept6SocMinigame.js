@@ -47,6 +47,10 @@ export class Dept6SocMinigame {
       window.removeEventListener('keydown', this.keyHandler);
       this.keyHandler = null;
     }
+    if (this._boardResizeHandler) {
+      window.removeEventListener('resize', this._boardResizeHandler);
+      this._boardResizeHandler = null;
+    }
   }
 
   render(host) {
@@ -190,7 +194,7 @@ export class Dept6SocMinigame {
     ctx.strokeRect(112, 10, W - 122, H - 20);
 
     ctx.fillStyle = '#38bdf8';
-    ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
+    ctx.font = 'bold 9px "Roboto Mono", Consolas, "DejaVu Sans Mono", monospace';
     ctx.textAlign = 'left';
     ctx.fillText(`SIEM QUEUE // ${al.host} [${al.time}]`, 122, 24);
 
@@ -210,216 +214,168 @@ export class Dept6SocMinigame {
     }
   }
 
-  // --- STAGE 2 / 3: CATALOG #68 INTERACTIVE RED-STRING EVIDENCE BOARD ---
+  // --- STAGE 2 / 3: INTERACTIVE EVIDENCE CORRELATION BOARD (NATIVE HIGH-DPI + SVG RED STRINGS) ---
   renderRedStringBoard(host, crush) {
     host.ensureStageGuide('dept6_board');
     const pairs = DEPT6_DATA.evidencePairs;
     const linkedCount = this.linkedPairs.size;
+    const selectedPair = pairs.find((p) => p.id === this.selectedLeft) || null;
+    const rightPairs = RIGHT_ORDER.map((origIdx) => pairs[origIdx]);
+
+    const stepPrompt = selectedPair
+      ? `Selected "${subCrush(selectedPair.leftTitle, crush)}". Now tap the matching record on the right that shares the same MAC, Time, or UA.`
+      : 'Tap one card on the left, then tap the matching record on the right to link them.';
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 2 / 3: RED-STRING EVIDENCE BOARD</span>
-        <span>CORRELATIONS: ${linkedCount} / 3</span>
+        <span>STAGE 2 / 3: EVIDENCE CORRELATION BOARD</span>
+        <span>LINKED: ${linkedCount} / 3</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${Math.round((linkedCount / 3) * 100)}%"></div></div>
-      <div class="arc-canvas-wrap mg-editable-cue">
-        <canvas class="arc-canvas js-board-cv" width="380" height="168" style="cursor:pointer;touch-action:none;"></canvas>
+      <div class="mg-prompt-head">${stepPrompt}</div>
+      <div class="soc-board js-board-cv">
+        <svg class="soc-board-svg js-board-svg" aria-hidden="true"></svg>
+        <div class="soc-col">
+          <div class="soc-col-head">INCIDENT ARTIFACTS (ALERT)</div>
+          <div class="soc-card-list">
+            ${pairs
+              .map((p) => {
+                const linked = this.linkedPairs.has(p.id);
+                const selected = this.selectedLeft === p.id;
+                return `
+                  <button
+                    type="button"
+                    class="soc-ev-card is-left ${linked ? 'is-linked' : ''} ${selected ? 'is-selected' : ''} js-ev-left"
+                    data-pair="${p.id}"
+                    ${linked ? 'disabled' : ''}
+                  >
+                    <span class="soc-ev-code font-code">${p.leftCode}</span>
+                    <strong class="soc-ev-title font-code">${subCrush(p.leftTitle, crush)}</strong>
+                    <span class="soc-ev-sub font-code">${subCrush(p.leftSub, crush)}</span>
+                    <span class="soc-pin is-right-pin"></span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+        <div class="soc-col">
+          <div class="soc-col-head">LOG / HOST / SUSPECT RECORDS</div>
+          <div class="soc-card-list">
+            ${rightPairs
+              .map((p) => {
+                const linked = this.linkedPairs.has(p.id);
+                const readyMatch = Boolean(this.selectedLeft) && !linked;
+                return `
+                  <button
+                    type="button"
+                    class="soc-ev-card is-right ${linked ? 'is-linked' : ''} ${readyMatch ? 'is-targetable' : ''} js-ev-right"
+                    data-pair="${p.id}"
+                    ${linked ? 'disabled' : ''}
+                  >
+                    <span class="soc-pin is-left-pin"></span>
+                    <span class="soc-ev-code font-code">${p.rightCode}</span>
+                    <strong class="soc-ev-title font-code">${subCrush(p.rightTitle, crush)}</strong>
+                    <span class="soc-ev-sub font-code">${subCrush(p.rightSub, crush)}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
       </div>
       <div class="arc-pad-row">
-        <button type="button" class="arc-btn is-nav js-hint-tap" style="flex:1;cursor:default;">
+        <div class="soc-board-status">
           ${
-            this.selectedLeft
-              ? 'PIN SELECTED! NOW TAP ITS MATCHING CARD ON THE RIGHT ->'
-              : 'STEP 1: TAP A LEFT EVIDENCE CARD, THEN TAP ITS RIGHT MATCH!'
+            selectedPair
+              ? `STEP 2: MATCHING ${subCrush(selectedPair.leftSub, crush)} -> TAP RIGHT CARD`
+              : `STEP 1: PICK ANY UNLINKED ARTIFACT ON THE LEFT (${3 - linkedCount} LEFT)`
           }
-        </button>
+        </div>
       </div>
     `;
     host.renderNotice();
 
-    const canvas = host.bodyEl.querySelector('.js-board-cv');
-    const ctx = canvas.getContext('2d');
+    const boardEl = host.bodyEl.querySelector('.js-board-cv');
+    const svgEl = host.bodyEl.querySelector('.js-board-svg');
 
-    // Card layout geometry on 380x168 Corkboard
-    const leftCards = pairs.map((p, idx) => ({
-      pair: p,
-      x: 16,
-      y: 14 + idx * 50,
-      w: 144,
-      h: 42,
-      pinX: 152,
-      pinY: 35 + idx * 50
-    }));
-    const rightCards = RIGHT_ORDER.map((origIdx, rowIdx) => ({
-      pair: pairs[origIdx],
-      x: 220,
-      y: 14 + rowIdx * 50,
-      w: 144,
-      h: 42,
-      pinX: 228,
-      pinY: 35 + rowIdx * 50
-    }));
+    const drawStrings = () => {
+      if (!boardEl || !svgEl) return;
+      const bRect = boardEl.getBoundingClientRect();
+      if (!bRect.width || !bRect.height) return;
+      svgEl.setAttribute('viewBox', `0 0 ${bRect.width} ${bRect.height}`);
+      const lines = [];
+      for (const pairId of this.linkedPairs) {
+        const lCard = boardEl.querySelector(`.js-ev-left[data-pair="${pairId}"]`);
+        const rCard = boardEl.querySelector(`.js-ev-right[data-pair="${pairId}"]`);
+        if (!lCard || !rCard) continue;
+        const lr = lCard.getBoundingClientRect();
+        const rr = rCard.getBoundingClientRect();
+        const x1 = lr.right - bRect.left - 3;
+        const y1 = lr.top + lr.height / 2 - bRect.top;
+        const x2 = rr.left - bRect.left + 3;
+        const y2 = rr.top + rr.height / 2 - bRect.top;
+        lines.push(
+          `<line x1="${x1}" y1="${y1 + 2}" x2="${x2}" y2="${y2 + 2}" stroke="rgba(0,0,0,0.5)" stroke-width="4" stroke-linecap="round"/>`,
+          `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>`,
+          `<circle cx="${x1}" cy="${y1}" r="3.5" fill="#facc15" stroke="#ef4444" stroke-width="1.5"/>`,
+          `<circle cx="${x2}" cy="${y2}" r="3.5" fill="#facc15" stroke="#ef4444" stroke-width="1.5"/>`
+        );
+      }
+      svgEl.innerHTML = lines.join('');
+    };
 
-    const handleTap = (cx, cy) => {
-      if (host.isGuideOpen?.()) return;
+    requestAnimationFrame(drawStrings);
+    const onResize = () => drawStrings();
+    window.addEventListener('resize', onResize);
+    this._boardResizeHandler = onResize;
 
-      // Check left column tap
-      for (const lc of leftCards) {
-        if (cx >= lc.x - 4 && cx <= lc.x + lc.w + 4 && cy >= lc.y - 2 && cy <= lc.y + lc.h + 2) {
-          if (this.linkedPairs.has(lc.pair.id)) return;
+    host.bodyEl.querySelectorAll('.js-ev-left').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (host.isGuideOpen?.()) return;
+        const pid = btn.dataset.pair;
+        if (this.linkedPairs.has(pid)) return;
+        soundManager.playSfx('tap');
+        this.selectedLeft = this.selectedLeft === pid ? null : pid;
+        host.setNotice(null);
+        host.render();
+      });
+    });
+
+    host.bodyEl.querySelectorAll('.js-ev-right').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (host.isGuideOpen?.()) return;
+        const pid = btn.dataset.pair;
+        if (this.linkedPairs.has(pid)) return;
+        if (!this.selectedLeft) {
           soundManager.playSfx('tap');
-          this.selectedLeft = lc.pair.id;
-          host.setNotice(
-            `Selected ${lc.pair.leftCode} (${subCrush(lc.pair.leftTitle, crush)})! Now tap its matching proof card on the RIGHT!`,
-            false
-          );
+          host.setNotice('Tap an unlinked card on the LEFT column first, then tap its matching record on the RIGHT.', false);
           host.render();
           return;
         }
-      }
-
-      // Check right column tap
-      for (const rc of rightCards) {
-        if (cx >= rc.x - 4 && cx <= rc.x + rc.w + 4 && cy >= rc.y - 2 && cy <= rc.y + rc.h + 2) {
-          if (this.linkedPairs.has(rc.pair.id)) return;
-          if (!this.selectedLeft) {
-            soundManager.playSfx('tap');
-            host.setNotice('Tap an unlinked evidence card on the LEFT column first, then tap its matching card on the RIGHT!', false);
+        const chosenLeft = pairs.find((p) => p.id === this.selectedLeft);
+        if (pid === this.selectedLeft) {
+          soundManager.playSfx('interact');
+          this.linkedPairs.add(pid);
+          this.selectedLeft = null;
+          if (this.linkedPairs.size >= 3) {
+            this.cleanup();
+            this.stage = 3;
+            host.setNotice(
+              `All 3 correlations verified! MAC + Badge + User-Agent prove Phantom Packet Leader = ${crush.name} (${crush.account}). File your Final SOC Report!`,
+              true
+            );
             host.render();
-            return;
-          }
-
-          const chosenLeft = pairs.find((p) => p.id === this.selectedLeft);
-          if (rc.pair.id === this.selectedLeft) {
-            soundManager.playSfx('interact');
-            this.linkedPairs.add(rc.pair.id);
-            this.selectedLeft = null;
-            this.spawnParticles(190, (rc.pinY + leftCards.find((l) => l.pair.id === rc.pair.id).pinY) / 2, '#ef4444');
-            this.spawnParticles(rc.pinX, rc.pinY, '#facc15');
-
-            if (this.linkedPairs.size >= 3) {
-              this.cleanup();
-              this.stage = 3;
-              host.setNotice(
-                `ALL 3 RED STRINGS LOCKED! Correlation proves Phantom Packet Leader = ${crush.name} (${crush.account})! File your Final SOC Report!`,
-                true
-              );
-              host.render();
-            } else {
-              host.setNotice(subCrush(chosenLeft.okMsg, crush), true);
-              host.render();
-            }
           } else {
-            this.selectedLeft = null;
-            host.loseHeart(subCrush(chosenLeft.wrongHint, crush));
+            host.setNotice(subCrush(chosenLeft.okMsg, crush), true);
+            host.render();
           }
-          return;
+        } else {
+          this.selectedLeft = null;
+          host.loseHeart(subCrush(chosenLeft.wrongHint, crush));
         }
-      }
-    };
-
-    canvas.addEventListener('pointerdown', (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const rx = ((e.clientX - rect.left) / rect.width) * canvas.width;
-      const ry = ((e.clientY - rect.top) / rect.height) * canvas.height;
-      handleTap(rx, ry);
+      });
     });
-
-    this.lastTs = performance.now();
-    const loop = (ts) => {
-      const dt = Math.min(0.05, (ts - this.lastTs) / 1000);
-      this.lastTs = ts;
-      this.drawCorkboard(ctx, canvas.width, canvas.height, leftCards, rightCards, crush, dt);
-      this.rafId = requestAnimationFrame(loop);
-    };
-    this.rafId = requestAnimationFrame(loop);
-  }
-
-  drawCorkboard(ctx, W, H, leftCards, rightCards, crush, dt) {
-    ctx.imageSmoothingEnabled = false;
-    // Wooden detective board outer frame + rich corkboard texture
-    ctx.fillStyle = '#3b2414';
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = '#5c3a21';
-    ctx.fillRect(5, 5, W - 10, H - 10);
-    // Subtle pixel cork speckles
-    ctx.fillStyle = 'rgba(254, 240, 138, 0.08)';
-    for (let y = 10; y < H - 10; y += 10) {
-      for (let x = 10 + ((y / 10) % 2) * 6; x < W - 10; x += 18) {
-        ctx.fillRect(x, y, 2, 2);
-      }
-    }
-
-    const drawCard = (c, side) => {
-      const linked = this.linkedPairs.has(c.pair.id);
-      const selected = side === 'left' && this.selectedLeft === c.pair.id;
-      // Drop shadow
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
-      ctx.fillRect(c.x + 2, c.y + 2, c.w, c.h);
-      // Evidence card body (neutral crisp paper/slate - zero answer spoilers!)
-      ctx.fillStyle = linked ? '#0f2922' : selected ? '#1e3a5f' : '#0f172a';
-      ctx.fillRect(c.x, c.y, c.w, c.h);
-      ctx.strokeStyle = linked ? '#4ade80' : selected ? '#facc15' : '#38bdf8';
-      ctx.lineWidth = selected || linked ? 2 : 1.5;
-      ctx.strokeRect(c.x, c.y, c.w, c.h);
-
-      const code = side === 'left' ? c.pair.leftCode : c.pair.rightCode;
-      const title = subCrush(side === 'left' ? c.pair.leftTitle : c.pair.rightTitle, crush);
-      const sub = subCrush(side === 'left' ? c.pair.leftSub : c.pair.rightSub, crush);
-
-      ctx.fillStyle = linked ? '#86efac' : '#38bdf8';
-      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(code, c.x + 7, c.y + 11);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 9px "Pixelify Sans", monospace';
-      ctx.fillText(title, c.x + 7, c.y + 24);
-
-      ctx.fillStyle = '#f1f5f9';
-      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
-      ctx.fillText(sub, c.x + 7, c.y + 35);
-
-      // Brass push-pin dot
-      ctx.fillStyle = linked ? '#ef4444' : selected ? '#facc15' : '#cbd5e1';
-      ctx.fillRect(c.pinX - 3, c.pinY - 3, 6, 6);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(c.pinX - 2, c.pinY - 2, 2, 2);
-    };
-
-    leftCards.forEach((c) => drawCard(c, 'left'));
-    rightCards.forEach((c) => drawCard(c, 'right'));
-
-    // Draw taut glowing CRIMSON RED STRINGS for every verified correlation!
-    for (const pairId of this.linkedPairs) {
-      const lc = leftCards.find((c) => c.pair.id === pairId);
-      const rc = rightCards.find((c) => c.pair.id === pairId);
-      if (!lc || !rc) continue;
-      // Dark shadow under string
-      ctx.strokeStyle = 'rgba(0, 0, 0, 0.5)';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(lc.pinX, lc.pinY + 2);
-      ctx.lineTo(rc.pinX, rc.pinY + 2);
-      ctx.stroke();
-      // Glowing crimson yarn
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(lc.pinX, lc.pinY);
-      ctx.lineTo(rc.pinX, rc.pinY);
-      ctx.stroke();
-    }
-
-    // Sparks
-    for (let i = this.particles.length - 1; i >= 0; i -= 1) {
-      const p = this.particles[i];
-      p.life -= dt;
-      if (p.life <= 0) { this.particles.splice(i, 1); continue; }
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      ctx.fillStyle = p.color;
-      ctx.fillRect(Math.round(p.x), Math.round(p.y), 4, 4);
-    }
   }
 
   // --- STAGE 3 / 3: FINAL EVIDENCE-BASED SOC ATTRIBUTION REPORT ---
@@ -428,8 +384,8 @@ export class Dept6SocMinigame {
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 3 / 3: FINAL SOC ATTRIBUTION REPORT</span>
-        <span>TAP &lt; OR &gt; TO VERIFY EACH FINDING</span>
+        <span>STAGE 3 / 3: FINDINGS VERIFICATION &amp; ESCALATION</span>
+        <span>REVIEW EVIDENCE RECAP -> PICK EACH FINDING</span>
       </div>
       <div class="mg-sw-list js-rep-list"></div>
       <div class="term-actions">
@@ -440,22 +396,21 @@ export class Dept6SocMinigame {
     `;
 
     const listEl = host.bodyEl.querySelector('.js-rep-list');
-    const DOC_SVG = `<svg class="mg-sw-avatar" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1h7l3 3v11H3V1zm2 5v2h6V6H5zm0 4v2h6v-2H5z"/></svg>`;
 
     for (const pol of DEPT6_DATA.reportPolicies) {
       const idx = this.choices[pol.id] || 0;
       const curOpt = pol.options[idx];
       const row = document.createElement('div');
-      row.className = 'mg-sw-row';
+      row.className = 'soc-finding-card';
       row.innerHTML = `
-        <div class="mg-sw-user">
-          ${DOC_SVG}
-          <div class="mg-sw-meta">
-            <strong>${pol.label}</strong>
-            <span style="color:#e0f2fe;font-weight:700;">${subCrush(curOpt.label, crush)}</span>
-          </div>
+        <div class="soc-finding-left">
+          <strong class="soc-finding-title">${pol.label}</strong>
+          <div class="soc-finding-recap">${subCrush(pol.recap || '', crush)}</div>
         </div>
-        <div class="mg-stepper-row">
+        <div class="soc-finding-center">
+          <span class="soc-choice-text">${subCrush(curOpt.label, crush)}</span>
+        </div>
+        <div class="soc-finding-controls">
           <button type="button" class="mg-step-btn js-prev" aria-label="Previous option">&lt;</button>
           <span class="mg-step-idx">${idx + 1}/${pol.options.length}</span>
           <button type="button" class="mg-step-btn js-next" aria-label="Next option">&gt;</button>
@@ -480,7 +435,8 @@ export class Dept6SocMinigame {
       for (const pol of DEPT6_DATA.reportPolicies) {
         const picked = pol.options[this.choices[pol.id] || 0];
         if (picked.value !== pol.answer) {
-          host.loseHeart(subCrush(pol.wrongHint, crush));
+          const specificHint = pol.optionHints?.[picked.value] || pol.wrongHint;
+          host.loseHeart(subCrush(specificHint, crush));
           return;
         }
       }

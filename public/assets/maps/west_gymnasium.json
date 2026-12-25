@@ -1002,14 +1002,18 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         783,
         784,
         0,
         0,
         0,
         0,
-        783,
-        784,
         0,
         0,
         0,
@@ -1026,10 +1030,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        799,
-        800,
         0,
         0,
         0,
@@ -2968,8 +2968,8 @@
           "type": "nature",
           "visible": true,
           "width": 32,
-          "x": 144,
-          "y": 32,
+          "x": 160,
+          "y": 16,
           "properties": [
             {
               "name": "key",
@@ -3614,6 +3614,57 @@
               "value": "EXPO DRINKS"
             }
           ]
+        },
+        {
+          "id": 24,
+          "name": "prop_gym_stairs_2f",
+          "type": "nature",
+          "x": 128,
+          "y": 16,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "stairs_up"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "name": "gym_stairs_2f",
+          "type": "interactable",
+          "x": 128,
+          "y": 46,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "2F BALCONY (CLOSED)"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -3624,7 +3675,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 24,
+  "nextobjectid": 26,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

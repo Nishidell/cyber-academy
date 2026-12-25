@@ -2911,7 +2911,7 @@
         0,
         808,
         809,
-        573,
+        0,
         0,
         0,
         0,
@@ -2943,7 +2943,7 @@
         0,
         824,
         825,
-        589,
+        0,
         0,
         0,
         0,
@@ -4633,7 +4633,7 @@
         0,
         1,
         1,
-        1,
+        0,
         0,
         0,
         0,
@@ -10428,7 +10428,7 @@
           "name": "npc_dr_solis",
           "type": "npc",
           "x": 336,
-          "y": 148,
+          "y": 132,
           "width": 16,
           "height": 16,
           "properties": [
@@ -10456,7 +10456,7 @@
           "name": "npc_arcade_gamer",
           "type": "npc",
           "x": 140,
-          "y": 152,
+          "y": 142,
           "width": 16,
           "height": 16,
           "properties": [
@@ -10483,7 +10483,7 @@
           "visible": true,
           "name": "npc_texting_student",
           "type": "npc",
-          "x": 288,
+          "x": 276,
           "y": 204,
           "width": 16,
           "height": 16,
@@ -10583,7 +10583,7 @@
           "name": "npc_forensics_cadet",
           "type": "npc",
           "x": 144,
-          "y": 356,
+          "y": 344,
           "width": 16,
           "height": 16,
           "properties": [
@@ -10611,7 +10611,7 @@
           "name": "npc_soc_intern",
           "type": "npc",
           "x": 344,
-          "y": 356,
+          "y": 344,
           "width": 16,
           "height": 16,
           "properties": [
@@ -10742,7 +10742,7 @@
           ]
         },
         {
-          "height": 16,
+          "height": 18,
           "id": 201,
           "name": "south_tip_kiosk",
           "properties": [
@@ -10760,9 +10760,9 @@
           "rotation": 0,
           "type": "interactable",
           "visible": true,
-          "width": 16,
-          "x": 304,
-          "y": 192
+          "width": 20,
+          "x": 302,
+          "y": 190
         },
         {
           "height": 0,
@@ -10951,6 +10951,59 @@
               "value": 124
             }
           ]
+        },
+        {
+          "id": 306,
+          "name": "prop_south_outdoor_kiosk",
+          "type": "nature",
+          "x": 312,
+          "y": 206,
+          "width": 23,
+          "height": 34,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_telemetry_kiosk"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 18
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -10961,7 +11014,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 306,
+  "nextobjectid": 307,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

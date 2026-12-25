@@ -61,7 +61,7 @@ const ARCADE_CSS = `
   display: flex;
 }
 .arc-shell {
-  width: min(640px, 96vw);
+  width: min(700px, 96vw);
   max-height: 94vh;
   background: #1e293b;
   border: 2px solid #2b4c7e;
@@ -161,54 +161,132 @@ const ARCADE_CSS = `
   border-top: 1px solid #2b4c7e;
   flex-shrink: 0;
 }
+.arc-lobby-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.arc-lobby-prompt {
+  font-family: var(--font-pixel-head);
+  font-size: 10px;
+  font-weight: 700;
+  color: #facc15;
+  letter-spacing: 0.6px;
+}
+.arc-lobby-sub {
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(6, 78, 59, 0.45);
+  border: 1px solid #22c55e;
+  border-radius: 99px;
+  padding: 2px 8px;
+}
 .arc-lobby-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 .arc-card {
-  background: #13223b;
-  border: 2px solid #2b4c7e;
-  border-radius: 9px;
-  padding: 10px;
+  position: relative;
+  background: linear-gradient(180deg, #162642 0%, #0b1426 100%);
+  border: 2px solid var(--cab-border, #2b4c7e);
+  border-radius: 10px;
+  padding: 5px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   text-align: left;
   cursor: pointer;
   color: #f8fafc;
   font-family: var(--font-pixel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 5px 14px rgba(2, 6, 23, 0.62);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
 }
-.arc-card:hover {
-  border-color: #38bdf8;
-  background: #182c4d;
+.arc-card:hover,
+.arc-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cab-accent, #38bdf8);
+  box-shadow:
+    0 0 0 1px var(--cab-accent, #38bdf8),
+    0 8px 20px rgba(2, 6, 23, 0.78);
+  outline: none;
 }
-.arc-card-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 8.5px;
-  font-weight: 900;
-  padding: 2px 6px;
+.arc-card:active {
+  transform: translateY(0);
+}
+.arc-poster-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 160 / 84;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid #1e293b;
+  background: #040814;
+}
+.arc-poster-cv {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.arc-poster-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+.arc-poster-hi {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-family: var(--font-code);
+  font-size: 8px;
+  font-weight: 700;
+  color: #4ade80;
+  background: rgba(4, 10, 22, 0.88);
+  border: 1px solid rgba(74, 222, 128, 0.55);
   border-radius: 4px;
-  background: #060d19;
-  color: #38bdf8;
-  border: 1px solid #2b4c7e;
+  padding: 1px 5px;
+  line-height: 1.25;
+}
+.arc-card-plate {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 3px 2px;
 }
 .arc-card-name {
-  font-size: 12px;
-  font-weight: 900;
-  color: #facc15;
+  font-family: var(--font-pixel-head);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--cab-accent, #facc15);
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .arc-card-desc {
-  font-size: 9.5px;
-  color: #ffffff;
-  line-height: 1.38;
-  flex: 1;
-}
-.arc-card-best {
-  font-size: 9.5px;
-  font-weight: 900;
-  color: #4ade80;
+  font-family: var(--font-pixel);
+  font-size: 10.5px;
+  color: #e2e8f0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .arc-hud-row {
   display: flex;
@@ -433,7 +511,19 @@ const ARCADE_CSS = `
 }
 @media (max-width: 560px) {
   .arc-lobby-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .arc-card {
+    padding: 4px;
+    gap: 4px;
+  }
+  .arc-card-name {
+    font-size: 9.5px;
+    text-align: center;
+  }
+  .arc-card-desc {
+    display: none;
   }
 }
 @media (max-height: 540px) {
@@ -510,15 +600,47 @@ const ARCADE_CSS = `
     margin: 0 auto;
     object-fit: contain;
   }
+  .arc-lobby-head {
+    margin-bottom: 4px;
+  }
+  .arc-lobby-prompt { font-size: 8.8px; }
+  .arc-lobby-sub { font-size: 8px; padding: 1px 6px; }
   .arc-lobby-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   .arc-card {
-    padding: 6px 8px;
+    padding: 4px;
     gap: 3px;
+    min-height: 0;
   }
-  .arc-card-name { font-size: 10.5px; }
-  .arc-card-desc { font-size: 8.5px; line-height: 1.25; }
+  .arc-poster-wrap {
+    flex: 1;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .arc-poster-cv {
+    object-fit: cover;
+  }
+  .arc-poster-hi {
+    font-size: 7.5px;
+    padding: 1px 4px;
+    top: 3px;
+    right: 3px;
+  }
+  .arc-card-plate {
+    padding: 1px 2px 0;
+  }
+  .arc-card-name {
+    font-size: 9px;
+    text-align: center;
+  }
+  .arc-card-desc {
+    display: none;
+  }
   .ciph-grid { gap: 2px; margin-bottom: 4px; width: min(190px, 100%); }
   .ciph-row { gap: 2px; }
   .ciph-cell { height: 20px; font-size: 11px; }
@@ -707,14 +829,15 @@ class ArcadeCabinetOverlay {
     this.setNotice(this.notice?.text || null, Boolean(this.notice?.ok));
 
     const tabs = [
-      { id: 'lobby', label: 'LOBBY (6)' },
+      { id: 'lobby', label: '<- CABINETS' },
+      { id: 'invaders', label: 'INVADERS' },
+      { id: 'sweeper', label: 'SWEEPER' },
+      { id: 'chaser', label: 'CHASER' },
       { id: 'flappy', label: 'FLAPPY' },
       { id: 'cipherle', label: 'CIPHERLE' },
-      { id: 'entropy', label: '2048' },
-      { id: 'sweeper', label: 'SWEEPER' },
-      { id: 'invaders', label: 'INVADERS' },
-      { id: 'chaser', label: 'CHASER' }
+      { id: 'entropy', label: '2048' }
     ];
+    this.tabsEl.style.display = this.activeGame === 'lobby' ? 'none' : 'flex';
     this.tabsEl.innerHTML = '';
     for (const t of tabs) {
       const btn = document.createElement('button');
@@ -736,50 +859,92 @@ class ArcadeCabinetOverlay {
 
   renderLobby() {
     const scores = this.readScores();
+    const cabinets = [
+      {
+        id: 'invaders',
+        title: 'BOTNET INVADERS',
+        tagline: 'Blast SYN-flood botnet waves',
+        accent: '#4ade80',
+        border: '#166534',
+        hi: scores.invaders > 0 ? `HI ${scores.invaders}` : 'NEW'
+      },
+      {
+        id: 'sweeper',
+        title: 'LOG SWEEPER',
+        tagline: 'Flag 8 hidden logic bombs',
+        accent: '#facc15',
+        border: '#854d0e',
+        hi: scores.sweeper > 0 ? `${scores.sweeper} CLR` : 'NEW'
+      },
+      {
+        id: 'chaser',
+        title: 'PACKET CHASER',
+        tagline: 'Eat ACK dots & trap ghosts',
+        accent: '#38bdf8',
+        border: '#1d4ed8',
+        hi: scores.chaser > 0 ? `HI ${scores.chaser}` : 'NEW'
+      },
+      {
+        id: 'flappy',
+        title: 'FLAPPY PACKET',
+        tagline: 'Glide through firewall gates',
+        accent: '#2dd4bf',
+        border: '#0f766e',
+        hi: scores.flappy > 0 ? `${scores.flappy} GTS` : 'NEW'
+      },
+      {
+        id: 'cipherle',
+        title: 'CIPHERLE',
+        tagline: 'Crack 5-letter cyber words',
+        accent: '#c084fc',
+        border: '#6b21a8',
+        hi: scores.cipherle > 0 ? `${scores.cipherle} WIN` : 'NEW'
+      },
+      {
+        id: 'entropy',
+        title: 'ENTROPY 2048',
+        tagline: 'Merge weak keys into VAULT',
+        accent: '#fb923c',
+        border: '#9a3412',
+        hi: scores.entropy > 0 ? `HI ${scores.entropy}` : 'NEW'
+      }
+    ];
+
     this.bodyEl.innerHTML = `
-      <div class="arc-hud-row">
-        <span>6 FREE-PLAY RETRO CYBER CABINETS</span>
-        <span>PHANTOM_PKT TOP SCORE: 99999?!</span>
+      <div class="arc-lobby-head">
+        <span class="arc-lobby-prompt">SELECT AN ARCADE CABINET</span>
+        <span class="arc-lobby-sub">FREE PLAY | 6 CABINETS</span>
       </div>
       <div class="arc-lobby-grid">
-        <button type="button" class="arc-card js-pick" data-game="flappy">
-          <span class="arc-card-badge">CATALOG #3</span>
-          <span class="arc-card-name">FLAPPY PACKET</span>
-          <span class="arc-card-desc">Tap to glide a glowing network packet through Allow/Deny Firewall port gates!</span>
-          <span class="arc-card-best">BEST: ${scores.flappy} GATES</span>
-        </button>
-        <button type="button" class="arc-card js-pick" data-game="cipherle">
-          <span class="arc-card-badge">CATALOG #81</span>
-          <span class="arc-card-name">CIPHERLE</span>
-          <span class="arc-card-desc">Crack a 5-letter cybersecurity word in 6 tries and unlock its active-recall card!</span>
-          <span class="arc-card-best">WINS: ${scores.cipherle}</span>
-        </button>
-        <button type="button" class="arc-card js-pick" data-game="entropy">
-          <span class="arc-card-badge">CATALOG #30</span>
-          <span class="arc-card-name">ENTROPY 2048</span>
-          <span class="arc-card-desc">Swipe to merge weak passwords (1234 -> P@ss8 -> FIDO2 -> MFA VAULT)!</span>
-          <span class="arc-card-best">BEST: ${scores.entropy} PTS</span>
-        </button>
-        <button type="button" class="arc-card js-pick" data-game="sweeper">
-          <span class="arc-card-badge">CATALOG #22</span>
-          <span class="arc-card-name">LOG SWEEPER</span>
-          <span class="arc-card-desc">Minesweeper! Reveal safe server tiles and flag 8 hidden Logic Bombs!</span>
-          <span class="arc-card-best">CLEARS: ${scores.sweeper}</span>
-        </button>
-        <button type="button" class="arc-card js-pick" data-game="invaders">
-          <span class="arc-card-badge">CATALOG #2</span>
-          <span class="arc-card-name">BOTNET INVADERS</span>
-          <span class="arc-card-desc">Space Invaders! Slide a firewall turret blasting SYN-flood botnet waves!</span>
-          <span class="arc-card-best">BEST: ${scores.invaders} PTS</span>
-        </button>
-        <button type="button" class="arc-card js-pick" data-game="chaser">
-          <span class="arc-card-badge">CATALOG #1</span>
-          <span class="arc-card-name">PACKET CHASER</span>
-          <span class="arc-card-desc">Pac-Man LAN Maze! Eat ACK dots & grab Golden MFA Orbs to quarantine ghosts!</span>
-          <span class="arc-card-best">BEST: ${scores.chaser} PTS</span>
-        </button>
+        ${cabinets
+          .map(
+            (cab) => `
+          <button
+            type="button"
+            class="arc-card js-pick"
+            data-game="${cab.id}"
+            style="--cab-accent:${cab.accent};--cab-border:${cab.border};"
+            aria-label="${cab.title}: ${cab.tagline}"
+          >
+            <div class="arc-poster-wrap">
+              <canvas class="arc-poster-cv js-poster" data-game="${cab.id}" width="160" height="84"></canvas>
+              <div class="arc-poster-scanlines"></div>
+              <span class="arc-poster-hi">${cab.hi}</span>
+            </div>
+            <div class="arc-card-plate">
+              <span class="arc-card-name">${cab.title}</span>
+              <span class="arc-card-desc">${cab.tagline}</span>
+            </div>
+          </button>
+        `
+          )
+          .join('')}
       </div>
     `;
+
+    this.bodyEl.querySelectorAll('.js-poster').forEach((cv) => {
+      this.drawArcadePoster(cv, cv.dataset.game);
+    });
     this.bodyEl.querySelectorAll('.js-pick').forEach((card) => {
       card.addEventListener('click', () => this.selectGame(card.dataset.game));
     });
@@ -790,6 +955,369 @@ class ArcadeCabinetOverlay {
       soundManager.playSfx('tap');
       this.close();
     });
+  }
+
+  // Crisp 160x84 Pixel-Art Arcade Marquee Posters for all 6 Cabinets
+  drawArcadePoster(canvas, gameId) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const W = canvas.width;
+    const H = canvas.height;
+
+    const px = (x, y, w, h, color) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+    };
+
+    const drawMask = (mask, ox, oy, scale, color) => {
+      ctx.fillStyle = color;
+      for (let r = 0; r < mask.length; r++) {
+        const row = mask[r];
+        for (let c = 0; c < row.length; c++) {
+          if (row[c] === '#') {
+            ctx.fillRect(ox + c * scale, oy + r * scale, scale, scale);
+          }
+        }
+      }
+    };
+
+    // Tiny 3x5 pixel font for razor-sharp retro poster tiles & digits
+    const GLYPHS = {
+      '0': ['###', '#.#', '#.#', '#.#', '###'],
+      '1': ['.#.', '##.', '.#.', '.#.', '###'],
+      '2': ['###', '..#', '###', '#..', '###'],
+      '3': ['###', '..#', '###', '..#', '###'],
+      '4': ['#.#', '#.#', '###', '..#', '..#'],
+      '5': ['###', '#..', '###', '..#', '###'],
+      '6': ['###', '#..', '###', '#.#', '###'],
+      '8': ['###', '#.#', '###', '#.#', '###'],
+      B: ['##.', '#.#', '###', '#.#', '##.'],
+      C: ['###', '#..', '#..', '#..', '###'],
+      E: ['###', '#..', '##.', '#..', '###'],
+      F: ['###', '#..', '##.', '#..', '#..'],
+      O: ['###', '#.#', '#.#', '#.#', '###'],
+      P: ['###', '#.#', '###', '#..', '#..'],
+      R: ['###', '#.#', '##.', '#.#', '#.#'],
+      S: ['###', '#..', '###', '..#', '###'],
+      T: ['###', '.#.', '.#.', '.#.', '.#.'],
+      Y: ['#.#', '#.#', '.#.', '.#.', '.#.']
+    };
+    const drawWord = (word, ox, oy, scale, color, gap = 1) => {
+      let cx = ox;
+      for (const ch of word) {
+        const g = GLYPHS[ch];
+        if (g) drawMask(g, cx, oy, scale, color);
+        cx += (3 + gap) * scale;
+      }
+    };
+
+    if (gameId === 'invaders') {
+      px(0, 0, W, H, '#050914');
+      px(0, 56, W, 28, '#071326');
+      // Starfield
+      [
+        [10, 8], [26, 18], [52, 7], [96, 11], [134, 9], [148, 22], [16, 42], [144, 48], [64, 46]
+      ].forEach(([sx, sy]) => px(sx, sy, 2, 2, '#94a3b8'));
+
+      const alienA = [
+        '..#...#..',
+        '...#.#...',
+        '..#####..',
+        '.##.#.##.',
+        '#########',
+        '#.#####.#',
+        '#.#...#.#',
+        '...#.#...'
+      ];
+      const alienB = [
+        '...###...',
+        '.#######.',
+        '##.###.##',
+        '#########',
+        '..##.##..',
+        '.#..#..#.'
+      ];
+      // Row 1: Crimson SYN Invaders (symmetrically centered; middle one exploding!)
+      [11, 41, 101, 131].forEach((ax) => drawMask(alienA, ax, 10, 2, '#f87171'));
+      // Pixel burst explosion where laser hits center invader
+      px(72, 11, 16, 14, 'rgba(250, 204, 21, 0.28)');
+      px(76, 14, 8, 8, '#facc15');
+      px(70, 9, 3, 3, '#fb923c');
+      px(87, 9, 3, 3, '#fb923c');
+      px(70, 22, 3, 3, '#f87171');
+      px(87, 22, 3, 3, '#f87171');
+      // Row 2: Violet Bot Drones
+      [21, 51, 91, 121].forEach((ax) => drawMask(alienB, ax, 32, 2, '#c084fc'));
+      // Firewall Bunkers
+      [20, 122].forEach((bx) => {
+        px(bx, 56, 18, 8, '#22c55e');
+        px(bx + 4, 60, 10, 4, '#071326');
+        px(bx + 2, 54, 14, 2, '#86efac');
+      });
+      // Golden Laser Beam
+      px(79, 22, 3, 38, '#facc15');
+      px(80, 22, 1, 38, '#ffffff');
+      // Cyan Firewall Turret
+      px(68, 68, 25, 8, '#38bdf8');
+      px(74, 63, 13, 6, '#38bdf8');
+      px(78, 59, 5, 5, '#e0f2fe');
+      px(0, 78, W, 6, '#14532d');
+      px(0, 78, W, 2, '#4ade80');
+      return;
+    }
+
+    if (gameId === 'sweeper') {
+      px(0, 0, W, H, '#081224');
+      // Subtle board frame
+      px(10, 6, 140, 72, '#0b1930');
+      px(10, 6, 140, 2, '#2b4c7e');
+      px(10, 76, 140, 2, '#2b4c7e');
+      px(10, 6, 2, 72, '#2b4c7e');
+      px(148, 6, 2, 72, '#2b4c7e');
+
+      // 5x3 Zoomed Server Grid
+      const cols = 5;
+      const rows = 3;
+      const tw = 24;
+      const th = 20;
+      const gx = 16;
+      const gy = 10;
+      const layout = [
+        ['open:1', 'open:2', 'flag', 'open:1', 'closed'],
+        ['open:1', 'bomb', 'open:3', 'open:2', 'closed'],
+        ['closed', 'open:2', 'open:1', 'flag', 'closed']
+      ];
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const x = gx + c * (tw + 2);
+          const y = gy + r * (th + 2);
+          const cell = layout[r][c];
+          if (cell === 'closed') {
+            px(x, y, tw, th, '#1b3154');
+            px(x, y, tw, 2, '#3b5d94');
+            px(x, y, 2, th, '#3b5d94');
+            px(x, y + th - 2, tw, 2, '#0f1c33');
+            px(x + tw - 2, y, 2, th, '#0f1c33');
+          } else if (cell === 'flag') {
+            px(x, y, tw, th, '#422006');
+            px(x, y, tw, 2, '#facc15');
+            px(x, y + th - 2, tw, 2, '#a16207');
+            px(x + 9, y + 4, 2, 12, '#fef08a');
+            px(x + 11, y + 4, 7, 6, '#ef4444');
+            px(x + 6, y + 15, 10, 2, '#facc15');
+          } else if (cell === 'bomb') {
+            px(x, y, tw, th, '#7f1d1d');
+            px(x, y, tw, 2, '#ef4444');
+            px(x, y + th - 2, tw, 2, '#ef4444');
+            // Chunky pixel Logic Bomb
+            px(x + 7, y + 6, 10, 10, '#0f172a');
+            px(x + 5, y + 8, 14, 6, '#0f172a');
+            px(x + 11, y + 4, 2, 14, '#0f172a');
+            px(x + 8, y + 8, 3, 3, '#f87171');
+            px(x + 14, y + 3, 3, 3, '#facc15');
+            px(x + 16, y + 2, 2, 2, '#ffffff');
+          } else {
+            px(x, y, tw, th, '#060d19');
+            px(x, y, tw, 1, '#1e293b');
+            const num = cell.split(':')[1];
+            const numColor = num === '1' ? '#38bdf8' : num === '2' ? '#4ade80' : '#facc15';
+            drawWord(num, x + 9, y + 5, 2, numColor);
+          }
+        }
+      }
+      return;
+    }
+
+    if (gameId === 'chaser') {
+      px(0, 0, W, H, '#040814');
+      // Classic Electric-Blue LAN Maze Walls
+      const wall = (x, y, w, h) => {
+        px(x, y, w, h, '#1d4ed8');
+        px(x + 2, y + 2, Math.max(0, w - 4), Math.max(0, h - 4), '#071430');
+      };
+      wall(4, 4, 152, 8);
+      wall(4, 72, 152, 8);
+      wall(18, 22, 34, 12);
+      wall(108, 22, 34, 12);
+      wall(18, 52, 34, 10);
+      wall(108, 52, 34, 10);
+      wall(68, 22, 24, 12);
+
+      // Glowing ACK dots along the corridor
+      [12, 24, 36, 76, 88, 100].forEach((dx) => px(dx, 41, 4, 4, '#e0f2fe'));
+      [60, 96].forEach((dx) => {
+        px(dx, 15, 3, 3, '#e0f2fe');
+        px(dx, 64, 3, 3, '#e0f2fe');
+      });
+
+      // Pulsing Golden MFA Power Orb ahead of Pac-Packet
+      px(108, 36, 14, 14, 'rgba(250, 204, 21, 0.28)');
+      px(111, 39, 8, 8, '#facc15');
+      px(113, 41, 4, 4, '#ffffff');
+
+      // Chomping Golden Pac-Packet
+      const pac = [
+        '..#####..',
+        '.#######.',
+        '#####.###',
+        '######...',
+        '#####....',
+        '######...',
+        '#########',
+        '.#######.',
+        '..#####..'
+      ];
+      drawMask(pac, 44, 34, 2, '#facc15');
+      px(52, 38, 2, 2, '#060d19');
+
+      // Red & Cyan Pixel Malware Ghosts
+      const ghost = [
+        '..#####..',
+        '.#######.',
+        '#########',
+        '##.##.##.',
+        '#########',
+        '#########',
+        '#########',
+        '#.#.#.#.#'
+      ];
+      drawMask(ghost, 129, 35, 2, '#f87171');
+      px(133, 40, 3, 3, '#ffffff');
+      px(139, 40, 3, 3, '#ffffff');
+      px(133, 41, 1, 2, '#1d4ed8');
+      px(139, 41, 1, 2, '#1d4ed8');
+
+      drawMask(ghost, 72, 50, 2, '#38bdf8');
+      px(76, 55, 3, 3, '#ffffff');
+      px(82, 55, 3, 3, '#ffffff');
+      px(78, 56, 1, 2, '#0f172a');
+      px(84, 56, 1, 2, '#0f172a');
+      return;
+    }
+
+    if (gameId === 'flappy') {
+      // Cyber twilight sky bands
+      px(0, 0, W, 26, '#061124');
+      px(0, 26, W, 26, '#0a1f3d');
+      px(0, 52, W, 20, '#0f2d52');
+      // Distant server skyline
+      [
+        [6, 52, 14, 20], [24, 44, 16, 28], [44, 56, 12, 16], [116, 48, 16, 24], [136, 42, 18, 30]
+      ].forEach(([bx, by, bw, bh]) => px(bx, by, bw, bh, '#071326'));
+      // Floor rail
+      px(0, 72, W, 12, '#0f172a');
+      px(0, 72, W, 2, '#38bdf8');
+
+      // Firewall Port Pillar 1 (Emerald ALLOW 443)
+      px(76, 0, 20, 24, '#16a34a');
+      px(73, 20, 26, 6, '#22c55e');
+      px(73, 20, 26, 2, '#86efac');
+      px(76, 52, 20, 20, '#16a34a');
+      px(73, 52, 26, 6, '#22c55e');
+      px(73, 52, 26, 2, '#86efac');
+      drawWord('443', 80, 62, 1, '#ecfdf5');
+
+      // Firewall Port Pillar 2 (Crimson DENY 22)
+      px(124, 0, 18, 34, '#b91c1c');
+      px(121, 30, 24, 6, '#ef4444');
+      px(121, 30, 24, 2, '#fca5a5');
+      drawWord('22', 129, 14, 1, '#fef2f2');
+      px(124, 60, 18, 12, '#b91c1c');
+      px(121, 60, 24, 6, '#ef4444');
+
+      // Thruster trail + Glowing Winged Cyan Packet
+      px(22, 41, 5, 3, '#facc15');
+      px(30, 39, 6, 4, '#fb923c');
+      px(39, 34, 18, 13, '#38bdf8');
+      px(41, 36, 14, 9, '#0284c7');
+      px(43, 38, 10, 2, '#e0f2fe');
+      px(43, 41, 7, 2, '#bae6fd');
+      // Crisp white pixel wing + eye
+      px(41, 29, 9, 5, '#ffffff');
+      px(43, 27, 5, 2, '#bae6fd');
+      px(52, 36, 3, 3, '#ffffff');
+      px(54, 37, 1, 2, '#060d19');
+      return;
+    }
+
+    if (gameId === 'cipherle') {
+      px(0, 0, W, H, '#0a0b1e');
+      // Soft ambient glow behind winning row
+      px(14, 50, 132, 26, 'rgba(34, 197, 94, 0.16)');
+      const rows = [
+        [
+          ['P', '#1e293b', '#475569'],
+          ['O', '#1e293b', '#475569'],
+          ['R', '#a16207', '#facc15'],
+          ['T', '#1e293b', '#475569'],
+          ['S', '#1e293b', '#475569']
+        ],
+        [
+          ['C', '#15803d', '#4ade80'],
+          ['R', '#a16207', '#facc15'],
+          ['Y', '#a16207', '#facc15'],
+          ['P', '#1e293b', '#475569'],
+          ['T', '#1e293b', '#475569']
+        ],
+        [
+          ['C', '#15803d', '#4ade80'],
+          ['Y', '#15803d', '#4ade80'],
+          ['B', '#15803d', '#4ade80'],
+          ['E', '#15803d', '#4ade80'],
+          ['R', '#15803d', '#4ade80']
+        ]
+      ];
+      rows.forEach((row, r) => {
+        row.forEach(([ch, bg, bd], c) => {
+          const x = 22 + c * 24;
+          const y = 10 + r * 22;
+          px(x, y, 20, 18, bd);
+          px(x + 2, y + 2, 16, 14, bg);
+          drawWord(ch, x + 7, y + 4, 2, '#ffffff');
+        });
+      });
+      // Sparkles
+      [
+        [10, 56], [148, 54], [14, 70], [144, 68]
+      ].forEach(([sx, sy]) => px(sx, sy, 3, 3, '#facc15'));
+      return;
+    }
+
+    // Default / entropy: ENTROPY 2048 Vault Board
+    px(0, 0, W, H, '#091326');
+    px(10, 6, 140, 72, '#0f1d38');
+    px(10, 6, 140, 2, '#334155');
+    px(10, 76, 140, 2, '#334155');
+    // Left 2x3 rising entropy tiers (2, 4, 8, 16, 32, 64)
+    const smallTiles = [
+      [16, 12, '#1e293b', '#475569', '2', '#cbd5e1'],
+      [50, 12, '#312e81', '#818cf8', '4', '#e0e7ff'],
+      [16, 34, '#0c4a6e', '#38bdf8', '8', '#bae6fd'],
+      [50, 34, '#065f46', '#34d399', '16', '#a7f3d0'],
+      [16, 56, '#7c2d12', '#fb923c', '32', '#fed7aa'],
+      [50, 56, '#701a75', '#e879f9', '64', '#f5d0fe']
+    ];
+    smallTiles.forEach(([tx, ty, bg, bd, txt, fg]) => {
+      px(tx, ty, 30, 18, bd);
+      px(tx + 2, ty + 2, 26, 14, bg);
+      const ox = txt.length === 1 ? tx + 12 : tx + 8;
+      drawWord(txt, ox, ty + 4, 2, fg);
+    });
+    // Hero Golden 2048 Vault Tile on Right
+    px(86, 12, 58, 62, '#fef08a');
+    px(89, 15, 52, 56, '#facc15');
+    // Subtle diagonal pixel shine
+    px(93, 18, 12, 4, '#fef9c3');
+    px(93, 22, 6, 4, '#fef9c3');
+    // Pixel Padlock emblem on top half
+    px(109, 20, 12, 4, '#713f12');
+    px(107, 24, 3, 6, '#713f12');
+    px(120, 24, 3, 6, '#713f12');
+    px(104, 30, 22, 14, '#713f12');
+    px(113, 34, 4, 6, '#fef08a');
+    // Crisp centered 2048 digits on bottom half
+    drawWord('2048', 100, 51, 2, '#060d19', 1);
   }
 
   // =========================================================================

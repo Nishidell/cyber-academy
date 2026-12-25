@@ -11,10 +11,10 @@ export const STAGE_TOURS = {
       text: 'Watch your padlock, live password preview, and crack-time meter upgrade in real time as you enable protections.'
     },
     {
-      selector: '.mg-sw-list',
+      selector: '.js-pwd-builder',
       prefer: 'left',
-      title: 'SECURITY UPGRADE SWITCHES',
-      text: 'Tap each OFF switch to toggle Length, Character Mix, Unique Passwords, and MFA (2FA).'
+      title: 'BUILD YOUR OWN PASSPHRASE',
+      text: 'Type a strong 12+ character passphrase with uppercase, numbers, and symbols. Watch each requirement tick off live!'
     },
     {
       selector: '.term-footer-slot',
@@ -165,6 +165,20 @@ export const STAGE_TOURS = {
   ],
 
   // --- ACT 2: CHAPTER 1 (DEPT 1: ORIENTATION HALL) ---
+  dept1_intro: [
+    {
+      selector: '.js-roster-grid',
+      prefer: 'bottom',
+      title: 'COMPARE VERIFIED ROSTER',
+      text: 'Compare official Campus Roster accounts against today\'s new entries. Tap the suspicious unverified account to flag it!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'START LIVE LOG CHUTE',
+      text: 'Once you flag the rogue account, tap LAUNCH FALLING LOG SORTER down here to begin sorting!'
+    }
+  ],
   dept1_triage: [
     {
       selector: '.js-sorter-canvas',
@@ -451,14 +465,14 @@ export const STAGE_TOURS = {
     {
       selector: '.js-board-cv',
       prefer: 'bottom',
-      title: 'RED-STRING EVIDENCE BOARD',
-      text: 'Tap an unlinked evidence card on the LEFT column, then tap its matching record on the RIGHT to link them with crimson yarn!'
+      title: 'EVIDENCE CORRELATION BOARD',
+      text: 'Tap one card on the left, then tap the matching record on the right that shares the same MAC address, Time, or User-Agent.'
     },
     {
       selector: '.term-footer-slot',
       prefer: 'top',
-      title: 'LIVE STEP STATUS',
-      text: 'Watch this status bar as you correlate all 3 pairs (MAC Address, Badge Swipe, and User-Agent)!'
+      title: 'STEP-BY-STEP CORRELATION',
+      text: 'Link all 3 shared evidence pairs (MAC, Study Annex Time, and User-Agent) to unlock the Final SOC Report!'
     }
   ],
   dept6_report: [

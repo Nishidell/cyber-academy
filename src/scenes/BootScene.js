@@ -27,6 +27,7 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('west_street', 'assets/maps/west_street.json');
     this.load.tilemapTiledJSON('west_gymnasium', 'assets/maps/west_gymnasium.json');
     this.load.tilemapTiledJSON('west_archives', 'assets/maps/west_archives.json');
+    this.load.tilemapTiledJSON('west_archives_2f', 'assets/maps/west_archives_2f.json');
     this.load.tilemapTiledJSON('west_annex', 'assets/maps/west_annex.json');
     this.load.tilemapTiledJSON('west_konbini', 'assets/maps/west_konbini.json');
 
@@ -169,6 +170,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('recycle_bin', 'assets/props/recycle_bin.png');
     this.load.image('table_study_spread', 'assets/props/table_study_spread.png');
     this.load.image('table_cafe_spread', 'assets/props/table_cafe_spread.png');
+    this.load.image('prop_stool', 'assets/props/prop_stool.png');
     this.load.image('elevator_door', 'assets/props/elevator_door.png');
     this.load.image('stairs_up', 'assets/props/stairs_up.png');
     this.load.image('stairs_down', 'assets/props/stairs_down.png');

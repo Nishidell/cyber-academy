@@ -87,6 +87,7 @@ export class Dept2KioskMinigame {
     this.cleanup();
     this.stage = 'scan'; // 'scan' -> 'runner'
     this.view = 'browser';
+    this.inspectFormOpen = false;
     this.caught = new Set();
     this.resetRunner();
   }
@@ -127,10 +128,12 @@ export class Dept2KioskMinigame {
   renderScanner(host) {
     host.ensureStageGuide('dept2_kiosk');
     const browserLeft = this.caught.has('url_typo') ? 0 : 1;
-    const sourceLeft =
-      (this.caught.has('steal_form') ? 0 : 1) + (this.caught.has('hidden_comment') ? 0 : 1);
+    const formCaught = this.caught.has('steal_form');
+    const commentCaught = this.caught.has('hidden_comment');
+    const sourceLeft = (formCaught ? 0 : 1) + (commentCaught ? 0 : 1);
     const pulseBrowserTab = this.view !== 'browser' && browserLeft > 0;
-    const pulseSourceTab = this.view !== 'source' && sourceLeft > 0 && browserLeft === 0;
+    const pulseSourceTab = this.view !== 'source' && !commentCaught && browserLeft === 0 && formCaught;
+    const stealFormItem = SOURCE_ITEMS.find((i) => i.id === 'steal_form');
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
@@ -144,12 +147,12 @@ export class Dept2KioskMinigame {
         <button type="button" class="term-chip ${this.view === 'browser' ? 'is-active' : ''} ${
           pulseBrowserTab ? 'mg-tap-cue' : ''
         } js-vb">
-          BROWSER VIEW (${browserLeft} left)${pulseBrowserTab ? '<span class="mg-tap-pill">TAP</span>' : ''}
+          RENDERED WEB PAGE (${browserLeft} URL)${pulseBrowserTab ? '<span class="mg-tap-pill">TAP</span>' : ''}
         </button>
         <button type="button" class="term-chip ${this.view === 'source' ? 'is-active' : ''} ${
           pulseSourceTab ? 'mg-tap-cue' : ''
         } js-vs">
-          HTML SOURCE (${sourceLeft} left)${pulseSourceTab ? '<span class="mg-tap-pill">TAP</span>' : ''}
+          INSPECT / VIEW SOURCE (${sourceLeft} left)${pulseSourceTab ? '<span class="mg-tap-pill">TAP</span>' : ''}
         </button>
       </div>
       <div class="mg-scan-area"></div>
@@ -172,9 +175,10 @@ export class Dept2KioskMinigame {
       const hint = document.createElement('div');
       hint.className = 'term-banner';
       hint.textContent =
-        'Tap directly on the phishing evidence inside this browser screen (watch out for harmless decoys!):';
+        'Tap suspicious evidence in this cafe web page, or tap the Login Form below to inspect where it sends passwords:';
       scanArea.appendChild(hint);
 
+      // Keep the existing clickable browser items (URL bar, promo banner, footer) + add interactive Login Form Inspector!
       for (const item of BROWSER_ITEMS) {
         const isFound = this.caught.has(item.id);
         const btn = document.createElement('button');
@@ -188,12 +192,80 @@ export class Dept2KioskMinigame {
         `;
         btn.addEventListener('click', () => this.handleTap(host, item));
         scanArea.appendChild(btn);
+
+        // Insert interactive Rendered Login Form right beneath the promo header
+        if (item.id === 'safe_header') {
+          const formCard = document.createElement('div');
+          formCard.className = `phish-form-card ${this.inspectFormOpen ? 'is-inspected' : ''}`;
+          formCard.innerHTML = `
+            <div class="phish-form-head">
+              <span>CAFE SIGN-IN FORM (PREVIEW)</span>
+              <button type="button" class="mg-mini-btn ${
+                !formCaught && !browserLeft && !this.inspectFormOpen ? 'mg-tap-cue' : ''
+              } js-inspect-form js-tool-btn">
+                ${this.inspectFormOpen ? 'HIDE HTML INSPECTOR' : 'INSPECT FORM HTML'}
+              </button>
+            </div>
+            <div class="phish-form-fields js-form-preview" title="Tap or hover to inspect this login form's HTML">
+              <span class="phish-field-mock">Academy Username</span>
+              <span class="phish-field-mock">Academy Password</span>
+              <span class="phish-submit-mock">CLAIM FREE LATTE</span>
+            </div>
+            ${
+              this.inspectFormOpen
+                ? `
+              <div class="phish-inspector-drawer">
+                <button type="button" class="mg-scan-btn is-code ${formCaught ? 'is-caught' : 'mg-tap-cue'} js-trap-form-inline" ${
+                  formCaught ? 'disabled' : ''
+                }>
+                  <span class="source-ln">09</span>
+                  <span class="mg-code-txt"></span>
+                  ${
+                    formCaught
+                      ? '<span class="mg-caught-tag">[TRAPPED!]</span>'
+                      : '<span class="mg-tap-pill">TAP TO FLAG</span>'
+                  }
+                </button>
+                <div class="phish-plain-callout">
+                  <div><strong>action="..."</strong> = Where your username &amp; password are sent when you submit.</div>
+                  <div><strong>method="POST"</strong> = Packages and sends your form data out to that server.</div>
+                  <div><strong>192.168.55.99</strong> = Raw unknown IP instead of official <code>https://cafe.cyber-academy.local</code>!</div>
+                </div>
+              </div>
+            `
+                : ''
+            }
+          `;
+          if (this.inspectFormOpen && stealFormItem) {
+            formCard.querySelector('.mg-code-txt').textContent = stealFormItem.code;
+            formCard
+              .querySelector('.js-trap-form-inline')
+              ?.addEventListener('click', () => this.handleTap(host, stealFormItem));
+          }
+          const openInspect = () => {
+            if (!this.inspectFormOpen) {
+              soundManager.playSfx('tap');
+              this.inspectFormOpen = true;
+              host.render();
+            }
+          };
+          formCard.querySelector('.js-inspect-form').addEventListener('click', () => {
+            soundManager.playSfx('tap');
+            this.inspectFormOpen = !this.inspectFormOpen;
+            host.render();
+          });
+          formCard.querySelector('.js-form-preview').addEventListener('click', openInspect);
+          formCard.querySelector('.js-form-preview').addEventListener('mouseenter', () => {
+            if (!this.inspectFormOpen) openInspect();
+          });
+          scanArea.appendChild(formCard);
+        }
       }
     } else {
       const hint = document.createElement('div');
       hint.className = 'term-banner';
       hint.textContent =
-        'Inspect index.html below and tap the 2 dangerous/clue lines (form target + leaked comment):';
+        'Inspect index.html below and tap the dangerous <form> tag + leaked <!-- comment -->:';
       scanArea.appendChild(hint);
 
       for (const item of SOURCE_ITEMS) {
@@ -211,6 +283,13 @@ export class Dept2KioskMinigame {
         btn.addEventListener('click', () => this.handleTap(host, item));
         scanArea.appendChild(btn);
       }
+
+      const decodeBox = document.createElement('div');
+      decodeBox.className = 'phish-plain-callout';
+      decodeBox.innerHTML = `
+        <div><strong>HTML Decoder:</strong> <code>action="..."</code> shows where submitted passwords go, <code>method="POST"</code> sends form data out, and a raw IP like <code>192.168.55.99</code> is NOT the official campus domain!</div>
+      `;
+      scanArea.appendChild(decodeBox);
     }
 
     host.renderNotice();
@@ -230,7 +309,9 @@ export class Dept2KioskMinigame {
         );
         host.render();
       } else {
-        if (item.id === 'url_typo') {
+        if (item.id === 'url_typo' && !this.caught.has('steal_form')) {
+          this.inspectFormOpen = true;
+        } else if (this.caught.has('url_typo') && this.caught.has('steal_form') && !this.caught.has('hidden_comment')) {
           this.view = 'source';
         }
         host.setNotice(item.caughtMsg, true);

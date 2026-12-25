@@ -655,18 +655,18 @@
         0,
         0,
         0,
-        606,
-        0,
-        606,
         0,
         0,
         0,
         0,
         0,
         0,
-        606,
         0,
-        606,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -868,9 +868,9 @@
         0,
         0,
         0,
-        595,
         0,
-        611,
+        0,
+        0,
         0,
         0,
         0,
@@ -1394,18 +1394,18 @@
         1,
         0,
         0,
-        1,
-        1,
-        1,
         0,
         0,
         0,
         0,
         0,
         0,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         1,
@@ -1758,15 +1758,15 @@
             {
               "name": "facing",
               "type": "string",
-              "value": "left"
+              "value": "right"
             }
           ],
           "rotation": 0,
           "type": "npc",
           "visible": true,
           "width": 16,
-          "x": 232,
-          "y": 76
+          "x": 184,
+          "y": 86
         },
         {
           "height": 0,
@@ -1848,6 +1848,278 @@
           "width": 0,
           "x": 272,
           "y": 56
+        },
+        {
+          "id": 34,
+          "name": "prop_cafe_table_food",
+          "type": "nature",
+          "x": 88,
+          "y": 92,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "table_cafe_spread"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": false
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": false
+            }
+          ]
+        },
+        {
+          "id": 35,
+          "name": "cafe_stool_1",
+          "type": "nature",
+          "x": 74,
+          "y": 120,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 36,
+          "name": "cafe_stool_2",
+          "type": "nature",
+          "x": 102,
+          "y": 120,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "name": "cafe_stool_3",
+          "type": "nature",
+          "x": 218,
+          "y": 120,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "name": "cafe_stool_4",
+          "type": "nature",
+          "x": 246,
+          "y": 120,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 39,
+          "name": "col_cafe_table_l",
+          "type": "collider",
+          "x": 66,
+          "y": 85,
+          "width": 44,
+          "height": 21,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 40,
+          "name": "col_cafe_desk_r",
+          "type": "collider",
+          "x": 210,
+          "y": 84,
+          "width": 44,
+          "height": 22,
+          "rotation": 0,
+          "visible": true
         }
       ],
       "opacity": 1,
@@ -1858,7 +2130,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 34,
+  "nextobjectid": 41,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

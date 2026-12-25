@@ -33,6 +33,14 @@
 :root {
   --font-pixel: 'Pixelify Sans', monospace;
   --font-pixel-head: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-body: 'Pixelify Sans', monospace;
+  --font-code: 'JetBrains Mono', 'Cascadia Mono', 'Roboto Mono', 'Consolas', 'DejaVu Sans Mono', ui-monospace, monospace;
+}
+
+.font-code {
+  font-family: var(--font-code) !important;
+  font-variant-numeric: slashed-zero tabular-nums;
+  letter-spacing: 0.45px;
 }
 
 * {
@@ -75,9 +83,10 @@ body,
   background-color: #141824;
   color: #ffffff;
   font-family: var(--font-pixel);
-  -webkit-font-smoothing: none;
-  font-smooth: never;
-  letter-spacing: 0.25px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.2px;
   display: flex;
   justify-content: center;
   align-items: center;

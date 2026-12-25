@@ -629,18 +629,20 @@ export class Dept4AiMinigame {
       const idx = this.choices[rule.id] || 0;
       const curOpt = rule.options[idx];
       const row = document.createElement('div');
-      row.className = 'mg-sw-row';
+      row.className = 'mg-sw-row mg-guardrail-row';
       row.innerHTML = `
-        <div class="mg-sw-user">
+        <div class="mg-sw-user mg-guardrail-label">
           ${SHIELD_SVG}
           <div class="mg-sw-meta">
             <strong>${rule.label}</strong>
-            <span style="color:#e0f2fe;font-weight:700;">${curOpt.label}</span>
           </div>
         </div>
-        <div class="mg-stepper-row">
+        <div class="mg-guardrail-picker">
           <button type="button" class="mg-step-btn js-prev" aria-label="Previous option">&lt;</button>
-          <span class="mg-step-idx">${idx + 1}/${rule.options.length}</span>
+          <div class="mg-guardrail-pill">
+            <span class="mg-guardrail-choice">${curOpt.label}</span>
+            <span class="mg-step-idx">${idx + 1}/${rule.options.length}</span>
+          </div>
           <button type="button" class="mg-step-btn js-next" aria-label="Next option">&gt;</button>
         </div>
       `;

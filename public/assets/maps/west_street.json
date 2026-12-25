@@ -4425,13 +4425,6 @@
         1,
         0,
         0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        1,
-        1,
         0,
         0,
         0,
@@ -4443,8 +4436,15 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -5611,12 +5611,12 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 72
+              "value": 70
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 26
+              "value": 12
             },
             {
               "name": "hitboxOffsetX",
@@ -5626,7 +5626,7 @@
             {
               "name": "hitboxOffsetY",
               "type": "int",
-              "value": -2
+              "value": -6
             }
           ]
         },
@@ -5664,12 +5664,12 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 32
+              "value": 26
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 18
+              "value": 10
             },
             {
               "name": "hitboxOffsetX",
@@ -5679,7 +5679,7 @@
             {
               "name": "hitboxOffsetY",
               "type": "int",
-              "value": 0
+              "value": -3
             }
           ]
         },
@@ -5717,12 +5717,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 54
+              "value": 50
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 34
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -5760,12 +5770,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 44
+              "value": 40
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 14
+              "value": 9
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -5803,12 +5823,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 34
+              "value": 28
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 16
+              "value": 10
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -5846,12 +5876,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -5889,12 +5929,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -5932,12 +5982,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -5975,12 +6035,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -6018,12 +6088,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -6061,12 +6141,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -6104,12 +6194,22 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 26
+              "value": 20
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 20
+              "value": 11
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -3
             }
           ]
         },
@@ -6152,7 +6252,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6195,7 +6305,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6238,7 +6358,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6281,7 +6411,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6324,7 +6464,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6367,7 +6517,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6410,7 +6570,17 @@
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 6
+              "value": 5
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
             }
           ]
         },
@@ -6816,6 +6986,39 @@
           "width": 0,
           "x": 360,
           "y": 344
+        },
+        {
+          "id": 49,
+          "name": "col_flowerbed_1",
+          "type": "collider",
+          "x": 51,
+          "y": 130,
+          "width": 26,
+          "height": 8,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 50,
+          "name": "col_flowerbed_2",
+          "type": "collider",
+          "x": 131,
+          "y": 130,
+          "width": 26,
+          "height": 8,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 51,
+          "name": "col_flowerbed_3",
+          "type": "collider",
+          "x": 339,
+          "y": 130,
+          "width": 26,
+          "height": 8,
+          "rotation": 0,
+          "visible": true
         }
       ],
       "opacity": 1,
@@ -6826,7 +7029,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 49,
+  "nextobjectid": 52,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

@@ -167,20 +167,20 @@ const MODE_META = {
 
 const STAGE_GUIDES = {
   c101_pwd: {
-    title: 'HOW TO PLAY // PASSWORD & MFA FORGE (101-A)',
-    goal: 'Turn ON all 4 security upgrades to transform weak "123456" into an MFA-protected stronghold!',
+    title: 'HOW TO PLAY // PASSPHRASE BUILDER (101-A)',
+    goal: 'Type your own strong 12+ character passphrase with uppercase, numbers, and symbols!',
     steps: [
       {
         num: '1',
-        badge: 'FLIP UPGRADES ON',
+        badge: 'TYPE PASSPHRASE',
         badgeCls: 'is-warn',
-        text: 'Tap each OFF switch to enable Length, Mixed Characters, Unique Password, and MFA (2FA).'
+        text: 'Type into the passphrase box and watch all 4 checklist items tick off live as your crack time climbs.'
       },
       {
         num: '2',
         badge: 'LOCK ACCOUNT',
         badgeCls: 'is-safe',
-        text: 'Watch the crack-time meter climb to CENTURIES, then tap LOCK DORM ACCOUNT at the bottom!'
+        text: 'Once all 4 checks are green (and optionally 2FA ON), tap LOCK DORM ACCOUNT at the bottom!'
       }
     ]
   },
@@ -307,6 +307,24 @@ const STAGE_GUIDES = {
         badge: 'EARN ROOKIE PASS',
         badgeCls: 'is-safe',
         text: 'Clear all 4 cases to finish Freshman Bootcamp and launch Act 2: The Badge Trial!'
+      }
+    ]
+  },
+  dept1_intro: {
+    title: 'HOW TO PLAY // CAMPUS ACCOUNT DIRECTORY',
+    goal: 'Compare verified campus roster accounts against today\'s new entries and flag the suspicious unverified account.',
+    steps: [
+      {
+        num: '1',
+        badge: 'SPOT RED FLAG',
+        badgeCls: 'is-danger',
+        text: 'Tap the unverified account that was created silently via Event 4720 and added to Admins (4732).'
+      },
+      {
+        num: '2',
+        badge: 'START SORTER',
+        badgeCls: 'is-safe',
+        text: 'Tap LAUNCH FALLING LOG SORTER to route verified logins LEFT and rogue entries RIGHT!'
       }
     ]
   },
@@ -599,20 +617,20 @@ const STAGE_GUIDES = {
     ]
   },
   dept6_board: {
-    title: 'HOW TO PLAY // RED-STRING EVIDENCE BOARD (STAGE 2)',
-    goal: 'Link all 3 host, badge, and network artifacts on the corkboard to prove attribution without guessing!',
+    title: 'HOW TO PLAY // EVIDENCE CORRELATION BOARD (STAGE 2)',
+    goal: 'Link all 3 incident artifacts on the left to their matching campus records on the right using shared clues (MAC, Time, UA).',
     steps: [
       {
         num: '1',
-        badge: 'TAP LEFT PIN',
+        badge: 'TAP LEFT CARD',
         badgeCls: 'is-warn',
-        text: 'Tap any unlinked evidence Polaroid card on the LEFT column (Host MAC, Door Sensor, or 5-Wing Signature).'
+        text: 'Tap one unlinked Incident Artifact card on the left column.'
       },
       {
         num: '2',
         badge: 'TAP RIGHT MATCH',
         badgeCls: 'is-danger',
-        text: 'Tap its matching corroborating record on the RIGHT column to snap a crimson Red String between the two brass push-pins!'
+        text: 'Tap the matching record on the right that shares the exact same MAC address, Time window, or User-Agent!'
       }
     ]
   },
@@ -646,6 +664,7 @@ const STAGE_HINTS = {
   c101_ports: 'CONCEPT HINT (1♥): Big 4 Server Doors -> 22 = SSH, 53 = DNS, 80 = plain HTTP, 443 = encrypted HTTPS!',
   c101_malware: 'CONCEPT HINT (1♥): Trojan = disguised download | Ransomware = locks files for money | Spyware = silent stealer | Worm = auto-spreads | Logic Bomb = waits for a trigger!',
   c101_crypto: 'CONCEPT HINT (1♥): Base64 (no key) = ENCODING | SHA-256 one-way fingerprint = HASHING | AES/HTTPS with secret key = ENCRYPTION!',
+  dept1_intro: 'CONCEPT HINT (1♥): Look for the account marked UNVERIFIED (created today via Event 4720 & escalated via 4732) - that is phantom_guest!',
   dept1_triage: 'CONCEPT HINT (1♥): Event 4624 = normal login; 4720 = new account created; 4732 = added to Administrators!',
   dept1_switchboard: 'CONCEPT HINT (1♥): Apply Least Privilege - remove rogue accounts, keep staff active, give Admin ONLY to Dean Vera, and rotate weak default passwords.',
   dept2_kiosk: 'CONCEPT HINT (1♥): Check the URL spelling ("rn" vs "m") in Browser View, then inspect <form action> and hidden <!-- comments --> in HTML Source!',
@@ -884,10 +903,13 @@ const TERMINAL_CSS = `
   margin-bottom: 3px;
 }
 .mg-chef-val {
-  font-size: 11.5px;
-  font-weight: 900;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 12px;
+  font-weight: 800;
   color: #f8fafc;
   word-break: break-all;
+  letter-spacing: 0.5px;
 }
 .term-close-btn {
   height: 26px;
@@ -984,6 +1006,10 @@ const TERMINAL_CSS = `
   border-radius: 5px;
   padding: 7px 10px;
   margin-bottom: 8px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.42;
   color: #ffffff;
 }
 .term-banner.is-ok {
@@ -1016,6 +1042,10 @@ const TERMINAL_CSS = `
   margin-bottom: 6px;
 }
 .les-analogy {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.48;
   color: #ffffff;
   margin-bottom: 8px;
 }
@@ -1025,15 +1055,19 @@ const TERMINAL_CSS = `
   border-radius: 4px;
   padding: 8px 10px;
   color: #7dd3fc;
-  font-size: 10.5px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11px;
   line-height: 1.5;
   white-space: pre-wrap;
   margin-bottom: 8px;
 }
 .les-takeaway {
+  font-family: var(--font-body);
   color: #4ade80;
   font-weight: 700;
-  font-size: 10.5px;
+  font-size: 12px;
+  line-height: 1.42;
 }
 .les-nav {
   display: flex;
@@ -1262,13 +1296,16 @@ const TERMINAL_CSS = `
   margin-bottom: 6px;
 }
 .mg-code {
-  font-weight: 900;
-  font-size: 12px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-weight: 800;
+  font-size: 11.5px;
   color: #38bdf8;
   background: #091223;
   border: 1px solid #38bdf8;
   padding: 2px 8px;
   border-radius: 4px;
+  letter-spacing: 0.4px;
 }
 .mg-code.is-alert {
   color: #fca5a5;
@@ -1276,21 +1313,30 @@ const TERMINAL_CSS = `
   background: rgba(127, 29, 29, 0.35);
 }
 .mg-time {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
   color: #f1f5f9;
-  font-size: 10px;
+  font-size: 10.5px;
 }
 .mg-ticket-acct {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
   color: #fde68a;
   margin-bottom: 4px;
 }
 .mg-ticket-sum {
+  font-family: var(--font-body);
   font-weight: 700;
+  font-size: 13px;
+  line-height: 1.4;
   color: #f8fafc;
   margin-bottom: 4px;
 }
 .mg-ticket-det {
+  font-family: var(--font-body);
   color: #f1f5f9;
-  font-size: 10.5px;
+  font-size: 12px;
+  line-height: 1.44;
 }
 .mg-stamp-row {
   display: grid;
@@ -1418,7 +1464,9 @@ const TERMINAL_CSS = `
 }
 .mg-scan-btn.is-code {
   background: #030813;
-  font-size: 10px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
 }
 .mg-scan-btn.is-caught {
   border-style: solid;
@@ -1470,8 +1518,10 @@ const TERMINAL_CSS = `
   padding: 7px 9px;
   height: 112px;
   overflow-y: auto;
-  font-size: 10px;
-  line-height: 1.42;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
+  line-height: 1.44;
   color: #d1fae5;
   margin-bottom: 6px;
   white-space: pre-wrap;
@@ -1498,8 +1548,9 @@ const TERMINAL_CSS = `
   border: none;
   outline: none;
   color: #f8fafc;
-  font-family: var(--font-pixel);
-  font-size: 10.5px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11px;
 }
 .cli-run-btn {
   font-family: var(--font-pixel);
@@ -1519,8 +1570,9 @@ const TERMINAL_CSS = `
   margin-bottom: 7px;
 }
 .cli-chip {
-  font-family: var(--font-pixel);
-  font-size: 10px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
   font-weight: 700;
   color: #a7f3d0;
   background: #0c1f1c;
@@ -1545,6 +1597,8 @@ const TERMINAL_CSS = `
   margin-bottom: 8px;
 }
 .mg-vault-cmd {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
   font-size: 13px;
   color: #f8fafc;
 }
@@ -1553,8 +1607,10 @@ const TERMINAL_CSS = `
   font-size: 15px;
 }
 .mg-vault-sym {
-  font-size: 12px;
-  font-weight: 900;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 12.5px;
+  font-weight: 800;
   color: #7dd3fc;
 }
 .mg-vault-grid {
@@ -1649,18 +1705,221 @@ const TERMINAL_CSS = `
 }
 .browser-badge.is-danger { background: #7f1d1d; color: #fecaca; border: 1px solid #f87171; }
 .browser-badge.is-safe { background: #064e3b; color: #bbf7d0; border: 1px solid #4ade80; }
-.browser-url { font-size: 10.5px; color: #fef08a; overflow-x: auto; white-space: nowrap; }
-.source-ln { color: #e2e8f0; width: 32px; flex-shrink: 0; }
+.browser-url {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
+  color: #fef08a;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.source-ln {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  color: #e2e8f0;
+  width: 34px;
+  flex-shrink: 0;
+}
 .web-resp-box {
   background: #020812;
   border: 1px solid #1e3a5f;
   border-radius: 5px;
   padding: 8px 9px;
-  font-size: 10px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
   line-height: 1.45;
   white-space: pre-wrap;
   color: #ffffff;
   margin-bottom: 7px;
+}
+/* Global Light-Theme Simulated Web Browser Chrome (distinct from dark terminal/CLI views) */
+.mg-route-pane {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.web-browser-shell {
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
+}
+.web-browser-tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  background: #cbd5e1;
+  padding: 4px 8px 0;
+  flex-shrink: 0;
+}
+.web-browser-tab {
+  display: inline-block;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 6px 6px 0 0;
+  border: 1px solid #94a3b8;
+  border-bottom: none;
+}
+.web-browser-tab-meta {
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 700;
+  color: #475569;
+  padding-bottom: 4px;
+}
+.web-browser-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 5px 8px;
+  flex-shrink: 0;
+}
+.web-nav-glyphs {
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+.web-browser-omnibox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 99px;
+  padding: 2px 9px;
+}
+.web-lock-badge {
+  font-family: var(--font-code);
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.web-lock-badge.is-safe {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+.web-lock-badge.is-warn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+.web-lock-badge.is-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+.web-omnibox-url {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0f172a;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.web-browser-page {
+  background: #ffffff;
+  color: #0f172a;
+  padding: 8px 10px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.web-page-banner {
+  background: #e0f2fe;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #0c4a6e;
+  line-height: 1.38;
+}
+.web-page-line {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11px;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 4px 8px;
+}
+.web-page-line.is-comment {
+  color: #64748b;
+}
+.mg-scan-btn.is-web-light {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1.5px dashed #0284c7;
+}
+.mg-scan-btn.is-web-light:hover:not(:disabled) {
+  background: #e0f2fe;
+  border-color: #0369a1;
+}
+.mg-scan-btn.is-web-light.is-caught {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1.5px solid #16a34a;
+}
+.mg-scan-btn.is-web-light.is-caught .mg-caught-tag {
+  color: #15803d;
+}
+.web-page-chip {
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #f1f5f9;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.web-page-chip:hover {
+  background: #e2e8f0;
+}
+.web-page-chip.is-active {
+  color: #ffffff;
+  background: #0284c7;
+  border-color: #0369a1;
+}
+.web-page-pre.web-resp-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  margin-bottom: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 .web-resp-box.is-leak {
   border-color: #f87171;
@@ -1879,6 +2138,24 @@ const TERMINAL_CSS = `
   margin-top: 0;
   margin-bottom: 0;
 }
+@keyframes wrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.term-screen.is-wrong-flash {
+  animation: wrongShake 0.36s ease-in-out;
+  border-color: #ef4444 !important;
+  box-shadow: inset 0 0 24px rgba(239, 68, 68, 0.35), 0 0 18px rgba(239, 68, 68, 0.55) !important;
+}
+.term-screen.is-wrong-cooldown .term-body button:not(.js-vb):not(.js-vs):not(.sql-tool-btn):not(.js-tool-btn),
+.term-screen.is-wrong-cooldown .term-footer-slot button {
+  opacity: 0.42 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(0.35);
+}
 .term-feedback {
   display: flex;
   align-items: flex-start;
@@ -1890,16 +2167,36 @@ const TERMINAL_CSS = `
   border: 1px solid #f59e0b;
   background: rgba(120, 53, 15, 0.38);
   color: #fde68a;
+  font-family: var(--font-body);
   font-weight: 700;
-  font-size: 10px;
+  font-size: 11.5px;
   line-height: 1.38;
-  max-height: 62px;
+  max-height: 70px;
   overflow-y: auto;
 }
 .term-feedback.is-ok {
   border-color: #4ade80;
   background: rgba(6, 78, 59, 0.45);
   color: #bbf7d0;
+}
+.term-feedback.is-wrong {
+  border: 2px solid #ef4444;
+  background: rgba(127, 29, 29, 0.94);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+}
+.term-wrong-badge {
+  display: inline-block;
+  font-family: var(--font-pixel-head);
+  font-size: 9px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #dc2626;
+  border: 1px solid #fca5a5;
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-right: 6px;
+  vertical-align: middle;
 }
 .term-feedback-text {
   flex: 1;
@@ -1974,12 +2271,698 @@ const TERMINAL_CSS = `
   background: #4ade80;
   box-shadow: 0 0 8px #4ade80;
 }
+/* Phase 4 Minigame UX & Clarity Components (Zero border-left, Mobile-Friendly) */
+.mg-prompt-head {
+  background: #0e1e38;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 7px;
+  font-family: var(--font-pixel);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e0f2fe;
+  line-height: 1.35;
+}
+/* P4-1 Passphrase Builder */
+.mg-pwd-builder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #0b162a;
+  border: 1.5px solid #2b4c7e;
+  border-radius: 8px;
+  padding: 8px 9px;
+}
+.mg-pwd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mg-pwd-input {
+  flex: 1;
+  min-width: 0;
+  background: #040a16;
+  border: 2px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  outline: none;
+}
+.mg-pwd-input:focus {
+  border-color: #4ade80;
+  box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.28);
+}
+.mg-pwd-tip {
+  font-size: 9.5px;
+  color: #cbd5e1;
+  line-height: 1.32;
+}
+.mg-pwd-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.mg-pwd-chk {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #0f1b33;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  padding: 5px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+.mg-pwd-chk.is-met {
+  background: rgba(6, 78, 59, 0.45);
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+/* P4-3 Roster Pre-Check & P4-4 Password Rotation Before/After */
+.mg-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 7px;
+}
+.mg-roster-card {
+  text-align: left;
+  font-family: var(--font-pixel);
+  background: #0f1c33;
+  border: 1.5px solid #2b4c7e;
+  border-radius: 7px;
+  padding: 8px 9px;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mg-roster-card:hover {
+  border-color: #38bdf8;
+  background: #16294a;
+}
+.mg-roster-card.is-flagged {
+  background: rgba(127, 29, 29, 0.48);
+  border: 2px solid #facc15;
+}
+.mg-roster-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: #fde047;
+}
+.mg-roster-role {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  color: #93c5fd;
+}
+.mg-roster-meta {
+  font-size: 10px;
+  color: #e2e8f0;
+  line-height: 1.32;
+}
+.mg-callout-ok {
+  background: rgba(6, 78, 59, 0.4);
+  border: 1.5px solid #4ade80;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 10.5px;
+  line-height: 1.36;
+  color: #dcfce7;
+  margin-bottom: 6px;
+}
+.mg-pwd-warn {
+  color: #fca5a5;
+  background: rgba(127, 29, 29, 0.55);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.mg-pwd-old {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+.mg-pwd-new {
+  color: #4ade80;
+  background: rgba(6, 78, 59, 0.55);
+  border: 1px solid #22c55e;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.mg-sw-row.is-pwd-rotated {
+  border-color: #4ade80;
+}
+/* P4-5 Linux Task Prompt & P4-6 RWX Vault Legend */
+.mg-task-prompt {
+  background: #0c233a;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 9px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #fef08a;
+  line-height: 1.32;
+}
+.mg-task-prompt.is-done {
+  background: rgba(6, 78, 59, 0.45);
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+.mg-vault-policy {
+  background: #0d1d36;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 5px 9px;
+  margin-bottom: 5px;
+  font-size: 10.5px;
+  color: #e0f2fe;
+  line-height: 1.34;
+}
+.mg-rwx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  background: #091324;
+  border: 1px solid #2b4c7e;
+  border-radius: 5px;
+  padding: 4px 8px;
+  margin-bottom: 6px;
+  font-size: 9.5px;
+  color: #f8fafc;
+}
+.mg-rwx-legend strong {
+  color: #facc15;
+}
+.mg-vault-sum {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+  margin-bottom: 2px;
+}
+/* P4-7 Interactive Phishing Form Inspector */
+.phish-form-card {
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #94a3b8;
+  border-radius: 7px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phish-form-card.is-inspected {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px #38bdf8;
+}
+.phish-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #1e293b;
+}
+.phish-form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  background: #f1f5f9;
+  border: 1.5px dashed #64748b;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.phish-form-fields:hover {
+  border-color: #0284c7;
+  background: #e0f2fe;
+}
+.phish-field-mock {
+  flex: 1 1 110px;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-size: 10px;
+  color: #64748b;
+}
+.phish-submit-mock {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 900;
+  border-radius: 4px;
+  padding: 4px 9px;
+}
+.phish-inspector-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 4px;
+  border-top: 1px solid #cbd5e1;
+}
+.phish-plain-callout {
+  background: #0f1c33;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-size: 10px;
+  line-height: 1.38;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.phish-plain-callout strong {
+  color: #facc15;
+}
+.phish-plain-callout code {
+  font-family: var(--font-code);
+  color: #7dd3fc;
+}
+/* P4-8 & P4-10 Dept 3 Browser Callout, Guard Tap Affordances & Race Legend */
+.web-page-callout {
+  background: #fef9c3;
+  border: 1.5px solid #eab308;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  line-height: 1.36;
+  color: #422006;
+}
+.web-page-callout code {
+  font-family: var(--font-code);
+  font-weight: 700;
+  background: #fef08a;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.mg-guard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+}
+.mg-guard-cycle {
+  font-family: var(--font-code);
+  font-size: 7.8px;
+  font-weight: 800;
+  color: #060d19;
+  background: #facc15;
+  border-radius: 3px;
+  padding: 1px 4px;
+  flex-shrink: 0;
+}
+.mg-guard-cue {
+  border-color: #facc15 !important;
+  animation: mgTapPulse 1.55s ease-in-out infinite;
+}
+.mg-race-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #0a1529;
+  border: 1px solid #2b4c7e;
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-bottom: 5px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.mg-leg-item.is-green { color: #86efac; }
+.mg-leg-item.is-gold { color: #fde047; }
+.mg-leg-item.is-red { color: #fca5a5; }
+.mg-leg-status {
+  font-family: var(--font-code);
+  font-size: 8.5px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #13223b;
+  border: 1px solid #38bdf8;
+  color: #e0f2fe;
+}
+.mg-leg-status.is-slam-now {
+  background: #facc15;
+  border-color: #fef08a;
+  color: #060d19;
+}
+.mg-leg-status.is-locked {
+  background: #14532d;
+  border-color: #4ade80;
+  color: #bbf7d0;
+}
+/* P4-11 Dept 4 Side-by-Side Guardrail Layout */
+.mg-guardrail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mg-guardrail-label {
+  flex: 0 1 42%;
+  min-width: 0;
+}
+.mg-guardrail-picker {
+  flex: 1 1 56%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.mg-guardrail-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #091426;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+.mg-guardrail-choice {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #e0f2fe;
+  line-height: 1.25;
+}
+/* P4-12 Hex Sample Reference Tray, P4-13 Zone Legend, P4-14 DNS Briefing */
+.mg-ref-tray {
+  background: #0a1529;
+  border: 1.5px solid #2b4c7e;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.mg-ref-head {
+  font-size: 8.5px;
+  font-weight: 900;
+  color: #38bdf8;
+  letter-spacing: 0.4px;
+}
+.mg-ref-files {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.mg-ref-file {
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 700;
+  color: #e2e8f0;
+  background: #13223b;
+  border: 1px solid #334155;
+  border-radius: 4px;
+  padding: 4px 3px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mg-ref-file:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+.mg-ref-file.is-active {
+  background: #0284c7;
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+.mg-ref-viewer {
+  background: #040914;
+  border: 1px solid #1e3a5f;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 10.5px;
+  color: #cbd5e1;
+  line-height: 1.3;
+}
+.mg-ref-viewer strong {
+  color: #facc15;
+  letter-spacing: 0.8px;
+}
+.mg-ref-ascii {
+  color: #4ade80;
+}
+.mg-ref-placeholder {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  color: #94a3b8;
+}
+.mg-zone-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 5px;
+}
+.mg-zone-item {
+  background: #0a1529;
+  border: 1px solid #2b4c7e;
+  border-radius: 5px;
+  padding: 4px 6px;
+  font-size: 9.2px;
+  color: #e2e8f0;
+  line-height: 1.28;
+}
+.mg-zone-item strong {
+  display: block;
+  color: #facc15;
+  font-size: 9.5px;
+}
+.mg-dns-brief {
+  background: #0d1c34;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 5px 9px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  color: #e0f2fe;
+  line-height: 1.34;
+}
+.mg-dns-brief code {
+  color: #facc15;
+  font-weight: 800;
+}
+/* P4-15 Native High-DPI SOC Correlation Board + SVG Red Strings */
+.soc-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  background: #16100c;
+  border: 2px solid #7c4a26;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 5px;
+}
+.soc-board-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.soc-col {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.soc-col-head {
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #facc15;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 3px 5px;
+  letter-spacing: 0.3px;
+}
+.soc-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.soc-ev-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: #0f172a;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 9px;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.soc-ev-card:hover:not(:disabled) {
+  background: #172847;
+  border-color: #7dd3fc;
+}
+.soc-ev-card.is-selected {
+  background: #1e3a5f;
+  border: 2px solid #facc15;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.45);
+}
+.soc-ev-card.is-targetable {
+  border-color: #fde047;
+}
+.soc-ev-card.is-linked {
+  background: #0d2b22;
+  border: 2px solid #4ade80;
+  cursor: default;
+}
+.soc-ev-code {
+  font-size: 8px;
+  font-weight: 800;
+  color: #7dd3fc;
+}
+.soc-ev-card.is-linked .soc-ev-code {
+  color: #86efac;
+}
+.soc-ev-title {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+.soc-ev-sub {
+  font-size: 9.2px;
+  color: #fde68a;
+  line-height: 1.2;
+}
+.soc-pin {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 1.5px solid #0f172a;
+}
+.soc-pin.is-right-pin { right: -4px; }
+.soc-pin.is-left-pin { left: -4px; }
+.soc-ev-card.is-selected .soc-pin { background: #facc15; }
+.soc-ev-card.is-linked .soc-pin { background: #ef4444; }
+.soc-board-status {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 900;
+  color: #e0f2fe;
+  background: #0e2240;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+/* P4-16 Dept 6 Findings Verification Layout (Statement | Center Choice | Controls) */
+.soc-finding-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.15fr) auto;
+  align-items: center;
+  gap: 8px;
+  background: #13223b;
+  border: 1.5px solid #2b4c7e;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.soc-finding-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.soc-finding-title {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #facc15;
+  line-height: 1.25;
+}
+.soc-finding-recap {
+  font-size: 9.2px;
+  color: #cbd5e1;
+  line-height: 1.28;
+}
+.soc-finding-center {
+  background: #081224;
+  border: 1.5px solid #38bdf8;
+  border-radius: 6px;
+  padding: 7px 9px;
+  text-align: center;
+  min-width: 0;
+}
+.soc-choice-text {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.28;
+}
+.soc-finding-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
 @media (max-width: 560px) {
   .mg-guards-grid {
     grid-template-columns: 1fr;
   }
   .cli-goals {
     grid-template-columns: 1fr;
+  }
+  .mg-pwd-checks,
+  .mg-roster-grid,
+  .mg-zone-legend {
+    grid-template-columns: 1fr;
+  }
+  .mg-ref-files {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mg-guardrail-row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .mg-guardrail-label {
+    flex: 1 1 100%;
+  }
+  .mg-guardrail-picker {
+    flex: 1 1 100%;
+  }
+  .soc-board {
+    gap: 14px;
+    padding: 6px;
+  }
+  .soc-finding-card {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .soc-finding-left {
+    grid-column: 1 / -1;
   }
 }
 /* Single-Screen Fixed Mobile Landscape Mode: ZERO scrolling to visualize or play any minigame! */
@@ -2050,7 +3033,8 @@ const TERMINAL_CSS = `
     font-size: 11px;
   }
   .term-body.is-play-mode {
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
   .mg-stage-bar {
     font-size: 9px;
@@ -2186,13 +3170,20 @@ const TERMINAL_CSS = `
   }
   .web-resp-box {
     padding: 5px 7px;
-    font-size: 9px;
-    line-height: 1.3;
+    font-size: 9.5px;
+    line-height: 1.32;
     margin-bottom: 4px;
     flex: 1 1 0;
     min-height: 0;
     overflow-y: auto;
   }
+  .web-browser-tabs { padding: 2px 6px 0; }
+  .web-browser-tab { font-size: 9px; padding: 2px 7px; }
+  .web-browser-toolbar { padding: 3px 6px; }
+  .web-browser-page { padding: 5px 7px; gap: 4px; }
+  .web-page-banner { padding: 4px 7px; font-size: 10px; }
+  .web-page-line { padding: 3px 6px; font-size: 9.5px; }
+  .web-page-chip { padding: 3px 6px; font-size: 9.5px; }
   .mg-chef-grid {
     gap: 5px;
     margin-bottom: 4px;
@@ -2230,6 +3221,48 @@ const TERMINAL_CSS = `
   .mg-end-title { font-size: 13px; }
   .mg-end-stars { font-size: 18px; margin: 2px 0 5px; }
   .mg-end-msg { font-size: 10px; margin-bottom: 8px; }
+  /* Phase 4 Compact Mobile Landscape Overrides */
+  .mg-prompt-head { padding: 3.5px 7px; margin-bottom: 4px; font-size: 9.5px; }
+  .mg-pwd-builder { padding: 5px 7px; gap: 4px; }
+  .mg-pwd-input { padding: 4px 6px; font-size: 11px; }
+  .mg-pwd-tip { font-size: 8px; }
+  .mg-pwd-chk { padding: 3px 5px; font-size: 8.5px; }
+  .mg-roster-grid { gap: 4px; margin-bottom: 4px; }
+  .mg-roster-card { padding: 5px 7px; gap: 2px; }
+  .mg-roster-top { font-size: 9.5px; }
+  .mg-roster-meta { font-size: 8.5px; }
+  .mg-callout-ok { padding: 4px 7px; font-size: 9px; margin-bottom: 3px; }
+  .mg-task-prompt { padding: 4px 7px; margin-bottom: 3px; font-size: 9.5px; }
+  .mg-vault-policy { padding: 3.5px 7px; margin-bottom: 3px; font-size: 8.8px; }
+  .mg-rwx-legend { padding: 2.5px 6px; margin-bottom: 3px; font-size: 8px; }
+  .mg-vault-sum { font-size: 7.5px; }
+  .phish-form-card { padding: 4px 7px; gap: 4px; }
+  .phish-form-fields { padding: 4px; gap: 4px; }
+  .phish-plain-callout { padding: 4px 7px; font-size: 8.5px; }
+  .web-page-callout { padding: 4px 7px; font-size: 9px; }
+  .mg-race-legend { padding: 3px 6px; margin-bottom: 3px; font-size: 8px; }
+  .mg-guardrail-row { gap: 6px; padding: 4px 7px; }
+  .mg-guardrail-pill { padding: 3px 6px; }
+  .mg-guardrail-choice { font-size: 9px; }
+  .mg-ref-tray { padding: 4px 6px; margin-bottom: 4px; gap: 3px; }
+  .mg-ref-file { font-size: 8px; padding: 3px 2px; }
+  .mg-ref-viewer { padding: 3px 6px; font-size: 9px; }
+  .mg-zone-legend { gap: 4px; margin-top: 3px; }
+  .mg-zone-item { padding: 3px 5px; font-size: 8px; }
+  .mg-dns-brief { padding: 3.5px 7px; margin-bottom: 3px; font-size: 8.5px; }
+  .soc-board { gap: 18px; padding: 5px 7px; margin-bottom: 0; flex: 1; min-height: 0; }
+  .soc-col-head { font-size: 7.8px; padding: 2px 4px; }
+  .soc-card-list { gap: 4px; }
+  .soc-ev-card { padding: 3.5px 7px; gap: 1px; }
+  .soc-ev-code { font-size: 7.2px; }
+  .soc-ev-title { font-size: 9px; }
+  .soc-ev-sub { font-size: 8px; }
+  .soc-board-status { padding: 4px 6px; font-size: 9px; }
+  .soc-finding-card { padding: 5px 7px; gap: 6px; }
+  .soc-finding-title { font-size: 9px; }
+  .soc-finding-recap { font-size: 8px; }
+  .soc-finding-center { padding: 4px 6px; }
+  .soc-choice-text { font-size: 9px; }
 }
 @media (max-height: 540px) and (min-width: 520px) {
   .mg-split {
@@ -2332,6 +3365,11 @@ const TERMINAL_CSS = `
   background: #ecfdf5;
   border-color: #16a34a;
   color: #166534;
+}
+.term-screen.is-sql-light .term-feedback.is-wrong {
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  color: #991b1b;
 }
 .term-screen.is-sql-light .term-body {
   background: #ffffff;
@@ -2465,11 +3503,13 @@ const TERMINAL_CSS = `
 }
 .sql-preview-text {
   flex: 1;
-  font-size: 10.5px;
-  font-weight: 800;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11px;
+  font-weight: 700;
   color: #0f172a;
   word-break: break-word;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 .sql-preview-text.is-placeholder {
   color: #64748b;
@@ -2537,8 +3577,9 @@ const TERMINAL_CSS = `
 }
 .sql-raw-input {
   width: 100%;
-  font-family: var(--font-pixel);
-  font-size: 11px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 11.5px;
   font-weight: 700;
   color: #0f172a;
   background: #ffffff;
@@ -2587,7 +3628,9 @@ const TERMINAL_CSS = `
 .sql-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10px;
+  font-family: var(--font-code);
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-size: 10.5px;
   color: #0f172a;
 }
 .sql-table th {
@@ -2730,6 +3773,14 @@ const TERMINAL_CSS = `
 }
 `;
 
+const WRONG_COOLDOWN_MS = 3000;
+const ARCADE_REALTIME_STAGES = new Set([
+  'dept1_triage',
+  'dept2_runner',
+  'dept3_defense',
+  'dept5_dns'
+]);
+
 class TerminalOverlay {
   constructor() {
     this.isOpen = false;
@@ -2741,6 +3792,9 @@ class TerminalOverlay {
     this.earnedStars = 3;
     this.notice = null;
     this.noticeTimer = null;
+    this.wrongCooldownUntil = 0;
+    this.wrongCooldownInterval = null;
+    this.wrongFlashTimer = null;
     this.confirmSkipBootcamp = false;
     this.lastFailReason = '';
     this.isDrillMode = false;
@@ -2860,6 +3914,28 @@ class TerminalOverlay {
       this.close();
     });
 
+    // Capture-phase rate limiter: block rapid double-taps on choices/canvases/submit during 3s wrong-answer cooldown
+    const blockDuringCooldown = (e) => {
+      if (!this.isWrongCooldownLocked()) return;
+      const canvasEl = e.target?.tagName === 'CANVAS' ? e.target : null;
+      const btn = e.target?.closest?.('button');
+      if (!btn && !canvasEl) return;
+      if (
+        btn &&
+        (btn.classList.contains('js-vb') ||
+          btn.classList.contains('js-vs') ||
+          btn.classList.contains('sql-tool-btn') ||
+          btn.classList.contains('js-tool-btn'))
+      ) {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    this.bodyEl.addEventListener('click', blockDuringCooldown, true);
+    this.bodyEl.addEventListener('pointerdown', blockDuringCooldown, true);
+    this.footerSlotEl.addEventListener('click', blockDuringCooldown, true);
+
     window.addEventListener('keydown', (e) => {
       if (this.isOpen && e.key === 'Escape') {
         if (spotlightTour.isOpen) return; // SpotlightTour handles its own Escape cleanly
@@ -2939,6 +4015,7 @@ class TerminalOverlay {
     this.lessonSlide = 0;
     this.hearts = 3;
     this.notice = null;
+    this.clearWrongCooldown();
     if (this.noticeTimer) {
       clearTimeout(this.noticeTimer);
       this.noticeTimer = null;
@@ -2974,6 +4051,7 @@ class TerminalOverlay {
 
   close() {
     if (!this.isOpen) return;
+    this.clearWrongCooldown();
     this.cleanupActiveGame();
     this.pendingTourKey = null;
     this.activeGuideKey = null;
@@ -2988,6 +4066,7 @@ class TerminalOverlay {
   }
 
   startFreshAttempt() {
+    this.clearWrongCooldown();
     this.cleanupActiveGame();
     this.hearts = 3;
     this.notice = null;
@@ -3082,6 +4161,83 @@ class TerminalOverlay {
     });
   }
 
+  isWrongCooldownActive() {
+    return Date.now() < this.wrongCooldownUntil;
+  }
+
+  isWrongCooldownLocked() {
+    return this.isWrongCooldownActive() && !ARCADE_REALTIME_STAGES.has(this.currentStageKey);
+  }
+
+  clearWrongCooldown() {
+    this.wrongCooldownUntil = 0;
+    if (this.wrongCooldownInterval) {
+      clearInterval(this.wrongCooldownInterval);
+      this.wrongCooldownInterval = null;
+    }
+    if (this.wrongFlashTimer) {
+      clearTimeout(this.wrongFlashTimer);
+      this.wrongFlashTimer = null;
+    }
+    this.screenEl?.classList.remove('is-wrong-cooldown', 'is-wrong-flash');
+  }
+
+  triggerWrongFeedback(reason) {
+    if (this.wrongCooldownInterval) {
+      clearInterval(this.wrongCooldownInterval);
+      this.wrongCooldownInterval = null;
+    }
+    if (this.wrongFlashTimer) {
+      clearTimeout(this.wrongFlashTimer);
+      this.wrongFlashTimer = null;
+    }
+
+    const lockInputs = !ARCADE_REALTIME_STAGES.has(this.currentStageKey);
+    if (this.screenEl) {
+      this.screenEl.classList.remove('is-wrong-flash');
+      void this.screenEl.offsetWidth;
+      this.screenEl.classList.add('is-wrong-flash');
+      this.screenEl.classList.toggle('is-wrong-cooldown', lockInputs);
+    }
+    this.wrongFlashTimer = setTimeout(() => {
+      this.screenEl?.classList.remove('is-wrong-flash');
+      this.wrongFlashTimer = null;
+    }, 420);
+
+    const updateNotice = () => {
+      const remMs = this.wrongCooldownUntil - Date.now();
+      if (remMs > 0) {
+        const sec = Math.max(1, Math.ceil(remMs / 1000));
+        this.notice = {
+          ok: false,
+          isWrong: true,
+          badge: `WRONG! -1 HEART (${this.hearts} left) | WAIT ${sec}s`,
+          text: reason
+        };
+        this.renderTopNotice();
+      } else {
+        if (this.wrongCooldownInterval) {
+          clearInterval(this.wrongCooldownInterval);
+          this.wrongCooldownInterval = null;
+        }
+        this.wrongCooldownUntil = 0;
+        this.screenEl?.classList.remove('is-wrong-cooldown');
+        if (this.isOpen && this.view === 'play' && this.notice?.isWrong) {
+          this.notice = {
+            ok: false,
+            isWrong: true,
+            badge: `WRONG! -1 HEART (${this.hearts} left)`,
+            text: reason
+          };
+          this.renderTopNotice();
+        }
+      }
+    };
+
+    updateNotice();
+    this.wrongCooldownInterval = setInterval(updateNotice, 250);
+  }
+
   renderTopNotice() {
     if (!this.noticeSlotEl) return;
     if (this.noticeTimer) {
@@ -3093,26 +4249,37 @@ class TerminalOverlay {
       this.noticeSlotEl.classList.remove('is-visible');
       return;
     }
+    const cls = this.notice.isWrong ? 'is-wrong' : this.notice.ok ? 'is-ok' : '';
+    const badgeHtml = this.notice.badge
+      ? `<span class="term-wrong-badge"></span>`
+      : '';
     this.noticeSlotEl.innerHTML = `
-      <div class="term-feedback ${this.notice.ok ? 'is-ok' : ''}">
-        <span class="term-feedback-text"></span>
+      <div class="term-feedback ${cls}">
+        <span class="term-feedback-text">${badgeHtml}<span class="js-notice-body"></span></span>
         <button type="button" class="term-feedback-dismiss js-dismiss-notice" aria-label="Dismiss notice">X</button>
       </div>
     `;
-    this.noticeSlotEl.querySelector('.term-feedback-text').textContent = this.notice.text;
+    if (this.notice.badge) {
+      this.noticeSlotEl.querySelector('.term-wrong-badge').textContent = this.notice.badge;
+    }
+    this.noticeSlotEl.querySelector('.js-notice-body').textContent = this.notice.text;
     this.noticeSlotEl.querySelector('.js-dismiss-notice').addEventListener('click', () => {
       soundManager.playSfx('tap');
       this.notice = null;
       this.renderTopNotice();
     });
     this.noticeSlotEl.classList.add('is-visible');
-    this.noticeTimer = setTimeout(() => {
-      if (this.isOpen && this.notice) {
-        this.notice = null;
-        this.noticeSlotEl.innerHTML = '';
-        this.noticeSlotEl.classList.remove('is-visible');
-      }
-    }, this.notice.ok ? 3600 : 4800);
+
+    // Keep wrong-answer banner pinned until the 3s cooldown finishes, then fade after reading window
+    if (!this.isWrongCooldownActive()) {
+      this.noticeTimer = setTimeout(() => {
+        if (this.isOpen && this.notice && !this.isWrongCooldownActive()) {
+          this.notice = null;
+          this.noticeSlotEl.innerHTML = '';
+          this.noticeSlotEl.classList.remove('is-visible');
+        }
+      }, this.notice.ok ? 3600 : 4800);
+    }
   }
 
   syncPinnedFooter() {
@@ -3152,22 +4319,24 @@ class TerminalOverlay {
         this.renderTopNotice();
       },
       loseHeart: (reason) => {
+        if (this.isWrongCooldownActive()) return;
         soundManager.playSfx('error');
         this.hearts = Math.max(0, this.hearts - 1);
         this.lastFailReason = reason;
         if (this.hearts <= 0) {
+          this.clearWrongCooldown();
           this.cleanupActiveGame();
           this.view = 'failed';
           this.notice = null;
-        } else {
-          this.notice = {
-            ok: false,
-            text: `[-1 HEART | ${this.hearts} left] ${reason}`
-          };
+          this.render();
+          return;
         }
+        this.wrongCooldownUntil = Date.now() + WRONG_COOLDOWN_MS;
         this.render();
+        this.triggerWrongFeedback(reason);
       },
       complete: (stars = 3) => {
+        this.clearWrongCooldown();
         this.earnedStars = Math.max(1, Math.min(3, stars));
         const meta = MODE_META[this.mode];
         soundManager.playSfx(meta?.sealId ? 'seal' : 'save');
@@ -3258,6 +4427,7 @@ class TerminalOverlay {
     learnTab.textContent = '0. LEARN (BRIEFING)';
     learnTab.addEventListener('click', () => {
       soundManager.playSfx('tap');
+      this.clearWrongCooldown();
       this.cleanupActiveGame();
       this.view = 'learn';
       this.render();

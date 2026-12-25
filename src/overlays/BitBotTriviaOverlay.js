@@ -170,12 +170,27 @@ const TRIVIA_CSS = `
   background: #4ade80;
   box-shadow: 0 0 7px #4ade80;
 }
+@keyframes bbWrongShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+.bb-screen.is-wrong-flash {
+  animation: bbWrongShake 0.36s ease-in-out;
+  border-color: #ef4444 !important;
+  box-shadow: inset 0 0 22px rgba(239, 68, 68, 0.32), 0 0 16px rgba(239, 68, 68, 0.45) !important;
+}
 .bb-hero {
   background: #13223b;
   border: 1px solid #2b4c7e;
   border-radius: 8px;
   padding: 10px 12px;
   margin-bottom: 10px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.46;
 }
 .bb-stats {
   display: grid;
@@ -243,8 +258,10 @@ const TRIVIA_CSS = `
   margin-bottom: 5px;
 }
 .bb-q-txt {
-  font-size: 12px;
-  font-weight: 900;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.42;
   color: #f8fafc;
 }
 .bb-opts {
@@ -254,8 +271,10 @@ const TRIVIA_CSS = `
 }
 .bb-opt {
   text-align: left;
-  font-family: var(--font-pixel);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.38;
   color: #ffffff;
   background: #0f172a;
   border: 1px solid #2b4c7e;
@@ -284,14 +303,24 @@ const TRIVIA_CSS = `
   border: 1px solid #f59e0b;
   background: rgba(120, 53, 15, 0.36);
   color: #fde68a;
-  font-size: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.42;
 }
 .bb-why.is-ok {
   border-color: #4ade80;
   background: rgba(6, 78, 59, 0.45);
   color: #bbf7d0;
+}
+.bb-why.is-wrong {
+  border: 2px solid #ef4444;
+  background: rgba(127, 29, 29, 0.92);
+  color: #ffffff;
+}
+.bb-btn-go:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 .bb-btn-row {
   display: flex;
@@ -337,6 +366,9 @@ class BitBotTriviaOverlay {
     this.score = 0;
     this.streak = 0;
     this.maxStreak = 0;
+    this.nextLockUntil = 0;
+    this.nextLockTimer = null;
+    this.wrongFlashTimer = null;
     this.getState = null;
     this.onRecordResult = null;
   }
@@ -380,6 +412,7 @@ class BitBotTriviaOverlay {
       </div>
     `;
     document.body.appendChild(this.backdrop);
+    this.screenEl = this.backdrop.querySelector('.bb-screen');
     this.noticeEl = this.backdrop.querySelector('.js-bb-notice');
     this.bodyEl = this.backdrop.querySelector('.bb-body');
     this.footerEl = this.backdrop.querySelector('.js-bb-footer');
@@ -423,14 +456,29 @@ class BitBotTriviaOverlay {
     this.render();
   }
 
+  clearFeedbackTimers() {
+    this.nextLockUntil = 0;
+    if (this.nextLockTimer) {
+      clearInterval(this.nextLockTimer);
+      this.nextLockTimer = null;
+    }
+    if (this.wrongFlashTimer) {
+      clearTimeout(this.wrongFlashTimer);
+      this.wrongFlashTimer = null;
+    }
+    this.screenEl?.classList.remove('is-wrong-flash');
+  }
+
   close() {
     if (!this.isOpen) return;
+    this.clearFeedbackTimers();
     this.isOpen = false;
     this.backdrop?.classList.remove('is-open');
     soundManager.setTaskMusicActive(false);
   }
 
   startRun() {
+    this.clearFeedbackTimers();
     soundManager.playSfx('interact');
     this.deck = pickTriviaQuestions(this.topic, 5);
     this.idx = 0;
@@ -519,8 +567,8 @@ class BitBotTriviaOverlay {
 
     if (answered) {
       this.noticeEl.innerHTML = `
-        <div class="bb-why ${isCorrect ? 'is-ok' : ''}">
-          <strong>${isCorrect ? 'CORRECT!' : 'NOT QUITE!'}</strong> ${item.why}
+        <div class="bb-why ${isCorrect ? 'is-ok' : 'is-wrong'}">
+          <strong>${isCorrect ? 'CORRECT!' : 'WRONG ANSWER!'}</strong> ${item.why}
         </div>
       `;
       this.noticeEl.classList.add('is-visible');
@@ -542,10 +590,15 @@ class BitBotTriviaOverlay {
     `;
 
     if (answered) {
+      const remMs = this.nextLockUntil - Date.now();
+      const locked = remMs > 0;
+      const baseLabel =
+        this.idx + 1 >= this.deck.length ? 'SEE FINAL SCORE ->' : 'NEXT QUESTION ->';
+      const sec = locked ? Math.max(1, Math.ceil(remMs / 1000)) : 0;
       this.footerEl.innerHTML = `
         <div class="bb-btn-row">
-          <button type="button" class="bb-btn-go js-next">
-            ${this.idx + 1 >= this.deck.length ? 'SEE FINAL SCORE ->' : 'NEXT QUESTION ->'}
+          <button type="button" class="bb-btn-go js-next" ${locked ? 'disabled' : ''}>
+            ${locked ? `READ EXPLANATION (${sec}s)...` : baseLabel}
           </button>
         </div>
       `;
@@ -568,15 +621,49 @@ class BitBotTriviaOverlay {
       btn.textContent = optText;
       btn.disabled = answered;
       btn.addEventListener('click', () => {
+        if (this.pickedIdx !== null) return;
         this.pickedIdx = i;
         if (i === item.answer) {
           soundManager.playSfx('interact');
           this.score += 1;
           this.streak += 1;
           if (this.streak > this.maxStreak) this.maxStreak = this.streak;
+          this.nextLockUntil = 0;
         } else {
           soundManager.playSfx('error');
           this.streak = 0;
+          this.nextLockUntil = Date.now() + 2000;
+          if (this.screenEl) {
+            this.screenEl.classList.remove('is-wrong-flash');
+            void this.screenEl.offsetWidth;
+            this.screenEl.classList.add('is-wrong-flash');
+            if (this.wrongFlashTimer) clearTimeout(this.wrongFlashTimer);
+            this.wrongFlashTimer = setTimeout(() => {
+              this.screenEl?.classList.remove('is-wrong-flash');
+              this.wrongFlashTimer = null;
+            }, 420);
+          }
+          if (this.nextLockTimer) clearInterval(this.nextLockTimer);
+          this.nextLockTimer = setInterval(() => {
+            const btnNext = this.footerEl?.querySelector('.js-next');
+            const rem = this.nextLockUntil - Date.now();
+            if (!btnNext || !this.isOpen || this.phase !== 'quiz') {
+              clearInterval(this.nextLockTimer);
+              this.nextLockTimer = null;
+              return;
+            }
+            if (rem > 0) {
+              btnNext.disabled = true;
+              btnNext.textContent = `READ EXPLANATION (${Math.max(1, Math.ceil(rem / 1000))}s)...`;
+            } else {
+              clearInterval(this.nextLockTimer);
+              this.nextLockTimer = null;
+              this.nextLockUntil = 0;
+              btnNext.disabled = false;
+              btnNext.textContent =
+                this.idx + 1 >= this.deck.length ? 'SEE FINAL SCORE ->' : 'NEXT QUESTION ->';
+            }
+          }, 250);
         }
         this.render();
       });
@@ -585,6 +672,8 @@ class BitBotTriviaOverlay {
 
     if (answered) {
       this.footerEl.querySelector('.js-next').addEventListener('click', () => {
+        if (Date.now() < this.nextLockUntil) return;
+        this.clearFeedbackTimers();
         soundManager.playSfx('tap');
         this.idx += 1;
         this.pickedIdx = null;

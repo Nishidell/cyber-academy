@@ -1202,8 +1202,8 @@
         0,
         0,
         0,
-        1044,
-        1044,
+        0,
+        0,
         973,
         974,
         453,
@@ -1224,8 +1224,8 @@
         0,
         0,
         0,
-        1060,
-        1060,
+        0,
+        0,
         989,
         990,
         469,
@@ -1954,8 +1954,8 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -2634,6 +2634,57 @@
               "value": "up"
             }
           ]
+        },
+        {
+          "id": 16,
+          "name": "prop_annex_stairs_2f",
+          "type": "nature",
+          "x": 224,
+          "y": 48,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "stairs_up"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "annex_stairs_2f",
+          "type": "interactable",
+          "x": 224,
+          "y": 76,
+          "width": 32,
+          "height": 14,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "2F LAB STAIRS"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -2644,7 +2695,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 16,
+  "nextobjectid": 18,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

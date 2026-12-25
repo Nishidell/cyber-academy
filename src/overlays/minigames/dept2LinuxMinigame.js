@@ -75,6 +75,16 @@ export class Dept2LinuxMinigame {
       })
       .join('');
 
+    let currentTaskPrompt =
+      'TASK 1 / 3: List all files in this folder, including hidden files and permissions.';
+    if (p.listedAll && !p.readSecret) {
+      currentTaskPrompt = 'TASK 2 / 3: Open and read the contents of .secret_menu.';
+    } else if (p.listedAll && p.readSecret && !p.greppedRedirect) {
+      currentTaskPrompt = 'TASK 3 / 3: Search inside kiosk.conf for the word "redirect".';
+    } else if (cliDone) {
+      currentTaskPrompt = 'ALL 3 CLUES FOUND! Tap the green button below to open the 9-bit rwx Vault.';
+    }
+
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 1 / 2: LINUX COMMAND BUILDER</span>
@@ -83,14 +93,15 @@ export class Dept2LinuxMinigame {
       <div class="mg-split">
         <div class="mg-split-vis" style="gap:4px;">
           <div class="cli-goals">
-            <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} ls -la (dotfiles)</div>
-            <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} cat .secret_menu</div>
-            <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} grep redirect kiosk.conf</div>
+            <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} List all files + hidden</div>
+            <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} Read .secret_menu</div>
+            <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} Search "redirect"</div>
             <div class="cli-goal ${cliDone ? 'is-done' : ''}">[4] Unlock rwx Vault</div>
           </div>
           <div class="cli-console" id="mg-cli-box">${historyHtml}</div>
         </div>
         <div class="mg-split-ctrl">
+          <div class="mg-task-prompt ${cliDone ? 'is-done' : ''}">${currentTaskPrompt}</div>
           <div class="cli-input-row">
             <span class="cli-prompt-tag">$</span>
             <input
@@ -183,7 +194,7 @@ export class Dept2LinuxMinigame {
       soundManager.playSfx('interact');
       this.stage = 'vault';
       host.setNotice(
-        'Great detective work! Now dial the 9-bit rwx Permission Vault down from 777 to safe 644 or 600!',
+        'Great detective work! Read the target policy and RWX legend to lock kiosk.conf down from unsafe 777!',
         true
       );
       host.render();
@@ -238,6 +249,11 @@ export class Dept2LinuxMinigame {
             '-rwxrwxrwx 1 root kiosk 312 Dec 22 kiosk.conf  <-- DANGER: 777!',
             '-rw-r--r-- 1 root kiosk 184 Dec 22 menu.txt'
           ].join('\n')
+        });
+      } else if (f.includes('a')) {
+        this.history.push({
+          kind: 'out',
+          text: '.secret_menu  kiosk.conf  menu.txt  order_sync.sh\n(Nice! Hidden .secret_menu appeared - add -l as "ls -la" to inspect permissions too!)'
         });
       } else {
         this.history.push({
@@ -379,11 +395,19 @@ export class Dept2LinuxMinigame {
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 2 / 2: 9-BIT rwx PERMISSION VAULT</span>
-        <span>TAP R / W / X BITS TO DIAL TUMBLERS</span>
+        <span>LOCK DOWN kiosk.conf</span>
+      </div>
+      <div class="mg-vault-policy">
+        <strong>POLICY GOAL:</strong> Owner (Kiosk) can Read &amp; Edit; Group and Others are Read-Only (no editing); plain text config files never need Execute.
+      </div>
+      <div class="mg-rwx-legend font-code">
+        <span><strong>r</strong> = Read (+4)</span>
+        <span><strong>w</strong> = Write (+2)</span>
+        <span><strong>x</strong> = Execute (+1, run program, NOT delete)</span>
       </div>
       <div class="mg-split">
         <div class="mg-split-vis">
-          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+          <div class="arc-canvas-wrap" style="margin-bottom:5px;">
             <canvas class="arc-canvas js-vault-canvas" width="360" height="76"></canvas>
           </div>
         </div>
@@ -406,24 +430,31 @@ export class Dept2LinuxMinigame {
 
     const grid = host.bodyEl.querySelector('.mg-vault-grid');
     const groups = [
-      { key: 'owner', label: 'OWNER (Kiosk)', desc: 'Needs Read + Write' },
-      { key: 'group', label: 'GROUP (Staff)', desc: 'Read-only or None' },
-      { key: 'others', label: 'OTHERS (Campus)', desc: 'Read-only or None' }
+      { key: 'owner', label: 'OWNER (Kiosk)', desc: 'Read + Edit' },
+      { key: 'group', label: 'GROUP (Staff)', desc: 'Read-Only' },
+      { key: 'others', label: 'OTHERS (Campus)', desc: 'Read-Only' }
     ];
 
     for (const grp of groups) {
       const state = this.bits[grp.key];
       const digit = (state.r ? 4 : 0) + (state.w ? 2 : 0) + (state.x ? 1 : 0);
+      const activeParts = [];
+      if (state.r) activeParts.push('r(4)');
+      if (state.w) activeParts.push('w(2)');
+      if (state.x) activeParts.push('x(1)');
+      const sumFormula = activeParts.length ? `${activeParts.join('+')}=${digit}` : 'none=0';
+
       const col = document.createElement('div');
       col.className = 'mg-vault-col';
       col.innerHTML = `
         <div class="mg-vault-title">${grp.label}</div>
-        <div class="mg-vault-digit">${digit}</div>
+        <div class="mg-vault-digit font-code">${digit}</div>
+        <div class="mg-vault-sum font-code">${sumFormula}</div>
         <div class="mg-vault-sub">${grp.desc}</div>
         <div class="mg-bit-btns">
-          <button type="button" class="mg-bit ${state.r ? 'is-on' : ''}" data-bit="r">R (+4)</button>
-          <button type="button" class="mg-bit ${state.w ? 'is-on' : ''}" data-bit="w">W (+2)</button>
-          <button type="button" class="mg-bit ${state.x ? 'is-on' : ''}" data-bit="x">X (+1)</button>
+          <button type="button" class="mg-bit ${state.r ? 'is-on' : ''}" data-bit="r">r: Read (+4)</button>
+          <button type="button" class="mg-bit ${state.w ? 'is-on' : ''}" data-bit="w">w: Write (+2)</button>
+          <button type="button" class="mg-bit ${state.x ? 'is-on' : ''}" data-bit="x">x: Exec (+1)</button>
         </div>
       `;
       col.querySelectorAll('.mg-bit').forEach((btn) => {
@@ -446,26 +477,38 @@ export class Dept2LinuxMinigame {
 
     host.bodyEl.querySelector('.js-lock').addEventListener('click', () => {
       const { owner, group, others } = this.bits;
-      if (group.w || others.w) {
+      if (group.w && others.w) {
         host.loseHeart(
-          `Mode ${octal} still allows GROUP or OTHERS to write! Turn OFF Write (W) on Group & Others so nobody can hijack kiosk.conf.`
+          `Mode ${octal} leaves Write (w) ON for both Group and Others! Turn OFF Write (w) on Group and Others so nobody can tamper with kiosk.conf.`
+        );
+        return;
+      }
+      if (group.w) {
+        host.loseHeart(
+          `Mode ${octal} still gives GROUP Write (w) permission! Only Owner should be able to edit kiosk.conf - turn OFF Group Write (w).`
+        );
+        return;
+      }
+      if (others.w) {
+        host.loseHeart(
+          `Mode ${octal} still gives OTHERS Write (w) permission! World-writable configs let any campus user hijack the kiosk - turn OFF Others Write (w).`
         );
         return;
       }
       if (!owner.r || !owner.w) {
         host.loseHeart(
-          `Mode ${octal} locks out the Owner! Keep OWNER Read (+4) and Write (+2) ON (= 6).`
+          `Mode ${octal} locks out the Owner! Keep OWNER Read (r=4) and Write (w=2) ON so the kiosk can read and edit its config (4 + 2 = 6).`
         );
         return;
       }
       if (owner.x || group.x || others.x) {
         host.loseHeart(
-          `Mode ${octal} has Execute (X) bits turned ON! kiosk.conf is a plain text config file, not a program - turn OFF all X switches!`
+          `Mode ${octal} still has Execute (x=1) ON! Remember: x means "run as a program/script" (not delete). Plain text config files like kiosk.conf should have all x bits OFF.`
         );
         return;
       }
       if (octal === '604') {
-        host.loseHeart('Unusual mode 604 gives Others more access than Group! Use standard 644 (rw-r--r--) or 600 (rw-------).');
+        host.loseHeart('Mode 604 gives Others more access than Group! Keep Group and Others matched (Read-Only 644, or Owner-Only 600).');
         return;
       }
 
