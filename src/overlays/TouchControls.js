@@ -4,8 +4,10 @@
 import { soundManager } from '../systems/SoundManager.js';
 
 const BUTTON_SHEET_URL = 'assets/ui_folder/button%20assets.png';
-const BOOK_ICON_URL = 'assets/ui_folder/rpg_ui/icon_book.png';
-const PHONE_ICON_URL = 'assets/ui_folder/rpg_ui/icon_phone.png';
+const UI_DIR = 'assets/ui_folder/rpg_ui';
+const BOOK_ICON_URL = `${UI_DIR}/icon_book.png`;
+const PHONE_ICON_URL = `${UI_DIR}/icon_phone.png`;
+const SETTINGS_ICON_URL = `${UI_DIR}/icon_settings.png`;
 const DPAD_OPACITY_KEY = 'cyber_academy_dpad_opacity_v1';
 const DPAD_SIZE_KEY = 'cyber_academy_dpad_size_v1';
 
@@ -22,50 +24,84 @@ const RETRO_TOUCH_CSS = `
 .hud-top-right {
   position: fixed;
   top: max(8px, env(safe-area-inset-top));
-  right: max(12px, env(safe-area-inset-right));
+  right: max(10px, env(safe-area-inset-right));
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
+  padding: 4px 11px 7px;
+  border-style: solid;
+  border-width: 7px 7px 10px 7px;
+  border-image-source: url('${UI_DIR}/panel_khaki_3d.png');
+  border-image-slice: 7 7 10 7 fill;
+  border-image-width: 9px 9px 13px 9px;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(2, 6, 23, 0.55));
 }
 .hud-top-right.is-hidden {
   display: none;
 }
 .quest-book-btn,
-.deck-menu-btn {
+.deck-menu-btn,
+.settings-gear-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   padding: 0;
   background: transparent;
   border: none;
   border-radius: 4px;
   box-shadow: none;
-  color: #ffffff;
+  color: #3a1e0c;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.1s ease, filter 0.12s ease;
 }
 .quest-book-btn:hover,
-.deck-menu-btn:hover {
-  transform: translateY(-1px) scale(1.07);
-  filter: brightness(1.1);
+.deck-menu-btn:hover,
+.settings-gear-btn:hover {
+  transform: translateY(-1px) scale(1.08);
+  filter: brightness(1.08);
 }
 .quest-book-btn:active,
-.deck-menu-btn:active {
-  transform: translateY(2px) scale(0.95);
+.deck-menu-btn:active,
+.settings-gear-btn:active {
+  transform: translateY(2px) scale(0.94);
 }
 .hud-icon-img {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
+  transform: scale(1.14);
   display: block;
   image-rendering: pixelated;
   image-rendering: crisp-edges;
   pointer-events: none;
-  filter: drop-shadow(0 2px 3px rgba(2, 6, 23, 0.55));
+  filter: drop-shadow(0 1.5px 2px rgba(36, 18, 7, 0.45));
+}
+@media (max-height: 520px) {
+  .hud-top-right {
+    top: max(5px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 10px;
+    padding: 3px 9px 6px;
+    border-width: 6px 6px 8px 6px;
+    border-image-width: 8px 8px 10px 8px;
+  }
+  .quest-book-btn,
+  .deck-menu-btn,
+  .settings-gear-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .hud-icon-img {
+    width: 36px;
+    height: 36px;
+    transform: scale(1.14);
+  }
 }
 .hud-btn-icon {
   width: 16px;
@@ -88,36 +124,31 @@ const RETRO_TOUCH_CSS = `
 .touch-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 32px;
+  gap: 4px;
+  height: 28px;
   padding: 2px 6px;
   background: transparent;
   border: none;
-  border-radius: 6px;
+  border-radius: 5px;
   box-shadow: none;
   font-family: var(--font-pixel-head);
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #ffffff;
-  text-shadow:
-    -1.5px 0 0 #060d19,
-     1.5px 0 0 #060d19,
-     0 -1.5px 0 #060d19,
-     0  1.5px 0 #060d19,
-     0  2px 4px rgba(2, 6, 23, 0.85);
-  filter: drop-shadow(0 1px 2px rgba(2, 6, 23, 0.9));
+  letter-spacing: 0.4px;
+  color: #3a1e0c;
+  text-shadow: none;
+  filter: none;
   cursor: pointer;
   flex-shrink: 0;
 }
 .touch-toggle-btn:hover {
-  color: #7dd3fc;
+  color: #8b4a1b;
 }
 .touch-toggle-btn:active {
   transform: translateY(1px) scale(0.96);
 }
 .touch-toggle-btn.is-on {
-  color: #4ade80;
+  color: #15803d;
 }
 .touch-toggle-btn.is-hidden-mobile {
   display: none;
@@ -274,6 +305,7 @@ class TouchControls {
     this.dialogueMode = false;
     this.onMenuClick = null;
     this.onQuestBookClick = null;
+    this.onSettingsClick = null;
 
     this.dpadOpacityPct = 55;
     this.dpadSizePct = 100;
@@ -326,18 +358,29 @@ class TouchControls {
     this.menuBtn.type = 'button';
     this.menuBtn.className = 'deck-menu-btn';
     this.menuBtn.innerHTML = `<img class="hud-icon-img" src="${PHONE_ICON_URL}" alt="Cadet Phone" draggable="false" /><span class="hud-btn-led"></span>`;
-    this.menuBtn.title = 'Open Cadet Phone (Messages, Map, Music, Guide & Settings)';
+    this.menuBtn.title = 'Open Cadet Phone (Messages, Map, Music, Seals & Guide)';
     this.menuBtn.setAttribute('aria-label', 'Open Cadet Phone');
     this.menuBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');
       if (typeof this.onMenuClick === 'function') this.onMenuClick();
     });
 
+    this.settingsBtn = document.createElement('button');
+    this.settingsBtn.type = 'button';
+    this.settingsBtn.className = 'settings-gear-btn';
+    this.settingsBtn.innerHTML = `<img class="hud-icon-img" src="${SETTINGS_ICON_URL}" alt="Settings" draggable="false" />`;
+    this.settingsBtn.title = 'Open Game Settings, Controller, Updates & Save';
+    this.settingsBtn.setAttribute('aria-label', 'Open Settings');
+    this.settingsBtn.addEventListener('click', () => {
+      soundManager.playSfx('tap');
+      if (typeof this.onSettingsClick === 'function') this.onSettingsClick();
+    });
+
     this.toggleBtn = document.createElement('button');
     this.toggleBtn.type = 'button';
     this.toggleBtn.className = `touch-toggle-btn ${isTouchDevice ? 'is-hidden-mobile' : ''}`;
     this.toggleBtn.innerHTML =
-      '<svg class="hud-btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2z"/></svg><span>PAD</span>';
+      '<svg class="hud-btn-icon" style="filter:none;" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2z"/></svg><span>PAD</span>';
     this.toggleBtn.title = 'Toggle mobile virtual controls';
     this.toggleBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');
@@ -347,6 +390,7 @@ class TouchControls {
 
     this.topBar.appendChild(this.questBookBtn);
     this.topBar.appendChild(this.menuBtn);
+    this.topBar.appendChild(this.settingsBtn);
     this.topBar.appendChild(this.toggleBtn);
     document.body.appendChild(this.topBar);
 
@@ -422,6 +466,10 @@ class TouchControls {
 
   setQuestBookHandler(handler) {
     this.onQuestBookClick = handler;
+  }
+
+  setSettingsHandler(handler) {
+    this.onSettingsClick = handler;
   }
 
   setGameplayHudVisible(show) {

@@ -192,8 +192,9 @@ export class WorldScene extends Phaser.Scene {
     touchControls.init();
     touchControls.reset();
     touchControls.setGameplayHudVisible(true);
-    touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
+    touchControls.setMenuHandler(() => this.openCyberDeck('home', false));
     touchControls.setQuestBookHandler(() => this.openQuestBook());
+    touchControls.setSettingsHandler(() => this.openCyberDeck('settings', true));
 
     // Play selected Campus Radio track + zone-specific outdoor ambience (birdsong on campus, city mix on West Street)
     const ambienceMode =
@@ -341,9 +342,143 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  buildAmbientPlazaOverrides(mapKey) {
+    const pickShuffled = (list) => {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    };
+
+    const configs = {
+      south_campus: {
+        npcs: [
+          'npc_study_a',
+          'npc_study_b',
+          'npc_east_patio',
+          'npc_texting_student',
+          'npc_stroll_south_1',
+          'npc_stroll_south_2'
+        ],
+        seatedSlots: [
+          { x: 64, y: 172, mode: 'sit-right', facing: 'right' },
+          { x: 64, y: 190, mode: 'sit-right', facing: 'right' },
+          { x: 432, y: 172, mode: 'sit-left', facing: 'left' },
+          { x: 432, y: 190, mode: 'sit-left', facing: 'left' },
+          { x: 194, y: 180, mode: 'sit-right', facing: 'right' },
+          { x: 304, y: 180, mode: 'sit-left', facing: 'left' }
+        ],
+        roamingSlots: [
+          {
+            x: 148,
+            y: 152,
+            facing: 'right',
+            walkSpeed: 26,
+            patrol: '104,154;256,154;408,154;256,154'
+          },
+          {
+            x: 180,
+            y: 260,
+            facing: 'right',
+            walkSpeed: 24,
+            patrol: '180,260;312,260;312,358;180,358'
+          },
+          {
+            x: 112,
+            y: 218,
+            facing: 'right',
+            walkSpeed: 24,
+            patrol: '96,218;180,218;96,218'
+          },
+          {
+            x: 356,
+            y: 218,
+            facing: 'left',
+            walkSpeed: 24,
+            patrol: '348,218;420,218;348,218'
+          }
+        ],
+        minSeated: 3,
+        maxSeated: 4
+      },
+      campus_quad: {
+        npcs: [
+          'npc_quad_patio',
+          'npc_quad_patio_2',
+          'npc_stroll_quad_1',
+          'npc_stroll_quad_2',
+          'npc_quad_coffee'
+        ],
+        seatedSlots: [
+          { x: 366, y: 232, mode: 'sit-right', facing: 'right' },
+          { x: 434, y: 232, mode: 'sit-left', facing: 'left' }
+        ],
+        roamingSlots: [
+          {
+            x: 88,
+            y: 168,
+            facing: 'right',
+            walkSpeed: 26,
+            patrol: '88,172;256,172;424,172;256,172'
+          },
+          {
+            x: 312,
+            y: 214,
+            facing: 'down',
+            walkSpeed: 22,
+            patrol: '210,212;312,212;312,286;210,286;312,286;312,212'
+          },
+          { x: 444, y: 128, mode: 'phone', facing: 'left' },
+          { x: 148, y: 238, mode: 'phone', facing: 'left' }
+        ],
+        minSeated: 1,
+        maxSeated: 2
+      }
+    };
+
+    const cfg = configs[mapKey];
+    if (!cfg) return null;
+
+    // Rotate away from the previous visit's seated set so re-entering the plaza visibly feels alive
+    const lastKey = `ambientSeated_${mapKey}`;
+    const prevSeated = this.registry.get(lastKey) || [];
+    let orderedNpcs = pickShuffled(cfg.npcs);
+    const seatedCount = Phaser.Math.Between(cfg.minSeated, cfg.maxSeated);
+    if (prevSeated.length > 0) {
+      // Bias previously walking NPCs toward sitting next, while still keeping randomness
+      const prevSet = new Set(prevSeated);
+      const freshSitters = pickShuffled(cfg.npcs.filter((n) => !prevSet.has(n)));
+      const prevSitters = pickShuffled(cfg.npcs.filter((n) => prevSet.has(n)));
+      orderedNpcs = [...freshSitters, ...prevSitters];
+    }
+
+    const seatedSlots = pickShuffled(cfg.seatedSlots);
+    const roamingSlots = pickShuffled(cfg.roamingSlots);
+    const overrides = new Map();
+    const nextSeated = [];
+
+    orderedNpcs.forEach((npcName, idx) => {
+      if (idx < seatedCount && idx < seatedSlots.length) {
+        overrides.set(npcName, seatedSlots[idx]);
+        nextSeated.push(npcName);
+      } else {
+        const roamIdx = idx - seatedCount;
+        const slot = roamingSlots[roamIdx % roamingSlots.length];
+        overrides.set(npcName, slot);
+      }
+    });
+
+    this.registry.set(lastKey, nextSeated);
+    return overrides;
+  }
+
   loadObjects(map) {
     const objectLayer = map.getObjectLayer('objects');
     if (!objectLayer) return;
+
+    const ambientOverrides = this.buildAmbientPlazaOverrides(this.mapKey);
 
     for (const obj of objectLayer.objects) {
       const props = extractProperties(obj.properties);
@@ -388,7 +523,21 @@ export class WorldScene extends Phaser.Scene {
       }
 
       if (obj.type === 'npc') {
-        this.spawnNpc(obj, props);
+        const ov = ambientOverrides?.get(obj.name);
+        if (ov) {
+          const placedObj = { ...obj, x: ov.x, y: ov.y };
+          const placedProps = { ...props };
+          delete placedProps.mode;
+          delete placedProps.patrol;
+          delete placedProps.walkSpeed;
+          if (ov.mode) placedProps.mode = ov.mode;
+          if (ov.facing) placedProps.facing = ov.facing;
+          if (ov.patrol) placedProps.patrol = ov.patrol;
+          if (ov.walkSpeed) placedProps.walkSpeed = ov.walkSpeed;
+          this.spawnNpc(placedObj, placedProps);
+        } else {
+          this.spawnNpc(obj, props);
+        }
         continue;
       }
 
@@ -508,9 +657,10 @@ export class WorldScene extends Phaser.Scene {
     } else if (props.flat) {
       sprite.setDepth(DEPTH_DECAL);
     } else {
-      sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      const depthOffset = props.depthOffset || 0;
+      sprite.setDepth(DEPTH_Y_BASE + obj.y + depthOffset);
       // Register tall outdoor props/buildings/trees/lamps for smooth behind-prop opacity fading!
-      if (sprite.height >= 24) {
+      if (sprite.height >= 24 && !props.noFade) {
         this.occluders.push({ sprite });
       }
     }
@@ -717,7 +867,9 @@ export class WorldScene extends Phaser.Scene {
       { key: 'veh-car-blue-drive', sheet: 'veh_car_blue_drive', end: 5, frameRate: 10 },
       { key: 'veh-car-yellow-drive', sheet: 'veh_car_yellow_drive', end: 5, frameRate: 10 },
       { key: 'veh-car-green-left', sheet: 'veh_car_green_left', end: 5, frameRate: 10 },
-      { key: 'veh-car-white-left', sheet: 'veh_car_white_left', end: 5, frameRate: 10 }
+      { key: 'veh-car-white-left', sheet: 'veh_car_white_left', end: 5, frameRate: 10 },
+      { key: 'quad-fountain-loop', sheet: 'prop_quad_fountain', end: 5, frameRate: 6 },
+      { key: 'south-fountain-loop', sheet: 'prop_south_statue_fountain', end: 5, frameRate: 6 }
     ];
 
     for (const spec of natureSpecs) {
@@ -2836,7 +2988,7 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
-  openCyberDeck() {
+  openCyberDeck(initialApp = 'home', standaloneSettings = false) {
     if (
       this.isTransitioning ||
       this.cutscene?.isPlaying ||
@@ -2855,7 +3007,8 @@ export class WorldScene extends Phaser.Scene {
     }
     touchControls.reset();
     cyberDeck.open({
-      initialApp: 'home',
+      initialApp,
+      standaloneSettings,
       getState: () => {
         const flags = this.registry.get('storyFlags') || {};
         const earnedSeals = this.registry.get('earnedSeals') || [];

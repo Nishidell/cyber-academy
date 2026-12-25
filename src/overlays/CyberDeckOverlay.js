@@ -1366,6 +1366,7 @@ class CyberDeckOverlay {
     this.openedAt = 0;
     this.backdropDown = false;
     this.activeApp = 'home';
+    this.standaloneSettings = false;
     this.activeThreadId = null;
     this.selectedSectorId = 2;
     this.musicProgressTimer = null;
@@ -1447,7 +1448,9 @@ class CyberDeckOverlay {
 
     const handleBack = () => {
       soundManager.playSfx('tap');
-      if (this.activeApp === 'messages' && this.activeThreadId) {
+      if (this.standaloneSettings) {
+        this.close();
+      } else if (this.activeApp === 'messages' && this.activeThreadId) {
         this.activeThreadId = null;
         this.contentEl.scrollTop = 0;
         this.render();
@@ -1466,6 +1469,10 @@ class CyberDeckOverlay {
     this.backdrop.querySelector('.js-nav-back').addEventListener('click', handleBack);
     this.backdrop.querySelector('.js-nav-home').addEventListener('click', () => {
       soundManager.playSfx('tap');
+      if (this.standaloneSettings) {
+        this.close();
+        return;
+      }
       this.activeApp = 'home';
       this.activeThreadId = null;
       this.confirmReset = false;
@@ -1501,6 +1508,7 @@ class CyberDeckOverlay {
 
   open({
     initialApp = 'home',
+    standaloneSettings = false,
     getState,
     onManualSave,
     onResetSave,
@@ -1518,6 +1526,7 @@ class CyberDeckOverlay {
     this.onFastTravel = onFastTravel;
     this.onQuickJumpChapter = onQuickJumpChapter;
     this.activeApp = initialApp;
+    this.standaloneSettings = Boolean(standaloneSettings);
     this.activeThreadId = null;
     this.saveMessage = null;
     this.isCheckingUpdate = false;
@@ -1575,6 +1584,9 @@ class CyberDeckOverlay {
         const activeThread = threads.find((t) => t.contact.id === this.activeThreadId);
         this.topBackEl.textContent = '<- CHATS';
         this.topTitleEl.textContent = activeThread ? activeThread.contact.name.toUpperCase() : 'CHAT';
+      } else if (this.standaloneSettings) {
+        this.topBackEl.textContent = 'CLOSE';
+        this.topTitleEl.textContent = 'SETTINGS & SAVE';
       } else {
         this.topBackEl.textContent = '<- HOME';
         this.topTitleEl.textContent = APP_TITLES[this.activeApp] || 'CYBER PHONE';
@@ -1612,7 +1624,7 @@ class CyberDeckOverlay {
           <span class="ph-widget-tag">${sealsCount}/6 SEALS</span>
         </div>
         <div class="ph-widget-val">${cadetName} // ${state.mapTitle || 'CYBER ACADEMY'}</div>
-        <div class="ph-widget-sub">Messages, Map, Radio, Seals, Field Guide &amp; Settings</div>
+        <div class="ph-widget-sub">Messages, Map, Radio, Seals, Notes &amp; Field Guide</div>
       </div>
       <div class="ph-app-grid"></div>
     `;
@@ -1672,8 +1684,7 @@ class CyberDeckOverlay {
       { id: 'music', name: 'RADIO', badge: soundManager.isBgmPlaying() ? '' : '||' },
       { id: 'journal', name: 'NOTES', badge: '' },
       { id: 'guide', name: 'GUIDE', badge: state.guideCards.length ? `${state.guideCards.length}` : '' },
-      { id: 'map', name: 'WORLD MAP', badge: '' },
-      { id: 'settings', name: 'SETTINGS', badge: '' }
+      { id: 'map', name: 'WORLD MAP', badge: '' }
     ];
 
     const grid = this.contentEl.querySelector('.ph-app-grid');

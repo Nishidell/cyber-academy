@@ -473,7 +473,7 @@
         0,
         0,
         0,
-        606,
+        0,
         0,
         0,
         0,
@@ -1354,6 +1354,70 @@
           "width": 32,
           "x": 112,
           "y": 160
+        },
+        {
+          "id": 9,
+          "name": "col_dorm_armchair",
+          "type": "collider",
+          "x": 38,
+          "y": 138,
+          "width": 20,
+          "height": 20,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 10,
+          "name": "dorm_stool_1",
+          "type": "nature",
+          "x": 136,
+          "y": 91,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -1364,7 +1428,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 9,
+  "nextobjectid": 11,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

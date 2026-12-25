@@ -656,7 +656,6 @@
         0,
         0,
         0,
-        606,
         0,
         0,
         0,
@@ -664,7 +663,8 @@
         0,
         0,
         0,
-        606,
+        0,
+        0,
         0,
         0,
         0,
@@ -815,8 +815,6 @@
         0,
         0,
         0,
-        1042,
-        1043,
         0,
         0,
         0,
@@ -835,8 +833,10 @@
         0,
         0,
         0,
-        1058,
-        1059,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -1891,7 +1891,7 @@
           "x": 66,
           "y": 84,
           "width": 44,
-          "height": 24,
+          "height": 20,
           "rotation": 0,
           "visible": true
         },
@@ -1902,29 +1902,7 @@
           "x": 194,
           "y": 84,
           "width": 44,
-          "height": 24,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 25,
-          "name": "col_3f_stool_l",
-          "type": "collider",
-          "x": 83,
-          "y": 115,
-          "width": 10,
-          "height": 10,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 26,
-          "name": "col_3f_stool_r",
-          "type": "collider",
-          "x": 211,
-          "y": 115,
-          "width": 10,
-          "height": 10,
+          "height": 20,
           "rotation": 0,
           "visible": true
         },
@@ -1938,6 +1916,145 @@
           "height": 12,
           "rotation": 0,
           "visible": true
+        },
+        {
+          "name": "prop_a3_radar_monitor",
+          "type": "nature",
+          "x": 192,
+          "y": 40,
+          "width": 64,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_dual_wall_monitor"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": false
+            }
+          ],
+          "id": 29
+        },
+        {
+          "id": 30,
+          "name": "a3f_stool_1",
+          "type": "nature",
+          "x": 88,
+          "y": 117,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "a3f_stool_2",
+          "type": "nature",
+          "x": 216,
+          "y": 117,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -1948,7 +2065,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 29,
+  "nextobjectid": 32,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

@@ -655,16 +655,16 @@
         0,
         0,
         0,
-        606,
-        0,
-        606,
         0,
         0,
         0,
         0,
-        606,
         0,
-        606,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -1394,16 +1394,16 @@
         1,
         0,
         0,
-        1,
-        1,
-        1,
         0,
         0,
         0,
         0,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -1722,6 +1722,240 @@
           "width": 16,
           "x": 224,
           "y": 96
+        },
+        {
+          "id": 18,
+          "name": "col_for2_desk_l",
+          "type": "collider",
+          "x": 66,
+          "y": 84,
+          "width": 44,
+          "height": 20,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 19,
+          "name": "col_for2_table_r",
+          "type": "collider",
+          "x": 180,
+          "y": 86,
+          "width": 40,
+          "height": 22,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 20,
+          "name": "for2_stool_1",
+          "type": "nature",
+          "x": 72,
+          "y": 117,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "for2_stool_2",
+          "type": "nature",
+          "x": 104,
+          "y": 117,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "for2_stool_3",
+          "type": "nature",
+          "x": 186,
+          "y": 119,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "name": "for2_stool_4",
+          "type": "nature",
+          "x": 214,
+          "y": 119,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -1732,7 +1966,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 18,
+  "nextobjectid": 24,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

@@ -1181,16 +1181,16 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
+        2813,
         2814,
         2813,
-        0,
-        0,
-        0,
-        0,
+        2814,
+        2812,
+        2811,
+        2813,
+        2814,
+        2813,
+        2814,
         0,
         0,
         0,
@@ -1213,14 +1213,15 @@
         0,
         0,
         0,
-        0,
         2814,
-        2813,
-        2814,
+        2812,
         2811,
         2812,
-        2813,
-        2814,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
         2813,
         0,
         0,
@@ -1230,7 +1231,6 @@
         2811,
         2812,
         2811,
-        0,
         0,
         0,
         0,
@@ -1245,24 +1245,24 @@
         0,
         2808,
         2807,
+        2812,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
         2808,
-        2811,
-        2812,
-        2811,
-        2812,
-        2811,
-        2812,
-        2811,
-        2812,
         2807,
-        2808,
         2811,
         2812,
         2811,
         2812,
         2811,
         2812,
-        0,
         0,
         0,
         0,
@@ -1277,8 +1277,39 @@
         0,
         2807,
         2808,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
+        2812,
         2807,
+        2808,
         2812,
+        2811,
+        2812,
+        2811,
+        2812,
+        2811,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2813,
         2811,
         2812,
         2811,
@@ -1286,14 +1317,46 @@
         2811,
         2812,
         2811,
+        2812,
+        2814,
+        0,
+        0,
         2808,
         2807,
+        2808,
+        2807,
+        2808,
+        2807,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2814,
         2812,
         2811,
         2812,
         2811,
         2812,
         2811,
+        2812,
+        2811,
+        2813,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -1311,78 +1374,15 @@
         0,
         0,
         2813,
-        2812,
-        2811,
-        2812,
-        2811,
-        2812,
-        2811,
-        2814,
-        0,
-        0,
-        2807,
-        2808,
-        2807,
-        2808,
-        2807,
-        2808,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         2814,
         2813,
         2814,
-        2811,
         2812,
+        2811,
         2813,
         2814,
         2813,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2808,
-        2807,
-        0,
-        0,
-        0,
-        0,
+        2814,
         0,
         0,
         0,
@@ -1537,8 +1537,8 @@
         0,
         0,
         0,
-        0,
-        0,
+        2807,
+        2808,
         0,
         0,
         0,
@@ -2069,11 +2069,11 @@
         0,
         0,
         0,
-        726,
         0,
         0,
         0,
-        726,
+        0,
+        0,
         0,
         0,
         0,
@@ -2745,12 +2745,6 @@
         0,
         0,
         0,
-        808,
-        809,
-        0,
-        0,
-        808,
-        809,
         0,
         0,
         0,
@@ -2777,12 +2771,19 @@
         0,
         0,
         0,
-        824,
-        825,
         0,
         0,
-        824,
-        825,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -2854,7 +2855,6 @@
         743,
         744,
         745,
-        0,
         0,
         0,
         0,
@@ -4339,12 +4339,12 @@
         0,
         0,
         0,
-        1,
-        1,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -4381,10 +4381,10 @@
         0,
         0,
         0,
+        0,
         1,
         1,
         1,
-        0,
         0,
         0,
         0,
@@ -4413,10 +4413,10 @@
         0,
         0,
         0,
+        0,
         1,
         1,
         1,
-        0,
         0,
         0,
         0,
@@ -4661,8 +4661,8 @@
         1,
         1,
         1,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -6020,8 +6020,8 @@
           "name": "eco_hf_bush_big",
           "type": "nature",
           "point": true,
-          "x": 181,
-          "y": 214,
+          "x": 162,
+          "y": 212,
           "width": 0,
           "height": 0,
           "properties": [
@@ -6069,8 +6069,8 @@
           "name": "eco_hf_bush_flower",
           "type": "nature",
           "point": true,
-          "x": 181,
-          "y": 282,
+          "x": 162,
+          "y": 304,
           "width": 0,
           "height": 0,
           "properties": [
@@ -6118,8 +6118,8 @@
           "name": "eco_hf_bush_big",
           "type": "nature",
           "point": true,
-          "x": 331,
-          "y": 214,
+          "x": 350,
+          "y": 212,
           "width": 0,
           "height": 0,
           "properties": [
@@ -6167,8 +6167,8 @@
           "name": "eco_hf_bush_flower",
           "type": "nature",
           "point": true,
-          "x": 331,
-          "y": 282,
+          "x": 350,
+          "y": 304,
           "width": 0,
           "height": 0,
           "properties": [
@@ -6363,8 +6363,8 @@
           "name": "eco_hf_bush_big",
           "type": "nature",
           "point": true,
-          "x": 451,
-          "y": 264,
+          "x": 472,
+          "y": 270,
           "width": 0,
           "height": 0,
           "properties": [
@@ -8636,7 +8636,7 @@
           "name": "eco_table_cafe_spread",
           "type": "nature",
           "point": true,
-          "x": 392,
+          "x": 408,
           "y": 239,
           "width": 0,
           "height": 0,
@@ -8675,8 +8675,8 @@
           "name": "eco_campus_lamp",
           "type": "nature",
           "point": true,
-          "x": 182,
-          "y": 202,
+          "x": 166,
+          "y": 194,
           "width": 0,
           "height": 0,
           "properties": [
@@ -8724,8 +8724,8 @@
           "name": "eco_campus_lamp",
           "type": "nature",
           "point": true,
-          "x": 330,
-          "y": 202,
+          "x": 346,
+          "y": 194,
           "width": 0,
           "height": 0,
           "properties": [
@@ -8871,56 +8871,7 @@
           "name": "eco_recycle_bin",
           "type": "nature",
           "point": true,
-          "x": 147,
-          "y": 138,
-          "width": 0,
-          "height": 0,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "recycle_bin"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 14
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 12
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "shadow",
-              "type": "string",
-              "value": "7,3,0,1"
-            }
-          ]
-        },
-        {
-          "id": 97,
-          "rotation": 0,
-          "visible": true,
-          "name": "eco_recycle_bin",
-          "type": "nature",
-          "point": true,
-          "x": 342,
+          "x": 364,
           "y": 182,
           "width": 0,
           "height": 0,
@@ -9528,10 +9479,10 @@
           "visible": true,
           "name": "south_gate",
           "type": "door",
-          "x": 240,
+          "x": 236,
           "y": 336,
-          "width": 32,
-          "height": 16,
+          "width": 40,
+          "height": 48,
           "properties": [
             {
               "name": "label",
@@ -9556,8 +9507,8 @@
           "visible": true,
           "name": "npc_dean_vera",
           "type": "npc",
-          "x": 248,
-          "y": 240,
+          "x": 196,
+          "y": 248,
           "width": 16,
           "height": 16,
           "properties": [
@@ -9622,8 +9573,8 @@
           "visible": true,
           "name": "npc_quad_patio",
           "type": "npc",
-          "x": 352,
-          "y": 238,
+          "x": 366,
+          "y": 232,
           "width": 16,
           "height": 16,
           "properties": [
@@ -9693,8 +9644,8 @@
           "visible": true,
           "name": "npc_stroll_quad_2",
           "type": "npc",
-          "x": 200,
-          "y": 216,
+          "x": 312,
+          "y": 220,
           "width": 16,
           "height": 16,
           "properties": [
@@ -9836,6 +9787,319 @@
               "value": 112
             }
           ]
+        },
+        {
+          "name": "prop_quad_fountain_center",
+          "type": "nature",
+          "x": 256,
+          "y": 278,
+          "width": 64,
+          "height": 80,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_quad_fountain"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "quad-fountain-loop"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 74
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 56
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 46
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -6
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            }
+          ],
+          "id": 305
+        },
+        {
+          "id": 306,
+          "name": "npc_quad_patio_2",
+          "type": "npc",
+          "x": 434,
+          "y": 232,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "HANNAH"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "value": "sit-left"
+            },
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_05"
+            }
+          ]
+        },
+        {
+          "id": 307,
+          "name": "quad_bench_patio_l",
+          "type": "nature",
+          "x": 372,
+          "y": 256,
+          "width": 16,
+          "height": 48,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_bench_short_v_right"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "depthOffset",
+              "type": "int",
+              "value": -28
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -4
+            }
+          ]
+        },
+        {
+          "id": 308,
+          "name": "quad_bench_patio_r",
+          "type": "nature",
+          "x": 444,
+          "y": 256,
+          "width": 16,
+          "height": 48,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_bench_short_v_left"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "depthOffset",
+              "type": "int",
+              "value": -28
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -4
+            }
+          ]
+        },
+        {
+          "id": 309,
+          "name": "quad_bench_grass_nw",
+          "type": "nature",
+          "x": 176,
+          "y": 144,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_bench_wood_h"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 310,
+          "name": "quad_bench_grass_ne",
+          "type": "nature",
+          "x": 336,
+          "y": 144,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_bench_wood_h"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -9846,7 +10110,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 305,
+  "nextobjectid": 311,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

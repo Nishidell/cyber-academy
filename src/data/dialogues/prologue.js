@@ -1179,6 +1179,17 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  if (targetName === 'npc_quad_patio_2') {
+    return {
+      pages: [
+        {
+          speaker: 'HANNAH',
+          text: 'This garden terrace off the main quad is the best spot to review notes between labs. Way quieter than the hallway!'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'npc_prof_tuxworth') {
     return {
       pages: [

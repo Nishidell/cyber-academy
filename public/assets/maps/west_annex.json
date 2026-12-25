@@ -920,9 +920,8 @@
         0,
         0,
         0,
-        606,
+        0,
         1084,
-        606,
         0,
         0,
         0,
@@ -936,7 +935,8 @@
         0,
         0,
         0,
-        606,
+        0,
+        0,
         0,
         0,
         0,
@@ -1169,8 +1169,8 @@
         0,
         0,
         0,
-        1042,
-        1043,
+        0,
+        0,
         0,
         0,
         0,
@@ -1191,8 +1191,8 @@
         0,
         0,
         0,
-        1058,
-        1059,
+        0,
+        0,
         973,
         974,
         0,
@@ -2009,9 +2009,6 @@
         1,
         1,
         0,
-        1,
-        1,
-        1,
         0,
         0,
         0,
@@ -2025,7 +2022,10 @@
         0,
         0,
         0,
-        1,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         1,
@@ -2272,8 +2272,8 @@
           "type": "nature",
           "visible": true,
           "width": 23,
-          "x": 140,
-          "y": 68,
+          "x": 44,
+          "y": 108,
           "properties": [
             {
               "name": "key",
@@ -2308,30 +2308,30 @@
           ]
         },
         {
-          "height": 34,
+          "height": 32,
           "id": 5,
           "name": "annex_tel_r",
           "rotation": 0,
           "type": "nature",
           "visible": true,
-          "width": 23,
-          "x": 212,
-          "y": 68,
+          "width": 32,
+          "x": 208,
+          "y": 62,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_telemetry_kiosk"
+              "value": "prop_tactical_board_1"
             },
             {
               "name": "anchorX",
               "type": "int",
-              "value": 11
+              "value": 16
             },
             {
               "name": "anchorY",
               "type": "int",
-              "value": 34
+              "value": 32
             },
             {
               "name": "solid",
@@ -2341,45 +2341,17 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 20
+              "value": 26
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 14
-            }
-          ]
-        },
-        {
-          "height": 17,
-          "id": 6,
-          "name": "annex_net_map",
-          "rotation": 0,
-          "type": "nature",
-          "visible": true,
-          "width": 28,
-          "x": 240,
-          "y": 62,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_network_wallmap"
+              "value": 10
             },
             {
-              "name": "anchorX",
+              "name": "hitboxOffsetY",
               "type": "int",
-              "value": 14
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 17
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
+              "value": -2
             }
           ]
         },
@@ -2390,19 +2362,19 @@
           "rotation": 0,
           "type": "nature",
           "visible": true,
-          "width": 56,
-          "x": 256,
-          "y": 174,
+          "width": 22,
+          "x": 144,
+          "y": 62,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_vending_duo"
+              "value": "prop_vending_coffee"
             },
             {
               "name": "anchorX",
               "type": "int",
-              "value": 28
+              "value": 11
             },
             {
               "name": "anchorY",
@@ -2417,12 +2389,17 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 52
+              "value": 18
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 18
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -4
             }
           ]
         },
@@ -2505,8 +2482,8 @@
           "type": "npc",
           "visible": true,
           "width": 16,
-          "x": 88,
-          "y": 96,
+          "x": 112,
+          "y": 114,
           "properties": [
             {
               "name": "sprite",
@@ -2568,9 +2545,9 @@
           "rotation": 0,
           "type": "interactable",
           "visible": true,
-          "width": 52,
-          "x": 230,
-          "y": 156,
+          "width": 24,
+          "x": 132,
+          "y": 54,
           "properties": [
             {
               "name": "label",
@@ -2685,6 +2662,243 @@
               "value": "2F LAB STAIRS"
             }
           ]
+        },
+        {
+          "name": "prop_annex_wall_monitor",
+          "type": "nature",
+          "x": 64,
+          "y": 74,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_map_monitor"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 32
+            }
+          ],
+          "id": 18
+        },
+        {
+          "id": 19,
+          "name": "col_annex_desk_l",
+          "type": "collider",
+          "x": 50,
+          "y": 119,
+          "width": 44,
+          "height": 24,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 20,
+          "name": "col_annex_rack_r",
+          "type": "collider",
+          "x": 304,
+          "y": 114,
+          "width": 15,
+          "height": 29,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 21,
+          "name": "annex_stool_1",
+          "type": "nature",
+          "x": 156,
+          "y": 139,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "annex_stool_2",
+          "type": "nature",
+          "x": 180,
+          "y": 139,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 23,
+          "name": "annex_stool_3",
+          "type": "nature",
+          "x": 56,
+          "y": 154,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 24,
+          "name": "prop_annex_alcove_screen",
+          "type": "nature",
+          "x": 176,
+          "y": 44,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_white_wall_screen"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 32
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -2695,7 +2909,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 18,
+  "nextobjectid": 25,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

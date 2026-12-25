@@ -1063,8 +1063,8 @@
         0,
         0,
         0,
-        1458,
-        1459,
+        0,
+        0,
         783,
         784,
         820,
@@ -1089,8 +1089,8 @@
         0,
         0,
         0,
-        1474,
-        1475,
+        0,
+        0,
         799,
         800,
         836,
@@ -1512,8 +1512,8 @@
         0,
         0,
         0,
-        1042,
-        1043,
+        0,
+        0,
         973,
         974,
         453,
@@ -1538,8 +1538,8 @@
         0,
         0,
         0,
-        1058,
-        1059,
+        0,
+        0,
         989,
         990,
         469,
@@ -2672,10 +2672,6 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1,
         0,
         0,
         0,
@@ -2690,10 +2686,14 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         1,
@@ -3129,19 +3129,19 @@
           "rotation": 0,
           "type": "nature",
           "visible": true,
-          "width": 56,
-          "x": 142,
-          "y": 204,
+          "width": 32,
+          "x": 304,
+          "y": 74,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_vending_duo"
+              "value": "prop_vending_soda"
             },
             {
               "name": "anchorX",
               "type": "int",
-              "value": 28
+              "value": 16
             },
             {
               "name": "anchorY",
@@ -3156,12 +3156,17 @@
             {
               "name": "hitboxW",
               "type": "int",
-              "value": 52
+              "value": 28
             },
             {
               "name": "hitboxH",
               "type": "int",
-              "value": 18
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "int",
+              "value": -4
             }
           ]
         },
@@ -3173,8 +3178,8 @@
           "type": "nature",
           "visible": true,
           "width": 28,
-          "x": 274,
-          "y": 204,
+          "x": 112,
+          "y": 74,
           "properties": [
             {
               "name": "key",
@@ -3259,8 +3264,8 @@
           "type": "nature",
           "visible": true,
           "width": 44,
-          "x": 124,
-          "y": 96,
+          "x": 132,
+          "y": 204,
           "properties": [
             {
               "name": "key",
@@ -3302,8 +3307,8 @@
           "type": "nature",
           "visible": true,
           "width": 44,
-          "x": 292,
-          "y": 96,
+          "x": 284,
+          "y": 204,
           "properties": [
             {
               "name": "key",
@@ -3598,15 +3603,15 @@
           ]
         },
         {
-          "height": 16,
+          "height": 18,
           "id": 23,
           "name": "expo_vending",
           "rotation": 0,
           "type": "interactable",
           "visible": true,
-          "width": 52,
-          "x": 116,
-          "y": 186,
+          "width": 32,
+          "x": 288,
+          "y": 66,
           "properties": [
             {
               "name": "label",
@@ -3665,6 +3670,56 @@
               "value": "2F BALCONY (CLOSED)"
             }
           ]
+        },
+        {
+          "name": "prop_gym_wall_monitor",
+          "type": "nature",
+          "x": 208,
+          "y": 52,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_cyber_monitor"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 32
+            }
+          ],
+          "id": 26
+        },
+        {
+          "id": 27,
+          "name": "col_gym_booth_l",
+          "type": "collider",
+          "x": 32,
+          "y": 150,
+          "width": 62,
+          "height": 25,
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 28,
+          "name": "col_gym_booth_r",
+          "type": "collider",
+          "x": 322,
+          "y": 150,
+          "width": 62,
+          "height": 25,
+          "rotation": 0,
+          "visible": true
         }
       ],
       "opacity": 1,
@@ -3675,7 +3730,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 26,
+  "nextobjectid": 29,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

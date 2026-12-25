@@ -95,6 +95,31 @@ export class BootScene extends Phaser.Scene {
       frameWidth: 96,
       frameHeight: 42
     });
+    // Animated LimeZu campus centerpiece fountains & sleek cyber monitors
+    this.load.spritesheet('prop_quad_fountain', 'assets/props/prop_quad_fountain.png', {
+      frameWidth: 64,
+      frameHeight: 80
+    });
+    this.load.spritesheet(
+      'prop_south_statue_fountain',
+      'assets/props/prop_south_statue_fountain.png',
+      {
+        frameWidth: 48,
+        frameHeight: 96
+      }
+    );
+    this.load.image('prop_cyber_monitor', 'assets/props/prop_cyber_monitor.png');
+    this.load.image('prop_map_monitor', 'assets/props/prop_map_monitor.png');
+    this.load.image('prop_vending_soda', 'assets/props/prop_vending_soda.png');
+    this.load.image('prop_vending_coffee', 'assets/props/prop_vending_coffee.png');
+    this.load.image('prop_bench_wood_h', 'assets/props/prop_bench_wood_h.png');
+    this.load.image('prop_bench_wood_v_right', 'assets/props/prop_bench_wood_v_right.png');
+    this.load.image('prop_bench_wood_v_left', 'assets/props/prop_bench_wood_v_left.png');
+    this.load.image('prop_bench_short_v_right', 'assets/props/prop_bench_short_v_right.png');
+    this.load.image('prop_bench_short_v_left', 'assets/props/prop_bench_short_v_left.png');
+    this.load.image('prop_tactical_board_1', 'assets/props/prop_tactical_board_1.png');
+    this.load.image('prop_dual_wall_monitor', 'assets/props/prop_dual_wall_monitor.png');
+    this.load.image('prop_white_wall_screen', 'assets/props/prop_white_wall_screen.png');
 
     // Honeyfield Core Nature (CC0) terrain tilesets
     this.load.image('honey_grass', 'assets/nature/tilesets/fill_detailed_grass.png');
