@@ -1,0 +1,855 @@
+// RPG Cadet Quest Book Overlay (Main Quests | Side Quests | Completed Archive)
+// Built with authentic 9-sliced Khaki & Warm Brown Pixel-Art RPG UI Banners!
+import { soundManager } from '../systems/SoundManager.js';
+import { getCrushProfile } from '../systems/PlayerProfile.js';
+import { GYM_TRACK_ORDER, GYM_TRACKS } from '../data/drills/gymTracks.js';
+import { ALL_SQL_QUESTS, LIBRARY_SQL_QUESTS, WORLD_SQL_SIDE_QUESTS } from '../data/chapters/sqlHelperQuests.js';
+
+const UI_DIR = 'assets/ui_folder/rpg_ui';
+
+const QUEST_BOOK_CSS = `
+.qb-backdrop,
+.qb-backdrop * {
+  box-sizing: border-box;
+}
+.qb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 124;
+  background: rgba(14, 9, 5, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  font-family: var(--font-pixel);
+  color: #3a1e0c;
+}
+.qb-backdrop.is-open {
+  display: flex;
+}
+/* Outer Rustic Brown Wooden RPG Frame (3/1.png 9-sliced) */
+.qb-tome {
+  width: min(650px, 96vw);
+  max-height: 92vh;
+  padding: 6px 8px 8px;
+  border-style: solid;
+  border-width: 14px;
+  border-image-source: url('${UI_DIR}/panel_brown_frame.png');
+  border-image-slice: 8 fill;
+  border-image-width: 16px;
+  border-image-repeat: stretch;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 16px 32px rgba(2, 6, 23, 0.85));
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.qb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px;
+  flex-shrink: 0;
+}
+.qb-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.qb-title {
+  font-family: var(--font-pixel-head);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fef3c7;
+  letter-spacing: 0.5px;
+  text-shadow:
+    -1.5px 0 0 #2b1507,
+     1.5px 0 0 #2b1507,
+     0 -1.5px 0 #2b1507,
+     0  1.5px 0 #2b1507;
+}
+.qb-summary-pill {
+  padding: 2px 9px 3px;
+  border-style: solid;
+  border-width: 4px;
+  border-image-source: url('${UI_DIR}/btn_pill_tan.png');
+  border-image-slice: 5 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  font-family: var(--font-code);
+  font-size: 9px;
+  font-weight: 800;
+  color: #3a1e0c;
+  white-space: nowrap;
+}
+.qb-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.1s ease;
+}
+.qb-close-btn:hover {
+  transform: scale(1.1);
+}
+.qb-close-btn:active {
+  transform: translateY(1px) scale(0.95);
+}
+.qb-close-btn img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 #2b1507);
+}
+/* Real 9-Sliced Pixel Tab Buttons (3 Tabs: Main, Side, Completed) */
+.qb-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  flex-shrink: 0;
+}
+.qb-tab {
+  font-family: var(--font-pixel-head);
+  font-size: 9.2px;
+  font-weight: 700;
+  color: #4f2a10;
+  background: transparent;
+  padding: 5px 5px 6px;
+  border-style: solid;
+  border-width: 6px 7px 8px 7px;
+  border-image-source: url('${UI_DIR}/btn_tan_flat.png');
+  border-image-slice: 6 7 8 7 fill;
+  border-image-width: 8px 9px 10px 9px;
+  border-image-repeat: stretch;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+.qb-tab:hover {
+  opacity: 1;
+  filter: brightness(1.04);
+}
+.qb-tab.is-active {
+  opacity: 1;
+  color: #2b1405;
+  padding: 4px 5px 7px;
+  border-image-source: url('${UI_DIR}/btn_khaki_3d.png');
+  border-image-slice: 6 7 10 7 fill;
+  border-image-width: 8px 9px 13px 9px;
+}
+/* Inner Warm Khaki Parchment Scroll Surface (1/1.png 9-sliced) */
+.qb-body {
+  padding: 9px 10px;
+  border-style: solid;
+  border-width: 8px;
+  border-image-source: url('${UI_DIR}/panel_khaki_flat.png');
+  border-image-slice: 6 fill;
+  border-image-width: 10px;
+  border-image-repeat: stretch;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #8b5428 #f7dfc2;
+}
+/* Elevated 3D Khaki Parchment Active Quest Spotlight (1/2.png 9-sliced) */
+.qb-active-hero {
+  padding: 7px 10px 10px;
+  border-style: solid;
+  border-width: 7px 7px 10px 7px;
+  border-image-source: url('${UI_DIR}/panel_khaki_3d.png');
+  border-image-slice: 7 7 10 7 fill;
+  border-image-width: 9px 9px 13px 9px;
+  border-image-repeat: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.qb-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qb-hero-arrow {
+  width: 13px;
+  height: 13px;
+  image-rendering: pixelated;
+}
+.qb-hero-tag {
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #8c4412;
+  letter-spacing: 0.5px;
+}
+.qb-hero-title {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #2b1405;
+  line-height: 1.22;
+}
+.qb-hero-desc {
+  font-size: 11px;
+  font-weight: 600;
+  color: #593216;
+  line-height: 1.36;
+}
+.qb-sec-label {
+  font-family: var(--font-pixel-head);
+  font-size: 9px;
+  font-weight: 700;
+  color: #6b3814;
+  letter-spacing: 0.6px;
+  padding-top: 2px;
+  border-bottom: 2px dashed rgba(139, 84, 40, 0.35);
+  padding-bottom: 2px;
+}
+.qb-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qb-empty {
+  padding: 12px 10px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b3814;
+  border-style: solid;
+  border-width: 6px;
+  border-image-source: url('${UI_DIR}/panel_tan_flat.png');
+  border-image-slice: 6 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+}
+/* Quest Item Cards using Real 9-Sliced Tan & Khaki Pixel Panels */
+.qb-card {
+  padding: 6px 9px;
+  border-style: solid;
+  border-width: 6px;
+  border-image-source: url('${UI_DIR}/panel_tan_flat.png');
+  border-image-slice: 6 fill;
+  border-image-width: 8px;
+  border-image-repeat: stretch;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qb-card.is-active {
+  padding: 6px 9px 9px;
+  border-width: 7px 7px 10px 7px;
+  border-image-source: url('${UI_DIR}/panel_khaki_3d.png');
+  border-image-slice: 7 7 10 7 fill;
+  border-image-width: 9px 9px 13px 9px;
+}
+.qb-card.is-done {
+  border-image-source: url('${UI_DIR}/panel_khaki_flat.png');
+}
+.qb-card.is-locked {
+  opacity: 0.64;
+  filter: saturate(0.7);
+}
+.qb-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+.qb-card-title {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #2b1405;
+  line-height: 1.24;
+}
+.qb-card.is-done .qb-card-title {
+  color: #16532a;
+}
+.qb-card-loc {
+  font-family: var(--font-code);
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #6b3814;
+}
+.qb-card-desc {
+  font-size: 10.2px;
+  font-weight: 600;
+  color: #4a2912;
+  line-height: 1.3;
+}
+.qb-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.qb-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.qb-check-ic {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+.qb-badge {
+  font-family: var(--font-code);
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1.5px solid #7c4a26;
+  background: #e6c9a2;
+  color: #4f2a10;
+  white-space: nowrap;
+}
+.qb-badge.is-active {
+  background: #fef08a;
+  border-color: #b45309;
+  color: #451a03;
+}
+.qb-badge.is-available {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+.qb-stars {
+  font-size: 11px;
+  color: #b45309;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 0 #fef08a;
+}
+.qb-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+.qb-foot-hint {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #fef3c7;
+  text-shadow: 1px 1px 0 #2b1507;
+}
+.qb-foot-btn {
+  font-family: var(--font-pixel-head);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #2b1405;
+  background: transparent;
+  padding: 4px 14px 7px;
+  border-style: solid;
+  border-width: 6px 7px 9px 7px;
+  border-image-source: url('${UI_DIR}/btn_khaki_3d.png');
+  border-image-slice: 6 7 10 7 fill;
+  border-image-width: 8px 9px 12px 9px;
+  border-image-repeat: stretch;
+  cursor: pointer;
+}
+.qb-foot-btn:hover {
+  filter: brightness(1.06);
+}
+.qb-foot-btn:active {
+  transform: translateY(1px);
+}
+@media (max-height: 540px) {
+  .qb-backdrop { padding: 4px 6px; }
+  .qb-tome {
+    width: min(740px, 98vw);
+    height: calc(100dvh - 8px);
+    max-height: calc(100dvh - 8px);
+    border-width: 10px;
+    border-image-width: 12px;
+    padding: 3px 6px 5px;
+    gap: 4px;
+  }
+  .qb-title { font-size: 10px; }
+  .qb-close-btn { width: 24px; height: 24px; }
+  .qb-close-btn img { width: 20px; height: 20px; }
+  .qb-tabs { gap: 5px; }
+  .qb-tab { font-size: 8.2px; padding: 3px 4px 5px; }
+  .qb-tab.is-active { padding: 2px 4px 6px; }
+  .qb-body { padding: 6px 7px; gap: 5px; }
+  .qb-active-hero { padding: 5px 8px 7px; }
+  .qb-hero-title { font-size: 11.5px; }
+  .qb-hero-desc { font-size: 9.5px; }
+  .qb-card { padding: 4px 7px; }
+  .qb-card-title { font-size: 10.5px; }
+  .qb-card-desc { font-size: 9.2px; }
+  .qb-foot-hint { font-size: 8.5px; }
+  .qb-foot-btn { padding: 2px 10px 5px; font-size: 8.5px; }
+}
+`;
+
+function renderStars(count) {
+  if (!count) return '';
+  const c = Math.max(1, Math.min(3, count));
+  return `${'★'.repeat(c)}${'☆'.repeat(3 - c)}`;
+}
+
+class QuestBookOverlay {
+  constructor() {
+    this.isOpen = false;
+    this.initialized = false;
+    this.activeTab = 'main'; // 'main' | 'side' | 'completed'
+    this.getState = null;
+    this.openedAt = 0;
+    this.backdropDown = false;
+  }
+
+  init() {
+    if (this.initialized) return;
+    this.initialized = true;
+
+    let styleEl = document.getElementById('quest-book-style');
+    if (!styleEl) {
+      styleEl = document.createElement('style');
+      styleEl.id = 'quest-book-style';
+      document.head.appendChild(styleEl);
+    }
+    styleEl.textContent = QUEST_BOOK_CSS;
+
+    this.backdrop = document.createElement('div');
+    this.backdrop.className = 'qb-backdrop';
+    this.backdrop.innerHTML = `
+      <div class="qb-tome" role="dialog" aria-modal="true" aria-label="Cadet Quest Book">
+        <div class="qb-header">
+          <div class="qb-title-wrap">
+            <span class="qb-title">CADET QUEST BOOK</span>
+            <span class="qb-summary-pill js-qb-summary">0/6 SEALS</span>
+          </div>
+          <button type="button" class="qb-close-btn js-qb-close" title="Close Quest Book" aria-label="Close Quest Book">
+            <img src="${UI_DIR}/icon_close.png" alt="Close" draggable="false" />
+          </button>
+        </div>
+        <div class="qb-tabs">
+          <button type="button" class="qb-tab js-tab-main">MAIN QUESTS</button>
+          <button type="button" class="qb-tab js-tab-side">SIDE QUESTS</button>
+          <button type="button" class="qb-tab js-tab-done">COMPLETED (0)</button>
+        </div>
+        <div class="qb-body js-qb-body"></div>
+        <div class="qb-footer">
+          <span class="qb-foot-hint">Finished quests automatically move to Completed</span>
+          <button type="button" class="qb-foot-btn js-qb-done">CLOSE BOOK</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(this.backdrop);
+
+    this.summaryEl = this.backdrop.querySelector('.js-qb-summary');
+    this.tabMainEl = this.backdrop.querySelector('.js-tab-main');
+    this.tabSideEl = this.backdrop.querySelector('.js-tab-side');
+    this.tabDoneEl = this.backdrop.querySelector('.js-tab-done');
+    this.bodyEl = this.backdrop.querySelector('.js-qb-body');
+
+    const switchTab = (tab) => {
+      soundManager.playSfx('page');
+      this.activeTab = tab;
+      this.bodyEl.scrollTop = 0;
+      this.render();
+    };
+    this.tabMainEl.addEventListener('click', () => switchTab('main'));
+    this.tabSideEl.addEventListener('click', () => switchTab('side'));
+    this.tabDoneEl.addEventListener('click', () => switchTab('completed'));
+
+    const closeAll = () => {
+      soundManager.playSfx('tap');
+      this.close();
+    };
+    this.backdrop.querySelector('.js-qb-close').addEventListener('click', closeAll);
+    this.backdrop.querySelector('.js-qb-done').addEventListener('click', closeAll);
+
+    this.backdrop.addEventListener('pointerdown', (e) => {
+      this.backdropDown = e.target === this.backdrop;
+    });
+    this.backdrop.addEventListener('click', (e) => {
+      if (this.backdropDown && e.target === this.backdrop && performance.now() - this.openedAt > 300) {
+        this.close();
+      }
+      this.backdropDown = false;
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (this.isOpen && e.key === 'Escape') {
+        e.preventDefault();
+        this.close();
+      }
+    });
+  }
+
+  open({ getState, initialTab = 'main' } = {}) {
+    this.init();
+    this.getState = getState;
+    this.activeTab = initialTab;
+    this.openedAt = performance.now();
+    this.backdropDown = false;
+    this.isOpen = true;
+    this.backdrop.classList.add('is-open');
+    this.render();
+  }
+
+  close() {
+    this.isOpen = false;
+    this.backdrop?.classList.remove('is-open');
+  }
+
+  buildQuestCatalog(state) {
+    const flags = state.storyFlags || {};
+    const seals = state.earnedSeals || [];
+    const stars = state.masteryStars || {};
+    const completedPuzzles = state.completedPuzzles || [];
+    const crush = getCrushProfile(state.playerGender || 'male');
+
+    const bootcampDone = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        seals.length > 0
+    );
+
+    const hasId = seals.includes('identity_seal');
+    const hasSh = seals.includes('shell_seal');
+    const hasWb = seals.includes('web_seal');
+    const hasGd = seals.includes('guardrail_seal');
+    const hasFn = seals.includes('forensics_seal');
+    const hasSoc = seals.includes('soc_seal');
+
+    const mainQuests = [
+      {
+        act: 'ACT 1: FRESHMAN BOOTCAMP',
+        title: 'Prologue: Dorm Check-In & Dean Vera',
+        loc: 'Cadet Dorm #04 -> Campus Quad',
+        desc: `Read ${crush.name}'s message on your Desk PC and meet Dean Vera in the Quad.`,
+        done: Boolean(flags.readRejectionText && flags.metDeanVera),
+        active: !flags.readRejectionText || !flags.metDeanVera
+      },
+      {
+        act: 'ACT 1: FRESHMAN BOOTCAMP',
+        title: 'Cyber 101-A: Passwords, MFA & Least Privilege',
+        loc: 'Cadet Dorm #04 (Desk PC)',
+        desc: 'Build a strong passphrase and sort Guest Pass vs. Master Key permissions.',
+        done: Boolean(flags.cleared101A || flags.skippedBootcamp || seals.length > 0),
+        active: Boolean(flags.metDeanVera && !bootcampDone && !flags.cleared101A)
+      },
+      {
+        act: 'ACT 1: FRESHMAN BOOTCAMP',
+        title: 'Cyber 101-B: CIA Triad, Scams & Public Wi-Fi',
+        loc: 'Academic Hall 2F (Study Desk)',
+        desc: 'Master the 3 CIA shields and spot Phishing, Smishing, Vishing, & unsafe Wi-Fi.',
+        done: Boolean(flags.cleared101B || flags.skippedBootcamp || seals.length > 0),
+        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101A && !flags.cleared101B)
+      },
+      {
+        act: 'ACT 1: FRESHMAN BOOTCAMP',
+        title: 'Cyber 101-C: How the Internet Works (Ports)',
+        loc: 'Academic Hall 2F (Port Whiteboard)',
+        desc: 'Match IP, MAC, DNS, HTTPS, and route visitors to Ports 22, 53, 80, and 443.',
+        done: Boolean(flags.cleared101C || flags.skippedBootcamp || seals.length > 0),
+        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101B && !flags.cleared101C)
+      },
+      {
+        act: 'ACT 1: FRESHMAN BOOTCAMP',
+        title: 'Cyber 101-D: Malware Zoo & 3-Box Decoder',
+        loc: 'Academic Hall 3F (Radar Console)',
+        desc: 'Classify 5 malware specimens and sort Encoding vs. Hashing vs. Encryption.',
+        done: Boolean(flags.cleared101D || flags.skippedBootcamp || seals.length > 0),
+        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101C && !flags.cleared101D)
+      },
+      {
+        act: 'ACT 2: THE BADGE TRIAL',
+        title: 'Ch 1: Dept 1 - Identity Seal',
+        loc: 'Orientation Hall (Campus Quad)',
+        desc: 'Sort falling security logs (4720/4732), revoke phantom_guest, and rotate default passwords.',
+        done: hasId && Boolean(flags.reportedDept1Complete),
+        active: bootcampDone && (!hasId || !flags.reportedDept1Complete),
+        stars: hasId ? stars.identity_seal || 3 : 0
+      },
+      {
+        act: 'ACT 2: THE BADGE TRIAL',
+        title: 'Ch 2: Dept 2 - Shell Seal',
+        loc: 'Campus Cafe & Linux Lab (East Wing)',
+        desc: 'Inspect Kai\'s phishing portal, audit /opt/cafe-kiosk with Linux CLI, and lock chmod.',
+        done: hasSh && Boolean(flags.reportedDept2Complete),
+        active: hasId && Boolean(flags.reportedDept1Complete) && (!hasSh || !flags.reportedDept2Complete),
+        stars: hasSh ? stars.shell_seal || 3 : 0
+      },
+      {
+        act: 'ACT 2: THE BADGE TRIAL',
+        title: 'Ch 3: Dept 3 - Web Seal',
+        loc: 'Arcade & Merch Wing (South Plaza)',
+        desc: 'Uncover /robots.txt, capture IDOR proof, and slam the Atomic DB Lock on duplicate hits.',
+        done: hasWb && Boolean(flags.reportedDept3Complete),
+        active: hasSh && Boolean(flags.reportedDept2Complete) && (!hasWb || !flags.reportedDept3Complete),
+        stars: hasWb ? stars.web_seal || 3 : 0
+      },
+      {
+        act: 'ACT 2: THE BADGE TRIAL',
+        title: 'Ch 4: Dept 4 - Guardrail Seal',
+        loc: 'AI & Robotics Studio (South Plaza)',
+        desc: 'UV-scan indirect prompt injections, parry AI attacks, and harden A.D.A.\'s guardrails.',
+        done: hasGd && Boolean(flags.reportedDept4Complete),
+        active: hasWb && Boolean(flags.reportedDept3Complete) && (!hasGd || !flags.reportedDept4Complete),
+        stars: hasGd ? stars.guardrail_seal || 3 : 0
+      },
+      {
+        act: 'ACT 2: THE BADGE TRIAL',
+        title: 'Ch 5: Dept 5 - Forensics Seal',
+        loc: 'Forensics & Signals Tower (South Plaza)',
+        desc: 'Repair PNG magic bytes, carve polyglot data past IEND, catch DNS exfil, and decode Base64.',
+        done: hasFn && Boolean(flags.reportedDept5Complete),
+        active: hasGd && Boolean(flags.reportedDept4Complete) && (!hasFn || !flags.reportedDept5Complete),
+        stars: hasFn ? stars.forensics_seal || 3 : 0
+      },
+      {
+        act: 'ACT 2: THE BADGE TRIAL',
+        title: 'Ch 6 Finale: Dept 6 - SOC Seal & Ceremony',
+        loc: 'SOC Command HQ (South Plaza)',
+        desc: 'Triage SIEM alerts, correlate evidence on the board, unmask Phantom Packet, and earn your Blue Shield!',
+        done: hasSoc && Boolean(flags.completedBlueShieldCeremony),
+        active: hasFn && Boolean(flags.reportedDept5Complete) && (!hasSoc || !flags.completedBlueShieldCeremony),
+        stars: hasSoc ? stars.soc_seal || 3 : 0
+      }
+    ];
+
+    const sideQuests = [];
+    const sqlIds = [...LIBRARY_SQL_QUESTS, ...WORLD_SQL_SIDE_QUESTS];
+    for (const id of sqlIds) {
+      const q = ALL_SQL_QUESTS[id];
+      if (!q) continue;
+      const done = Boolean(flags[q.flagKey]);
+      const unlocked = !q.prereqFlag || Boolean(flags[q.prereqFlag]);
+      sideQuests.push({
+        group: 'WEST STREET COZY SQL SIDE QUESTS',
+        title: q.shortTitle,
+        loc: `${q.locationLabel} | ${q.prereqLabel}`,
+        desc: q.subtitle,
+        done,
+        available: unlocked && !done,
+        statusLabel: unlocked ? 'AVAILABLE' : 'LOCKED',
+        stars: done ? stars[q.starKey] || 3 : 0
+      });
+    }
+
+    for (const tid of GYM_TRACK_ORDER) {
+      const tr = GYM_TRACKS[tid];
+      const clearedTiers = tr.tiers.filter((t) => completedPuzzles.includes(t.id)).length;
+      const done = clearedTiers >= tr.tiers.length;
+      sideQuests.push({
+        group: 'CYBER EXPO SPECIALIST TRACKS (GYMNASIUM)',
+        title: tr.title,
+        loc: `West Street Gymnasium (${tr.courtSpot})`,
+        desc: tr.tagline,
+        done,
+        available: !done,
+        statusLabel: clearedTiers > 0 ? `${clearedTiers}/${tr.tiers.length} TIERS` : 'AVAILABLE'
+      });
+    }
+
+    const miloDone = Boolean(flags.patchedLabServer2F);
+    sideQuests.push({
+      group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
+      title: 'Milo\'s 2F Lab Server Sticky-Note Fix',
+      loc: 'Academic Hall 2F (East Desk & Server)',
+      desc: 'Help Milo locate a lost troubleshooting ticket and patch the 2F lab server.',
+      done: miloDone,
+      available: !miloDone,
+      statusLabel: 'AVAILABLE'
+    });
+
+    const scores = state.arcadeScores || {};
+    const arcadePlayed = Object.values(scores).filter((v) => Number(v) > 0).length;
+    sideQuests.push({
+      group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
+      title: 'Retro Cyber Arcade (6 Cabinets)',
+      loc: 'Dept 3: Arcade & Merch Wing',
+      desc: 'Play Botnet Invaders, Log Sweeper, Packet Chaser, Flappy Packet, Cipherle, & 2048.',
+      done: arcadePlayed >= 6,
+      available: arcadePlayed < 6,
+      statusLabel: arcadePlayed > 0 ? `${arcadePlayed}/6 PLAYED` : 'AVAILABLE'
+    });
+
+    const triviaBest = state.triviaBestScore || 0;
+    sideQuests.push({
+      group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
+      title: 'BitBot Quick-Fire Cyber Trivia',
+      loc: 'South Campus Plaza (Center Robot)',
+      desc: `Test your active recall across all cybersecurity topics. Best Streak: ${state.triviaBestStreak || 0}.`,
+      done: triviaBest >= 5,
+      available: triviaBest < 5,
+      statusLabel: triviaBest > 0 ? `BEST ${triviaBest}/5` : 'AVAILABLE'
+    });
+
+    return { mainQuests, sideQuests };
+  }
+
+  renderQuestCard(item) {
+    if (item.done) {
+      return `
+        <div class="qb-card is-done">
+          <div class="qb-card-main">
+            <div class="qb-card-title">${item.title}</div>
+            <div class="qb-card-loc">${item.loc}</div>
+            <div class="qb-card-desc">${item.desc}</div>
+          </div>
+          <div class="qb-card-right">
+            <div class="qb-status-row">
+              <img class="qb-check-ic" src="${UI_DIR}/icon_check.png" alt="Completed" title="Completed" draggable="false" />
+            </div>
+            ${item.stars ? `<span class="qb-stars">${renderStars(item.stars)}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    const isAct = Boolean(item.active);
+    const isAvail = Boolean(item.available);
+    const stateCls = isAct ? 'is-active' : isAvail ? '' : 'is-locked';
+    const badgeCls = isAct ? 'is-active' : isAvail ? 'is-available' : '';
+    const badgeText = isAct ? 'ACTIVE' : item.statusLabel || 'LOCKED';
+
+    return `
+      <div class="qb-card ${stateCls}">
+        <div class="qb-card-main">
+          <div class="qb-card-title">${item.title}</div>
+          <div class="qb-card-loc">${item.loc}</div>
+          <div class="qb-card-desc">${item.desc}</div>
+        </div>
+        <div class="qb-card-right">
+          <div class="qb-status-row">
+            <span class="qb-badge ${badgeCls}">${badgeText}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  render() {
+    const state = this.getState
+      ? this.getState()
+      : {
+          storyFlags: {},
+          earnedSeals: [],
+          masteryStars: {},
+          completedPuzzles: [],
+          arcadeScores: {},
+          journalEntries: []
+        };
+    const seals = state.earnedSeals || [];
+    const { mainQuests, sideQuests } = this.buildQuestCatalog(state);
+
+    const completedMain = mainQuests.filter((q) => q.done);
+    const completedSide = sideQuests.filter((q) => q.done);
+    const totalDone = completedMain.length + completedSide.length;
+
+    this.summaryEl.textContent = `${seals.length}/6 SEALS`;
+    this.tabDoneEl.textContent = `COMPLETED (${totalDone})`;
+    this.tabMainEl.classList.toggle('is-active', this.activeTab === 'main');
+    this.tabSideEl.classList.toggle('is-active', this.activeTab === 'side');
+    this.tabDoneEl.classList.toggle('is-active', this.activeTab === 'completed');
+
+    if (this.activeTab === 'main') {
+      const remainingMain = mainQuests
+        .filter((q) => !q.done)
+        .sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
+      const activeList = remainingMain.filter((q) => q.active);
+      const upcomingList = remainingMain.filter((q) => !q.active);
+      const active = state.activeQuest;
+
+      this.bodyEl.innerHTML = `
+        ${
+          active
+            ? `<div class="qb-active-hero">
+                <div class="qb-hero-top">
+                  <img class="qb-hero-arrow" src="${UI_DIR}/icon_arrow_right.png" alt="" draggable="false" />
+                  <span class="qb-hero-tag">CURRENT ACTIVE QUEST</span>
+                </div>
+                <div class="qb-hero-title">${active.title}</div>
+                <div class="qb-hero-desc">${active.detail}</div>
+              </div>`
+            : ''
+        }
+        ${
+          activeList.length
+            ? `<div class="qb-sec-label">ACTIVE MAIN QUEST</div>
+               <div class="qb-list">${activeList.map((q) => this.renderQuestCard(q)).join('')}</div>`
+            : ''
+        }
+        ${
+          upcomingList.length
+            ? `<div class="qb-sec-label">UPCOMING STORY CHAPTERS</div>
+               <div class="qb-list">${upcomingList.map((q) => this.renderQuestCard(q)).join('')}</div>`
+            : !activeList.length
+              ? `<div class="qb-empty">All Main Story Quests are complete! Review your cleared chapters in the COMPLETED tab.</div>`
+              : ''
+        }
+      `;
+    } else if (this.activeTab === 'side') {
+      const remainingSide = sideQuests
+        .filter((q) => !q.done)
+        .sort((a, b) => (b.available ? 1 : 0) - (a.available ? 1 : 0));
+      const availableSide = remainingSide.filter((q) => q.available);
+      const lockedSide = remainingSide.filter((q) => !q.available);
+
+      if (!remainingSide.length) {
+        this.bodyEl.innerHTML = `<div class="qb-empty">Every Side Quest is complete! Check the COMPLETED tab to see your full archive.</div>`;
+        return;
+      }
+
+      this.bodyEl.innerHTML = `
+        ${
+          availableSide.length
+            ? `<div class="qb-sec-label">AVAILABLE SIDE QUESTS</div>
+               <div class="qb-list">${availableSide.map((q) => this.renderQuestCard(q)).join('')}</div>`
+            : ''
+        }
+        ${
+          lockedSide.length
+            ? `<div class="qb-sec-label">LOCKED (NEEDS PREREQUISITE)</div>
+               <div class="qb-list">${lockedSide.map((q) => this.renderQuestCard(q)).join('')}</div>`
+            : ''
+        }
+      `;
+    } else {
+      if (!totalDone) {
+        this.bodyEl.innerHTML = `<div class="qb-empty">No completed quests yet. Finish an active quest or campus errand to archive it here!</div>`;
+        return;
+      }
+
+      this.bodyEl.innerHTML = `
+        ${
+          completedMain.length
+            ? `<div class="qb-sec-label">COMPLETED MAIN QUESTS (${completedMain.length})</div>
+               <div class="qb-list">${completedMain.map((q) => this.renderQuestCard(q)).join('')}</div>`
+            : ''
+        }
+        ${
+          completedSide.length
+            ? `<div class="qb-sec-label">COMPLETED SIDE QUESTS (${completedSide.length})</div>
+               <div class="qb-list">${completedSide.map((q) => this.renderQuestCard(q)).join('')}</div>`
+            : ''
+        }
+      `;
+    }
+  }
+}
+
+export const questBookOverlay = new QuestBookOverlay();

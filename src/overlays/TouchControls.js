@@ -4,6 +4,8 @@
 import { soundManager } from '../systems/SoundManager.js';
 
 const BUTTON_SHEET_URL = 'assets/ui_folder/button%20assets.png';
+const BOOK_ICON_URL = 'assets/ui_folder/rpg_ui/icon_book.png';
+const PHONE_ICON_URL = 'assets/ui_folder/rpg_ui/icon_phone.png';
 const DPAD_OPACITY_KEY = 'cyber_academy_dpad_opacity_v1';
 const DPAD_SIZE_KEY = 'cyber_academy_dpad_size_v1';
 
@@ -19,92 +21,103 @@ const RETRO_TOUCH_CSS = `
 }
 .hud-top-right {
   position: fixed;
-  top: max(10px, env(safe-area-inset-top));
-  right: max(14px, env(safe-area-inset-right));
+  top: max(8px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 .hud-top-right.is-hidden {
   display: none;
 }
+.quest-book-btn,
 .deck-menu-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 12px;
-  background: #13223b;
-  border: 2px solid #38bdf8;
-  border-radius: 8px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 3px 0 0 #060d19,
-    0 6px 14px rgba(2, 6, 23, 0.65);
-  font-family: var(--font-pixel-head);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
   color: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
+  transition: transform 0.1s ease, filter 0.12s ease;
 }
+.quest-book-btn:hover,
 .deck-menu-btn:hover {
-  background: #1a3052;
-  border-color: #7dd3fc;
+  transform: translateY(-1px) scale(1.07);
+  filter: brightness(1.1);
 }
+.quest-book-btn:active,
 .deck-menu-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #060d19;
+  transform: translateY(2px) scale(0.95);
+}
+.hud-icon-img {
+  width: 36px;
+  height: 36px;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(2, 6, 23, 0.55));
 }
 .hud-btn-icon {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
   shape-rendering: crispEdges;
+  filter: drop-shadow(0 1.5px 0 #060d19) drop-shadow(0 -1px 0 #060d19) drop-shadow(1px 0 0 #060d19) drop-shadow(-1px 0 0 #060d19);
 }
 .hud-btn-led {
-  width: 6px;
-  height: 6px;
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #4ade80;
-  box-shadow: 0 0 6px #4ade80;
-  flex-shrink: 0;
+  box-shadow: 0 0 0 1.5px #060d19, 0 0 6px #4ade80;
+  pointer-events: none;
 }
 .touch-toggle-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 34px;
-  padding: 0 10px;
-  background: #0f172a;
-  border: 2px solid #2b4c7e;
-  border-radius: 8px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 3px 0 0 #060d19,
-    0 6px 14px rgba(2, 6, 23, 0.6);
+  height: 32px;
+  padding: 2px 6px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  box-shadow: none;
   font-family: var(--font-pixel-head);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: #ffffff;
+  text-shadow:
+    -1.5px 0 0 #060d19,
+     1.5px 0 0 #060d19,
+     0 -1.5px 0 #060d19,
+     0  1.5px 0 #060d19,
+     0  2px 4px rgba(2, 6, 23, 0.85);
+  filter: drop-shadow(0 1px 2px rgba(2, 6, 23, 0.9));
   cursor: pointer;
   flex-shrink: 0;
 }
 .touch-toggle-btn:hover {
-  border-color: #38bdf8;
-  color: #f8fafc;
+  color: #7dd3fc;
 }
 .touch-toggle-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 #060d19;
+  transform: translateY(1px) scale(0.96);
 }
 .touch-toggle-btn.is-on {
-  background: #0d3324;
-  border-color: #4ade80;
-  color: #bbf7d0;
+  color: #4ade80;
 }
 .touch-toggle-btn.is-hidden-mobile {
   display: none;
@@ -224,13 +237,17 @@ const RETRO_TOUCH_CSS = `
 }
 .action-hint {
   font-family: var(--font-pixel);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 800;
   color: #ffffff;
-  background: rgba(6, 13, 25, 0.88);
-  border: 1px solid #2b4c7e;
-  padding: 2px 7px;
-  border-radius: 5px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-shadow:
+    -1.5px 0 0 #060d19,
+     1.5px 0 0 #060d19,
+     0 -1.5px 0 #060d19,
+     0  1.5px 0 #060d19;
 }
 `;
 
@@ -252,6 +269,7 @@ class TouchControls {
     this.gameplayHudVisible = true;
     this.dialogueMode = false;
     this.onMenuClick = null;
+    this.onQuestBookClick = null;
 
     this.dpadOpacityPct = 55;
     this.dpadSizePct = 100;
@@ -285,16 +303,26 @@ class TouchControls {
       window.matchMedia?.('(pointer: coarse)').matches || 'ontouchstart' in window;
     this.visible = Boolean(isTouchDevice);
 
-    // Structured top-right HUD bar
+    // Structured top-right HUD bar: Quest Book icon BEFORE Phone icon (icon-only, frameless!)
     this.topBar = document.createElement('div');
     this.topBar.className = 'hud-top-right';
+
+    this.questBookBtn = document.createElement('button');
+    this.questBookBtn.type = 'button';
+    this.questBookBtn.className = 'quest-book-btn';
+    this.questBookBtn.innerHTML = `<img class="hud-icon-img" src="${BOOK_ICON_URL}" alt="Quest Book" draggable="false" />`;
+    this.questBookBtn.title = 'Open Quest Book (Main Quests & Side Quests)';
+    this.questBookBtn.setAttribute('aria-label', 'Open Quest Book');
+    this.questBookBtn.addEventListener('click', () => {
+      soundManager.playSfx('page');
+      if (typeof this.onQuestBookClick === 'function') this.onQuestBookClick();
+    });
 
     this.menuBtn = document.createElement('button');
     this.menuBtn.type = 'button';
     this.menuBtn.className = 'deck-menu-btn';
-    this.menuBtn.innerHTML =
-      '<svg class="hud-btn-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 1h8v14H4V1zm2 2v8h4V3H6zm1 10v1h2v-1H7z"/></svg><span>PHONE</span><span class="hud-btn-led"></span>';
-    this.menuBtn.title = 'Open Cadet Phone (Apps, Map, Music, Guide & Settings)';
+    this.menuBtn.innerHTML = `<img class="hud-icon-img" src="${PHONE_ICON_URL}" alt="Cadet Phone" draggable="false" /><span class="hud-btn-led"></span>`;
+    this.menuBtn.title = 'Open Cadet Phone (Messages, Map, Music, Guide & Settings)';
     this.menuBtn.setAttribute('aria-label', 'Open Cadet Phone');
     this.menuBtn.addEventListener('click', () => {
       soundManager.playSfx('tap');
@@ -313,6 +341,7 @@ class TouchControls {
       this.syncVisibility();
     });
 
+    this.topBar.appendChild(this.questBookBtn);
     this.topBar.appendChild(this.menuBtn);
     this.topBar.appendChild(this.toggleBtn);
     document.body.appendChild(this.topBar);
@@ -385,6 +414,10 @@ class TouchControls {
 
   setMenuHandler(handler) {
     this.onMenuClick = handler;
+  }
+
+  setQuestBookHandler(handler) {
+    this.onQuestBookClick = handler;
   }
 
   setGameplayHudVisible(show) {

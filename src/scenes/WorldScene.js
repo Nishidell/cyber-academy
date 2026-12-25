@@ -22,6 +22,7 @@ import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
+import { questBookOverlay } from '../overlays/QuestBookOverlay.js';
 import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { sqlHubOverlay } from '../overlays/SqlHubOverlay.js';
 import { gymTrackOverlay } from '../overlays/GymTrackOverlay.js';
@@ -180,6 +181,7 @@ export class WorldScene extends Phaser.Scene {
     touchControls.reset();
     touchControls.setGameplayHudVisible(true);
     touchControls.setMenuHandler(() => this.openCyberDeck('menu'));
+    touchControls.setQuestBookHandler(() => this.openQuestBook());
 
     // Play selected Campus Radio track + zone-specific outdoor ambience (birdsong on campus, city mix on West Street)
     const ambienceMode =
@@ -260,6 +262,7 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.scale.off('resize', this.handleResize);
       touchControls.setDialogueMode(false);
+      questBookOverlay.close();
       this.cutscene?.destroy();
       this.dialogueBox?.destroy();
       this.worldHud?.destroy();
@@ -803,6 +806,7 @@ export class WorldScene extends Phaser.Scene {
     const title = MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase();
     this.worldHud = new WorldHud();
     this.worldHud.setLocation(title);
+    this.worldHud.setQuestClickHandler(() => this.openQuestBook());
     this.layoutHud();
   }
 
@@ -837,7 +841,7 @@ export class WorldScene extends Phaser.Scene {
     const quest = getActiveQuest(flags, seals);
 
     if (this.worldHud) {
-      this.worldHud.setQuest(`QUEST: ${quest.title}`);
+      this.worldHud.setQuest(quest.title, quest.detail);
     }
 
     if (!this.questMarker) return;
@@ -871,6 +875,7 @@ export class WorldScene extends Phaser.Scene {
     // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, Arcade, Ceremony, Elevator, or Tutorial is open
     const overlayActive =
       cyberDeck.isOpen ||
+      questBookOverlay.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
       gymTrackOverlay.isOpen ||
@@ -2401,11 +2406,52 @@ export class WorldScene extends Phaser.Scene {
     return result.ok;
   }
 
+  openQuestBook(initialTab = 'main') {
+    if (
+      this.isTransitioning ||
+      this.cutscene?.isPlaying ||
+      this.dialogueBox?.isOpen ||
+      cyberDeck.isOpen ||
+      terminalOverlay.isOpen ||
+      sqlHubOverlay.isOpen ||
+      gymTrackOverlay.isOpen ||
+      wardrobeOverlay.isOpen ||
+      bitBotTrivia.isOpen ||
+      arcadeCabinet.isOpen ||
+      blueShieldCeremony.isOpen ||
+      elevatorOverlay.isOpen
+    ) {
+      return;
+    }
+    touchControls.reset();
+    soundManager.playSfx('page');
+    questBookOverlay.open({
+      initialTab,
+      getState: () => {
+        const flags = this.registry.get('storyFlags') || {};
+        const earnedSeals = this.registry.get('earnedSeals') || [];
+        return {
+          playerGender: this.registry.get('playerGender') || 'male',
+          activeQuest: getActiveQuest(flags, earnedSeals),
+          storyFlags: flags,
+          earnedSeals,
+          masteryStars: this.registry.get('masteryStars') || {},
+          completedPuzzles: this.registry.get('completedPuzzles') || [],
+          arcadeScores: this.registry.get('arcadeScores') || {},
+          triviaBestScore: this.registry.get('triviaBestScore') || 0,
+          triviaBestStreak: this.registry.get('triviaBestStreak') || 0,
+          journalEntries: this.registry.get('journalEntries') || []
+        };
+      }
+    });
+  }
+
   openCyberDeck() {
     if (
       this.isTransitioning ||
       this.cutscene?.isPlaying ||
       this.dialogueBox?.isOpen ||
+      questBookOverlay.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
       gymTrackOverlay.isOpen ||

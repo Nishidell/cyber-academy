@@ -1596,30 +1596,26 @@ class CyberDeckOverlay {
   }
 
   renderHome(state, threads) {
-    const questTitle = state.activeQuest?.title || 'Explore Cyber Academy';
-    const questDetail = state.activeQuest?.detail || 'Tap to view Seals, Stars & Details.';
     const sealsCount = state.earnedSeals.length;
+    const cadetName = normalizePlayerName(state.playerName);
 
     this.contentEl.innerHTML = `
-      <button type="button" class="ph-widget js-open-seals">
+      <div class="ph-widget" style="cursor:default;">
         <div class="ph-widget-head">
           <span class="ph-widget-lbl">
-            <svg class="ph-px-icon" width="12" height="12" viewBox="0 0 16 16" fill="#facc15" aria-hidden="true">
-              <path d="M8 1L10 6H15L11 9.2L12.5 14.5L8 11.4L3.5 14.5L5 9.2L1 6H6L8 1Z"/>
+            <svg class="ph-px-icon" width="12" height="12" viewBox="0 0 16 16" fill="#38bdf8" aria-hidden="true">
+              <rect x="4" y="1" width="8" height="14" rx="1"/>
+              <rect x="6" y="3" width="4" height="8" fill="#060d19"/>
             </svg>
-            ACTIVE MISSION
+            CADET PHONE OS
           </span>
           <span class="ph-widget-tag">${sealsCount}/6 SEALS</span>
         </div>
-        <div class="ph-widget-val">${questTitle}</div>
-        <div class="ph-widget-sub">${questDetail}</div>
-      </button>
+        <div class="ph-widget-val">${cadetName} // ${state.mapTitle || 'CYBER ACADEMY'}</div>
+        <div class="ph-widget-sub">Messages, Map, Radio, Seals, Field Guide &amp; Settings</div>
+      </div>
       <div class="ph-app-grid"></div>
     `;
-
-    this.contentEl.querySelector('.js-open-seals').addEventListener('click', () => {
-      this.openApp('seals');
-    });
 
     const PIXEL_ICONS = {
       seals: `<svg viewBox="0 0 16 16" aria-hidden="true">
@@ -2160,14 +2156,7 @@ class CyberDeckOverlay {
 
   renderSeals(state) {
     const masteryStars = state.masteryStars || {};
-    const questHtml = state.activeQuest
-      ? `<div class="ph-card is-quest">
-           <h4>CURRENT QUEST: ${state.activeQuest.title}</h4>
-           <div>${state.activeQuest.detail}</div>
-         </div>`
-      : '';
-
-    this.contentEl.innerHTML = `${questHtml}<div class="ph-seal-grid"></div>`;
+    this.contentEl.innerHTML = `<div class="ph-seal-grid"></div>`;
     const grid = this.contentEl.querySelector('.ph-seal-grid');
     for (const seal of ALL_SEALS) {
       const earned = state.earnedSeals.includes(seal.id);
@@ -2190,14 +2179,7 @@ class CyberDeckOverlay {
   }
 
   renderJournal(state) {
-    const questHtml = state.activeQuest
-      ? `<div class="ph-card is-quest">
-           <h4>PINNED NOTE: ${state.activeQuest.title}</h4>
-           <div>${state.activeQuest.detail}</div>
-         </div>`
-      : '';
-
-    this.contentEl.innerHTML = questHtml;
+    this.contentEl.innerHTML = '';
     const entries = state.journalEntries.length
       ? state.journalEntries
       : ['No notes saved yet. Check your Dorm Desk PC to start!'];

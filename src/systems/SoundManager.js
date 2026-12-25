@@ -103,9 +103,9 @@ const WAV_SFX_URLS = {
 };
 
 const BIRDSONG_URL = 'assets/audio/sfx/birdsong.wav';
-// Drop a recorded loop at public/assets/audio/sfx/city_ambience.mp3 and flip this flag to true to stream it instead of the procedural street mix
-const CITY_AMBIENCE_URL = 'assets/audio/sfx/city_ambience.mp3';
-const HAS_CITY_AMBIENCE_FILE = false;
+// City street ambience loop for University West Street (streams on demand when entering west_street)
+const CITY_AMBIENCE_URL = 'assets/audio/bgm/36734__moxobna__citystreet3.mp3';
+const HAS_CITY_AMBIENCE_FILE = true;
 const TRACK_MAP = Object.fromEntries(BGM_TRACKS.map((t) => [t.id, t]));
 
 class SoundManager {
@@ -202,7 +202,7 @@ class SoundManager {
       this.cityAudio = new Audio(CITY_AMBIENCE_URL);
       this.cityAudio.loop = true;
       this.cityAudio.preload = 'none';
-      this.cityAudio.volume = 0.18;
+      this.cityAudio.volume = 0.26;
     }
     return this.cityAudio;
   }
@@ -416,7 +416,7 @@ class SoundManager {
   }
 
   syncAmbiencePlayback() {
-    const canPlay = !this.prologueJazzActive && !this.muted;
+    const canPlay = !this.prologueJazzActive && !this.taskMusicActive && !this.muted;
     const wantCampus = canPlay && this.ambienceMode === 'campus';
     const wantCity = canPlay && this.ambienceMode === 'city';
 
@@ -609,6 +609,7 @@ class SoundManager {
 
     this.taskMusicActive = next;
     this.syncBgmPlayback();
+    this.syncAmbiencePlayback();
   }
 
   playBgm() {
