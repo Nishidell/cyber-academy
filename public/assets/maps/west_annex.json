@@ -876,6 +876,28 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1067,
         1068,
         1069,
@@ -898,31 +920,9 @@
         0,
         0,
         0,
-        1083,
+        606,
         1084,
-        1085,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        606,
         0,
         0,
         0,
@@ -939,7 +939,7 @@
         606,
         0,
         0,
-        606,
+        0,
         0,
         0,
         0,
@@ -1212,7 +1212,7 @@
         0,
         0,
         0,
-        0,
+        1270,
         0,
         0,
         989,
@@ -1241,9 +1241,9 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
+        1978,
+        1979,
+        1980,
         0,
         0,
         0,
@@ -1259,21 +1259,21 @@
         0,
         973,
         974,
-        0,
-        973,
-        974,
+        453,
         0,
         0,
         0,
-        0,
-        0,
-        0,
+        1987,
+        1988,
+        1989,
         0,
         0,
         0,
         0,
         0,
         0,
+        0,
+        1044,
         0,
         0,
         0,
@@ -1281,9 +1281,7 @@
         0,
         989,
         990,
-        0,
-        989,
-        990,
+        469,
         0,
         0,
         0,
@@ -1296,6 +1294,8 @@
         0,
         0,
         0,
+        0,
+        1060,
         0,
         0,
         0,
@@ -1555,7 +1555,7 @@
         0,
         0,
         0,
-        0,
+        1254,
         0,
         0,
         0,
@@ -1942,7 +1942,7 @@
         1,
         1,
         1,
-        0,
+        1,
         0,
         0,
         1,
@@ -1971,9 +1971,9 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
         0,
         0,
         0,
@@ -1993,9 +1993,9 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
         0,
         0,
         0,
@@ -2011,8 +2011,6 @@
         0,
         1,
         1,
-        0,
-        1,
         1,
         0,
         0,
@@ -2026,6 +2024,8 @@
         0,
         0,
         0,
+        0,
+        1,
         1,
         1,
         1,
@@ -2265,8 +2265,213 @@
           ]
         },
         {
-          "height": 16,
+          "height": 34,
           "id": 4,
+          "name": "annex_tel_l",
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 23,
+          "x": 140,
+          "y": 68,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_telemetry_kiosk"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "height": 34,
+          "id": 5,
+          "name": "annex_tel_r",
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 23,
+          "x": 212,
+          "y": 68,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_telemetry_kiosk"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "height": 17,
+          "id": 6,
+          "name": "annex_net_map",
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 28,
+          "x": 240,
+          "y": 62,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_network_wallmap"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 14
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 17
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "height": 44,
+          "id": 7,
+          "name": "annex_coffee_prop",
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 56,
+          "x": 256,
+          "y": 174,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_vending_duo"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 28
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 44
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 52
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 18
+            }
+          ]
+        },
+        {
+          "height": 33,
+          "id": 8,
+          "name": "annex_crates_sw",
+          "rotation": 0,
+          "type": "nature",
+          "visible": true,
+          "width": 34,
+          "x": 112,
+          "y": 172,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_archive_crates"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 17
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 33
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "height": 16,
+          "id": 9,
           "name": "npc_prof_vance",
           "rotation": 0,
           "type": "npc",
@@ -2294,7 +2499,7 @@
         },
         {
           "height": 16,
-          "id": 5,
+          "id": 10,
           "name": "npc_kai_annex",
           "rotation": 0,
           "type": "npc",
@@ -2322,7 +2527,7 @@
         },
         {
           "height": 16,
-          "id": 6,
+          "id": 11,
           "name": "annex_crucible_terminal",
           "rotation": 0,
           "type": "interactable",
@@ -2340,7 +2545,7 @@
         },
         {
           "height": 16,
-          "id": 7,
+          "id": 12,
           "name": "annex_rules_board",
           "rotation": 0,
           "type": "interactable",
@@ -2355,6 +2560,80 @@
               "value": "VANCE RULES"
             }
           ]
+        },
+        {
+          "height": 16,
+          "id": 13,
+          "name": "annex_coffee_station",
+          "rotation": 0,
+          "type": "interactable",
+          "visible": true,
+          "width": 52,
+          "x": 230,
+          "y": 156,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "5AM ESPRESSO"
+            }
+          ]
+        },
+        {
+          "height": 16,
+          "id": 14,
+          "name": "npc_annex_cadet_1",
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 196,
+          "y": 110,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_02"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "SORA"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "height": 16,
+          "id": 15,
+          "name": "npc_annex_cadet_2",
+          "rotation": 0,
+          "type": "npc",
+          "visible": true,
+          "width": 16,
+          "x": 240,
+          "y": 110,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_stu_05"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "MARCO"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -2365,7 +2644,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 8,
+  "nextobjectid": 16,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

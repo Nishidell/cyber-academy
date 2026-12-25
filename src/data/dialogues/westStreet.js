@@ -14,7 +14,17 @@ export const WEST_SPEAKER_COLORS = {
   JULES: '#34d399',
   RENZO: '#fbbf24',
   STROLLER: '#93c5fd',
-  JOGGER: '#4ade80'
+  JOGGER: '#4ade80',
+  DEVON: '#38bdf8',
+  MINA: '#f472b6',
+  TOBY: '#4ade80',
+  CLARA: '#a78bfa',
+  NOAH: '#fbbf24',
+  YUKI: '#60a5fa',
+  SORA: '#f472b6',
+  MARCO: '#38bdf8',
+  KENJI: '#34d399',
+  MAYA: '#fbbf24'
 };
 
 let konbiniIdx = 0;
@@ -149,6 +159,168 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         {
           speaker: 'SYSTEM',
           text: '[BENTO & ONIGIRI WARMER] Ding! Freshly warmed Hash-Brown Onigiri smells amazing in here!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_konbini_shopper') {
+    if (flags.clearedSqlQuest1) {
+      return {
+        pages: [
+          {
+            speaker: 'KENJI',
+            text: 'Yes!! Clerk Hana says GreenLeaf Tea Mill is bringing fresh TLS Matcha Lattes at 7AM tomorrow! You are a lifesaver, {PLAYER}!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'KENJI',
+          text: 'Aw man, there are only 2 TLS Matcha Lattes left in the Byte Mart cooler! Hope Clerk Hana gets the drink restock sorted soon.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_konbini_shopper_2') {
+    return {
+      pages: [
+        {
+          speaker: 'MAYA',
+          text: 'Tough decision, {PLAYER}: warm Hash-Brown Onigiri or Zero-Trust Ramen for my late-night study session?'
+        },
+        {
+          speaker: 'MAYA',
+          text: 'Byte Mart is so cozy and packed with snacks! Honestly half the campus lives in this little aisle during exam week.'
+        }
+      ]
+    };
+  }
+
+  // --- LIVELY AMBIENT INTERACTABLES & VISITORS (EXPO HALL, LIBRARY, ANNEX) ---
+  if (targetName === 'expo_checkin_podium') {
+    return {
+      openGymTrack: 'overview',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'CYBER EXPO WELCOME PODIUM: Tap any of the 5 Specialist Tracks on the live touch console to review notes or start drilling!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'expo_vending') {
+    const drink = WEST_DRINKS[westVendIdx % WEST_DRINKS.length];
+    westVendIdx += 1;
+    return {
+      playSfx: 'coffee',
+      pages: [{ speaker: 'SYSTEM', text: `Expo Lounge Machine: ${drink}` }]
+    };
+  }
+
+  if (targetName === 'npc_expo_visitor_1') {
+    return {
+      pages: [
+        {
+          speaker: 'DEVON',
+          text: 'The Expo Hall looks awesome today, {PLAYER}! I love that I can drill ONE single topic from Tier 1 to Tier 3 without jumping across chapters.'
+        },
+        {
+          speaker: 'DEVON',
+          text: 'Try beating my 18-second personal best on the Tier 3 Cryptography TLS Sprint!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_expo_visitor_2') {
+    return {
+      pages: [
+        {
+          speaker: 'MINA',
+          text: 'Spinning the live Caesar Shift Dial at the Cryptography booth finally made ciphers click in my head! And the Hex Magic Bytes at Forensics are super satisfying too.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_expo_visitor_3') {
+    return {
+      pages: [
+        {
+          speaker: 'TOBY',
+          text: 'Before today I always mixed up chmod 600, 644, and 755! Two minutes on the Linux Mentor\'s live R/W/X bit lock and I will never forget R=4, W=2, X=1!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_lib_reader_1') {
+    return {
+      pages: [
+        {
+          speaker: 'CLARA',
+          text: 'Shh... I am taking notes on SQL 101 by the window! Remember: single quotes for text like \'Cyber\', and plain numbers for math like stock < 5!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_lib_reader_2') {
+    return {
+      pages: [
+        {
+          speaker: 'NOAH',
+          text: 'Looking through Shelf B2 for "Intro to SQL"! Archivist Iris says it is the highest-rated book in Metro Archives at 4.9 stars.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_lib_reader_3') {
+    return {
+      pages: [
+        {
+          speaker: 'YUKI',
+          text: 'The white-background SQL Workbench on the Library PC is SO easy to read! Once you clear Byte Mart\'s quest across the street, you can replay it right here too.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'annex_coffee_station') {
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[ANNEX ESPRESSO STATION] Brewed a jet-black [VANCE 5AM TRIPLE ESPRESSO]! A sticky note reads: "No cream, no guesswork, verify root cause."'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_annex_cadet_1') {
+    return {
+      pages: [
+        {
+          speaker: 'SORA',
+          text: 'Thanks again if you ever match parcels at the Post Office! Right now I am rehearsing my DHCP + MAC correlation notes so Prof. Vance does not roast me!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_annex_cadet_2') {
+    return {
+      pages: [
+        {
+          speaker: 'MARCO',
+          text: 'Prof. Vance sounds terrifying, {PLAYER}, but every senior who survived his Act 3 Crucible aced their first real SOC interview. Worth every drop of sweat!'
         }
       ]
     };

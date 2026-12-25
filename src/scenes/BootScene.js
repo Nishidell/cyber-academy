@@ -62,6 +62,14 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_city_tree', 'assets/props/prop_city_tree.png');
     this.load.image('prop_crosswalk_signal', 'assets/props/prop_crosswalk_signal.png');
     this.load.image('prop_phone_booth', 'assets/props/prop_phone_booth.png');
+    // Box 4 Lively Indoor LimeZu Props (Cyber Expo Hall, Metro Archives, Defense Annex)
+    this.load.image('prop_indoor_kiosk', 'assets/props/prop_indoor_kiosk.png');
+    this.load.image('prop_expo_podium', 'assets/props/prop_expo_podium.png');
+    this.load.image('prop_telemetry_kiosk', 'assets/props/prop_telemetry_kiosk.png');
+    this.load.image('prop_expo_bench', 'assets/props/prop_expo_bench.png');
+    this.load.image('prop_network_wallmap', 'assets/props/prop_network_wallmap.png');
+    this.load.image('prop_archive_table', 'assets/props/prop_archive_table.png');
+    this.load.image('prop_archive_crates', 'assets/props/prop_archive_crates.png');
     this.load.spritesheet('veh_bus_left_drive', 'assets/props/veh_bus_left_drive.png', {
       frameWidth: 124,
       frameHeight: 66
