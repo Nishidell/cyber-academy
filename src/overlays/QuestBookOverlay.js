@@ -2,6 +2,7 @@
 // Built with authentic 9-sliced Khaki & Warm Brown Pixel-Art RPG UI Banners!
 import { soundManager } from '../systems/SoundManager.js';
 import { getCrushProfile } from '../systems/PlayerProfile.js';
+import { resolveMainQuestDestination } from '../systems/QuestNavigator.js';
 import { GYM_TRACK_ORDER, GYM_TRACKS } from '../data/drills/gymTracks.js';
 import { ALL_SQL_QUESTS, LIBRARY_SQL_QUESTS, WORLD_SQL_SIDE_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 
@@ -183,7 +184,46 @@ const QUEST_BOOK_CSS = `
 .qb-hero-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
+}
+.qb-hero-top-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qb-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 10px 3px;
+  border-style: solid;
+  border-width: 4px;
+  border-image-source: url('${UI_DIR}/btn_pill_tan.png');
+  border-image-slice: 5 fill;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  background: transparent;
+  image-rendering: pixelated;
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #14532d;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.qb-nav-btn:hover {
+  filter: brightness(1.06);
+}
+.qb-nav-btn:active {
+  transform: translateY(1px);
+}
+.qb-nav-btn.is-tracking {
+  color: #991b1b;
+  filter: sepia(0.25) saturate(1.4);
 }
 .qb-hero-arrow {
   width: 13px;
@@ -225,17 +265,32 @@ const QUEST_BOOK_CSS = `
   gap: 6px;
 }
 .qb-empty {
-  padding: 12px 10px;
+  padding: 14px 12px;
   text-align: center;
   font-size: 11px;
   font-weight: 700;
-  color: #6b3814;
+  color: #593216;
   border-style: solid;
   border-width: 6px;
   border-image-source: url('${UI_DIR}/panel_tan_flat.png');
   border-image-slice: 6 fill;
   border-image-width: 8px;
   border-image-repeat: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.qb-empty-title {
+  font-size: 13px;
+  font-weight: 900;
+  color: #16532a;
+}
+.qb-empty-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #4a2912;
+  line-height: 1.38;
 }
 /* Quest Item Cards using Real 9-Sliced Tan & Khaki Pixel Panels */
 .qb-card {
@@ -413,6 +468,9 @@ class QuestBookOverlay {
     this.initialized = false;
     this.activeTab = 'main'; // 'main' | 'side' | 'completed'
     this.getState = null;
+    this.onNavigate = null;
+    this.onStopNavigate = null;
+    this.navLookup = new Map();
     this.openedAt = 0;
     this.backdropDown = false;
   }
@@ -482,6 +540,24 @@ class QuestBookOverlay {
     this.backdrop.addEventListener('pointerdown', (e) => {
       this.backdropDown = e.target === this.backdrop;
     });
+    this.bodyEl.addEventListener('click', (e) => {
+      const btn = e.target.closest?.('.js-qb-nav');
+      if (!btn) return;
+      e.stopPropagation();
+      const navId = btn.dataset.navId;
+      const spec = this.navLookup.get(navId);
+      if (!spec) return;
+      const isStopping = btn.dataset.tracking === '1';
+      if (isStopping) {
+        soundManager.playSfx('tap');
+        if (typeof this.onStopNavigate === 'function') this.onStopNavigate();
+        this.render();
+      } else {
+        soundManager.playSfx('interact');
+        if (typeof this.onNavigate === 'function') this.onNavigate(spec);
+        this.close();
+      }
+    });
     this.backdrop.addEventListener('click', (e) => {
       if (this.backdropDown && e.target === this.backdrop && performance.now() - this.openedAt > 300) {
         this.close();
@@ -497,9 +573,11 @@ class QuestBookOverlay {
     });
   }
 
-  open({ getState, initialTab = 'main' } = {}) {
+  open({ getState, initialTab = 'main', onNavigate = null, onStopNavigate = null } = {}) {
     this.init();
     this.getState = getState;
+    this.onNavigate = onNavigate;
+    this.onStopNavigate = onStopNavigate;
     this.activeTab = initialTab;
     this.openedAt = performance.now();
     this.backdropDown = false;
@@ -637,7 +715,9 @@ class QuestBookOverlay {
       if (!q) continue;
       const done = Boolean(flags[q.flagKey]);
       const unlocked = !q.prereqFlag || Boolean(flags[q.prereqFlag]);
+      const isStore = id === 'sql_quest_store';
       sideQuests.push({
+        navId: `side_${id}`,
         group: 'WEST STREET COZY SQL SIDE QUESTS',
         title: q.shortTitle,
         loc: `${q.locationLabel} | ${q.prereqLabel}`,
@@ -645,7 +725,18 @@ class QuestBookOverlay {
         done,
         available: unlocked && !done,
         statusLabel: unlocked ? 'AVAILABLE' : 'LOCKED',
-        stars: done ? stars[q.starKey] || 3 : 0
+        stars: done ? stars[q.starKey] || 3 : 0,
+        navSpec:
+          unlocked && !done
+            ? {
+                kind: 'side',
+                id: `side_${id}`,
+                title: q.shortTitle,
+                desc: q.subtitle,
+                destMap: isStore ? 'west_konbini' : 'west_archives',
+                destTarget: isStore ? 'konbini_pos_pc' : 'sql_detective_terminal'
+              }
+            : null
       });
     }
 
@@ -654,54 +745,105 @@ class QuestBookOverlay {
       const clearedTiers = tr.tiers.filter((t) => completedPuzzles.includes(t.id)).length;
       const done = clearedTiers >= tr.tiers.length;
       sideQuests.push({
+        navId: `side_gym_${tid}`,
         group: 'CYBER EXPO SPECIALIST TRACKS (GYMNASIUM)',
         title: tr.title,
         loc: `West Street Gymnasium (${tr.courtSpot})`,
         desc: tr.tagline,
         done,
         available: !done,
-        statusLabel: clearedTiers > 0 ? `${clearedTiers}/${tr.tiers.length} TIERS` : 'AVAILABLE'
+        statusLabel: clearedTiers > 0 ? `${clearedTiers}/${tr.tiers.length} TIERS` : 'AVAILABLE',
+        navSpec: !done
+          ? {
+              kind: 'side',
+              id: `side_gym_${tid}`,
+              title: tr.title,
+              desc: `${tr.courtSpot}: ${tr.tagline}`,
+              destMap: 'west_gymnasium',
+              destTarget: tr.mentorTarget
+            }
+          : null
       });
     }
 
     const miloDone = Boolean(flags.patchedLabServer2F);
+    const miloTarget = !flags.talkedMilo2F
+      ? 'npc_milo'
+      : !flags.foundStickyTicket2F
+        ? 'sticky_note_desk'
+        : 'office_server_rack';
     sideQuests.push({
+      navId: 'side_milo_2f',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
       title: 'Milo\'s 2F Lab Server Sticky-Note Fix',
       loc: 'Academic Hall 2F (East Desk & Server)',
       desc: 'Help Milo locate a lost troubleshooting ticket and patch the 2F lab server.',
       done: miloDone,
       available: !miloDone,
-      statusLabel: 'AVAILABLE'
+      statusLabel: 'AVAILABLE',
+      navSpec: !miloDone
+        ? {
+            kind: 'side',
+            id: 'side_milo_2f',
+            title: 'Milo\'s 2F Lab Server Fix',
+            desc: 'Help Milo locate the lost ticket and patch the 2F lab server.',
+            destMap: 'academic_2f',
+            destTarget: miloTarget
+          }
+        : null
     });
 
     const scores = state.arcadeScores || {};
     const arcadePlayed = Object.values(scores).filter((v) => Number(v) > 0).length;
     sideQuests.push({
+      navId: 'side_arcade',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
       title: 'Retro Cyber Arcade (6 Cabinets)',
       loc: 'Dept 3: Arcade & Merch Wing',
       desc: 'Play Botnet Invaders, Log Sweeper, Packet Chaser, Flappy Packet, Cipherle, & 2048.',
       done: arcadePlayed >= 6,
       available: arcadePlayed < 6,
-      statusLabel: arcadePlayed > 0 ? `${arcadePlayed}/6 PLAYED` : 'AVAILABLE'
+      statusLabel: arcadePlayed > 0 ? `${arcadePlayed}/6 PLAYED` : 'AVAILABLE',
+      navSpec:
+        arcadePlayed < 6
+          ? {
+              kind: 'side',
+              id: 'side_arcade',
+              title: 'Retro Cyber Arcade',
+              desc: 'Head to the Arcade Cabinets inside Dept 3: Arcade & Merch Wing.',
+              destMap: 'arcade_merch_wing',
+              destTarget: 'arcade_cabinets'
+            }
+          : null
     });
 
     const triviaBest = state.triviaBestScore || 0;
     sideQuests.push({
+      navId: 'side_bitbot',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
       title: 'BitBot Quick-Fire Cyber Trivia',
       loc: 'South Campus Plaza (Center Robot)',
       desc: `Test your active recall across all cybersecurity topics. Best Streak: ${state.triviaBestStreak || 0}.`,
       done: triviaBest >= 5,
       available: triviaBest < 5,
-      statusLabel: triviaBest > 0 ? `BEST ${triviaBest}/5` : 'AVAILABLE'
+      statusLabel: triviaBest > 0 ? `BEST ${triviaBest}/5` : 'AVAILABLE',
+      navSpec:
+        triviaBest < 5
+          ? {
+              kind: 'side',
+              id: 'side_bitbot',
+              title: 'BitBot Cyber Trivia',
+              desc: 'Talk to BitBot in South Campus Plaza for quick-fire recall drills.',
+              destMap: 'south_campus',
+              destTarget: 'npc_bitbot'
+            }
+          : null
     });
 
     return { mainQuests, sideQuests };
   }
 
-  renderQuestCard(item) {
+  renderQuestCard(item, activeNav = null) {
     if (item.done) {
       return `
         <div class="qb-card is-done">
@@ -726,6 +868,13 @@ class QuestBookOverlay {
     const badgeCls = isAct ? 'is-active' : isAvail ? 'is-available' : '';
     const badgeText = isAct ? 'ACTIVE' : item.statusLabel || 'LOCKED';
 
+    let navBtnHtml = '';
+    if (item.navSpec) {
+      this.navLookup.set(item.navSpec.id, item.navSpec);
+      const isTracking = Boolean(activeNav && activeNav.id === item.navSpec.id);
+      navBtnHtml = `<button type="button" class="qb-nav-btn js-qb-nav ${isTracking ? 'is-tracking' : ''}" data-nav-id="${item.navSpec.id}" data-tracking="${isTracking ? '1' : '0'}">${isTracking ? 'STOP' : 'GO'}</button>`;
+    }
+
     return `
       <div class="qb-card ${stateCls}">
         <div class="qb-card-main">
@@ -737,12 +886,14 @@ class QuestBookOverlay {
           <div class="qb-status-row">
             <span class="qb-badge ${badgeCls}">${badgeText}</span>
           </div>
+          ${navBtnHtml}
         </div>
       </div>
     `;
   }
 
   render() {
+    this.navLookup.clear();
     const state = this.getState
       ? this.getState()
       : {
@@ -751,10 +902,32 @@ class QuestBookOverlay {
           masteryStars: {},
           completedPuzzles: [],
           arcadeScores: {},
-          journalEntries: []
+          journalEntries: [],
+          activeNav: null
         };
     const seals = state.earnedSeals || [];
+    const activeNav = state.activeNav || null;
     const { mainQuests, sideQuests } = this.buildQuestCatalog(state);
+
+    const active = state.activeQuest;
+    const mainDest = resolveMainQuestDestination(active);
+    const mainNavSpec =
+      active && mainDest
+        ? {
+            kind: 'main',
+            id: `main_${active.id}`,
+            title: active.title,
+            desc: active.detail,
+            destMap: mainDest.destMap,
+            destTarget: mainDest.destTarget
+          }
+        : null;
+    if (mainNavSpec) {
+      this.navLookup.set(mainNavSpec.id, mainNavSpec);
+      for (const q of mainQuests) {
+        if (q.active) q.navSpec = mainNavSpec;
+      }
+    }
 
     const completedMain = mainQuests.filter((q) => q.done);
     const completedSide = sideQuests.filter((q) => q.done);
@@ -772,15 +945,34 @@ class QuestBookOverlay {
         .sort((a, b) => (b.active ? 1 : 0) - (a.active ? 1 : 0));
       const activeList = remainingMain.filter((q) => q.active);
       const upcomingList = remainingMain.filter((q) => !q.active);
-      const active = state.activeQuest;
+      const showActiveHero = Boolean(active && !active.isCompleted && activeList.length > 0);
+      const isMainTracked = Boolean(mainNavSpec && activeNav && activeNav.kind === 'main');
+
+      if (!activeList.length && !upcomingList.length) {
+        this.bodyEl.innerHTML = `
+          <div class="qb-empty">
+            <img class="qb-check-ic" src="${UI_DIR}/icon_check.png" alt="Completed" draggable="false" />
+            <div class="qb-empty-title">All Main Story Quests Completed!</div>
+            <div class="qb-empty-sub">You earned all 6 Department Seals and your Blue Shield License. All cleared chapters are archived in the COMPLETED tab. Check SIDE QUESTS for more challenges!</div>
+          </div>
+        `;
+        return;
+      }
 
       this.bodyEl.innerHTML = `
         ${
-          active
+          showActiveHero
             ? `<div class="qb-active-hero">
                 <div class="qb-hero-top">
-                  <img class="qb-hero-arrow" src="${UI_DIR}/icon_arrow_right.png" alt="" draggable="false" />
-                  <span class="qb-hero-tag">CURRENT ACTIVE QUEST</span>
+                  <div class="qb-hero-top-left">
+                    <img class="qb-hero-arrow" src="${UI_DIR}/icon_arrow_right.png" alt="" draggable="false" />
+                    <span class="qb-hero-tag">CURRENT ACTIVE QUEST</span>
+                  </div>
+                  ${
+                    mainNavSpec
+                      ? `<button type="button" class="qb-nav-btn js-qb-nav ${isMainTracked ? 'is-tracking' : ''}" data-nav-id="${mainNavSpec.id}" data-tracking="${isMainTracked ? '1' : '0'}">${isMainTracked ? 'STOP' : 'GO'}</button>`
+                      : ''
+                  }
                 </div>
                 <div class="qb-hero-title">${active.title}</div>
                 <div class="qb-hero-desc">${active.detail}</div>
@@ -790,16 +982,14 @@ class QuestBookOverlay {
         ${
           activeList.length
             ? `<div class="qb-sec-label">ACTIVE MAIN QUEST</div>
-               <div class="qb-list">${activeList.map((q) => this.renderQuestCard(q)).join('')}</div>`
+               <div class="qb-list">${activeList.map((q) => this.renderQuestCard(q, activeNav)).join('')}</div>`
             : ''
         }
         ${
           upcomingList.length
             ? `<div class="qb-sec-label">UPCOMING STORY CHAPTERS</div>
-               <div class="qb-list">${upcomingList.map((q) => this.renderQuestCard(q)).join('')}</div>`
-            : !activeList.length
-              ? `<div class="qb-empty">All Main Story Quests are complete! Review your cleared chapters in the COMPLETED tab.</div>`
-              : ''
+               <div class="qb-list">${upcomingList.map((q) => this.renderQuestCard(q, activeNav)).join('')}</div>`
+            : ''
         }
       `;
     } else if (this.activeTab === 'side') {
@@ -818,13 +1008,13 @@ class QuestBookOverlay {
         ${
           availableSide.length
             ? `<div class="qb-sec-label">AVAILABLE SIDE QUESTS</div>
-               <div class="qb-list">${availableSide.map((q) => this.renderQuestCard(q)).join('')}</div>`
+               <div class="qb-list">${availableSide.map((q) => this.renderQuestCard(q, activeNav)).join('')}</div>`
             : ''
         }
         ${
           lockedSide.length
             ? `<div class="qb-sec-label">LOCKED (NEEDS PREREQUISITE)</div>
-               <div class="qb-list">${lockedSide.map((q) => this.renderQuestCard(q)).join('')}</div>`
+               <div class="qb-list">${lockedSide.map((q) => this.renderQuestCard(q, activeNav)).join('')}</div>`
             : ''
         }
       `;
@@ -838,13 +1028,13 @@ class QuestBookOverlay {
         ${
           completedMain.length
             ? `<div class="qb-sec-label">COMPLETED MAIN QUESTS (${completedMain.length})</div>
-               <div class="qb-list">${completedMain.map((q) => this.renderQuestCard(q)).join('')}</div>`
+               <div class="qb-list">${completedMain.map((q) => this.renderQuestCard(q, activeNav)).join('')}</div>`
             : ''
         }
         ${
           completedSide.length
             ? `<div class="qb-sec-label">COMPLETED SIDE QUESTS (${completedSide.length})</div>
-               <div class="qb-list">${completedSide.map((q) => this.renderQuestCard(q)).join('')}</div>`
+               <div class="qb-list">${completedSide.map((q) => this.renderQuestCard(q, activeNav)).join('')}</div>`
             : ''
         }
       `;

@@ -5,6 +5,7 @@ import { CutsceneDirector } from '../systems/CutsceneDirector.js';
 import { saveManager } from '../systems/SaveManager.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { getActiveQuest, getGateBlockMessage } from '../systems/QuestManager.js';
+import { findRouteToTarget, resolveMainQuestDestination } from '../systems/QuestNavigator.js';
 import { getDialogueForTarget } from '../data/dialogues/prologue.js';
 import {
   CYBER101_A_DATA,
@@ -116,6 +117,9 @@ export class WorldScene extends Phaser.Scene {
     this.activeTarget = null;
     this.dialogueBox = null;
     this.worldHud = null;
+    this.navArrow = null;
+    this.navRoute = null;
+    this.navTargetObj = null;
     this.savedPosition = null;
     this.saveToastTimer = null;
     this.isTransitioning = false;
@@ -128,6 +132,9 @@ export class WorldScene extends Phaser.Scene {
     this.cameFromDoor = Boolean(data?.cameFromDoor);
     this.isTransitioning = false;
     this.activeTarget = null;
+    this.navArrow = null;
+    this.navRoute = null;
+    this.navTargetObj = null;
     this.critters = [];
     this.walkingNpcs = [];
     this.zones = [];
@@ -238,6 +245,7 @@ export class WorldScene extends Phaser.Scene {
     this.setupInput();
     this.createHud();
     this.createQuestMarker();
+    this.createNavArrow();
     this.refreshQuestHud();
     this.dialogueBox = new DialogueBox(this, DEPTH_HUD + 10);
     this.cutscene = new CutsceneDirector(this);
@@ -807,7 +815,242 @@ export class WorldScene extends Phaser.Scene {
     this.worldHud = new WorldHud();
     this.worldHud.setLocation(title);
     this.worldHud.setQuestClickHandler(() => this.openQuestBook());
+    this.worldHud.setNavigateClickHandler(() => this.toggleBannerNavigation());
     this.layoutHud();
+  }
+
+  createNavArrow() {
+    // Generate 8 crisp pixel-art directional golden arrow frames once (E, SE, S, SW, W, NW, N, NE)
+    if (!this.textures.exists('nav_arrow_0')) {
+      const palette = {
+        '#': '#241207',
+        G: '#f59e0b',
+        Y: '#fde047',
+        W: '#fefce8'
+      };
+      const cardinalEast = [
+        '...........',
+        '.....##....',
+        '.....#G#...',
+        '.#####YG#..',
+        '.#GGYYWW#..',
+        '.#GYYYYWW#.',
+        '.#GGYYWW#..',
+        '.#####YG#..',
+        '.....#G#...',
+        '.....##....',
+        '...........'
+      ];
+      const diagSE = [
+        '...........',
+        '..###......',
+        '.#GG#......',
+        '.#GYG#..##.',
+        '..#GYG##G#.',
+        '...#GYYYG#.',
+        '....#GYYW#.',
+        '...##YYWW#.',
+        '...#GGWWW#.',
+        '...#######.',
+        '...........'
+      ];
+
+      const rotateCW = (grid) => {
+        const size = grid.length;
+        const out = Array.from({ length: size }, () => Array(size).fill('.'));
+        for (let y = 0; y < size; y += 1) {
+          for (let x = 0; x < size; x += 1) {
+            out[x][size - 1 - y] = grid[y][x];
+          }
+        }
+        return out.map((row) => row.join(''));
+      };
+
+      const frames = [];
+      let c = cardinalEast;
+      let d = diagSE;
+      for (let i = 0; i < 4; i += 1) {
+        frames[i * 2] = c;
+        frames[i * 2 + 1] = d;
+        c = rotateCW(c);
+        d = rotateCW(d);
+      }
+
+      frames.forEach((grid, idx) => {
+        const key = `nav_arrow_${idx}`;
+        const tex = this.textures.createCanvas(key, 11, 11);
+        const ctx = tex.getContext();
+        ctx.clearRect(0, 0, 11, 11);
+        for (let y = 0; y < 11; y += 1) {
+          for (let x = 0; x < 11; x += 1) {
+            const ch = grid[y][x];
+            if (palette[ch]) {
+              ctx.fillStyle = palette[ch];
+              ctx.fillRect(x, y, 1, 1);
+            }
+          }
+        }
+        tex.refresh();
+      });
+    }
+
+    this.navArrow = this.add
+      .image(0, 0, 'nav_arrow_0')
+      .setOrigin(0.5)
+      .setDepth(DEPTH_HUD - 15)
+      .setVisible(false);
+  }
+
+  startQuestNavigation(navSpec) {
+    if (!navSpec || !navSpec.destMap || !navSpec.destTarget) return;
+    this.registry.set('activeNav', {
+      kind: navSpec.kind || 'main',
+      id: navSpec.id || `nav_${navSpec.destMap}_${navSpec.destTarget}`,
+      title: navSpec.title || 'Quest Target',
+      desc: navSpec.desc || '',
+      destMap: navSpec.destMap,
+      destTarget: navSpec.destTarget
+    });
+    this.refreshNavigationState();
+  }
+
+  stopQuestNavigation(silent = false) {
+    if (!this.registry.get('activeNav')) return;
+    this.registry.set('activeNav', null);
+    if (!silent) soundManager.playSfx('tap');
+    this.refreshNavigationState();
+  }
+
+  toggleBannerNavigation() {
+    const activeNav = this.registry.get('activeNav');
+    if (activeNav) {
+      this.stopQuestNavigation(false);
+      return;
+    }
+    const flags = this.registry.get('storyFlags') || {};
+    const seals = this.registry.get('earnedSeals') || [];
+    const quest = getActiveQuest(flags, seals);
+    const dest = resolveMainQuestDestination(quest);
+    if (!dest) {
+      soundManager.playSfx('tap');
+      this.openQuestBook('side');
+      return;
+    }
+    soundManager.playSfx('interact');
+    this.startQuestNavigation({
+      kind: 'main',
+      id: `main_${quest.id}`,
+      title: quest.title,
+      desc: quest.detail,
+      destMap: dest.destMap,
+      destTarget: dest.destTarget
+    });
+  }
+
+  refreshNavigationState() {
+    let activeNav = this.registry.get('activeNav') || null;
+
+    // Keep main quest navigation synced with live story progress (or clear once all main quests complete)
+    if (activeNav && activeNav.kind === 'main') {
+      const flags = this.registry.get('storyFlags') || {};
+      const seals = this.registry.get('earnedSeals') || [];
+      const quest = getActiveQuest(flags, seals);
+      const dest = resolveMainQuestDestination(quest);
+      if (!dest) {
+        activeNav = null;
+        this.registry.set('activeNav', null);
+      } else if (activeNav.id !== `main_${quest.id}`) {
+        activeNav = {
+          kind: 'main',
+          id: `main_${quest.id}`,
+          title: quest.title,
+          desc: quest.detail,
+          destMap: dest.destMap,
+          destTarget: dest.destTarget
+        };
+        this.registry.set('activeNav', activeNav);
+      }
+    }
+
+    if (!activeNav) {
+      this.navRoute = null;
+      this.navTargetObj = null;
+      if (this.navArrow) this.navArrow.setVisible(false);
+      this.worldHud?.setNavigationState(null);
+      return;
+    }
+
+    const route = findRouteToTarget(this.mapKey, activeNav.destMap, activeNav.destTarget);
+    this.navRoute = route;
+    this.navTargetObj = route
+      ? this.interactables.find((item) => item.name === route.targetName && !item.hidden) || null
+      : null;
+
+    this.worldHud?.setNavigationState({
+      ...activeNav,
+      routeHint: route?.hint || ''
+    });
+
+    if (!this.navTargetObj && this.navArrow) {
+      this.navArrow.setVisible(false);
+    }
+  }
+
+  updateNavArrow(time) {
+    if (!this.navArrow) return;
+    if (
+      this.isTransitioning ||
+      this.cutscene?.isPlaying ||
+      this.dialogueBox?.isOpen ||
+      !this.navTargetObj ||
+      !this.navRoute ||
+      !this.player
+    ) {
+      this.navArrow.setVisible(false);
+      return;
+    }
+
+    const px = this.player.x;
+    const py = this.player.y + 11; // Anchor compass at the character's feet (16x32 sprite shoes sit at y+11..y+15)
+    const tx = this.navTargetObj.x;
+    const ty = this.navTargetObj.y;
+    const dx = tx - px;
+    const dy = ty - py;
+    const dist = Math.hypot(dx, dy);
+
+    // Once standing right beside the final destination target, point downward right above it
+    if (this.navRoute.sameMap && dist <= 26) {
+      const bobY = Math.sin(time / 150) * 2.2;
+      const offsetY = this.navTargetObj.kind === 'npc' ? 24 : 16;
+      this.navArrow.setTexture('nav_arrow_2');
+      this.navArrow.setPosition(Math.round(tx), Math.round(Math.max(10, ty - offsetY + bobY)));
+      this.navArrow.setVisible(true);
+      return;
+    }
+
+    const angle = Math.atan2(dy, dx);
+    const octant = Math.round(((angle + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 4)) % 8;
+    const pulse = Math.sin(time / 150) * 1.8;
+    const cos = Math.cos(angle);
+    const sin = Math.sin(angle);
+
+    let ax;
+    let ay;
+    if (sin >= 0) {
+      // Foot-level front/side orbit (clears shoes cleanly for E, SE, S, SW, W)
+      ax = px + cos * (16.5 + pulse);
+      ay = py + sin * (14 + pulse);
+    } else {
+      // Upper hemisphere: push cleanly outside shoulders on NE/NW and clear above head on straight N
+      const upLift = Math.pow(-sin, 2.2);
+      const horizReach = 16 + Math.abs(sin) * 5 + pulse;
+      ax = px + cos * horizReach;
+      ay = py - upLift * (34 + pulse);
+    }
+
+    this.navArrow.setTexture(`nav_arrow_${octant}`);
+    this.navArrow.setPosition(Math.round(ax), Math.round(ay));
+    this.navArrow.setVisible(true);
   }
 
   createQuestMarker() {
@@ -841,13 +1084,25 @@ export class WorldScene extends Phaser.Scene {
     const quest = getActiveQuest(flags, seals);
 
     if (this.worldHud) {
-      this.worldHud.setQuest(quest.title, quest.detail);
+      this.worldHud.setQuest(quest.title, quest.detail, {
+        isCompleted: Boolean(quest.isCompleted)
+      });
     }
 
-    if (!this.questMarker) return;
-    const targetName = quest.targetsByMap?.[this.mapKey];
+    if (!this.questMarker) {
+      this.refreshNavigationState();
+      return;
+    }
+    let targetName = quest.targetsByMap?.[this.mapKey];
+    if (!targetName) {
+      const mainDest = resolveMainQuestDestination(quest);
+      const fallbackRoute = mainDest
+        ? findRouteToTarget(this.mapKey, mainDest.destMap, mainDest.destTarget)
+        : null;
+      targetName = fallbackRoute?.targetName || null;
+    }
     const target = targetName
-      ? this.interactables.find((item) => item.name === targetName)
+      ? this.interactables.find((item) => item.name === targetName && !item.hidden)
       : null;
 
     if (target) {
@@ -858,6 +1113,8 @@ export class WorldScene extends Phaser.Scene {
     } else {
       this.questMarker.setVisible(false);
     }
+
+    this.refreshNavigationState();
   }
 
   layoutHud() {
@@ -870,6 +1127,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.questMarker?.visible) {
       this.questMarker.y = this.questMarkerBaseY + Math.sin(time / 220) * 2.5;
     }
+    this.updateNavArrow(time);
     if (this.isTransitioning) return;
 
     // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, Arcade, Ceremony, Elevator, or Tutorial is open
@@ -892,6 +1150,7 @@ export class WorldScene extends Phaser.Scene {
       this.player.setVelocity(0, 0);
       this.pauseWalkingNpcAnims();
       this.worldHud?.setNearHint('');
+      this.worldHud?.setDialogueMode(false);
       touchControls.setDialogueMode(false);
       touchControls.consumeAction();
       return;
@@ -904,6 +1163,7 @@ export class WorldScene extends Phaser.Scene {
       this.player.setVelocity(0, 0);
       this.pauseWalkingNpcAnims();
       this.worldHud?.setNearHint('');
+      this.worldHud?.setDialogueMode(true);
       touchControls.setDialogueMode(true);
       if (this.dialogueBox.isOpen && actionPressed) {
         this.dialogueBox.advance();
@@ -912,6 +1172,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     // Auto-hide D-pad and lock movement while retro dialogue box is open
+    this.worldHud?.setDialogueMode(this.dialogueBox.isOpen);
     touchControls.setDialogueMode(this.dialogueBox.isOpen);
     if (this.dialogueBox.isOpen) {
       this.player.setVelocity(0, 0);
@@ -1318,6 +1579,10 @@ export class WorldScene extends Phaser.Scene {
     }
 
     const tName = this.activeTarget.name;
+    // Arrived at the navigated final destination! Clear the follow-arrow cleanly as the interaction starts
+    if (this.navRoute?.sameMap && this.navTargetObj && tName === this.navTargetObj.name) {
+      this.stopQuestNavigation(true);
+    }
     if (
       [
         'bookshelf',
@@ -2427,12 +2692,15 @@ export class WorldScene extends Phaser.Scene {
     soundManager.playSfx('page');
     questBookOverlay.open({
       initialTab,
+      onNavigate: (spec) => this.startQuestNavigation(spec),
+      onStopNavigate: () => this.stopQuestNavigation(false),
       getState: () => {
         const flags = this.registry.get('storyFlags') || {};
         const earnedSeals = this.registry.get('earnedSeals') || [];
         return {
           playerGender: this.registry.get('playerGender') || 'male',
           activeQuest: getActiveQuest(flags, earnedSeals),
+          activeNav: this.registry.get('activeNav') || null,
           storyFlags: flags,
           earnedSeals,
           masteryStars: this.registry.get('masteryStars') || {},
@@ -2507,6 +2775,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   applyQaChapterPreset(presetId) {
+    this.registry.set('activeNav', null);
     // Testing-only preset loader: sets Seals, Flags, and Guide Cards cleanly while preserving Cadet Name & Wardrobe look!
     const baseFlags = {
       readRejectionText: true,

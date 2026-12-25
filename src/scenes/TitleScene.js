@@ -916,6 +916,7 @@ export class TitleScene extends Phaser.Scene {
     this.registry.set('playerAppearance', data.player.appearance);
     this.registry.set('savedAt', data.savedAt);
     this.registry.set('saveChecksum', data.checksum);
+    this.registry.set('activeNav', null);
   }
 
   launchFromSave(data) {

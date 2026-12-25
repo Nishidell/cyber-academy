@@ -717,9 +717,10 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
 
   return {
     id: 'q26_blue_shield_certified',
-    title: 'Certified Blue Shield Defender!',
+    isCompleted: true,
+    title: 'All Main Story Quests Completed!',
     detail:
-      'All 6 Seals earned & Blue Shield License awarded! Explore SOC 2F Ceremony Hall, play Dept 3 Arcade Pods, or drill with BitBot!',
+      'All 6 Seals earned & Blue Shield License awarded! Check Side Quests or your Completed archive, or explore campus freely.',
     targetsByMap: {}
   };
 }

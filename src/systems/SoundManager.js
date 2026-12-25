@@ -124,6 +124,7 @@ class SoundManager {
 
     this.muted = false;
     this.bgmPaused = false;
+    this.appBackgrounded = false;
     this.hapticsEnabled = true;
     this.selectedTrackId = 'backyard';
     this.bgmActive = false;
@@ -149,6 +150,10 @@ class SoundManager {
 
     // Unlock audio cleanly on first user gesture (required on Chrome & Android WebView)
     const unlock = () => {
+      if (this.appBackgrounded && typeof document !== 'undefined' && !document.hidden) {
+        this.appBackgrounded = false;
+      }
+      if (this.appBackgrounded) return;
       this.ensureContext();
       if (this.ctx && this.ctx.state === 'suspended') {
         this.ctx.resume().catch(() => {});
@@ -158,6 +163,53 @@ class SoundManager {
     };
     window.addEventListener('pointerdown', unlock, { passive: true });
     window.addEventListener('keydown', unlock, { passive: true });
+
+    // Auto-pause all game music & ambience when app is minimized/backgrounded (Android Home, Recents, Lock Screen, or browser tab switch)
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', () => {
+        this.setAppBackgrounded(Boolean(document.hidden));
+      });
+      document.addEventListener('pause', () => this.setAppBackgrounded(true));
+      document.addEventListener('resume', () => this.setAppBackgrounded(false));
+    }
+    window.addEventListener('pagehide', () => this.setAppBackgrounded(true));
+    window.addEventListener('pageshow', () => {
+      this.setAppBackgrounded(typeof document !== 'undefined' ? Boolean(document.hidden) : false);
+    });
+    window.addEventListener('cyberAppPause', () => this.setAppBackgrounded(true));
+    window.addEventListener('cyberAppResume', () => this.setAppBackgrounded(false));
+  }
+
+  setAppBackgrounded(isBackgrounded) {
+    const next = Boolean(isBackgrounded);
+    if (next) {
+      this.appBackgrounded = true;
+      if (this.bgmAudio && !this.bgmAudio.paused) this.bgmAudio.pause();
+      if (this.ambienceAudio && !this.ambienceAudio.paused) this.ambienceAudio.pause();
+      if (this.cityAudio && !this.cityAudio.paused) this.cityAudio.pause();
+      this.stopCitySynth();
+      if (this.ctx && this.ctx.state === 'running') {
+        this.ctx.suspend().catch(() => {});
+      }
+      return;
+    }
+
+    if (!this.appBackgrounded) return;
+    this.appBackgrounded = false;
+    if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+    this.syncBgmPlayback();
+    this.syncAmbiencePlayback();
+    // Retry once after Android WebView finishes waking its media pipeline
+    setTimeout(() => {
+      if (this.appBackgrounded) return;
+      if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      this.syncBgmPlayback();
+      this.syncAmbiencePlayback();
+    }, 180);
   }
 
   ensureContext() {
@@ -347,9 +399,11 @@ class SoundManager {
     const el = this.ensureBgmAudio();
     if (!el) return;
 
-    const shouldPlay = this.prologueJazzActive
-      ? !this.muted
-      : this.bgmActive && !this.muted && !this.bgmPaused;
+    const shouldPlay =
+      !this.appBackgrounded &&
+      (this.prologueJazzActive
+        ? !this.muted
+        : this.bgmActive && !this.muted && !this.bgmPaused);
 
     if (!shouldPlay) {
       if (!el.paused) el.pause();
@@ -416,7 +470,8 @@ class SoundManager {
   }
 
   syncAmbiencePlayback() {
-    const canPlay = !this.prologueJazzActive && !this.taskMusicActive && !this.muted;
+    const canPlay =
+      !this.appBackgrounded && !this.prologueJazzActive && !this.taskMusicActive && !this.muted;
     const wantCampus = canPlay && this.ambienceMode === 'campus';
     const wantCity = canPlay && this.ambienceMode === 'city';
 
@@ -629,7 +684,7 @@ class SoundManager {
     else if (name === 'seal') this.vibrate([22, 40, 30]);
     else if (name === 'error') this.vibrate([20, 30, 20]);
 
-    if (this.muted) return;
+    if (this.muted || this.appBackgrounded) return;
 
     // Real recorded Campus WAV SFX
     const wavSpec = WAV_SFX_URLS[name];

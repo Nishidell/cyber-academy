@@ -143,7 +143,7 @@ const RETRO_TOUCH_CSS = `
 }
 /* Unified GBA 48x48 cross D-pad sprite (x:128, y:128) with customizable opacity & size */
 .dpad {
-  pointer-events: auto;
+  pointer-events: none;
   width: 114px;
   height: 114px;
   display: grid;
@@ -169,7 +169,11 @@ const RETRO_TOUCH_CSS = `
   opacity: 0;
   pointer-events: none;
 }
+.touch-controls.is-dialogue-open .dpad-btn {
+  pointer-events: none;
+}
 .dpad-btn {
+  pointer-events: auto;
   width: 38px;
   height: 38px;
   background: transparent;
@@ -448,8 +452,7 @@ class TouchControls {
     const dpad = this.root.querySelector('.dpad');
     const buttons = Array.from(dpad.querySelectorAll('.dpad-btn'));
 
-    // Prevent Android WebView touchstart long-press haptic buzz when holding walk directions
-    dpad.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
+    // Prevent Android WebView touchstart long-press haptic buzz on the 4 cross arms only
     dpad.addEventListener('contextmenu', (e) => e.preventDefault());
 
     const setActiveDir = (dir) => {
@@ -466,6 +469,7 @@ class TouchControls {
     let activePointerId = null;
 
     for (const btn of buttons) {
+      btn.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
       btn.addEventListener('pointerdown', (e) => {
         e.preventDefault();
         activePointerId = e.pointerId;
