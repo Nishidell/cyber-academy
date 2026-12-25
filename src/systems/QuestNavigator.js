@@ -128,7 +128,11 @@ const MAIN_QUEST_DEST_MAP = {
   q25_blue_shield_ceremony: { mapKey: 'soc_command', targetName: 'npc_vera_soc' },
   q26_meet_vance_act3: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' },
   q27_act3_osi: { mapKey: 'cafe_2f', targetName: 'cafe_wifi_router' },
-  q28_report_vance_osi: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' }
+  q28_report_vance_osi: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' },
+  q29_act3_firewall: { mapKey: 'soc_2f', targetName: 'purple_team_board' },
+  q30_report_vance_fw: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' },
+  q31_act3_crypto: { mapKey: 'forensics_2f', targetName: 'for_2f_spectrum' },
+  q32_report_vance_finale: { mapKey: 'academic_3f', targetName: 'npc_prof_vance_3f' }
 };
 
 export function resolveMainQuestDestination(quest) {

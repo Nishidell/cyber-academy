@@ -752,12 +752,60 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
     };
   }
 
+  if (!flags.clearedAct3Firewall) {
+    return {
+      id: 'q29_act3_firewall',
+      title: 'Act 3 (2/3): SOC 2F Firewalls',
+      detail:
+        'Head upstairs inside Dept 6: SOC Command 2F and use the Firewall Console beside your partner to beat Prof. Vance\'s Firewall Gatekeeper trial!',
+      targetsByMap: {
+        soc_2f: 'purple_team_board'
+      }
+    };
+  }
+
+  if (!flags.reportedAct3Firewall) {
+    return {
+      id: 'q30_report_vance_fw',
+      title: 'Report Firewall Trial to Vance',
+      detail:
+        'Firewall Conveyor, First-Match Rule Order, & Air Hockey Filter cleared! Return to Academic Hall 3F to unlock Trial 3!',
+      targetsByMap: {
+        academic_3f: 'npc_prof_vance_3f'
+      }
+    };
+  }
+
+  if (!flags.clearedAct3Crypto) {
+    return {
+      id: 'q31_act3_crypto',
+      title: 'Act 3 (3/3): Encryption Vault',
+      detail:
+        'Final Trial! Head upstairs inside Dept 5: Forensics Tower 2F and use the Signals Spectrum Console to master Caesar, XOR, & Public Padlocks!',
+      targetsByMap: {
+        forensics_2f: 'for_2f_spectrum'
+      }
+    };
+  }
+
+  if (!flags.completedAct3Crucible) {
+    return {
+      id: 'q32_report_vance_finale',
+      title: 'Act 3 Finale: Report to Vance',
+      detail:
+        'All 3 Crucible Trials cleared! Return to Academic Hall 3F to receive Prof. Vance\'s official Crucible Commendation!',
+      targetsByMap: {
+        academic_3f: 'npc_prof_vance_3f'
+      }
+    };
+  }
+
   return {
-    id: 'q29_act3_batch1_done',
+    id: 'q33_act3_complete',
     isCompleted: true,
-    title: 'All Current Main Quests Completed!',
+    title: 'All Main Story Quests Completed!',
     detail:
-      '6/6 Seals & Act 3 Trial 1 (OSI & Fiber) cleared! Check Side Quests or Completed archive while Prof. Vance preps Trials 2 (Firewalls) & 3 (Encryption)!',
+      'Blue Shield (6/6 Seals) & Act 3 Crucible Commendation earned! Check Side Quests or your Completed archive, or explore campus freely.',
     targetsByMap: {}
   };
 }

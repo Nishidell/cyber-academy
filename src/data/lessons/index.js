@@ -627,5 +627,89 @@ export const PRE_LESSONS = {
         takeaway: 'Never blindly reboot routers! Pinpoint the exact failing OSI floor first!'
       }
     ]
+  },
+
+  act3_firewall_gate: {
+    heading: 'ACT 3 CRUCIBLE // TRIAL 2: HOW FIREWALLS WORK',
+    slides: [
+      {
+        badge: 'TRIAL 2 BRIEFING 1 OF 3 - THE GATE BOUNCER & STATE STAMP',
+        title: 'Packet Filters, DMZ Isolation & Stateful Return Handstamps',
+        analogy:
+          'Picture a Firewall as a Campus Gate Bouncer checking every packet\'s IP address, Port number, and Stateful Return Handstamp! When a student requests a site outbound, a Stateful Firewall records it in its State Table so the reply walks right back in:',
+        visual: [
+          '  ALLOW CAMPUS -> Internal HTTPS (:443) & ESTABLISHED Stateful Replies',
+          '  ROUTE DMZ    -> Public guest websites (HTTP :80 / Visitor Kiosk)',
+          '  DROP SHIELD  -> Unsolicited external SSH (:22), Telnet (:23), Bot IPs'
+        ],
+        takeaway: 'DMZ isolates public servers; Stateful inspection lets verified replies return safely!'
+      },
+      {
+        badge: 'TRIAL 2 BRIEFING 2 OF 3 - FIRST-MATCH RULE ORDER',
+        title: 'Firewalls Read Top-to-Bottom (First-Match Wins!)',
+        analogy:
+          'The Gate Bouncer reads their clipboard from Rule #1 downward and STOPS at the very first matching line! If a broad ALLOW sits above a specific DENY, the attacker slips right past (a "shadowed rule"):',
+        visual: [
+          '  BAD:  #1 ALLOW ANY -> :443  (Bot matches #1 and sneaks in!)',
+          '        #2 DENY  BOT_IP       (Never reached - SHADOWED!)',
+          '  GOOD: #1 DENY  BOT_IP       (Specific block FIRST!)',
+          '        #2 ALLOW ANY -> :443  (Legit students allowed!)',
+          '        #4 DEFAULT DENY ALL   (Catch-all at VERY BOTTOM!)'
+        ],
+        takeaway: 'Always put specific DENY rules ABOVE broad ALLOW rules, and DEFAULT DENY at #4!'
+      },
+      {
+        badge: 'TRIAL 2 BRIEFING 3 OF 3 - LIVE INGRESS FILTERING (#108)',
+        title: 'Air Hockey Shield: Deflect Hostile Probes, Pass Valid HTTPS',
+        analogy:
+          'In Stage 3, your Firewall Shield defends the Campus Server Goal in real time! Deflect RED hostile probes (:22 SSH, :23 Telnet, SYN Flood) while stepping aside so GREEN encrypted HTTPS (:443) & ESTABLISHED replies enter safely:',
+        visual: [
+          '  RED PUCK   (:22 / :23 / SYN!)  -> Slide Shield to DEFLECT OUT!',
+          '  GREEN PUCK (:443 / ESTAB)      -> Move aside to PASS INTO GOAL!'
+        ],
+        takeaway: 'A great firewall blocks attacks WITHOUT breaking legitimate campus availability!'
+      }
+    ]
+  },
+
+  act3_crypto_vault: {
+    heading: 'ACT 3 CRUCIBLE // TRIAL 3: ENCRYPTION & DECRYPTION',
+    slides: [
+      {
+        badge: 'TRIAL 3 BRIEFING 1 OF 3 - ENCRYPTION IS KEY-REVERSIBLE',
+        title: 'Plaintext + Key = Ciphertext (Caesar #84 & XOR #87)',
+        analogy:
+          'Unlike one-way Hashing (which can never be reversed), Encryption is a TWO-WAY lock! With the right key, Ciphertext decrypts cleanly back to exact Plaintext. In XOR encryption, applying the exact same key twice restores the original bytes:',
+        visual: [
+          '  CAESAR:  "CYBER" + Shift 3  -> "FBEHU"  |  "FBEHU" - Shift 3 -> "CYBER"',
+          '  XOR:     (Byte ^ 0x2A) = Cipher Byte    |  (Cipher ^ 0x2A)   = Original!',
+          '  HASH:    "MyPass" -> SHA-256 Digest     |  ONE-WAY (Cannot reverse!)'
+        ],
+        takeaway: 'Encryption is two-way with a key; Hashing is one-way for passwords & integrity!'
+      },
+      {
+        badge: 'TRIAL 3 BRIEFING 2 OF 3 - SINGLE-KEY SAFE VS. PUBLIC PADLOCK',
+        title: 'Symmetric (AES) vs. Asymmetric (Public / Private Keys)',
+        analogy:
+          'Symmetric AES is like a single brass key safe: super fast for big files, but if you send the key over public Wi-Fi, a spy clones it! Asymmetric RSA works like an open Public Padlock + secret Private Key:',
+        visual: [
+          '  SYMMETRIC (AES):   1 Shared Key locks & unlocks (FAST for 2GB backups)',
+          '  ASYMMETRIC (RSA):  Anyone locks with VANCE\'S PUBLIC PADLOCK ->',
+          '                     ONLY VANCE\'S PRIVATE KEY can unlock it!'
+        ],
+        takeaway: 'Public Key snaps the padlock shut (encrypt); ONLY the matching Private Key opens it!'
+      },
+      {
+        badge: 'TRIAL 3 BRIEFING 3 OF 3 - HYBRID TLS & DIGITAL SIGNATURES',
+        title: 'How Real HTTPS Combines Both + Proving APK Authenticity',
+        analogy:
+          'Real HTTPS/TLS uses the best of both worlds (Hybrid Encryption): use the Public Padlock ONCE to safely pass a tiny AES Session Key past any spy, then encrypt the gigabyte stream with fast AES! And signing with a Private Key proves who authored a file:',
+        visual: [
+          '  HYBRID TLS:  1) Public Key sends AES Key -> 2) AES encrypts huge data!',
+          '  SIGNATURE:   Sign with PRIVATE Key -> Anyone verifies with PUBLIC Key!'
+        ],
+        takeaway: 'Passwords = Hash | Huge Files = AES | Safe Key Share = Public Key | Proof = Signature!'
+      }
+    ]
   }
 };

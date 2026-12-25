@@ -190,3 +190,290 @@ export const ACT3_OSI_DATA = {
     ]
   }
 };
+
+export const ACT3_FIREWALL_DATA = {
+  id: 'act3_firewall_gate',
+  flagKey: 'clearedAct3Firewall',
+  starKey: 'act3_firewall_gate',
+  title: 'Act 3 Trial 2: Firewall Gatekeeper & Rule Order',
+  locationLabel: 'SOC Command 2F (Firewall Console)',
+  // Stage 1 (#44 Conveyor Firewall): 6 traffic capsules sorted onto CAMPUS, DMZ, or DROP belts
+  conveyorPackets: [
+    {
+      id: 'pkt_https',
+      src: '10.2.8.14',
+      label: 'HTTPS :443',
+      stateTag: 'NEW TLS',
+      detail: 'Encrypted student login headed to the internal Campus Grade Portal.',
+      answer: 'campus',
+      okMsg: 'Routed to CAMPUS LAN! Encrypted HTTPS (:443) for internal portals is allowed.',
+      wrongHint: 'Policy says: Encrypted HTTPS :443 and Established Replies go to CAMPUS LAN!'
+    },
+    {
+      id: 'pkt_estab',
+      src: '198.51.100.7',
+      label: 'TCP :443',
+      stateTag: 'ESTABLISHED',
+      detail: 'Return reply packet carrying a valid Stateful Handstamp from a student\'s outbound request.',
+      answer: 'campus',
+      okMsg: 'Stateful pass to CAMPUS LAN! The Firewall State Table matched its outbound return handstamp.',
+      wrongHint: 'Notice the ESTABLISHED state handstamp! Stateful firewalls pass verified replies back to CAMPUS LAN!'
+    },
+    {
+      id: 'pkt_dmz_http',
+      src: '203.0.113.41',
+      label: 'HTTP :80',
+      stateTag: 'PUBLIC WEB',
+      detail: 'Outside visitor requesting the public Grand Showcase event schedule banner.',
+      answer: 'dmz',
+      okMsg: 'Isolated in DMZ! Public-facing guest web servers stay in the DMZ buffer zone, never internal LAN.',
+      wrongHint: 'Policy says: Public external web visitors (HTTP :80) belong strictly in the isolated DMZ!'
+    },
+    {
+      id: 'pkt_dmz_kiosk',
+      src: '192.0.2.88',
+      label: 'HTTPS :443',
+      stateTag: 'PUBLIC KIOSK',
+      detail: 'Guest web browser viewing the public Campus Visitor Map portal.',
+      answer: 'dmz',
+      okMsg: 'Isolated in DMZ! Keeping public visitor portals inside the DMZ protects internal student databases.',
+      wrongHint: 'External public visitor portals should be isolated inside the DMZ buffer zone!'
+    },
+    {
+      id: 'pkt_ssh_ext',
+      src: '203.0.113.99',
+      label: 'SSH :22',
+      stateTag: 'UNSOLICITED',
+      detail: 'Unknown external IP attempting direct root SSH login from the open Internet!',
+      answer: 'drop',
+      okMsg: 'DROPPED! Never expose raw inbound SSH (:22) directly to the open Internet!',
+      wrongHint: 'Policy says: Unsolicited external SSH (:22) and Telnet (:23) must always hit DROP SHIELD!'
+    },
+    {
+      id: 'pkt_telnet',
+      src: '198.51.100.66',
+      label: 'TELNET :23',
+      stateTag: 'PLAINTEXT',
+      detail: 'Legacy unencrypted Telnet probe scanning campus admin routers.',
+      answer: 'drop',
+      okMsg: 'DROPPED! Telnet (:23) sends passwords in plaintext and should always be blocked.',
+      wrongHint: 'Telnet (:23) is insecure plaintext remote access. Route it straight to DROP SHIELD!'
+    }
+  ],
+  // Stage 2 (First-Match Rule-Order Laser Debugger): 2 interactive rule-ordering puzzles
+  orderPuzzles: [
+    {
+      id: 'order_shadow',
+      title: 'PUZZLE 1 / 2: SHADOWED DENY RULE',
+      goal: 'Attacker IP 203.0.113.99 is slipping into Port 443 because ALLOW ANY sits above DENY! Reorder rules (First-Match Wins!) so specific DENY runs BEFORE broad ALLOW, and DEFAULT DENY stays at the bottom!',
+      initialRules: [
+        { id: 'r_allow_443', action: 'ALLOW', text: 'ANY -> HTTPS :443 (Web)', kind: 'allow' },
+        { id: 'r_deny_bot', action: 'DENY', text: '203.0.113.99 -> ANY (Bot IP)', kind: 'deny' },
+        { id: 'r_allow_est', action: 'ALLOW', text: 'ESTABLISHED Replies (Stateful)', kind: 'allow' },
+        { id: 'r_def_deny', action: 'DENY', text: 'DEFAULT DENY ALL (Catch-All)', kind: 'default' }
+      ],
+      testPacket: { label: '203.0.113.99 -> :443', wantRuleId: 'r_deny_bot' },
+      verify(rules) {
+        const idxBot = rules.findIndex((r) => r.id === 'r_deny_bot');
+        const idx443 = rules.findIndex((r) => r.id === 'r_allow_443');
+        const idxDef = rules.findIndex((r) => r.id === 'r_def_deny');
+        if (idxDef !== rules.length - 1) {
+          return {
+            ok: false,
+            hitIdx: idxDef,
+            msg: 'DEFAULT DENY ALL must sit at the VERY BOTTOM (#4), or it blocks every rule below it!'
+          };
+        }
+        if (idxBot > idx443) {
+          return {
+            ok: false,
+            hitIdx: idx443,
+            msg: 'SHADOWED! First-Match hit ALLOW ANY -> :443 first, letting 203.0.113.99 slip past! Move DENY 203.0.113.99 ABOVE ALLOW :443!'
+          };
+        }
+        return {
+          ok: true,
+          hitIdx: idxBot,
+          msg: 'First-Match nailed 203.0.113.99 at the specific DENY rule before ALLOW :443 ran!'
+        };
+      }
+    },
+    {
+      id: 'order_default_top',
+      title: 'PUZZLE 2 / 2: LOCKED-OUT CAMPUS PORTAL',
+      goal: 'Kai accidentally put DEFAULT DENY at Rule #1, blocking the entire campus! Move DEFAULT DENY to the very bottom (#4), and put DENY SSH :22 ABOVE broad allows so external SSH stays blocked!',
+      initialRules: [
+        { id: 'r_def_deny', action: 'DENY', text: 'DEFAULT DENY ALL (Catch-All)', kind: 'default' },
+        { id: 'r_allow_est', action: 'ALLOW', text: 'ESTABLISHED Replies (Stateful)', kind: 'allow' },
+        { id: 'r_allow_443', action: 'ALLOW', text: 'Campus -> HTTPS :443', kind: 'allow' },
+        { id: 'r_deny_ssh', action: 'DENY', text: 'External -> SSH :22', kind: 'deny' }
+      ],
+      testPacket: { label: 'Student -> :443', wantRuleId: 'r_allow_443' },
+      verify(rules) {
+        const idxDef = rules.findIndex((r) => r.id === 'r_def_deny');
+        const idxSsh = rules.findIndex((r) => r.id === 'r_deny_ssh');
+        const idx443 = rules.findIndex((r) => r.id === 'r_allow_443');
+        if (idxDef !== rules.length - 1) {
+          return {
+            ok: false,
+            hitIdx: idxDef,
+            msg: 'DEFAULT DENY ALL is still blocking rules below it! Move DEFAULT DENY ALL down to slot #4!'
+          };
+        }
+        if (idxSsh > idx443) {
+          return {
+            ok: false,
+            hitIdx: idx443,
+            msg: 'Keep specific DENY SSH :22 ABOVE your ALLOW rules for tight defense-in-depth!'
+          };
+        }
+        return {
+          ok: true,
+          hitIdx: idx443,
+          msg: 'Clean rule stack! Specific DENYs guard the top, ALLOWs serve students, and DEFAULT DENY seals #4!'
+        };
+      }
+    }
+  ],
+  guideCard: {
+    id: 'card_act3_firewall',
+    title: 'Act 3 Trial 2: Firewalls, Stateful Tables & Rule Order',
+    bullets: [
+      'First-Match Wins (Top-to-Bottom): Firewalls read rules from #1 downward and stop at the FIRST match. Always put specific DENY rules ABOVE broad ALLOW rules!',
+      'Implicit Default Deny: Always place DEFAULT DENY ALL at the very bottom so any traffic not explicitly allowed is automatically dropped.',
+      'Stateful Inspection ("Return Handstamp"): Stateful firewalls track outbound connections in a State Table so legitimate replies return safely while unsolicited inbound probes get dropped.',
+      'DMZ Segmentation: Place public-facing web/visitor servers in an isolated DMZ so an outside breach never touches internal Campus databases.'
+    ]
+  }
+};
+
+export const ACT3_CRYPTO_DATA = {
+  id: 'act3_crypto_vault',
+  flagKey: 'clearedAct3Crypto',
+  starKey: 'act3_crypto_vault',
+  title: 'Act 3 Trial 3: Encryption, Decryption & Padlock Vault',
+  locationLabel: 'Forensics Tower 2F (Signals Spectrum)',
+  // Stage 1A (#84 Caesar Dial): Pick 1 randomized Caesar intercept to spin back to English
+  caesarPuzzles: [
+    {
+      ciphertext: 'FBEHU VKLHOG',
+      shift: 3,
+      plaintext: 'CYBER SHIELD',
+      clue: 'Rotate backward (shift 3) until two familiar campus defense words appear!'
+    },
+    {
+      ciphertext: 'YDQFH WULDO',
+      shift: 3,
+      plaintext: 'VANCE TRIAL',
+      clue: 'Each letter shifted forward by 3 in the alphabet. Dial back to reveal the instructor\'s name!'
+    },
+    {
+      ciphertext: 'RSHQ YDXOW',
+      shift: 3,
+      plaintext: 'OPEN VAULT',
+      clue: 'Dial the alphabet wheel backward 3 steps to unlock the 2-word command!'
+    }
+  ],
+  // Stage 1B (#87 XOR Key Finder): Single-byte XOR hex intercept
+  xorPuzzles: [
+    {
+      plaintext: 'SECURE',
+      key: 0x2a,
+      keys: [0x11, 0x2a, 0x42, 0x55],
+      clue: 'XOR is symmetric: (Byte ^ Key) ^ Key = Original! Test each hex key until readable ASCII appears!'
+    },
+    {
+      plaintext: 'SHIELD',
+      key: 0x55,
+      keys: [0x14, 0x2a, 0x41, 0x55],
+      clue: 'Same XOR key locks AND unlocks the bytes! Pick the hex key that turns garbage into a 6-letter word!'
+    }
+  ],
+  // Stage 2 (Padlock Vault Live Wire - Animated Two-Desk Spy Scene)
+  padlockScenarios: [
+    {
+      id: 'pad_confidential',
+      title: 'ROUND 1 / 3: SEND SECRET PAST WI-FI SPY',
+      prompt: 'A Wi-Fi spy is sniffing the wire between you and Prof. Vance! Which key snaps the padlock shut so ONLY Prof. Vance can read your secret audit report?',
+      correctId: 'vance_pub',
+      options: [
+        { id: 'plain_shared', label: 'Send Shared AES Key Plaintext' },
+        { id: 'vance_pub', label: 'Lock with Vance\'s PUBLIC Key' },
+        { id: 'my_pub', label: 'Lock with YOUR Public Key' }
+      ],
+      okMsg: 'Spy bounced off! Anyone can snap Vance\'s open Public Padlock shut, and even the sender cannot reopen it!',
+      wrongHint: 'Never send a shared key in plaintext over open Wi-Fi, and locking with your own key means Vance cannot open it! Lock with VANCE\'S PUBLIC KEY!'
+    },
+    {
+      id: 'pad_decrypt',
+      title: 'ROUND 2 / 3: UNLOCK AT VANCE\'S DESK',
+      prompt: 'Your message box locked with Vance\'s Public Key arrives safely past the spy. Which key unlocks and decrypts it on Vance\'s desk?',
+      correctId: 'vance_priv',
+      options: [
+        { id: 'vance_pub', label: 'Vance\'s Public Key Again' },
+        { id: 'vance_priv', label: 'Vance\'s PRIVATE Key (Secret)' },
+        { id: 'no_key', label: 'No Key Needed (Base64)' }
+      ],
+      okMsg: 'Unlocked cleanly! In Asymmetric encryption, Public Key locks the padlock and ONLY the matching Private Key opens it!',
+      wrongHint: 'Public keys only snap the padlock shut (encrypt). ONLY the recipient\'s matching PRIVATE KEY can unlock (decrypt) it!'
+    },
+    {
+      id: 'pad_hybrid',
+      title: 'ROUND 3 / 3: HYBRID TLS (2GB LAB BACKUP)',
+      prompt: 'Asymmetric RSA is too slow for a giant 2GB backup, while Symmetric AES is super fast but needs safe key delivery. How does real HTTPS/TLS combine both?',
+      correctId: 'hybrid_tls',
+      options: [
+        { id: 'rsa_only', label: 'Encrypt all 2GB slowly with RSA only' },
+        { id: 'hash_only', label: 'Hash the 2GB backup with SHA-256' },
+        { id: 'hybrid_tls', label: 'Public Key sends AES Key -> AES locks 2GB' }
+      ],
+      okMsg: 'Hybrid TLS mastery! Asymmetric safely delivers the tiny Session Key once, then Symmetric AES encrypts the 2GB stream at full speed!',
+      wrongHint: 'Hashing is one-way (you could never recover the backup!), and RSA is too slow for 2GB. Real HTTPS uses Hybrid: Public Key sends AES Key, then AES encrypts the bulk data!'
+    }
+  ],
+  // Stage 3 (Crypto Bench Rapid Check): 4 real campus cases
+  benchCases: [
+    {
+      id: 'bench_hash',
+      title: 'STORE STUDENT PASSWORDS IN DB',
+      detail: 'The academy portal needs to verify logins without ever being able to decrypt or expose original student passwords.',
+      answer: 'hash',
+      okMsg: 'Salted Hash (SHA-256/Argon2)! Passwords must be one-way hashed, never reversibly encrypted.',
+      wrongHint: 'If you never want to reverse a secret back to plaintext (like stored passwords), pick SALTED HASH!'
+    },
+    {
+      id: 'bench_sym',
+      title: 'LOCK A 4GB LAB SERVER BACKUP',
+      detail: 'Encrypt a massive 4GB thesis archive resting on an internal offline vault drive at maximum speed.',
+      answer: 'sym',
+      okMsg: 'Symmetric AES-256! One secret key encrypts huge gigabyte files super fast.',
+      wrongHint: 'Bulk gigabyte encryption at high speed is the job of SYMMETRIC AES!'
+    },
+    {
+      id: 'bench_asym',
+      title: 'HAND OFF SESSION KEY OVER OPEN WI-FI',
+      detail: 'Two devices that have never met before need to establish a shared secret key across untrusted public Wi-Fi.',
+      answer: 'asym',
+      okMsg: 'Asymmetric Public Key! Solves the key-distribution problem safely even with eavesdroppers listening.',
+      wrongHint: 'Safely exchanging a secret key with someone over open Wi-Fi without pre-sharing a password needs ASYMMETRIC PUB!'
+    },
+    {
+      id: 'bench_sign',
+      title: 'PROVE CYBER ACADEMY APK IS GENUINE',
+      detail: 'Let every student\'s Android phone verify an update APK genuinely came from Cyber Academy and was not altered.',
+      answer: 'sign',
+      okMsg: 'Digital Signature! Signing with your Private Key lets anyone verify authenticity using your Public Key.',
+      wrongHint: 'Proving author identity and non-tampering (like signed Android APKs!) uses a DIGITAL SIGNATURE!'
+    }
+  ],
+  guideCard: {
+    id: 'card_act3_crypto',
+    title: 'Act 3 Trial 3: Encryption, Decryption & Public Padlocks',
+    bullets: [
+      'Encryption vs. Hashing: Encryption (Caesar, XOR, AES, RSA) is TWO-WAY and reversible with the right key. Hashing (SHA-256) is ONE-WAY (great for passwords & integrity, never decryptable).',
+      'Symmetric Encryption (AES): One shared key locks & unlocks. Super fast for gigabyte backups, but risky to share the key over open Wi-Fi.',
+      'Asymmetric Encryption (RSA / ECC): Hand out your open Public Padlock so anyone can lock messages to you; ONLY your Private Key unlocks them!',
+      'Hybrid TLS & Signatures: Real HTTPS uses Asymmetric Public Keys once to safely exchange a fast Symmetric AES Session Key. Signing with your Private Key proves authenticity!'
+    ]
+  }
+};

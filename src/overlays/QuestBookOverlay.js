@@ -722,6 +722,24 @@ class QuestBookOverlay {
         done: Boolean(flags.clearedAct3Osi && flags.reportedAct3Osi),
         active: Boolean(flags.startedAct3Crucible && (!flags.clearedAct3Osi || !flags.reportedAct3Osi)),
         stars: flags.clearedAct3Osi ? stars.act3_osi_tower || 3 : 0
+      },
+      {
+        act: 'ACT 3: THE CRUCIBLE',
+        title: 'Act 3 Trial 2: Firewall Gatekeeper & Rule Order',
+        loc: 'Dept 6: SOC Command 2F (Firewall Console)',
+        desc: 'Route LAN/DMZ/DROP packets (#44 Conveyor), fix First-Match shadowed rules, and deflect probes (#108 Air Hockey Filter).',
+        done: Boolean(flags.clearedAct3Firewall && flags.reportedAct3Firewall),
+        active: Boolean(flags.reportedAct3Osi && (!flags.clearedAct3Firewall || !flags.reportedAct3Firewall)),
+        stars: flags.clearedAct3Firewall ? stars.act3_firewall_gate || 3 : 0
+      },
+      {
+        act: 'ACT 3: THE CRUCIBLE',
+        title: 'Act 3 Finale: Encryption Vault & Commendation',
+        loc: 'Dept 5: Forensics 2F -> Academic Hall 3F',
+        desc: 'Crack Caesar (#84) & XOR (#87), defeat a Wi-Fi spy with Public/Private & Hybrid TLS padlocks, and earn Vance\'s Commendation!',
+        done: Boolean(flags.clearedAct3Crypto && flags.completedAct3Crucible),
+        active: Boolean(flags.reportedAct3Firewall && (!flags.clearedAct3Crypto || !flags.completedAct3Crucible)),
+        stars: flags.clearedAct3Crypto ? stars.act3_crypto_vault || 3 : 0
       }
     ];
 

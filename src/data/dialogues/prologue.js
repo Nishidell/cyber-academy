@@ -1486,7 +1486,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         setFlag: 'reportedAct3Osi',
         playSfx: 'seal',
         journalEntry:
-          'Act 3 Trial 1 Cleared! Reported OSI 7-Layer Encapsulation & Layer 1 Fiber Bend-Tap diagnostics to Prof. Vance on Academic Hall 3F.',
+          'Act 3 Trial 1 Cleared! Reported OSI 7-Layer Encapsulation & Layer 1 Fiber Bend-Tap diagnostics to Prof. Vance. Next: Trial 2 (Firewalls) upstairs in SOC Command 2F!',
         pages: [
           {
             speaker: 'PROF. VANCE',
@@ -1502,7 +1502,103 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'PROF. VANCE',
-            text: 'Catch your breath and review your new OSI Field Guide Card. Next up in The Crucible: Trial 2 (Firewalls & Rule Order) upstairs at SOC Command 2F, followed by Trial 3 (Encryption & Decryption) at Forensics 2F!'
+            text: 'Do not celebrate yet! Trial 2 is live right now upstairs at Dept 6: SOC Command 2F (at the Firewall & Purple Team Console). Sort gateway traffic, fix a shadowed First-Match firewall rule, and deflect live inbound probes!'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Oh, and {CRUSH} is waiting upstairs in SOC 2F too. Do not let them distract you from Rule #1 precedence. Move!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedAct3Firewall) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Trial 2 (How Firewalls Work) is live upstairs inside Dept 6: SOC Command 2F at the Purple Team Firewall Console.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Remember: Firewalls evaluate rules strictly TOP-TO-BOTTOM (First-Match Wins!), and DEFAULT DENY ALL belongs at the very bottom. Tap GO on your banner if you need the arrow!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.reportedAct3Firewall) {
+      return {
+        setFlag: 'reportedAct3Firewall',
+        playSfx: 'seal',
+        journalEntry:
+          'Act 3 Trial 2 Cleared! Reported Firewall Gatekeeper, First-Match Rule Order, & Air Hockey Filter results to Prof. Vance. Final Trial: Encryption & Decryption at Forensics Tower 2F!',
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Clean firewall log, {PLAYER}. You caught Kai\'s shadowed DENY rule before a single bot touched Port 443, isolated public web kiosks inside the DMZ, and kept stateful replies flowing.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Even {CRUSH} texted me saying your Air Hockey shield deflection looked effortless. Alright... one final trial stands between you and graduating my Crucible.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Trial 3 (Encryption, Decryption & Public Padlocks) is armed upstairs in Dept 5: Forensics & Signals Tower 2F at the Signals Spectrum Console!'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Spin the Caesar cipher wheel, crack a live XOR key, outsmart a Wi-Fi eavesdropper with Public/Private & Hybrid TLS padlocks, and report back to me here on 3F for your final verdict!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedAct3Crypto) {
+      return {
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Final Trial of Act 3! Head upstairs inside Dept 5: Forensics & Signals Tower 2F and inspect the Signals Spectrum Console.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Remember the padlock rule: Anyone can lock a box with your PUBLIC KEY, but ONLY your secret PRIVATE KEY can unlock it!'
+          }
+        ]
+      };
+    }
+
+    if (!flags.completedAct3Crucible) {
+      return {
+        setFlag: 'completedAct3Crucible',
+        playSfx: 'seal',
+        journalEntry:
+          'ACT 3 COMPLETE! Earned Prof. Vance\'s Crucible Commendation after mastering OSI 7-Layer Diagnostics, Firewall Rule Order & Stateful Filtering, and Symmetric/Asymmetric Encryption!',
+        pages: [
+          {
+            speaker: 'PROF. VANCE',
+            text: '...Stand at attention, {PLAYER}.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'You traced all 7 OSI layers down to a physical fiber bend-tap, rebuilt a live stateful firewall from top-to-bottom First-Match rules, and locked down an intercepted channel with Public-Key and Hybrid TLS encryption.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Three years ago I swore no student under my watch would ever panic or guess when a real network goes dark. Looking at your logs today... I finally feel like I can sleep easy.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Take this: the CRUCIBLE COMMENDATION. You did not just memorize answers for a shiny badge, {PLAYER}. You earned true defender discipline.'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Whoa... did Prof. Vance just smile?! Thank you, Professor! I will never forget checking L1 cables, Rule #1 order, and Public vs. Private keys!'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Do not tell Kai I smiled or I will assign both of you 500 firewall ACL audits! You can replay any Crucible console on Cafe 2F, SOC 2F, or Forensics 2F anytime. Dismissed, Defender!'
           }
         ]
       };
@@ -1512,11 +1608,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'PROF. VANCE',
-          text: 'Solid discipline on Trial 1, {PLAYER}. You can replay the OSI 7-Layer Signal Tower anytime on the Cafe 2F Router Rack to keep the 7 floors sharp.'
+          text: 'Welcome back, Crucible Graduate {PLAYER}. All 3 of your Act 3 Field Guide cards (OSI, Firewalls, & Encryption) are saved in your Cadet Phone.'
         },
         {
           speaker: 'PROF. VANCE',
-          text: 'I am configuring the live packet firewall rack upstairs in SOC Command 2F for Trial 2 next. Stay sharp!'
+          text: 'Feel free to replay Trial 1 (Cafe 2F Router), Trial 2 (SOC 2F Firewall Console), or Trial 3 (Forensics 2F Spectrum Console) anytime to keep your instincts razor-sharp!'
         }
       ]
     };
@@ -2280,6 +2376,38 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_mika_soc2f') {
+    if (flags.reportedAct3Osi && !flags.clearedAct3Firewall) {
+      return {
+        pages: [
+          {
+            speaker: 'MIKA',
+            text: 'Hey {PLAYER}! Heard you actually survived Prof. Vance\'s OSI Fiber trial without getting yelled at! Honestly, that might be harder than the whole Badge Trial!'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'I helped Vance wire the Firewall Console right beside me for Trial 2. Quick partner tip: firewalls read rules strictly TOP-TO-BOTTOM, so specific DENY rules always go ABOVE broad ALLOW rules!'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'Go crush that Conveyor Firewall and Air Hockey shield wave! I will be right here cheering you on!'
+          }
+        ]
+      };
+    }
+    if (flags.completedAct3Crucible) {
+      return {
+        pages: [
+          {
+            speaker: 'MIKA',
+            text: 'NO WAY, {PLAYER}! Prof. Vance actually awarded you the Crucible Commendation?! Kai told me Vance even cracked half a smile!'
+          },
+          {
+            speaker: 'MIKA',
+            text: 'From dorm check-in to Blue Shield Defender and Crucible Graduate... you really became the real deal, partner. Can\'t wait for whatever town or adventure opens next!'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -2382,6 +2510,23 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'purple_team_board') {
+    if (flags.reportedAct3Osi) {
+      return {
+        openTerminal: 'act3_firewall_gate',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[SOC 2F FIREWALL CONSOLE // PROF. VANCE CRUCIBLE NODE-02] Act 3 Trial 2: Conveyor Firewall (#44), First-Match Rule Order, & Air Hockey Filter (#108).'
+          },
+          {
+            speaker: 'CADET',
+            text: flags.clearedAct3Firewall
+              ? 'Booting up Prof. Vance\'s Firewall Gatekeeper console for another sharp practice run!'
+              : 'Time to prove my firewall mastery: sort LAN vs. DMZ vs. DROP, fix First-Match rule precedence, and deflect inbound probes!'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -2391,6 +2536,34 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'CADET',
           text: 'Awesome! Even after earning the Blue Shield License, there is always more cybersecurity to master!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'for_2f_spectrum') {
+    if (flags.reportedAct3Firewall) {
+      return {
+        openTerminal: 'act3_crypto_vault',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[FORENSICS 2F SPECTRUM CONSOLE // PROF. VANCE CRUCIBLE NODE-03] Act 3 Trial 3: Caesar Dial (#84), XOR Key Breaker (#87), & Padlock Vault Wire.'
+          },
+          {
+            speaker: 'CADET',
+            text: flags.clearedAct3Crypto
+              ? 'Opening Prof. Vance\'s Encryption & Padlock Vault console for another practice drill!'
+              : 'Final Trial of The Crucible! Let\'s spin the Caesar wheel, crack the XOR key, and outsmart the Wi-Fi spy with Public Padlocks!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[FORENSICS 2F SIGNALS SPECTRUM] RF & Cipher Analyzer standing by. Complete Act 3 Trial 2 (SOC 2F Firewalls) with Prof. Vance to unlock Trial 3: Encryption & Padlock Vault!'
         }
       ]
     };

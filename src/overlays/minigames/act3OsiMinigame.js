@@ -7,13 +7,13 @@ import { soundManager } from '../../systems/SoundManager.js';
 import { shuffleArray } from '../../utils/shuffle.js';
 
 const OSI_FLOORS = [
-  { layer: 7, code: 'L7', short: 'APP', name: 'Application', color: '#f472b6' },
-  { layer: 6, code: 'L6', short: 'PRES', name: 'Presentation', color: '#c084fc' },
-  { layer: 5, code: 'L5', short: 'SESS', name: 'Session', color: '#818cf8' },
-  { layer: 4, code: 'L4', short: 'TRANS', name: 'Transport', color: '#38bdf8' },
-  { layer: 3, code: 'L3', short: 'NET', name: 'Network', color: '#34d399' },
-  { layer: 2, code: 'L2', short: 'LINK', name: 'Data Link', color: '#fbbf24' },
-  { layer: 1, code: 'L1', short: 'PHYS', name: 'Physical', color: '#fb7185' }
+  { layer: 7, code: 'L7', short: 'APP', name: 'Application', role: 'HTTPS / Apps', color: '#f472b6' },
+  { layer: 6, code: 'L6', short: 'PRES', name: 'Presentation', role: 'TLS / Format', color: '#c084fc' },
+  { layer: 5, code: 'L5', short: 'SESS', name: 'Session', role: 'Handshake', color: '#818cf8' },
+  { layer: 4, code: 'L4', short: 'TRANS', name: 'Transport', role: 'TCP / Ports', color: '#38bdf8' },
+  { layer: 3, code: 'L3', short: 'NET', name: 'Network', role: 'IP / Router', color: '#34d399' },
+  { layer: 2, code: 'L2', short: 'LINK', name: 'Data Link', role: 'MAC / Switch', color: '#fbbf24' },
+  { layer: 1, code: 'L1', short: 'PHYS', name: 'Physical', role: 'Cable / Light', color: '#fb7185' }
 ];
 
 export class Act3OsiMinigame {
@@ -90,7 +90,7 @@ export class Act3OsiMinigame {
             ${opts
               .map(
                 (o) => `
-              <button type="button" class="arc-btn js-encap-btn js-tool-btn" data-id="${o.id}" style="font-size:10px;padding:7px 6px;min-height:36px;" ${this.encapDone ? 'disabled' : ''}>
+              <button type="button" class="arc-btn js-encap-btn js-tool-btn" data-id="${o.id}" style="font-size:10px;padding:7px 6px;min-height:36px;background:#101c33;border-color:#38bdf8;color:#ffffff;" ${this.encapDone ? 'disabled' : ''}>
                 ${o.label}
               </button>
             `
@@ -294,9 +294,9 @@ export class Act3OsiMinigame {
             <div class="mg-ticket-body">Someone bent the Cafe 2F fiber cable to tap light! Slide the optical probe until the dBm meter crashes into the RED light-loss dip, then lock the fault!</div>
           </div>
           <div class="js-fiber-slider-row" style="display:flex;align-items:center;gap:6px;margin-top:2px;">
-            <button type="button" class="arc-btn js-fib-left" style="padding:6px 10px;">-5m</button>
+            <button type="button" class="arc-btn is-nav js-fib-left" style="padding:6px 10px;flex:0 0 auto;">-5m</button>
             <input type="range" class="js-fib-range" min="4" max="96" value="${this.fiberCursor}" style="flex:1;accent-color:#38bdf8;" aria-label="Fiber cable distance meter" />
-            <button type="button" class="arc-btn js-fib-right" style="padding:6px 10px;">+5m</button>
+            <button type="button" class="arc-btn is-nav js-fib-right" style="padding:6px 10px;flex:0 0 auto;">+5m</button>
           </div>
         </div>
       </div>
@@ -530,7 +530,7 @@ export class Act3OsiMinigame {
       <div class="term-actions" style="flex-wrap:wrap;gap:4px;">
         ${OSI_FLOORS.map(
           (f) => `
-          <button type="button" class="arc-btn js-fault-layer js-tool-btn" data-layer="${f.layer}" style="padding:5px 7px;font-size:9.5px;border-color:${f.color};">
+          <button type="button" class="arc-btn js-fault-layer js-tool-btn" data-layer="${f.layer}" style="padding:5px 7px;font-size:9.5px;background:#101c33;color:#ffffff;border-color:${f.color};">
             ${f.code} ${f.short}
           </button>
         `
@@ -605,16 +605,20 @@ export class Act3OsiMinigame {
       ctx.fillText(fl.code, 22, y + 11);
 
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 9.5px monospace';
-      ctx.fillText(fl.name.toUpperCase(), 50, y + 11);
+      ctx.font = 'bold 9px monospace';
+      ctx.fillText(fl.name.toUpperCase(), 48, y + 11);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 8px monospace';
+      ctx.fillText(`(${fl.role})`, 146, y + 11);
 
       ctx.textAlign = 'right';
       if (fixed) {
         ctx.fillStyle = '#4ade80';
-        ctx.fillText('[VERIFIED OK]', w - 22, y + 11);
+        ctx.fillText('[VERIFIED]', w - 20, y + 11);
       } else {
-        ctx.fillStyle = blink ? '#facc15' : '#94a3b8';
-        ctx.fillText('[TAP TO INSPECT]', w - 22, y + 11);
+        ctx.fillStyle = blink ? '#facc15' : '#cbd5e1';
+        ctx.fillText('[TAP]', w - 20, y + 11);
       }
       ctx.textAlign = 'left';
     }

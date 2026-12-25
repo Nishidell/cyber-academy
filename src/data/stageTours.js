@@ -668,5 +668,131 @@ export const STAGE_TOURS = {
       title: 'OR TAP LAYER BUTTONS',
       text: 'You can also pick L1 through L7 down here to resolve all 4 campus outage tickets!'
     }
+  ],
+
+  // --- ACT 3: TRIAL 2 (FIREWALL GATEKEEPER) ---
+  act3_fw_conveyor: [
+    {
+      selector: '.js-fw-belt-cv',
+      prefer: 'right',
+      title: 'LIVE CONVEYOR FIREWALL (#44)',
+      text: 'Watch incoming packet capsules roll into the golden Scan Gate! You can tap the 3 glowing chutes directly or use the buttons below.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'PACKET BADGE & POLICY KEY',
+      text: 'Match the packet\'s port and state against the 3-line Policy Key: CAMPUS LAN, DMZ SANDBOX, or DROP SHIELD!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'ROUTE EACH PACKET',
+      text: 'Tap ALLOW CAMPUS, ROUTE DMZ, or DROP SHIELD down here to sort all 6 packets cleanly!'
+    }
+  ],
+  act3_fw_order: [
+    {
+      selector: '.js-fw-laser-cv',
+      prefer: 'right',
+      title: 'FIRST-MATCH LASER SCANNER',
+      text: 'Watch the test laser scan strictly from Rule #1 down to #4 and stop at the VERY FIRST matching rule!'
+    },
+    {
+      selector: '.js-rule-rack',
+      prefer: 'left',
+      title: 'DRAG & DROP TO REORDER',
+      text: 'Drag any rule row up or down (or tap two rows to swap) so specific DENY sits ABOVE broad ALLOW, with DEFAULT DENY at #4!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'FIRE TEST LASER',
+      text: 'Once your clipboard is ordered cleanly, tap FIRE TEST LASER down here to test First-Match!'
+    }
+  ],
+  act3_fw_hockey: [
+    {
+      selector: '.js-hockey-cv',
+      prefer: 'bottom',
+      title: 'AIR HOCKEY FILTER (#108)',
+      text: 'Drag directly across the rink to slide your Cyan Shield! Deflect RED probes (:22/:23/SYN) and let GREEN HTTPS/Replies score into the Campus Goal!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'OR USE LEFT / RIGHT BUTTONS',
+      text: 'You can also hold MOVE LEFT or MOVE RIGHT down here (or arrow keys) to steer your firewall paddle!'
+    }
+  ],
+
+  // --- ACT 3: TRIAL 3 (ENCRYPTION & PADLOCK VAULT) ---
+  act3_crypto_wheel: [
+    {
+      selector: '.js-caesar-cv',
+      prefer: 'right',
+      title: 'ROTATING CAESAR WHEEL (#84)',
+      text: 'Watch the inner blue alphabet ring spin and the decrypted text morph in real time as you change the shift!'
+    },
+    {
+      selector: '.js-caesar-ctrl',
+      prefer: 'left',
+      title: 'DIAL THE SHIFT KEY',
+      text: 'Drag the slider or tap -1 / +1 until clear English campus words turn green!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK PLAINTEXT',
+      text: 'Once readable English appears, tap LOCK PLAINTEXT down here to advance to XOR!'
+    }
+  ],
+  act3_crypto_xor: [
+    {
+      selector: '.js-xor-cv',
+      prefer: 'right',
+      title: 'LIVE XOR BYTE DECODER (#87)',
+      text: 'Every hex byte is XORed live with your chosen key (CIPHER ^ KEY = ASCII) right here!'
+    },
+    {
+      selector: '.js-xor-keys',
+      prefer: 'left',
+      title: 'TEST HEX KEY CHIPS',
+      text: 'Tap each hex key chip freely (previewing never costs a heart!) until a clean 6-letter English word turns green.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK XOR KEY',
+      text: 'Tap LOCK XOR KEY down here once you crack the readable ASCII word!'
+    }
+  ],
+  act3_crypto_padlock: [
+    {
+      selector: '.js-padlock-cv',
+      prefer: 'right',
+      title: 'LIVE WI-FI SPY WIRE',
+      text: 'Watch your locked box travel across the wire right past the Wi-Fi spy toward Prof. Vance\'s desk!'
+    },
+    {
+      selector: '.js-pad-opts',
+      prefer: 'left',
+      title: 'CHOOSE YOUR KEY STRATEGY',
+      text: 'Public Keys snap the padlock shut (encrypt), Private Keys unlock it, and Hybrid TLS combines Public Key + fast AES!'
+    }
+  ],
+  act3_crypto_bench: [
+    {
+      selector: '.js-bench-cv',
+      prefer: 'right',
+      title: 'CRYPTO SECURITY BENCH',
+      text: 'Each tool bay lists its exact role! Tap the matching bay directly on the canvas to solve all 4 campus cases.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'OR TAP TOOL BUTTONS',
+      text: 'You can also pick Salted Hash, Symmetric AES, Asymmetric Pub, or Digital Sign down here!'
+    }
   ]
 };

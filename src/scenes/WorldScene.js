@@ -19,7 +19,11 @@ import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
-import { ACT3_OSI_DATA } from '../data/chapters/act3_crucible.js';
+import {
+  ACT3_OSI_DATA,
+  ACT3_FIREWALL_DATA,
+  ACT3_CRYPTO_DATA
+} from '../data/chapters/act3_crucible.js';
 import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
@@ -2586,6 +2590,86 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       });
+      return;
+    }
+
+    if (terminalId === 'act3_firewall_gate') {
+      terminalOverlay.open({
+        mode: 'act3_firewall_gate',
+        getState: readState,
+        onAct3FirewallSolved: (stars = 3) => {
+          const flags = { ...(this.registry.get('storyFlags') || {}) };
+          flags.clearedAct3Firewall = true;
+          this.registry.set('storyFlags', flags);
+
+          const mastery = { ...(this.registry.get('masteryStars') || {}) };
+          mastery[ACT3_FIREWALL_DATA.starKey] = Math.max(
+            mastery[ACT3_FIREWALL_DATA.starKey] || 0,
+            stars
+          );
+          this.registry.set('masteryStars', mastery);
+
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(ACT3_FIREWALL_DATA.id)) {
+            puzzles.push(ACT3_FIREWALL_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(ACT3_FIREWALL_DATA.guideCard.id)) {
+            cardIds.push(ACT3_FIREWALL_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+
+          this.addJournalEntry(
+            'Act 3 Trial 2 Cleared! Completed Conveyor Firewall (#44), First-Match Rule Order, & Air Hockey Filter (#108) on SOC 2F. Report back to Prof. Vance on Academic Hall 3F!'
+          );
+          this.syncStoryNpcs();
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+      return;
+    }
+
+    if (terminalId === 'act3_crypto_vault') {
+      terminalOverlay.open({
+        mode: 'act3_crypto_vault',
+        getState: readState,
+        onAct3CryptoSolved: (stars = 3) => {
+          const flags = { ...(this.registry.get('storyFlags') || {}) };
+          flags.clearedAct3Crypto = true;
+          this.registry.set('storyFlags', flags);
+
+          const mastery = { ...(this.registry.get('masteryStars') || {}) };
+          mastery[ACT3_CRYPTO_DATA.starKey] = Math.max(
+            mastery[ACT3_CRYPTO_DATA.starKey] || 0,
+            stars
+          );
+          this.registry.set('masteryStars', mastery);
+
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(ACT3_CRYPTO_DATA.id)) {
+            puzzles.push(ACT3_CRYPTO_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(ACT3_CRYPTO_DATA.guideCard.id)) {
+            cardIds.push(ACT3_CRYPTO_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+
+          this.addJournalEntry(
+            'Act 3 Trial 3 Cleared! Completed Caesar Dial (#84), XOR Key Breaker (#87), Padlock Vault Wire, & Crypto Bench on Forensics 2F. Report to Prof. Vance on Academic Hall 3F for your Finale Commendation!'
+          );
+          this.syncStoryNpcs();
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
     }
   }
 
@@ -2992,8 +3076,51 @@ export class WorldScene extends Phaser.Scene {
       baseFlags.startedAct3Crucible = false;
       baseFlags.clearedAct3Osi = false;
       baseFlags.reportedAct3Osi = false;
+      baseFlags.clearedAct3Firewall = false;
+      baseFlags.reportedAct3Firewall = false;
+      baseFlags.clearedAct3Crypto = false;
+      baseFlags.completedAct3Crucible = false;
       targetMap = 'academic_3f';
       targetSpawn = 'from_elevator';
+    } else if (presetId === 'act3_t2') {
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      clearCh4();
+      clearCh5();
+      clearCh6();
+      baseFlags.startedAct3Crucible = true;
+      baseFlags.clearedAct3Osi = true;
+      baseFlags.reportedAct3Osi = true;
+      baseFlags.clearedAct3Firewall = false;
+      baseFlags.reportedAct3Firewall = false;
+      baseFlags.clearedAct3Crypto = false;
+      baseFlags.completedAct3Crucible = false;
+      puzzles.push(ACT3_OSI_DATA.id);
+      cardIds.push(ACT3_OSI_DATA.guideCard.id);
+      stars[ACT3_OSI_DATA.starKey] = 3;
+      targetMap = 'soc_2f';
+      targetSpawn = 'player_spawn';
+    } else if (presetId === 'act3_t3') {
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      clearCh4();
+      clearCh5();
+      clearCh6();
+      baseFlags.startedAct3Crucible = true;
+      baseFlags.clearedAct3Osi = true;
+      baseFlags.reportedAct3Osi = true;
+      baseFlags.clearedAct3Firewall = true;
+      baseFlags.reportedAct3Firewall = true;
+      baseFlags.clearedAct3Crypto = false;
+      baseFlags.completedAct3Crucible = false;
+      puzzles.push(ACT3_OSI_DATA.id, ACT3_FIREWALL_DATA.id);
+      cardIds.push(ACT3_OSI_DATA.guideCard.id, ACT3_FIREWALL_DATA.guideCard.id);
+      stars[ACT3_OSI_DATA.starKey] = 3;
+      stars[ACT3_FIREWALL_DATA.starKey] = 3;
+      targetMap = 'forensics_2f';
+      targetSpawn = 'player_spawn';
     }
 
     this.registry.set('storyFlags', baseFlags);

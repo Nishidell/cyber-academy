@@ -12,7 +12,11 @@ import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
-import { ACT3_OSI_DATA } from '../data/chapters/act3_crucible.js';
+import {
+  ACT3_OSI_DATA,
+  ACT3_FIREWALL_DATA,
+  ACT3_CRYPTO_DATA
+} from '../data/chapters/act3_crucible.js';
 import {
   SQL_101_DATA,
   SQL_QUEST_STORE,
@@ -34,6 +38,8 @@ import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
 import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
 import { Dept6SocMinigame } from './minigames/dept6SocMinigame.js';
 import { Act3OsiMinigame } from './minigames/act3OsiMinigame.js';
+import { Act3FirewallMinigame } from './minigames/act3FirewallMinigame.js';
+import { Act3CryptoMinigame } from './minigames/act3CryptoMinigame.js';
 import { SqlHelperMinigame } from './minigames/sqlHelperMinigame.js';
 import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
@@ -133,6 +139,24 @@ const MODE_META = {
     starKey: ACT3_OSI_DATA.starKey,
     victoryMsg:
       'Act 3 Trial 1 Clear! All 7 OSI layers encapsulated, Layer 1 fiber bend-tap pinned on the optical meter, and root-cause outages isolated! Return to Prof. Vance on Academic Hall 3F!'
+  },
+  act3_firewall_gate: {
+    title: 'Crucible // Trial 2: Firewall Gatekeeper & Rule Order',
+    chin: 'SOC COMMAND 2F // PROF. VANCE CRUCIBLE NODE-02',
+    sealId: null,
+    flagKey: ACT3_FIREWALL_DATA.flagKey,
+    starKey: ACT3_FIREWALL_DATA.starKey,
+    victoryMsg:
+      'Act 3 Trial 2 Clear! Conveyor gateway traffic sorted, First-Match shadowed rules repaired, and live Air Hockey probes deflected! Return to Prof. Vance on Academic Hall 3F to unlock Trial 3!'
+  },
+  act3_crypto_vault: {
+    title: 'Crucible // Trial 3: Encryption, Decryption & Padlock Vault',
+    chin: 'FORENSICS TOWER 2F // PROF. VANCE CRUCIBLE NODE-03',
+    sealId: null,
+    flagKey: ACT3_CRYPTO_DATA.flagKey,
+    starKey: ACT3_CRYPTO_DATA.starKey,
+    victoryMsg:
+      'Act 3 Trial 3 Clear! Caesar wheel decoded, XOR key cracked, Wi-Fi spy beaten with Public/Private & Hybrid TLS padlocks, and Crypto Bench verified! Return to Prof. Vance on Academic Hall 3F for your Commendation!'
   },
   sql_101_basics: {
     title: 'ArchivesSQL // SQL 101: Library Database Basics',
@@ -716,6 +740,132 @@ const STAGE_GUIDES = {
         text: 'Tap directly on the matching floor in the 7-layer tower (or the buttons at the bottom) to verify root cause!'
       }
     ]
+  },
+  act3_fw_conveyor: {
+    title: 'HOW TO PLAY // CONVEYOR FIREWALL (#44)',
+    goal: 'Sort 6 incoming network packets onto CAMPUS LAN, DMZ SANDBOX, or DROP SHIELD!',
+    steps: [
+      {
+        num: '1',
+        badge: 'CHECK POLICY KEY',
+        badgeCls: 'is-info',
+        text: 'Read the incoming packet badge (port & state) and compare against the 3-line Policy Key.'
+      },
+      {
+        num: '2',
+        badge: 'ROUTE THE BELT',
+        badgeCls: 'is-safe',
+        text: 'Tap ALLOW CAMPUS, ROUTE DMZ, or DROP SHIELD (or tap the glowing chutes on the canvas)!'
+      }
+    ]
+  },
+  act3_fw_order: {
+    title: 'HOW TO PLAY // FIRST-MATCH RULE ORDER',
+    goal: 'Fix shadowed firewall rules so Top-to-Bottom First-Match evaluation works properly!',
+    steps: [
+      {
+        num: '1',
+        badge: 'DRAG & DROP RULES',
+        badgeCls: 'is-warn',
+        text: 'Drag any rule row up or down (or tap two rows to swap) so specific DENY sits ABOVE broad ALLOW, with DEFAULT DENY at #4.'
+      },
+      {
+        num: '2',
+        badge: 'FIRE TEST LASER',
+        badgeCls: 'is-safe',
+        text: 'Tap FIRE TEST LASER at the bottom to watch the packet scan Rule #1 -> #4 and verify First-Match!'
+      }
+    ]
+  },
+  act3_fw_hockey: {
+    title: 'HOW TO PLAY // AIR HOCKEY FILTER (#108)',
+    goal: 'Deflect RED exploit probes with your shield paddle while letting GREEN HTTPS/Replies pass!',
+    steps: [
+      {
+        num: '1',
+        badge: 'DRAG OR MOVE SHIELD',
+        badgeCls: 'is-info',
+        text: 'Drag directly across the rink (or hold MOVE LEFT / MOVE RIGHT) to slide your Cyan Firewall Shield.'
+      },
+      {
+        num: '2',
+        badge: 'BLOCK RED, PASS GREEN',
+        badgeCls: 'is-safe',
+        text: 'Bounce RED SSH/Telnet/SYN probes back out; move aside so GREEN HTTPS & Established replies enter the goal!'
+      }
+    ]
+  },
+  act3_crypto_wheel: {
+    title: 'HOW TO PLAY // CAESAR CIPHER WHEEL (#84)',
+    goal: 'Spin the golden alphabet wheel until scrambled ciphertext shifts back into readable English!',
+    steps: [
+      {
+        num: '1',
+        badge: 'SPIN THE WHEEL',
+        badgeCls: 'is-info',
+        text: 'Slide the range bar or tap -1 / +1 to rotate the inner alphabet ring and watch live text morph.'
+      },
+      {
+        num: '2',
+        badge: 'LOCK PLAINTEXT',
+        badgeCls: 'is-safe',
+        text: 'When crisp English campus words turn green, tap LOCK PLAINTEXT at the bottom!'
+      }
+    ]
+  },
+  act3_crypto_xor: {
+    title: 'HOW TO PLAY // XOR KEY BREAKER (#87)',
+    goal: 'Test hex XOR keys until the scrambled byte stream unlocks into a readable 6-letter word!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP HEX KEY CHIPS',
+        badgeCls: 'is-info',
+        text: 'Tap each 1-byte key (0x11, 0x2A, 0x42, 0x55) to preview CIPHER ^ KEY = ASCII live on the canvas.'
+      },
+      {
+        num: '2',
+        badge: 'LOCK XOR KEY',
+        badgeCls: 'is-safe',
+        text: 'Once the 6 boxes turn green with a clear English word, tap LOCK XOR KEY at the bottom!'
+      }
+    ]
+  },
+  act3_crypto_padlock: {
+    title: 'HOW TO PLAY // PADLOCK VAULT WIRE',
+    goal: 'Outsmart the live Wi-Fi spy using Public Keys, Private Keys, and Hybrid TLS!',
+    steps: [
+      {
+        num: '1',
+        badge: 'REMEMBER PADLOCK RULE',
+        badgeCls: 'is-info',
+        text: 'Public Key = open padlock anyone can snap shut (encrypt). Private Key = secret pocket key that unlocks it!'
+      },
+      {
+        num: '2',
+        badge: 'PICK SECURE ACTION',
+        badgeCls: 'is-safe',
+        text: 'Tap the right key strategy to watch your locked box zip safely past the Wi-Fi spy!'
+      }
+    ]
+  },
+  act3_crypto_bench: {
+    title: 'HOW TO PLAY // CRYPTO SECURITY BENCH',
+    goal: 'Match 4 real campus security jobs to the right cryptographic tool!',
+    steps: [
+      {
+        num: '1',
+        badge: 'READ ROLE TAGS',
+        badgeCls: 'is-info',
+        text: 'Each bench bay displays its exact job: One-Way Password, Fast 1-Key Bulk, Public Padlock, or Private Key Proof.'
+      },
+      {
+        num: '2',
+        badge: 'TAP MATCHING BAY',
+        badgeCls: 'is-safe',
+        text: 'Tap directly on the matching bay on the canvas (or the buttons below) to clear all 4 cases!'
+      }
+    ]
   }
 };
 
@@ -757,7 +907,14 @@ const STAGE_HINTS = {
   sql_quest_fair_safe: 'CONCEPT HINT (1♥): Inspect search_logs with WHERE query_text LIKE \'%OR%\', and pick Parameterized Queries (?) so user input never becomes SQL code!',
   act3_osi_encap: 'CONCEPT HINT (1♥): Bottom-to-top mnemonic: "Please Do Not Throw Sausage Pizza Away" (1 Physical, 2 Data Link, 3 Network, 4 Transport, 5 Session, 6 Presentation, 7 Application)!',
   act3_osi_fiber: 'CONCEPT HINT (1♥): Sweep the optical probe slowly from left to right until the blue wave crashes below the red -10 dBm line and turns RED, then hit LOCK!',
-  act3_osi_fault: 'CONCEPT HINT (1♥): Cable/Light = L1 Physical | Switch/MAC = L2 Data Link | IP/Gateway = L3 Network | TCP Port 443 = L4 Transport | TLS Encryption = L6 Presentation!'
+  act3_osi_fault: 'CONCEPT HINT (1♥): Cable/Light = L1 Physical | Switch/MAC = L2 Data Link | IP/Gateway = L3 Network | TCP Port 443 = L4 Transport | TLS Encryption = L6 Presentation!',
+  act3_fw_conveyor: 'CONCEPT HINT (1♥): Internal HTTPS :443 & ESTABLISHED replies -> CAMPUS | Public HTTP :80 / Guest Kiosks -> DMZ | External SSH :22 & Telnet :23 -> DROP!',
+  act3_fw_order: 'CONCEPT HINT (1♥): Top-to-Bottom First-Match rule: Specific DENY rules go ABOVE broad ALLOW rules, and DEFAULT DENY ALL always goes at #4 (very bottom)!',
+  act3_fw_hockey: 'CONCEPT HINT (1♥): Slide your Cyan Firewall Shield under RED pucks (:22 SSH, :23 Telnet, SYN Flood) to bounce them out, and move aside for GREEN HTTPS / ESTAB pucks!',
+  act3_crypto_wheel: 'CONCEPT HINT (1♥): Slide the shift bar one step at a time until Shift -3 turns the gibberish into two real English campus words!',
+  act3_crypto_xor: 'CONCEPT HINT (1♥): Tap each of the 4 hex keys (trying keys never costs a heart!) until the 6 output letters turn green with a real English word, then tap LOCK!',
+  act3_crypto_padlock: 'CONCEPT HINT (1♥): Lock with VANCE\'S PUBLIC KEY so only VANCE\'S PRIVATE KEY unlocks it; for 2GB backups use Hybrid TLS (Public Key sends AES Key -> AES locks 2GB)!',
+  act3_crypto_bench: 'CONCEPT HINT (1♥): Passwords = Salted Hash | 4GB Backup = Symmetric AES | Open Wi-Fi Key Handoff = Asymmetric Public Key | Signed APK Proof = Digital Signature!'
 };
 
 const TERMINAL_CSS = `
@@ -3885,6 +4042,8 @@ class TerminalOverlay {
     this.onDept5Solved = null;
     this.onDept6Solved = null;
     this.onAct3OsiSolved = null;
+    this.onAct3FirewallSolved = null;
+    this.onAct3CryptoSolved = null;
     this.onSqlQuestSolved = null;
 
     this.games = {
@@ -3900,6 +4059,8 @@ class TerminalOverlay {
       dept5_forensics: new Dept5ForensicsMinigame(),
       dept6_soc_command: new Dept6SocMinigame(),
       act3_osi_tower: new Act3OsiMinigame(),
+      act3_firewall_gate: new Act3FirewallMinigame(),
+      act3_crypto_vault: new Act3CryptoMinigame(),
       sql_101_basics: new SqlHelperMinigame('sql_101_basics'),
       sql_quest_store: new SqlHelperMinigame('sql_quest_store'),
       sql_quest_post: new SqlHelperMinigame('sql_quest_post'),
@@ -4060,6 +4221,8 @@ class TerminalOverlay {
     onDept5Solved,
     onDept6Solved,
     onAct3OsiSolved,
+    onAct3FirewallSolved,
+    onAct3CryptoSolved,
     onSqlQuestSolved,
     onClose
   }) {
@@ -4081,6 +4244,8 @@ class TerminalOverlay {
     this.onDept5Solved = onDept5Solved;
     this.onDept6Solved = onDept6Solved;
     this.onAct3OsiSolved = onAct3OsiSolved || null;
+    this.onAct3FirewallSolved = onAct3FirewallSolved || null;
+    this.onAct3CryptoSolved = onAct3CryptoSolved || null;
     this.onSqlQuestSolved = onSqlQuestSolved || null;
     this.onClose = onClose || null;
 
@@ -4439,6 +4604,10 @@ class TerminalOverlay {
           this.onDept6Solved(this.earnedStars);
         } else if (this.mode === 'act3_osi_tower' && typeof this.onAct3OsiSolved === 'function') {
           this.onAct3OsiSolved(this.earnedStars);
+        } else if (this.mode === 'act3_firewall_gate' && typeof this.onAct3FirewallSolved === 'function') {
+          this.onAct3FirewallSolved(this.earnedStars);
+        } else if (this.mode === 'act3_crypto_vault' && typeof this.onAct3CryptoSolved === 'function') {
+          this.onAct3CryptoSolved(this.earnedStars);
         } else if (meta?.isSqlQuest && typeof this.onSqlQuestSolved === 'function') {
           this.onSqlQuestSolved(this.mode, this.earnedStars);
         }

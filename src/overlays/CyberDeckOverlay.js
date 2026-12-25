@@ -2799,6 +2799,8 @@ class CyberDeckOverlay {
                  <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch6">CH 6: SOC FINALE</button>
                  <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all6">ALL CLEAR (6/6 BLUE SHIELD) -&gt; SOC 2F</button>
                  <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="act3">ACT 3: PROF. VANCE CRUCIBLE (ACADEMIC 3F)</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="act3_t2">ACT 3 T2: FIREWALLS</button>
+                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="act3_t3">ACT 3 T3: CRYPTO</button>
                </div>
              </div>`
           : ''
