@@ -474,5 +474,135 @@ export const STAGE_TOURS = {
       title: 'UNMASK PHANTOM PACKET',
       text: 'Tap SUBMIT FINAL SOC REPORT down here to earn your 6th Seal and trigger the finale reveal!'
     }
+  ],
+
+  // --- METRO ARCHIVES COZY SQL HELPER QUESTS (PREREQUISITE SQL 101 + 3 ERRANDS) ---
+  sql_101_select: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'LIBRARY HELPER GOAL',
+      text: 'Read Archivist Iris\'s request here. Tap SCHEMA in the top right anytime to inspect table and column names!'
+    },
+    {
+      selector: '.sql-editor-box',
+      prefer: 'bottom',
+      title: 'TAP CHIPS OR TYPE SQL',
+      text: 'Tap SQL chips to assemble your query cleanly with zero mobile keyboard clutter, or tap TYPE SQL to write by hand!'
+    },
+    {
+      selector: '.sql-result-box',
+      prefer: 'top',
+      title: 'LIVE DATABASE RESULTS',
+      text: 'Tap RUN QUERY to see real library rows appear right here. Exploring queries never costs a heart!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'RUN & VERIFY CONTROLS',
+      text: 'Use CLEAR to reset, RUN QUERY to preview results, and VERIFY STAGE when your output matches Iris\'s request!'
+    }
+  ],
+  sql_101_where: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'FILTER WITH WHERE & AND',
+      text: 'Combine two filters using WHERE ... AND ... so only matching Cyber books that are available appear!'
+    },
+    {
+      selector: '.sql-editor-box',
+      prefer: 'bottom',
+      title: 'TEXT QUOTES IN CHIPS',
+      text: 'Notice text values like \'Cyber\' and \'YES\' use single quotes. Tap UNDO if you want to remove the last chip!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'PREVIEW THEN VERIFY',
+      text: 'Tap RUN QUERY to confirm exactly 3 open Cyber books appear, then tap VERIFY STAGE!'
+    }
+  ],
+  sql_101_order: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'SORT & PICK THE #1 BOOK',
+      text: 'Use ORDER BY with DESC (highest first) and LIMIT 1 to spotlight the single top-rated book!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'COMPLETE SQL 101',
+      text: 'Run your sorted query and tap VERIFY & FINISH to earn your SQL Basics Guide Card and unlock Errand #1!'
+    }
+  ],
+  sql_quest_store: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'BYTE MART RESTOCK ERRAND',
+      text: 'Query store_inventory for low-stock Drinks (< 5), then inspect the suppliers table to find who delivers it!'
+    },
+    {
+      selector: '.sql-editor-box',
+      prefer: 'bottom',
+      title: 'EXPLORE FREELY',
+      text: 'Run as many queries as you want across both tables (tap SCHEMA to see all column names). Exploring never costs a heart!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'SEND THE RESTOCK ORDER',
+      text: 'Once you know the drink and supplier from your SQL results, tap SUBMIT REPORT down here!'
+    }
+  ],
+  sql_quest_post: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'POST OFFICE PARCEL JOIN',
+      text: 'Use JOIN ... ON to snap parcels and students together by student_id, then filter with WHERE!'
+    },
+    {
+      selector: '.sql-result-box',
+      prefer: 'top',
+      title: 'INSPECT JOINED ROWS',
+      text: 'Your joined table shows both the parcel item and the student\'s dorm_room side by side!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'SEND PICKUP SLIP',
+      text: 'Once you find the owner and dorm room, tap SEND PICKUP SLIP down here to complete Errand #2!'
+    }
+  ],
+  sql_quest_fair_group: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'TALLY SIGNUPS WITH GROUP BY',
+      text: 'Use SELECT club, COUNT(*) with GROUP BY club to count how many students signed up for each booth!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'VERIFY CLUB TALLY',
+      text: 'Tap RUN QUERY to check all 4 club totals, then tap VERIFY TALLY to move to Stage 2!'
+    }
+  ],
+  sql_quest_fair_safe: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'INSPECT SEARCH LOGS WITH LIKE',
+      text: 'Filter search_logs using LIKE \'%OR%\' (or rows_returned > 10) to spot the quirky input that dumped 99 rows!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'PATCH THE SEARCH BOX',
+      text: 'After checking the log row, tap PATCH SEARCH BOX down here to pick the safe SQL fix and finish Errand #3!'
+    }
   ]
 };

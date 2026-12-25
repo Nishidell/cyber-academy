@@ -92,7 +92,11 @@ export function createDefaultSave() {
         inspectedWifiNotice2F: false,
         clearedCafe2fWifiQuest: false,
         sawMikaAtTower: false,
-        unmaskedPhantomPacket: false
+        unmaskedPhantomPacket: false,
+        clearedSql101: false,
+        clearedSqlQuest1: false,
+        clearedSqlQuest2: false,
+        clearedSqlQuest3: false
       }
     },
     reviewer: {

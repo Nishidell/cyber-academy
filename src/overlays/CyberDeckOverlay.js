@@ -109,7 +109,7 @@ const WORLD_SECTORS = [
     gridRow: 1,
     short: 'WEST ST',
     name: 'University West Street',
-    desc: 'Off-Campus District: Gymnasium & Cyber Expo, Metro Archives (SQL Detective), Defense Annex, & Byte Mart.',
+    desc: 'Off-Campus District: Gymnasium & Cyber Expo, Metro Archives (SQL Helper Desk), Defense Annex, & Byte Mart.',
     maps: ['west_street', 'west_gymnasium', 'west_archives', 'west_annex'],
     mainTarget: { mapKey: 'west_street', spawn: 'from_south', label: 'WEST STREET' },
     subTargets: [

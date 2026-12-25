@@ -17,10 +17,12 @@ import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
+import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
 import { terminalOverlay } from '../overlays/TerminalOverlay.js';
+import { sqlHubOverlay } from '../overlays/SqlHubOverlay.js';
 import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
@@ -918,6 +920,7 @@ export class WorldScene extends Phaser.Scene {
     const overlayActive =
       cyberDeck.isOpen ||
       terminalOverlay.isOpen ||
+      sqlHubOverlay.isOpen ||
       tutorialOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
@@ -1414,6 +1417,9 @@ export class WorldScene extends Phaser.Scene {
       }
       if (dialogue.openTerminal) {
         this.openTerminal(dialogue.openTerminal);
+      }
+      if (dialogue.openSqlHub) {
+        this.openSqlHub();
       }
       if (dialogue.openWardrobe) {
         this.openWardrobe();
@@ -2243,7 +2249,54 @@ export class WorldScene extends Phaser.Scene {
           }
         }
       });
+      return;
     }
+
+    if (ALL_SQL_QUESTS[terminalId]) {
+      const sqlQuest = ALL_SQL_QUESTS[terminalId];
+      terminalOverlay.open({
+        mode: terminalId,
+        getState: readState,
+        onSqlQuestSolved: (solvedId, stars = 3) => {
+          const q = ALL_SQL_QUESTS[solvedId] || sqlQuest;
+          const flags = { ...(this.registry.get('storyFlags') || {}), [q.flagKey]: true };
+          this.registry.set('storyFlags', flags);
+          recordStars(q.starKey, stars);
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(q.id)) {
+            puzzles.push(q.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          if (q.guideCard?.id) {
+            const cardIds = this.registry.get('unlockedGuideCards') || [];
+            if (!cardIds.includes(q.guideCard.id)) {
+              cardIds.push(q.guideCard.id);
+              this.registry.set('unlockedGuideCards', cardIds);
+              this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+            }
+          }
+          if (q.journalEntry) {
+            this.addJournalEntry(q.journalEntry);
+          }
+          this.syncStoryNpcs();
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
+    }
+  }
+
+  openSqlHub() {
+    touchControls.reset();
+    sqlHubOverlay.open({
+      getState: () => ({
+        storyFlags: this.registry.get('storyFlags') || {},
+        masteryStars: this.registry.get('masteryStars') || {}
+      }),
+      onLaunchQuest: (questId) => {
+        this.openTerminal(questId);
+      }
+    });
   }
 
   persistSave(showToast = false, overridePlayer = null) {
@@ -2315,6 +2368,7 @@ export class WorldScene extends Phaser.Scene {
       this.cutscene?.isPlaying ||
       this.dialogueBox?.isOpen ||
       terminalOverlay.isOpen ||
+      sqlHubOverlay.isOpen ||
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||

@@ -12,6 +12,12 @@ import { DEPT3_DATA } from '../data/chapters/dept3_arcade_merch.js';
 import { DEPT4_DATA } from '../data/chapters/dept4_ai_robotics.js';
 import { DEPT5_DATA } from '../data/chapters/dept5_forensics.js';
 import { DEPT6_DATA } from '../data/chapters/dept6_soc_command.js';
+import {
+  SQL_101_DATA,
+  SQL_QUEST_STORE,
+  SQL_QUEST_POST,
+  SQL_QUEST_FAIR
+} from '../data/chapters/sqlHelperQuests.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
@@ -26,6 +32,7 @@ import { Dept3WebMinigame } from './minigames/dept3WebMinigame.js';
 import { Dept4AiMinigame } from './minigames/dept4AiMinigame.js';
 import { Dept5ForensicsMinigame } from './minigames/dept5ForensicsMinigame.js';
 import { Dept6SocMinigame } from './minigames/dept6SocMinigame.js';
+import { SqlHelperMinigame } from './minigames/sqlHelperMinigame.js';
 import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
 
@@ -115,6 +122,46 @@ const MODE_META = {
     sealId: DEPT6_DATA.sealId,
     victoryMsg:
       'SIEM triaged, Red-String Correlation Board locked, and Phantom Packet unmasked! SOC Seal (#6/6) earned & Field Guide Card #6 unlocked! Talk to Dean Vera now for the Reveal & Blue Shield Ceremony!'
+  },
+  sql_101_basics: {
+    title: 'ArchivesSQL // SQL 101: Library Database Basics',
+    chin: 'METRO ARCHIVES // SQL TRAINING DESK',
+    sealId: null,
+    flagKey: SQL_101_DATA.flagKey,
+    starKey: SQL_101_DATA.starKey,
+    isSqlQuest: true,
+    victoryMsg:
+      'SQL 101 Complete! You mastered SELECT, WHERE, ORDER BY, and LIMIT, unlocked the SQL 101 Field Guide Card, and opened Errand #1 (Byte Mart Snack Restock) on the SQL Helper PC!'
+  },
+  sql_quest_store: {
+    title: 'ArchivesSQL // Errand #1: Byte Mart Snack Restock',
+    chin: 'METRO ARCHIVES // NEIGHBORHOOD SQL DESK',
+    sealId: null,
+    flagKey: SQL_QUEST_STORE.flagKey,
+    starKey: SQL_QUEST_STORE.starKey,
+    isSqlQuest: true,
+    victoryMsg:
+      'Byte Mart restock order sent! GreenLeaf Tea Mill is delivering fresh TLS Matcha Lattes at 7AM, and Errand #2 (Post Office Parcel Match) is now unlocked!'
+  },
+  sql_quest_post: {
+    title: 'ArchivesSQL // Errand #2: Post Office Parcel Match',
+    chin: 'METRO ARCHIVES // NEIGHBORHOOD SQL DESK',
+    sealId: null,
+    flagKey: SQL_QUEST_POST.flagKey,
+    starKey: SQL_QUEST_POST.starKey,
+    isSqlQuest: true,
+    victoryMsg:
+      'Pickup slip dispatched to Sora Tan at Dorm 2F-204! Your INNER JOIN saved the fragile Glass Lens Kit, and Errand #3 (Club Fair & Safe Search) is now unlocked!'
+  },
+  sql_quest_fair: {
+    title: 'ArchivesSQL // Errand #3: Club Fair & Safe Search',
+    chin: 'METRO ARCHIVES // NEIGHBORHOOD SQL DESK',
+    sealId: null,
+    flagKey: SQL_QUEST_FAIR.flagKey,
+    starKey: SQL_QUEST_FAIR.starKey,
+    isSqlQuest: true,
+    victoryMsg:
+      'All 4 Metro Archives SQL Quests Complete! Robotics Club got extra chairs, Retro Arcade\'s search box is protected with Parameterized Queries (?), and the SQL Helper Pro Field Guide Card is unlocked!'
   }
 };
 
@@ -616,7 +663,14 @@ const STAGE_HINTS = {
   dept5_chef: 'CONCEPT HINT (1♥): Trailing "==" padding + reversible with ZERO secret key = classic Base64 Encoding (not encryption or one-way hashing)!',
   dept6_siem: 'CONCEPT HINT (1♥): Scheduled maintenance (Ticket #402), verified backups, and 1x typos are BENIGN. Only the unapproved PhantomCrew-Run/1.0 script is a TRUE LEAD!',
   dept6_board: 'CONCEPT HINT (1♥): Pair identical anchors! Match MAC AA:42:7C -> DHCP Lease, Study Annex 09:41 -> Badge Log, and PhantomCrew-Run/1.0 -> Red-Team Memo!',
-  dept6_report: 'CONCEPT HINT (1♥): Escalate Study Annex PC #04, attribute strictly via correlated MAC + Badge + UA, and preserve logs while hardening sloppy configs!'
+  dept6_report: 'CONCEPT HINT (1♥): Escalate Study Annex PC #04, attribute strictly via correlated MAC + Badge + UA, and preserve logs while hardening sloppy configs!',
+  sql_101_select: 'CONCEPT HINT (1♥): List just the two columns separated by a comma: SELECT title, shelf FROM books',
+  sql_101_where: 'CONCEPT HINT (1♥): Combine both filters with AND and wrap text in quotes: WHERE category = \'Cyber\' AND available = \'YES\'',
+  sql_101_order: 'CONCEPT HINT (1♥): Sort highest rating first with ORDER BY rating DESC, then keep only row #1 with LIMIT 1!',
+  sql_quest_store: 'CONCEPT HINT (1♥): Filter store_inventory with WHERE category = \'Drinks\' AND stock < 5 ORDER BY stock ASC, then query SELECT * FROM suppliers to match SUP-3!',
+  sql_quest_post: 'CONCEPT HINT (1♥): Combine tables with FROM parcels JOIN students ON parcels.student_id = students.student_id WHERE status = \'HOLD\' AND fragile = \'YES\'!',
+  sql_quest_fair_group: 'CONCEPT HINT (1♥): Tally each club with SELECT club, COUNT(*) FROM club_signups GROUP BY club ORDER BY COUNT(*) DESC!',
+  sql_quest_fair_safe: 'CONCEPT HINT (1♥): Inspect search_logs with WHERE query_text LIKE \'%OR%\', and pick Parameterized Queries (?) so user input never becomes SQL code!'
 };
 
 const TERMINAL_CSS = `
@@ -2197,6 +2251,483 @@ const TERMINAL_CSS = `
     gap: 4px;
   }
 }
+/* Cozy Offline SQL Workbench (Clean Light/White Studio Default, Zero border-left) */
+.term-screen.is-sql-light {
+  background: #ffffff;
+  border-color: #94a3b8;
+  box-shadow: none;
+}
+.term-screen.is-sql-light::after {
+  display: none;
+}
+.term-screen.is-sql-light .term-os-bar {
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+}
+.term-screen.is-sql-light .term-os-title {
+  color: #0f172a;
+}
+.term-screen.is-sql-light .term-heart.is-empty {
+  color: #cbd5e1;
+}
+.term-screen.is-sql-light .term-help-btn {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #d97706;
+}
+.term-screen.is-sql-light .term-help-btn:hover {
+  background: #fde68a;
+}
+.term-screen.is-sql-light .term-hint-btn {
+  color: #475569;
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+.term-screen.is-sql-light .term-hint-btn.is-unlocked {
+  color: #0f172a;
+  background: #facc15;
+  border-color: #ca8a04;
+}
+.term-screen.is-sql-light .term-close-btn {
+  color: #b91c1c;
+  background: #ffffff;
+  border-color: #ef4444;
+}
+.term-screen.is-sql-light .term-close-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+.term-screen.is-sql-light .term-nav {
+  background: #f8fafc;
+  border-bottom: 1px solid #cbd5e1;
+}
+.term-screen.is-sql-light .term-tab {
+  color: #334155;
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+.term-screen.is-sql-light .term-tab:hover {
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+.term-screen.is-sql-light .term-tab.is-active {
+  color: #0369a1;
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+}
+.term-screen.is-sql-light .term-skip-btn {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #d97706;
+}
+.term-screen.is-sql-light .term-notice-slot {
+  background: #ffffff;
+}
+.term-screen.is-sql-light .term-feedback {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.term-screen.is-sql-light .term-feedback.is-ok {
+  background: #ecfdf5;
+  border-color: #16a34a;
+  color: #166534;
+}
+.term-screen.is-sql-light .term-body {
+  background: #ffffff;
+  color: #0f172a;
+}
+.term-screen.is-sql-light .term-footer-slot {
+  background: #f8fafc;
+  border-top: 1px solid #cbd5e1;
+}
+.term-screen.is-sql-light .mg-stage-bar {
+  color: #0369a1;
+}
+.term-screen.is-sql-light .mg-mini-btn {
+  color: #0f172a;
+  background: #ffffff;
+  border-color: #94a3b8;
+}
+.term-screen.is-sql-light .mg-mini-btn:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+.term-screen.is-sql-light .les-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+}
+.term-screen.is-sql-light .les-title {
+  color: #0f172a;
+}
+.term-screen.is-sql-light .les-analogy {
+  color: #1e293b;
+}
+.term-screen.is-sql-light .les-visual {
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  color: #0369a1;
+  font-weight: 700;
+}
+.term-screen.is-sql-light .les-takeaway {
+  color: #15803d;
+}
+.term-screen.is-sql-light .les-dot {
+  background: #cbd5e1;
+}
+.term-screen.is-sql-light .les-dot.is-active {
+  background: #0284c7;
+}
+.term-screen.is-sql-light .mg-end-card {
+  background: #f0fdf4;
+  border: 2px solid #16a34a;
+}
+.term-screen.is-sql-light .mg-end-card.is-fail {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+.term-screen.is-sql-light .mg-end-title {
+  color: #15803d;
+}
+.term-screen.is-sql-light .mg-end-card.is-fail .mg-end-title {
+  color: #b91c1c;
+}
+.term-screen.is-sql-light .mg-end-stars {
+  color: #d97706;
+}
+.term-screen.is-sql-light .mg-end-msg {
+  color: #0f172a;
+}
+.sql-mg-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+}
+.sql-top-bar {
+  gap: 6px;
+  margin-bottom: 0;
+}
+.sql-bar-tools {
+  display: flex;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sql-tool-btn {
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  font-weight: 900;
+  color: #0369a1;
+  background: #ffffff;
+  border: 1px solid #0284c7;
+  border-radius: 5px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+.sql-tool-btn:hover {
+  background: #e0f2fe;
+}
+.sql-tool-btn.is-active {
+  color: #ffffff;
+  background: #0284c7;
+  border-color: #0369a1;
+}
+.sql-goal-box {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+  flex-shrink: 0;
+}
+.sql-editor-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 6px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.sql-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  padding: 5px 7px;
+  min-height: 30px;
+}
+.sql-preview-text {
+  flex: 1;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0f172a;
+  word-break: break-word;
+  line-height: 1.3;
+}
+.sql-preview-text.is-placeholder {
+  color: #64748b;
+  font-weight: 600;
+}
+.sql-undo-btn {
+  flex-shrink: 0;
+  font-family: var(--font-pixel);
+  font-size: 9px;
+  font-weight: 900;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #d97706;
+  border-radius: 4px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+.sql-undo-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.sql-chip-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.sql-chip {
+  font-family: var(--font-pixel);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+.sql-chip:hover {
+  filter: brightness(0.95);
+}
+.sql-chip.is-kw {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+}
+.sql-chip.is-tbl {
+  background: #eef2ff;
+  border-color: #6366f1;
+  color: #3730a3;
+}
+.sql-chip.is-col {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #047857;
+}
+.sql-chip.is-val {
+  background: #fffbeb;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+.sql-chip.is-op {
+  background: #f1f5f9;
+  border-color: #64748b;
+  color: #0f172a;
+}
+.sql-raw-input {
+  width: 100%;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #ffffff;
+  border: 2px solid #0284c7;
+  border-radius: 5px;
+  padding: 6px 8px;
+  resize: none;
+  outline: none;
+}
+.sql-raw-tip {
+  font-size: 9.5px;
+  color: #334155;
+}
+.sql-result-box {
+  flex: 1;
+  min-height: 70px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  overflow: auto;
+  padding: 5px 6px;
+}
+.sql-empty-state {
+  font-size: 10.5px;
+  color: #334155;
+  padding: 8px 6px;
+  text-align: center;
+  line-height: 1.4;
+}
+.sql-err-state {
+  font-size: 10.5px;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-radius: 5px;
+  padding: 7px 8px;
+  line-height: 1.4;
+}
+.sql-res-meta {
+  font-size: 9px;
+  font-weight: 900;
+  color: #15803d;
+  margin-bottom: 4px;
+  letter-spacing: 0.4px;
+}
+.sql-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  color: #0f172a;
+}
+.sql-table th {
+  position: sticky;
+  top: 0;
+  background: #f1f5f9;
+  color: #0369a1;
+  text-align: left;
+  padding: 4px 6px;
+  border-bottom: 2px solid #cbd5e1;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.sql-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #0f172a;
+  white-space: nowrap;
+}
+.sql-table tr:nth-child(even) td {
+  background: #f8fafc;
+}
+.sql-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 145;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  font-family: var(--font-pixel);
+  color: #0f172a;
+}
+.sql-modal-card {
+  width: min(540px, 95vw);
+  max-height: 90vh;
+  background: #ffffff;
+  border: 2px solid #0284c7;
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.45);
+}
+.sql-modal-title {
+  font-family: var(--font-pixel-head);
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #0369a1;
+  letter-spacing: 0.4px;
+}
+.sql-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  overflow-y: auto;
+}
+.sql-modal-foot {
+  display: flex;
+  gap: 7px;
+  justify-content: flex-end;
+  padding-top: 6px;
+  border-top: 1px solid #cbd5e1;
+}
+.sql-modal-foot .mg-mini-btn {
+  color: #0f172a;
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+.sql-schema-card {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.sql-schema-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  margin-bottom: 5px;
+}
+.sql-schema-head strong {
+  color: #3730a3;
+}
+.sql-schema-head span {
+  font-size: 9.5px;
+  color: #475569;
+}
+.sql-schema-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.sql-schema-col {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #10b981;
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.sql-rep-q {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 7px 9px;
+}
+.sql-rep-prompt {
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+.sql-rep-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sql-opt-btn {
+  font-family: var(--font-pixel);
+  font-size: 10px;
+  font-weight: 700;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  padding: 6px 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.sql-opt-btn.is-picked {
+  background: #e0f2fe;
+  border: 2px solid #0284c7;
+  color: #0369a1;
+}
 `;
 
 class TerminalOverlay {
@@ -2231,6 +2762,7 @@ class TerminalOverlay {
     this.onDept4Solved = null;
     this.onDept5Solved = null;
     this.onDept6Solved = null;
+    this.onSqlQuestSolved = null;
 
     this.games = {
       cyber101_access: new Cyber101AccessMinigame(),
@@ -2243,7 +2775,11 @@ class TerminalOverlay {
       dept3_web_inspector: new Dept3WebMinigame(),
       dept4_ai_guardrail: new Dept4AiMinigame(),
       dept5_forensics: new Dept5ForensicsMinigame(),
-      dept6_soc_command: new Dept6SocMinigame()
+      dept6_soc_command: new Dept6SocMinigame(),
+      sql_101_basics: new SqlHelperMinigame('sql_101_basics'),
+      sql_quest_store: new SqlHelperMinigame('sql_quest_store'),
+      sql_quest_post: new SqlHelperMinigame('sql_quest_post'),
+      sql_quest_fair: new SqlHelperMinigame('sql_quest_fair')
     };
   }
 
@@ -2294,6 +2830,7 @@ class TerminalOverlay {
     `;
     document.body.appendChild(this.backdrop);
 
+    this.screenEl = this.backdrop.querySelector('.term-screen');
     this.titleEl = this.backdrop.querySelector('.term-os-title');
     this.heartsEl = this.backdrop.querySelector('.term-hearts');
     this.hintBtnEl = this.backdrop.querySelector('.js-hint-btn');
@@ -2356,8 +2893,9 @@ class TerminalOverlay {
   getBestStars() {
     const state = this.getState ? this.getState() : { masteryStars: {} };
     const meta = MODE_META[this.mode];
-    if (!meta?.sealId) return this.earnedStars;
-    return state.masteryStars?.[meta.sealId] || this.earnedStars || 3;
+    const key = meta?.sealId || meta?.starKey;
+    if (!key) return this.earnedStars;
+    return state.masteryStars?.[key] || this.earnedStars || 3;
   }
 
   open({
@@ -2375,6 +2913,7 @@ class TerminalOverlay {
     onDept4Solved,
     onDept5Solved,
     onDept6Solved,
+    onSqlQuestSolved,
     onClose
   }) {
     this.init();
@@ -2394,6 +2933,7 @@ class TerminalOverlay {
     this.onDept4Solved = onDept4Solved;
     this.onDept5Solved = onDept5Solved;
     this.onDept6Solved = onDept6Solved;
+    this.onSqlQuestSolved = onSqlQuestSolved || null;
     this.onClose = onClose || null;
 
     this.lessonSlide = 0;
@@ -2656,6 +3196,8 @@ class TerminalOverlay {
           this.onDept5Solved(this.earnedStars);
         } else if (this.mode === 'dept6_soc_command' && typeof this.onDept6Solved === 'function') {
           this.onDept6Solved(this.earnedStars);
+        } else if (meta?.isSqlQuest && typeof this.onSqlQuestSolved === 'function') {
+          this.onSqlQuestSolved(this.mode, this.earnedStars);
         }
         this.isDrillMode = false;
         this.notice = null;
@@ -2671,6 +3213,7 @@ class TerminalOverlay {
     const meta = MODE_META[this.mode] || MODE_META.dept1_terminal;
     const solved = this.isModeAlreadySolved();
 
+    this.screenEl?.classList.toggle('is-sql-light', Boolean(meta.isSqlQuest));
     this.titleEl.textContent = meta.title;
     this.chinLabelEl.textContent = meta.chin;
 
@@ -2929,7 +3472,7 @@ class TerminalOverlay {
     this.bodyEl.innerHTML = `
       <div class="mg-end-card">
         <div class="mg-end-title">MISSION VERIFIED - ${rankLabel}</div>
-        ${meta.sealId ? `<div class="mg-end-stars">${starText}</div>` : ''}
+        ${meta.sealId || meta.starKey ? `<div class="mg-end-stars">${starText}</div>` : ''}
         <div class="mg-end-msg">${meta.victoryMsg}</div>
         <div class="term-actions" style="justify-content:center;">
           <button type="button" class="term-done-close-btn js-close">CLOSE MONITOR</button>

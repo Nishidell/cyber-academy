@@ -19,7 +19,7 @@ export const WEST_SPEAKER_COLORS = {
 let konbiniIdx = 0;
 const KONBINI_ITEMS = [
   'Grabbed a warm [HASH-BROWN ONIGIRI] from Byte Mart! Clerk whispers: "Prof. Vance buys black coffee here at 5 AM every morning."',
-  'Grabbed a chilled [TLS MATCHA LATTE]! Clerk grins: "Archivist Iris at Metro Library is looking for sharp cadets to crack cold SQL cases!"',
+  'Grabbed a chilled [TLS MATCHA LATTE]! Clerk grins: "Our receipt printer jammed today! Archivist Iris at Metro Library is helping sort our drink restock sheet with SQL!"',
   'Grabbed a pack of [ZERO-TRUST RAMEN]! Clerk says: "The Gymnasium Cyber Expo across the street lets you drill one topic at a time!"'
 ];
 
@@ -128,7 +128,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         },
         {
           speaker: 'JULES',
-          text: 'Check out the Fitness Gymnasium for focused single-topic study booths, or cross over to Metro Archives for SQL detective cases!'
+          text: 'Check out the Fitness Gymnasium for focused single-topic study booths, or cross over to Metro Archives to try the cozy SQL Helper Desk!'
         }
       ]
     };
@@ -263,55 +263,91 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
     };
   }
 
-  // --- METRO ARCHIVES & PUBLIC LIBRARY (SQL DETECTIVE WING) ---
+  // --- METRO ARCHIVES & PUBLIC LIBRARY (COZY SQL HELPER WING) ---
   if (targetName === 'npc_archivist_iris') {
+    const sqlCount =
+      (flags.clearedSql101 ? 1 : 0) +
+      (flags.clearedSqlQuest1 ? 1 : 0) +
+      (flags.clearedSqlQuest2 ? 1 : 0) +
+      (flags.clearedSqlQuest3 ? 1 : 0);
+
+    if (sqlCount >= 4) {
+      return {
+        pages: [
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'You cleared all 4 SQL Helper Quests, {PLAYER}! Byte Mart has fresh Matcha Lattes, Sora got her fragile lens kit, and the Club Fair ran without a single glitch!'
+          },
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'Whenever we open new neighborhood facilities up north, I am calling you first! Feel free to replay any errand on the SQL Helper PC anytime.'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedSql101) {
+      return {
+        pages: [
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'Welcome to Metro Archives & Public Library, {PLAYER}! Quiet study stacks on the west, and our sunny Neighborhood SQL Helper Desk right here on the east!'
+          },
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'Byte Mart, the Campus Post Office, and the Club Fair all send us spreadsheets when they need quick data help. New to SQL? No worries at all!'
+          },
+          {
+            speaker: 'ARCHIVIST IRIS',
+            text: 'Start with our quick prerequisite quest "SQL 101: Library Database Basics" at the Archive Stacks or the SQL Helper PC, and I will teach you SELECT, WHERE, and ORDER BY step by step!'
+          }
+        ]
+      };
+    }
+
     return {
       pages: [
         {
           speaker: 'ARCHIVIST IRIS',
-          text: 'Welcome to Metro Archives & Public Library, {PLAYER}! Quiet stacks on the west, and our brand-new SQL Detective Desk right here on the east.'
+          text: `Great work on SQL so far, {PLAYER}! You have finished ${sqlCount} of 4 Metro Archives SQL Helper Quests!`
         },
         {
           speaker: 'ARCHIVIST IRIS',
-          text: 'Every campus badge swipe, Wi-Fi login, and checkout sits inside structured tables. Real threat hunters use SQL (SELECT, WHERE, JOIN, GROUP BY) to pinpoint culprits!'
-        },
-        {
-          speaker: 'ARCHIVIST IRIS',
-          text: 'Check the SQL Detective PC or Evidence Board to see the 3 upcoming investigation cases and their prerequisites!'
+          text: 'Hop onto the SQL Helper PC right beside me to pick your next neighborhood errand (Byte Mart Store, Campus Post Office, or Club Fair Portal)!'
         }
       ]
     };
   }
 
   if (targetName === 'sql_detective_terminal') {
-    const req1 = hasBootcamp ? '[X]' : '[ ]';
-    const req2 = hasIdentitySeal ? '[X]' : '[ ]';
-    const req3 = hasWebSeal ? '[X]' : '[ ]';
+    const doneCount =
+      (flags.clearedSql101 ? 1 : 0) +
+      (flags.clearedSqlQuest1 ? 1 : 0) +
+      (flags.clearedSqlQuest2 ? 1 : 0) +
+      (flags.clearedSqlQuest3 ? 1 : 0);
     return {
+      openSqlHub: true,
       pages: [
         {
           speaker: 'SYSTEM',
-          text: 'SQL DETECTIVE ENGINE v1.0 (Phase C Module): Touch-First SQL Query Builder + Live Campus Database.'
-        },
-        {
-          speaker: 'SYSTEM',
-          text: `CASE PREREQUISITES: Case 1 (SELECT/WHERE): ${req1} Act 1 Bootcamp | Case 2 (JOIN Logs): ${req2} Dept 1 Seal | Case 3 (GROUP BY & SQLi): ${req3} Dept 3 Web Seal.`
+          text: `METRO ARCHIVES SQL HELPER PC (${doneCount}/4 Quests Cleared): Opening the live SQL Quest Desk!`
         }
       ]
     };
   }
 
   if (targetName === 'sql_case_board') {
+    const q0 = flags.clearedSql101 ? '[X]' : '[ ]';
+    const q1 = flags.clearedSqlQuest1 ? '[X]' : '[ ]';
+    const q2 = flags.clearedSqlQuest2 ? '[X]' : '[ ]';
+    const q3 = flags.clearedSqlQuest3 ? '[X]' : '[ ]';
     return {
       playSfx: 'page',
+      openSqlHub: true,
       pages: [
         {
           speaker: 'SYSTEM',
-          text: 'OPEN METRO ARCHIVE CASES: #01 The Missing Robotics GPU (Easy) | #02 The Cloned Keycard Midnight Swipe (Medium) | #03 The Tampered Gradebook Injection (Hard).'
-        },
-        {
-          speaker: 'CADET',
-          text: 'Querying real tables to narrow suspects down to one culprit? That is going to be awesome!'
+          text: `NEIGHBORHOOD SQL BOARD: ${q0} SQL 101 (Prereq) | ${q1} Byte Mart Restock | ${q2} Post Office Parcels | ${q3} Club Fair & Safe Search.`
         }
       ]
     };
@@ -320,10 +356,11 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   if (targetName === 'archives_stacks') {
     return {
       playSfx: 'page',
+      openTerminal: 'sql_101_basics',
       pages: [
         {
-          speaker: 'SYSTEM',
-          text: 'ARCHIVES REFERENCE: "SELECT name FROM students WHERE dorm = \'1F\'" retrieves matching rows; "JOIN" links two tables by a shared ID!'
+          speaker: 'ARCHIVIST IRIS',
+          text: 'Opening the Library Catalog Practice Desk (SQL 101: SELECT, WHERE, ORDER BY & LIMIT)!'
         }
       ]
     };

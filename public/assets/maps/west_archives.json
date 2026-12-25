@@ -2786,7 +2786,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "SQL DETECTIVE PC"
+              "value": "SQL HELPER PC"
             }
           ]
         },
@@ -2804,7 +2804,7 @@
             {
               "name": "label",
               "type": "string",
-              "value": "CASE EVIDENCE BOARD"
+              "value": "SQL ERRAND BOARD"
             }
           ]
         },

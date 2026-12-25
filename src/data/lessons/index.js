@@ -453,5 +453,134 @@ export const PRE_LESSONS = {
         takeaway: 'Verify -> Correlate -> Escalate with evidence -> Fix the root cause!'
       }
     ]
+  },
+
+  sql_101_basics: {
+    heading: 'SQL 101 // LIBRARY DATABASE BASICS (PREREQUISITE)',
+    slides: [
+      {
+        badge: 'SQL BASICS 1 OF 3 - TABLES & SELECT',
+        title: 'Databases Are Just Organized Digital Spreadsheets',
+        analogy:
+          'Picture Metro Archives\' book catalog as a neat spreadsheet called "books". Each horizontal ROW is one book, and each vertical COLUMN is one detail (title, category, shelf, rating). SQL lets you ask the spreadsheet instant questions!',
+        visual: [
+          '  SELECT title, shelf FROM books',
+          '  -> Pulls ONLY the title & shelf columns from every row in books!',
+          '  -> Use * (SELECT * FROM books) when you want ALL columns.'
+        ],
+        takeaway: 'SELECT picks the columns you want; FROM names the table to read!'
+      },
+      {
+        badge: 'SQL BASICS 2 OF 3 - WHERE & AND',
+        title: 'WHERE Filters Rows Like a Smart Sieve',
+        analogy:
+          'Instead of scrolling past hundreds of rows by hand, add WHERE to keep ONLY the records that match your rule. Need two rules at once? Connect them with AND! Remember to wrap text words in single quotes like \'Cyber\'.',
+        visual: [
+          '  SELECT title FROM books',
+          '  WHERE category = \'Cyber\' AND available = \'YES\'',
+          '  -> Keeps only books that are BOTH Cyber AND currently available!'
+        ],
+        takeaway: 'WHERE filters rows; use single quotes for text (\'YES\') and plain numbers for math!'
+      },
+      {
+        badge: 'SQL BASICS 3 OF 3 - ORDER BY & LIMIT',
+        title: 'Sort Top Results with ORDER BY & LIMIT',
+        analogy:
+          'Want the highest-rated book or lowest-stock snack at the very top? ORDER BY sorts your rows (DESC = highest first, ASC = lowest first). Add LIMIT 1 at the end to keep only the #1 winner!',
+        visual: [
+          '  SELECT title, rating FROM books ORDER BY rating DESC LIMIT 1',
+          '  -> Sorts 4.9 -> 4.8 -> 4.7 and returns ONLY the top 1 book!'
+        ],
+        takeaway: 'ORDER BY sorts (ASC/DESC), and LIMIT trims to the top N rows!'
+      }
+    ]
+  },
+
+  sql_quest_store: {
+    heading: 'SQL ERRAND #1 // BYTE MART SNACK RESTOCK',
+    slides: [
+      {
+        badge: 'STORE HELPER 1 OF 2 - NUMBER FILTERS',
+        title: 'Comparing Numbers with < and Sorting Low-to-High',
+        analogy:
+          'Byte Mart across West Street has both Snacks and Drinks in their "store_inventory" table. You can compare numeric columns directly using < (less than) and sort with ORDER BY stock ASC so the emptiest shelf sits right at row #1!',
+        visual: [
+          '  SELECT item_name, stock, supplier_id FROM store_inventory',
+          '  WHERE category = \'Drinks\' AND stock < 5 ORDER BY stock ASC'
+        ],
+        takeaway: 'Numbers do NOT use quotes (stock < 5), and ASC puts the smallest number first!'
+      },
+      {
+        badge: 'STORE HELPER 2 OF 2 - LOOKING UP A SECOND TABLE',
+        title: 'Follow the Supplier ID to the Suppliers Table',
+        analogy:
+          'Each product row stores a short supplier_id (like SUP-3) instead of repeating phone numbers on every snack! Once you spot the lowest-stock drink\'s supplier_id, query the "suppliers" table to get their company name and phone number.',
+        visual: [
+          '  1. Query store_inventory -> find the lowest-stock Drink & its supplier_id',
+          '  2. Query suppliers       -> look up that supplier_id\'s company & phone',
+          '  3. Tap SUBMIT REPORT     -> send Byte Mart\'s fresh morning restock order!'
+        ],
+        takeaway: 'Run as many exploratory SQL queries as you like, then confirm your findings in the report!'
+      }
+    ]
+  },
+
+  sql_quest_post: {
+    heading: 'SQL ERRAND #2 // POST OFFICE PARCEL MATCH',
+    slides: [
+      {
+        badge: 'POST OFFICE 1 OF 2 - WHY WE JOIN TABLES',
+        title: 'INNER JOIN Connects Two Tables by a Shared ID Badge',
+        analogy:
+          'The Campus Post Office keeps package info in "parcels" (parcel_id, student_id, item, fragile, status) while dorm rooms live in "students" (student_id, name, dorm_room). INNER JOIN snaps both sheets side-by-side wherever student_id matches!',
+        visual: [
+          '  SELECT name, dorm_room, item',
+          '  FROM parcels JOIN students ON parcels.student_id = students.student_id',
+          '  WHERE status = \'HOLD\' AND fragile = \'YES\''
+        ],
+        takeaway: 'JOIN table2 ON table1.shared_id = table2.shared_id combines matching rows cleanly!'
+      },
+      {
+        badge: 'POST OFFICE 2 OF 2 - MISSION GOAL',
+        title: 'Match the Fragile Package on Hold to Its Student',
+        analogy:
+          'Watch out: there is a non-fragile hoodie on HOLD and a fragile vinyl record still IN_TRANSIT! Combine JOIN with WHERE status = \'HOLD\' AND fragile = \'YES\' to pinpoint the exact student and dorm room in one query!',
+        visual: [
+          '  STEP 1: Run a JOIN query combining parcels and students on student_id.',
+          '  STEP 2: Filter for status = \'HOLD\' AND fragile = \'YES\'.',
+          '  STEP 3: Tap SEND PICKUP SLIP to notify the lucky student!'
+        ],
+        takeaway: 'Tap SCHEMA anytime to check table column names without guessing!'
+      }
+    ]
+  },
+
+  sql_quest_fair: {
+    heading: 'SQL ERRAND #3 // CLUB FAIR & SAFE SEARCH',
+    slides: [
+      {
+        badge: 'CLUB FAIR 1 OF 2 - GROUP BY & COUNT(*)',
+        title: 'Counting Rows Per Category with GROUP BY',
+        analogy:
+          'Imagine sorting 9 Club Fair signup slips into neat stacks by club name and counting each stack! GROUP BY club makes one stack per club, and COUNT(*) counts how many students are in each stack.',
+        visual: [
+          '  SELECT club, COUNT(*) FROM club_signups',
+          '  GROUP BY club ORDER BY COUNT(*) DESC',
+          '  -> Shows the busiest club right at the top so it gets extra chairs!'
+        ],
+        takeaway: 'GROUP BY buckets matching rows together; COUNT(*) tallies each bucket!'
+      },
+      {
+        badge: 'CLUB FAIR 2 OF 2 - LIKE SEARCH & SAFE QUERIES',
+        title: 'Partial Text Search (LIKE) & Preventing SQL Injection',
+        analogy:
+          'In Stage 2, a booth search box accidentally returned 99 rows! Use LIKE \'%OR%\' (where % matches any text before/after) to inspect search_logs. Why did "\' OR \'1\'=\'1" break the box? Because raw string gluing mixed user text with SQL code!',
+        visual: [
+          '  UNSAFE: "SELECT * FROM booths WHERE name = \'" + input + "\'"',
+          '  SAFE:   "SELECT * FROM booths WHERE name = ?"  (Parameterized Query!)'
+        ],
+        takeaway: 'Always use Parameterized Queries (?) so user text stays strictly data, never SQL code!'
+      }
+    ]
   }
 };
