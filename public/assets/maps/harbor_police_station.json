@@ -271,58 +271,40 @@
         0,
         0,
         6,
-        290,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        291,
-        292,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
+        2161,
         7,
         6,
-        307,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        308,
-        309,
-        7,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
+        2163,
         7,
         6,
         0,
@@ -379,12 +361,30 @@
         0,
         7,
         6,
-        205,
-        206,
-        206,
-        206,
-        206,
-        207,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -530,8 +530,6 @@
         0,
         0,
         0,
-        785,
-        786,
         0,
         0,
         0,
@@ -548,8 +546,10 @@
         0,
         0,
         0,
-        801,
-        802,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -783,24 +783,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         1044,
         1044,
         0,
@@ -821,6 +803,24 @@
         0,
         1060,
         1060,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -954,8 +954,8 @@
         0,
         0,
         0,
-        0,
         1140,
+        0,
         0,
         0,
         0,
@@ -1183,8 +1183,8 @@
         0,
         0,
         0,
-        0,
         1124,
+        0,
         0,
         0,
         0,
@@ -1308,29 +1308,11 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         0,
         1,
         1,
         1,
         1,
-        1,
         0,
         0,
         0,
@@ -1344,8 +1326,7 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
         1,
         1,
         1,
@@ -1365,11 +1346,7 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
         1,
         1,
         1,
@@ -1383,14 +1360,19 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
         0,
         0,
         0,
@@ -1449,7 +1431,25 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
         0,
         0,
         0,
@@ -1494,10 +1494,10 @@
           "id": 1,
           "name": "police_corkboard",
           "type": "nature",
-          "x": 112,
-          "y": 38,
+          "x": 106,
+          "y": 37,
           "width": 32,
-          "height": 24,
+          "height": 20,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1514,7 +1514,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 22
+              "value": 20
             },
             {
               "name": "noFade",
@@ -1527,10 +1527,10 @@
           "id": 2,
           "name": "police_cctv_grid",
           "type": "nature",
-          "x": 166,
+          "x": 142,
           "y": 38,
           "width": 32,
-          "height": 24,
+          "height": 21,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1547,7 +1547,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 22
+              "value": 21
             },
             {
               "name": "noFade",
@@ -1558,12 +1558,45 @@
         },
         {
           "id": 3,
+          "name": "police_window",
+          "type": "nature",
+          "x": 203,
+          "y": 34,
+          "width": 24,
+          "height": 17,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_police_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 17
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 4,
           "name": "police_evidence_shelf",
           "type": "nature",
-          "x": 68,
-          "y": 76,
+          "x": 65,
+          "y": 63,
           "width": 32,
-          "height": 44,
+          "height": 48,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1580,7 +1613,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 42
+              "value": 47
             },
             {
               "name": "solid",
@@ -1590,12 +1623,12 @@
             {
               "name": "hitboxW",
               "type": "float",
-              "value": 28
+              "value": 30
             },
             {
               "name": "hitboxH",
               "type": "float",
-              "value": 16
+              "value": 18
             },
             {
               "name": "noFade",
@@ -1605,11 +1638,11 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5,
           "name": "police_evidence_locker",
           "type": "interactable",
           "x": 16,
-          "y": 68,
+          "y": 56,
           "width": 68,
           "height": 18,
           "rotation": 0,
@@ -1623,13 +1656,13 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6,
           "name": "police_main_counter",
           "type": "nature",
-          "x": 136,
-          "y": 96,
-          "width": 64,
-          "height": 32,
+          "x": 124,
+          "y": 91,
+          "width": 68,
+          "height": 48,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1641,7 +1674,126 @@
             {
               "name": "anchorX",
               "type": "float",
+              "value": 34
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 46
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 66
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 42
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "police_safety_kiosk",
+          "type": "nature",
+          "x": 177,
+          "y": 64,
+          "width": 28,
+          "height": 34,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_indoor_kiosk"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
               "value": 32
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 22
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "police_kiosk_interact",
+          "type": "interactable",
+          "x": 164,
+          "y": 52,
+          "width": 26,
+          "height": 20,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "COASTAL CYBER SAFETY KIOSK"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "police_brochure_stand",
+          "type": "nature",
+          "x": 203,
+          "y": 65,
+          "width": 21,
+          "height": 31,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_brochure_stand"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 10
             },
             {
               "name": "anchorY",
@@ -1656,12 +1808,12 @@
             {
               "name": "hitboxW",
               "type": "float",
-              "value": 62
+              "value": 18
             },
             {
               "name": "hitboxH",
               "type": "float",
-              "value": 20
+              "value": 14
             },
             {
               "name": "noFade",
@@ -1671,20 +1823,86 @@
           ]
         },
         {
-          "id": 6,
-          "name": "police_stairs_wood",
+          "id": 10,
+          "name": "police_coffee_vending",
           "type": "nature",
-          "x": 246,
-          "y": 88,
-          "width": 32,
-          "height": 48,
+          "x": 227,
+          "y": 64,
+          "width": 22,
+          "height": 44,
           "rotation": 0,
           "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_hc_stairs_wood"
+              "value": "prop_vending_coffee"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 43
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "police_coffee_interact",
+          "type": "interactable",
+          "x": 216,
+          "y": 52,
+          "width": 24,
+          "height": 20,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "PRECINCT COFFEE MACHINE"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "police_stairs_wood",
+          "type": "nature",
+          "x": 256,
+          "y": 68,
+          "width": 32,
+          "height": 54,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_stairs_precinct"
             },
             {
               "name": "anchorX",
@@ -1694,7 +1912,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 46
+              "value": 52
             },
             {
               "name": "noFade",
@@ -1704,11 +1922,11 @@
           ]
         },
         {
-          "id": 7,
+          "id": 13,
           "name": "police_officer_gate",
           "type": "nature",
-          "x": 210,
-          "y": 96,
+          "x": 256,
+          "y": 76,
           "width": 32,
           "height": 20,
           "rotation": 0,
@@ -1752,13 +1970,13 @@
           ]
         },
         {
-          "id": 8,
+          "id": 14,
           "name": "police_2f_stairs_sign",
           "type": "interactable",
-          "x": 202,
-          "y": 86,
-          "width": 66,
-          "height": 24,
+          "x": 238,
+          "y": 66,
+          "width": 34,
+          "height": 22,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1770,13 +1988,99 @@
           ]
         },
         {
-          "id": 9,
+          "id": 15,
+          "name": "detective_nook_wall_h",
+          "type": "nature",
+          "x": 16,
+          "y": 128,
+          "width": 96,
+          "height": 24,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_nook_divider_h"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "detective_nook_return",
+          "type": "nature",
+          "x": 107,
+          "y": 165,
+          "width": 12,
+          "height": 58,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_nook_divider_v"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 4
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 55
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 48
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -22
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 17,
           "name": "detective_desk_1",
           "type": "nature",
           "x": 38,
-          "y": 160,
+          "y": 151,
           "width": 32,
-          "height": 28,
+          "height": 30,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1793,7 +2097,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 26
+              "value": 28
             },
             {
               "name": "solid",
@@ -1818,13 +2122,13 @@
           ]
         },
         {
-          "id": 10,
+          "id": 18,
           "name": "detective_chair_1",
           "type": "nature",
           "x": 38,
-          "y": 170,
+          "y": 161,
           "width": 16,
-          "height": 20,
+          "height": 22,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1841,7 +2145,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 18
+              "value": 20
             },
             {
               "name": "solid",
@@ -1866,13 +2170,13 @@
           ]
         },
         {
-          "id": 11,
+          "id": 19,
           "name": "detective_desk_2",
           "type": "nature",
-          "x": 78,
-          "y": 160,
+          "x": 76,
+          "y": 151,
           "width": 32,
-          "height": 28,
+          "height": 30,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1889,7 +2193,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 26
+              "value": 28
             },
             {
               "name": "solid",
@@ -1914,13 +2218,13 @@
           ]
         },
         {
-          "id": 12,
+          "id": 20,
           "name": "detective_chair_2",
           "type": "nature",
-          "x": 78,
-          "y": 170,
+          "x": 76,
+          "y": 161,
           "width": 16,
-          "height": 20,
+          "height": 22,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1937,7 +2241,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 18
+              "value": 20
             },
             {
               "name": "solid",
@@ -1962,7 +2266,7 @@
           ]
         },
         {
-          "id": 13,
+          "id": 21,
           "name": "detective_trash_bin",
           "type": "nature",
           "x": 22,
@@ -2010,139 +2314,30 @@
           ]
         },
         {
-          "id": 14,
-          "name": "police_safety_kiosk",
+          "id": 22,
+          "name": "police_sofa_west",
           "type": "nature",
-          "x": 208,
-          "y": 146,
-          "width": 24,
-          "height": 34,
+          "x": 261,
+          "y": 152,
+          "width": 22,
+          "height": 56,
           "rotation": 0,
           "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_indoor_kiosk"
+              "value": "prop_hc_sofa_west"
             },
             {
               "name": "anchorX",
               "type": "float",
-              "value": 12
+              "value": 11
             },
             {
               "name": "anchorY",
               "type": "float",
-              "value": 32
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 18
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 14
-            }
-          ]
-        },
-        {
-          "id": 15,
-          "name": "police_kiosk_interact",
-          "type": "interactable",
-          "x": 196,
-          "y": 134,
-          "width": 24,
-          "height": 20,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "COASTAL CYBER SAFETY KIOSK"
-            }
-          ]
-        },
-        {
-          "id": 16,
-          "name": "police_brochure_stand",
-          "type": "nature",
-          "x": 234,
-          "y": 144,
-          "width": 16,
-          "height": 28,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_hc_brochure_stand"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 26
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 12
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 12
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 17,
-          "name": "police_coffee_vending",
-          "type": "nature",
-          "x": 258,
-          "y": 146,
-          "width": 24,
-          "height": 36,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_vending_coffee"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 12
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 34
+              "value": 54
             },
             {
               "name": "solid",
@@ -2157,68 +2352,12 @@
             {
               "name": "hitboxH",
               "type": "float",
-              "value": 14
-            }
-          ]
-        },
-        {
-          "id": 18,
-          "name": "police_coffee_interact",
-          "type": "interactable",
-          "x": 246,
-          "y": 134,
-          "width": 24,
-          "height": 20,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "PRECINCT COFFEE MACHINE"
-            }
-          ]
-        },
-        {
-          "id": 19,
-          "name": "police_navy_sofa",
-          "type": "nature",
-          "x": 226,
-          "y": 186,
-          "width": 48,
-          "height": 27,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_hc_navy_sofa"
+              "value": 48
             },
             {
-              "name": "anchorX",
+              "name": "hitboxOffsetY",
               "type": "float",
-              "value": 24
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 25
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 44
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 16
+              "value": -2
             },
             {
               "name": "noFade",
@@ -2228,44 +2367,11 @@
           ]
         },
         {
-          "id": 20,
-          "name": "police_glass_doors",
-          "type": "nature",
-          "x": 144,
-          "y": 194,
-          "width": 32,
-          "height": 32,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_hc_glass_doors"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 21,
+          "id": 23,
           "name": "police_welcome_mat",
           "type": "nature",
           "x": 144,
-          "y": 178,
+          "y": 186,
           "width": 36,
           "height": 16,
           "rotation": 0,
@@ -2294,11 +2400,11 @@
           ]
         },
         {
-          "id": 22,
+          "id": 24,
           "name": "npc_sgt_reyes",
           "type": "npc",
-          "x": 120,
-          "y": 60,
+          "x": 116,
+          "y": 56,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -2322,12 +2428,12 @@
           ]
         },
         {
-          "id": 23,
+          "id": 25,
           "name": "npc_sgt_reyes",
           "type": "interactable",
-          "x": 108,
-          "y": 94,
-          "width": 52,
+          "x": 94,
+          "y": 90,
+          "width": 60,
           "height": 20,
           "rotation": 0,
           "visible": true,
@@ -2340,11 +2446,11 @@
           ]
         },
         {
-          "id": 24,
+          "id": 26,
           "name": "npc_officer_lin",
           "type": "npc",
-          "x": 108,
-          "y": 146,
+          "x": 122,
+          "y": 142,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -2363,12 +2469,12 @@
             {
               "name": "facing",
               "type": "string",
-              "value": "right"
+              "value": "down"
             }
           ]
         },
         {
-          "id": 25,
+          "id": 27,
           "name": "player_spawn",
           "type": "spawn",
           "x": 144,
@@ -2386,7 +2492,7 @@
           ]
         },
         {
-          "id": 26,
+          "id": 28,
           "name": "from_harbor",
           "type": "spawn",
           "x": 144,
@@ -2404,7 +2510,7 @@
           ]
         },
         {
-          "id": 27,
+          "id": 29,
           "name": "door_to_harbor_side",
           "type": "door",
           "x": 128,
@@ -2440,7 +2546,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 28,
+  "nextobjectid": 30,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",
@@ -2489,12 +2595,12 @@
       "columns": 4,
       "firstgid": 2149,
       "image": "../tilesets/harbor_interiors_16x16.png",
-      "imageheight": 48,
+      "imageheight": 64,
       "imagewidth": 64,
       "margin": 0,
       "name": "harbor_interiors",
       "spacing": 0,
-      "tilecount": 12,
+      "tilecount": 16,
       "tileheight": 16,
       "tilewidth": 16
     }

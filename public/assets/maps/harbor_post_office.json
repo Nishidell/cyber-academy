@@ -1123,8 +1123,8 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         0,
@@ -1542,9 +1542,9 @@
           "name": "post_stairs_wood",
           "type": "nature",
           "x": 224,
-          "y": 86,
+          "y": 68,
           "width": 32,
-          "height": 48,
+          "height": 54,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1561,7 +1561,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 46
+              "value": 52
             },
             {
               "name": "noFade",
@@ -1575,7 +1575,7 @@
           "name": "post_stanchion_rope",
           "type": "nature",
           "x": 224,
-          "y": 96,
+          "y": 76,
           "width": 32,
           "height": 18,
           "rotation": 0,
@@ -1623,8 +1623,8 @@
           "name": "post_2f_stairs_sign",
           "type": "interactable",
           "x": 206,
-          "y": 86,
-          "width": 36,
+          "y": 66,
+          "width": 34,
           "height": 22,
           "rotation": 0,
           "visible": true,
@@ -2255,12 +2255,12 @@
       "columns": 4,
       "firstgid": 2149,
       "image": "../tilesets/harbor_interiors_16x16.png",
-      "imageheight": 48,
+      "imageheight": 64,
       "imagewidth": 64,
       "margin": 0,
       "name": "harbor_interiors",
       "spacing": 0,
-      "tilecount": 12,
+      "tilecount": 16,
       "tileheight": 16,
       "tilewidth": 16
     }
