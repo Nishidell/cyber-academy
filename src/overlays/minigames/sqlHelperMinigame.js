@@ -45,10 +45,22 @@ export class SqlHelperMinigame {
     this.stageIdx = 0;
     this.inputMode = 'chips'; // 'chips' | 'raw'
     this.chipTokens = [];
+    this.templateValues = {};
+    this.templateHistory = [];
+    this.activeBlankId = null;
     this.rawSql = '';
     this.lastResult = null;
     this.queryHistory = [];
     this.reportPicks = {};
+  }
+
+  resetEditorState() {
+    this.chipTokens = [];
+    this.templateValues = {};
+    this.templateHistory = [];
+    this.activeBlankId = null;
+    this.rawSql = '';
+    this.lastResult = null;
   }
 
   cleanup() {
@@ -63,6 +75,8 @@ export class SqlHelperMinigame {
       const st = SQL_101_DATA.stages[this.stageIdx] || SQL_101_DATA.stages[0];
       return {
         kind: 'verify_query',
+        builderMode: st.builderMode || 'freeform',
+        template: st.template || null,
         stageKey: st.stageKey,
         stageLabel: st.label,
         goal: st.goal,
@@ -78,6 +92,8 @@ export class SqlHelperMinigame {
     if (this.questId === 'sql_quest_store') {
       return {
         kind: 'discover_report',
+        builderMode: SQL_QUEST_STORE.builderMode || 'freeform',
+        template: SQL_QUEST_STORE.template || null,
         stageKey: SQL_QUEST_STORE.stageKey,
         stageLabel: 'ERRAND #1 // BYTE MART RESTOCK',
         goal: SQL_QUEST_STORE.goal,
@@ -95,6 +111,8 @@ export class SqlHelperMinigame {
     if (this.questId === 'sql_quest_post') {
       return {
         kind: 'discover_report',
+        builderMode: SQL_QUEST_POST.builderMode || 'freeform',
+        template: SQL_QUEST_POST.template || null,
         stageKey: SQL_QUEST_POST.stageKey,
         stageLabel: 'ERRAND #2 // POST OFFICE PARCELS',
         goal: SQL_QUEST_POST.goal,
@@ -114,6 +132,8 @@ export class SqlHelperMinigame {
       const s1 = SQL_QUEST_FAIR.stage1;
       return {
         kind: 'verify_query',
+        builderMode: s1.builderMode || 'freeform',
+        template: s1.template || null,
         stageKey: s1.stageKey,
         stageLabel: s1.label,
         goal: s1.goal,
@@ -128,6 +148,8 @@ export class SqlHelperMinigame {
     const s2 = SQL_QUEST_FAIR.stage2;
     return {
       kind: 'discover_report',
+      builderMode: s2.builderMode || 'freeform',
+      template: s2.template || null,
       stageKey: s2.stageKey,
       stageLabel: s2.label,
       goal: s2.goal,
@@ -153,8 +175,48 @@ export class SqlHelperMinigame {
     else if (stageKey === 'sql_quest_fair_safe') host.ensureStageGuide('sql_quest_fair_safe');
   }
 
-  getCurrentSql() {
+  isTemplateActive(cfg) {
+    return this.inputMode === 'chips' && cfg?.builderMode === 'template' && Array.isArray(cfg.template);
+  }
+
+  getTemplateBlanks(cfg) {
+    if (!Array.isArray(cfg?.template)) return [];
+    return cfg.template.filter((p) => p.kind === 'blank');
+  }
+
+  syncActiveBlank(cfg) {
+    const blanks = this.getTemplateBlanks(cfg);
+    if (!blanks.length) {
+      this.activeBlankId = null;
+      return;
+    }
+    const stillValid = blanks.some((b) => b.id === this.activeBlankId);
+    if (!stillValid) {
+      const firstEmpty = blanks.find((b) => !this.templateValues[b.id]);
+      this.activeBlankId = firstEmpty ? firstEmpty.id : blanks[blanks.length - 1].id;
+    }
+  }
+
+  assembleTemplateSql(cfg) {
+    const tokens = [];
+    for (const part of cfg.template || []) {
+      if (part.kind === 'fixed') {
+        tokens.push(part.text);
+      } else {
+        const val = this.templateValues[part.id];
+        if (val) tokens.push(val);
+      }
+    }
+    return joinChipsToSql(tokens);
+  }
+
+  getFirstEmptyBlank(cfg) {
+    return this.getTemplateBlanks(cfg).find((b) => !this.templateValues[b.id]) || null;
+  }
+
+  getCurrentSql(cfg = this.getActiveConfig()) {
     if (this.inputMode === 'raw') return this.rawSql;
+    if (this.isTemplateActive(cfg)) return this.assembleTemplateSql(cfg);
     return joinChipsToSql(this.chipTokens);
   }
 
@@ -200,7 +262,9 @@ export class SqlHelperMinigame {
   render(host) {
     const cfg = this.getActiveConfig();
     this.ensureExplicitTour(host, cfg.stageKey);
-    const currentSql = this.getCurrentSql();
+    const isTpl = this.isTemplateActive(cfg);
+    if (isTpl) this.syncActiveBlank(cfg);
+    const currentSql = this.getCurrentSql(cfg);
     const tableNames = Object.keys(cfg.tables).join(', ');
     const queryRanOk = Boolean(this.lastResult?.ok);
     const canSubmitReport =
@@ -213,23 +277,50 @@ export class SqlHelperMinigame {
       )
       .join('');
 
-    const editorInner =
-      this.inputMode === 'chips'
-        ? `
-          <div class="sql-preview-row">
-            <div class="sql-preview-text ${currentSql ? '' : 'is-placeholder'}">${
-              currentSql ? escapeHtml(currentSql) : 'Tap SQL chips below to build your query...'
-            }</div>
-            <button type="button" class="sql-undo-btn js-sql-undo" ${
-              this.chipTokens.length ? '' : 'disabled'
-            }>&lt;- UNDO</button>
-          </div>
-          <div class="sql-chip-tray">${chipsHtml}</div>
-        `
-        : `
-          <textarea class="sql-raw-input js-sql-raw" rows="2" spellcheck="false" autocomplete="off" placeholder="Type SQL here (example: SELECT * FROM ${escapeHtml(Object.keys(cfg.tables)[0])})">${escapeHtml(this.rawSql)}</textarea>
-          <div class="sql-raw-tip">Tables here: <strong>${escapeHtml(tableNames)}</strong> (tap SCHEMA for exact column names!)</div>
-        `;
+    let editorInner = '';
+    if (isTpl) {
+      const tplPartsHtml = cfg.template
+        .map((part) => {
+          if (part.kind === 'fixed') {
+            return `<span class="sql-tpl-fixed">${escapeHtml(part.text)}</span>`;
+          }
+          const val = this.templateValues[part.id] || '';
+          const isFocus = this.activeBlankId === part.id;
+          return `<button type="button" class="sql-tpl-blank ${val ? 'is-filled' : ''} ${
+            isFocus ? 'is-active' : ''
+          } js-sql-blank" data-bid="${escapeHtml(part.id)}" title="${
+            val ? 'Tap to clear or replace' : `Tap to fill (${escapeHtml(part.hint || 'blank')})`
+          }">${val ? escapeHtml(val) : '____'}</button>`;
+        })
+        .join('');
+      const hasFilled = Object.keys(this.templateValues).length > 0;
+      editorInner = `
+        <div class="sql-preview-row is-template">
+          <div class="sql-tpl-wrap">${tplPartsHtml}</div>
+          <button type="button" class="sql-undo-btn js-sql-undo" ${
+            hasFilled ? '' : 'disabled'
+          }>&lt;- UNDO</button>
+        </div>
+        <div class="sql-chip-tray">${chipsHtml}</div>
+      `;
+    } else if (this.inputMode === 'chips') {
+      editorInner = `
+        <div class="sql-preview-row">
+          <div class="sql-preview-text ${currentSql ? '' : 'is-placeholder'}">${
+            currentSql ? escapeHtml(currentSql) : 'Tap SQL chips below to build your query...'
+          }</div>
+          <button type="button" class="sql-undo-btn js-sql-undo" ${
+            this.chipTokens.length ? '' : 'disabled'
+          }>&lt;- UNDO</button>
+        </div>
+        <div class="sql-chip-tray">${chipsHtml}</div>
+      `;
+    } else {
+      editorInner = `
+        <textarea class="sql-raw-input js-sql-raw" rows="2" spellcheck="false" autocomplete="off" placeholder="Type SQL here (example: SELECT * FROM ${escapeHtml(Object.keys(cfg.tables)[0])})">${escapeHtml(this.rawSql)}</textarea>
+        <div class="sql-raw-tip">Tables here: <strong>${escapeHtml(tableNames)}</strong> (tap SCHEMA for exact column names!)</div>
+      `;
+    }
 
     host.bodyEl.innerHTML = `
       <div class="sql-mg-wrap">
@@ -239,7 +330,13 @@ export class SqlHelperMinigame {
             <button type="button" class="sql-tool-btn js-sql-schema">SCHEMA</button>
             <button type="button" class="sql-tool-btn ${
               this.inputMode === 'raw' ? 'is-active' : ''
-            } js-sql-mode">${this.inputMode === 'chips' ? 'TYPE SQL' : 'USE CHIPS'}</button>
+            } js-sql-mode">${
+              this.inputMode === 'chips'
+                ? 'TYPE SQL'
+                : cfg.builderMode === 'template'
+                  ? 'USE TEMPLATE'
+                  : 'USE CHIPS'
+            }</button>
           </div>
         </div>
         <div class="sql-goal-box">${escapeHtml(cfg.goal)}</div>
@@ -262,11 +359,11 @@ export class SqlHelperMinigame {
       this.openSchemaModal(cfg);
     });
 
-    // Mode Toggle (Chips <-> Raw Typing)
+    // Mode Toggle (Template/Chips <-> Raw Typing)
     host.bodyEl.querySelector('.js-sql-mode').addEventListener('click', () => {
       soundManager.playSfx('tap');
       if (this.inputMode === 'chips') {
-        this.rawSql = joinChipsToSql(this.chipTokens);
+        this.rawSql = this.getCurrentSql(cfg);
         this.inputMode = 'raw';
       } else {
         this.inputMode = 'chips';
@@ -274,23 +371,64 @@ export class SqlHelperMinigame {
       host.render();
     });
 
+    // Template blank tap: tapping a filled blank clears it & focuses it; tapping an empty blank focuses it
+    host.bodyEl.querySelectorAll('.js-sql-blank').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const bid = btn.dataset.bid;
+        if (!bid) return;
+        soundManager.playSfx('tap');
+        if (this.templateValues[bid]) {
+          delete this.templateValues[bid];
+          this.templateHistory = this.templateHistory.filter((id) => id !== bid);
+        }
+        this.activeBlankId = bid;
+        this.rawSql = this.assembleTemplateSql(cfg);
+        host.render();
+      });
+    });
+
     // Chip buttons
     host.bodyEl.querySelectorAll('.js-sql-chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         soundManager.playSfx('tap');
         const chip = cfg.chips[Number(btn.dataset.idx)];
-        if (chip) {
-          this.chipTokens.push(chip.text);
-          this.rawSql = joinChipsToSql(this.chipTokens);
-          host.render();
+        if (!chip) return;
+        if (isTpl) {
+          this.syncActiveBlank(cfg);
+          const targetId = this.activeBlankId || this.getFirstEmptyBlank(cfg)?.id;
+          if (targetId) {
+            this.templateValues[targetId] = chip.text;
+            this.templateHistory = this.templateHistory.filter((id) => id !== targetId);
+            this.templateHistory.push(targetId);
+            const nextEmpty = this.getFirstEmptyBlank(cfg);
+            if (nextEmpty) {
+              this.activeBlankId = nextEmpty.id;
+            }
+            this.rawSql = this.assembleTemplateSql(cfg);
+            host.render();
+          }
+          return;
         }
+        this.chipTokens.push(chip.text);
+        this.rawSql = joinChipsToSql(this.chipTokens);
+        host.render();
       });
     });
 
-    // Undo last chip
+    // Undo last filled blank or chip
     const undoBtn = host.bodyEl.querySelector('.js-sql-undo');
     if (undoBtn) {
       undoBtn.addEventListener('click', () => {
+        if (isTpl) {
+          if (!this.templateHistory.length) return;
+          soundManager.playSfx('tap');
+          const lastId = this.templateHistory.pop();
+          delete this.templateValues[lastId];
+          this.activeBlankId = lastId;
+          this.rawSql = this.assembleTemplateSql(cfg);
+          host.render();
+          return;
+        }
         if (!this.chipTokens.length) return;
         soundManager.playSfx('tap');
         this.chipTokens.pop();
@@ -316,9 +454,7 @@ export class SqlHelperMinigame {
     // Bottom Pinned Actions
     host.bodyEl.querySelector('.js-sql-clear').addEventListener('click', () => {
       soundManager.playSfx('tap');
-      this.chipTokens = [];
-      this.rawSql = '';
-      this.lastResult = null;
+      this.resetEditorState();
       host.setNotice(null);
       host.render();
     });
@@ -333,7 +469,17 @@ export class SqlHelperMinigame {
   }
 
   executeQuery(host, cfg) {
-    const sql = this.getCurrentSql();
+    if (this.isTemplateActive(cfg)) {
+      const missing = this.getFirstEmptyBlank(cfg);
+      if (missing) {
+        this.activeBlankId = missing.id;
+        soundManager.playSfx('tap');
+        host.setNotice(`Fill every blank in the SQL template first (missing: ${missing.hint})!`, false);
+        host.render();
+        return;
+      }
+    }
+    const sql = this.getCurrentSql(cfg);
     const res = runMiniSql(sql, cfg.tables);
     this.lastResult = res;
     if (res.ok) {
@@ -352,7 +498,17 @@ export class SqlHelperMinigame {
 
   handlePrimaryVerify(host, cfg) {
     if (cfg.kind === 'verify_query') {
-      const sql = this.getCurrentSql();
+      if (this.isTemplateActive(cfg)) {
+        const missing = this.getFirstEmptyBlank(cfg);
+        if (missing) {
+          this.activeBlankId = missing.id;
+          soundManager.playSfx('tap');
+          host.setNotice(`Fill every blank in the SQL template first (missing: ${missing.hint})!`, false);
+          host.render();
+          return;
+        }
+      }
+      const sql = this.getCurrentSql(cfg);
       const res = runMiniSql(sql, cfg.tables);
       this.lastResult = res;
       if (!res.ok) {
@@ -372,9 +528,7 @@ export class SqlHelperMinigame {
         host.complete(host.getHearts());
       } else {
         this.stageIdx += 1;
-        this.chipTokens = [];
-        this.rawSql = '';
-        this.lastResult = null;
+        this.resetEditorState();
         this.queryHistory = [];
         host.setNotice(check.msg, true);
         host.render();
@@ -384,7 +538,7 @@ export class SqlHelperMinigame {
 
     // Discover & Report mode (Errands #1, #2, and #3 Stage 2)
     // Auto-run current query if user typed/tapped one and forgot to click RUN first!
-    const currentSql = this.getCurrentSql().trim();
+    const currentSql = this.getCurrentSql(cfg).trim();
     if (currentSql && (!this.lastResult || this.lastResult.normalizedSql !== currentSql)) {
       const autoRes = runMiniSql(currentSql, cfg.tables);
       if (autoRes.ok) {

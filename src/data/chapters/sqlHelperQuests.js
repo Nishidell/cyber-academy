@@ -42,17 +42,24 @@ export const SQL_101_DATA = {
   stages: [
     {
       stageKey: 'sql_101_select',
-      label: 'STAGE 1 / 3: SELECT & COLUMNS',
-      goal: 'Help Iris print a compact shelf list! Pull ONLY "title" and "shelf" from the "books" table.',
+      builderMode: 'template',
+      label: 'STAGE 1 / 3: SELECT & COLUMNS (TEMPLATE)',
+      goal: 'Fill in the blanks! Pull ONLY "title" and "shelf" from the "books" table.',
       starterSql: '',
+      template: [
+        { kind: 'fixed', text: 'SELECT' },
+        { kind: 'blank', id: 'col1', hint: 'column 1' },
+        { kind: 'fixed', text: ',' },
+        { kind: 'blank', id: 'col2', hint: 'column 2' },
+        { kind: 'fixed', text: 'FROM' },
+        { kind: 'blank', id: 'tbl', hint: 'table' }
+      ],
       chips: [
-        { text: 'SELECT', kind: 'kw' },
         { text: 'title', kind: 'col' },
-        { text: ',', kind: 'op' },
         { text: 'shelf', kind: 'col' },
         { text: '*', kind: 'col' },
         { text: 'rating', kind: 'col' },
-        { text: 'FROM', kind: 'kw' },
+        { text: 'category', kind: 'col' },
         { text: 'books', kind: 'tbl' }
       ],
       verify(res) {
@@ -77,21 +84,26 @@ export const SQL_101_DATA = {
     },
     {
       stageKey: 'sql_101_where',
-      label: 'STAGE 2 / 3: WHERE FILTERING',
-      goal: 'A freshman wants an OPEN Cyber book! Query "books" WHERE category = \'Cyber\' AND available = \'YES\'.',
+      builderMode: 'template',
+      label: 'STAGE 2 / 3: WHERE FILTERING (TEMPLATE)',
+      goal: 'Fill in the blanks to find an OPEN Cyber book! Filter "books" WHERE category = \'Cyber\' AND available = \'YES\'.',
       starterSql: '',
+      template: [
+        { kind: 'blank', id: 'kw1', hint: 'keyword' },
+        { kind: 'fixed', text: 'title FROM' },
+        { kind: 'blank', id: 'tbl', hint: 'table' },
+        { kind: 'fixed', text: 'WHERE category =' },
+        { kind: 'blank', id: 'val1', hint: 'category value' },
+        { kind: 'fixed', text: 'AND available =' },
+        { kind: 'blank', id: 'val2', hint: 'status value' }
+      ],
       chips: [
         { text: 'SELECT', kind: 'kw' },
-        { text: 'title', kind: 'col' },
-        { text: '*', kind: 'col' },
-        { text: 'FROM', kind: 'kw' },
+        { text: 'ORDER BY', kind: 'kw' },
         { text: 'books', kind: 'tbl' },
-        { text: 'WHERE', kind: 'kw' },
-        { text: 'category', kind: 'col' },
-        { text: 'available', kind: 'col' },
-        { text: '=', kind: 'op' },
-        { text: 'AND', kind: 'kw' },
+        { text: 'shelf', kind: 'col' },
         { text: "'Cyber'", kind: 'val' },
+        { text: "'Design'", kind: 'val' },
         { text: "'YES'", kind: 'val' },
         { text: "'NO'", kind: 'val' }
       ],
@@ -118,21 +130,25 @@ export const SQL_101_DATA = {
     },
     {
       stageKey: 'sql_101_order',
-      label: 'STAGE 3 / 3: ORDER BY & LIMIT',
-      goal: 'Pick Today\'s Top Shelf Book! Sort "books" by rating highest-first (DESC) and show ONLY the top 1 (LIMIT 1).',
+      builderMode: 'template',
+      label: 'STAGE 3 / 3: ORDER BY & LIMIT (TEMPLATE)',
+      goal: 'Fill the blanks to pick Today\'s Top Shelf Book! Sort rating highest-first (DESC) and show ONLY top 1 (LIMIT 1).',
       starterSql: '',
+      template: [
+        { kind: 'fixed', text: 'SELECT title, rating FROM' },
+        { kind: 'blank', id: 'tbl', hint: 'table' },
+        { kind: 'blank', id: 'sort', hint: 'sort keyword' },
+        { kind: 'fixed', text: 'rating' },
+        { kind: 'blank', id: 'dir', hint: 'sort direction' },
+        { kind: 'fixed', text: 'LIMIT' },
+        { kind: 'blank', id: 'num', hint: 'row count' }
+      ],
       chips: [
-        { text: 'SELECT', kind: 'kw' },
-        { text: 'title', kind: 'col' },
-        { text: ',', kind: 'op' },
-        { text: 'rating', kind: 'col' },
-        { text: '*', kind: 'col' },
-        { text: 'FROM', kind: 'kw' },
         { text: 'books', kind: 'tbl' },
         { text: 'ORDER BY', kind: 'kw' },
+        { text: 'WHERE', kind: 'kw' },
         { text: 'DESC', kind: 'kw' },
         { text: 'ASC', kind: 'kw' },
-        { text: 'LIMIT', kind: 'kw' },
         { text: '1', kind: 'val' },
         { text: '3', kind: 'val' }
       ],
@@ -176,6 +192,7 @@ export const SQL_QUEST_STORE = {
   prereqLabel: 'Requires SQL 101 (Metro Archives)',
   locationLabel: 'Byte Mart 24H (West Street)',
   badge: 'BYTE MART 24H',
+  builderMode: 'freeform',
   shortTitle: 'Byte Mart Snack Restock',
   subtitle: 'Neighborhood Store | WHERE, AND & ORDER BY',
   stageKey: 'sql_quest_store',
@@ -269,6 +286,7 @@ export const SQL_QUEST_POST = {
   locationLabel: 'Campus Post Office (Future Sector)',
   comingSoon: true,
   badge: 'POST OFFICE (COMING SOON)',
+  builderMode: 'freeform',
   shortTitle: 'Post Office Parcel Match',
   subtitle: 'Campus Mailroom | INNER JOIN ... ON & WHERE',
   stageKey: 'sql_quest_post',
@@ -398,6 +416,7 @@ export const SQL_QUEST_FAIR = {
   },
   stage1: {
     stageKey: 'sql_quest_fair_group',
+    builderMode: 'freeform',
     label: 'STAGE 1 / 2: GROUP BY & COUNT(*)',
     goal: 'Count signups per club in "club_signups" using GROUP BY club (and COUNT(*)) to see which booth needs extra chairs!',
     chips: [
@@ -430,6 +449,7 @@ export const SQL_QUEST_FAIR = {
   },
   stage2: {
     stageKey: 'sql_quest_fair_safe',
+    builderMode: 'freeform',
     label: 'STAGE 2 / 2: LIKE SEARCH & SAFE QUERIES',
     goal: 'A fair booth search box accidentally dumped 99 rows! Filter "search_logs" using LIKE \'%OR%\' to spot the glitchy input, then tap PATCH SEARCH BOX!',
     chips: [

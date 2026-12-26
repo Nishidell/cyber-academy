@@ -29,6 +29,8 @@ import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
 import { questBookOverlay } from '../overlays/QuestBookOverlay.js';
+import { settingsOverlay } from '../overlays/SettingsOverlay.js';
+import { creditsOverlay } from '../overlays/CreditsOverlay.js';
 import { terminalOverlay } from '../overlays/TerminalOverlay.js';
 import { sqlHubOverlay } from '../overlays/SqlHubOverlay.js';
 import { gymTrackOverlay } from '../overlays/GymTrackOverlay.js';
@@ -50,6 +52,7 @@ import {
 
 const MOVE_SPEED = 80;
 const INTERACT_REACH = 9;
+const DOOR_COOLDOWN_MS = 2000;
 
 const MAP_TITLES = {
   dorm_room: 'RM 101: YOUR SUITE',
@@ -128,6 +131,8 @@ export class WorldScene extends Phaser.Scene {
     this.savedPosition = null;
     this.saveToastTimer = null;
     this.isTransitioning = false;
+    this.doorCooldownUntil = 0;
+    this.requireActionReleaseAfterDoor = false;
   }
 
   init(data) {
@@ -136,6 +141,8 @@ export class WorldScene extends Phaser.Scene {
     this.savedPosition = data?.savedPosition || null;
     this.cameFromDoor = Boolean(data?.cameFromDoor);
     this.isTransitioning = false;
+    this.doorCooldownUntil = this.cameFromDoor ? performance.now() + DOOR_COOLDOWN_MS : 0;
+    this.requireActionReleaseAfterDoor = Boolean(this.cameFromDoor);
     this.activeTarget = null;
     this.navArrow = null;
     this.navRoute = null;
@@ -192,9 +199,9 @@ export class WorldScene extends Phaser.Scene {
     touchControls.init();
     touchControls.reset();
     touchControls.setGameplayHudVisible(true);
-    touchControls.setMenuHandler(() => this.openCyberDeck('home', false));
+    touchControls.setMenuHandler(() => this.openCyberDeck('home'));
     touchControls.setQuestBookHandler(() => this.openQuestBook());
-    touchControls.setSettingsHandler(() => this.openCyberDeck('settings', true));
+    touchControls.setSettingsHandler(() => this.openSettings());
 
     // Play selected Campus Radio track + zone-specific outdoor ambience (birdsong on campus, city mix on West Street)
     const ambienceMode =
@@ -277,6 +284,8 @@ export class WorldScene extends Phaser.Scene {
       this.scale.off('resize', this.handleResize);
       touchControls.setDialogueMode(false);
       questBookOverlay.close();
+      settingsOverlay.close();
+      creditsOverlay.close();
       this.cutscene?.destroy();
       this.dialogueBox?.destroy();
       this.worldHud?.destroy();
@@ -1285,12 +1294,21 @@ export class WorldScene extends Phaser.Scene {
       this.questMarker.y = this.questMarkerBaseY + Math.sin(time / 220) * 2.5;
     }
     this.updateNavArrow(time);
-    if (this.isTransitioning) return;
+    if (this.isTransitioning) {
+      touchControls.consumeAction();
+      return;
+    }
 
-    // Pause world movement and actions cleanly while Phone, Monitor, Wardrobe, Trivia, Arcade, Ceremony, Elevator, or Tutorial is open
+    if (this.requireActionReleaseAfterDoor && !this.isActionHeld()) {
+      this.requireActionReleaseAfterDoor = false;
+    }
+
+    // Pause world movement and actions cleanly while Phone, Settings, Credits, Monitor, Wardrobe, Trivia, Arcade, Ceremony, Elevator, or Tutorial is open
     const overlayActive =
       cyberDeck.isOpen ||
       questBookOverlay.isOpen ||
+      settingsOverlay.isOpen ||
+      creditsOverlay.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
       gymTrackOverlay.isOpen ||
@@ -1357,6 +1375,23 @@ export class WorldScene extends Phaser.Scene {
     if (actionPressed) {
       this.triggerInteraction();
     }
+  }
+
+  isActionHeld() {
+    const keyHeld = Boolean(
+      this.interactKeys?.e?.isDown ||
+        this.interactKeys?.space?.isDown ||
+        this.interactKeys?.enter?.isDown
+    );
+    return keyHeld || touchControls.isActionHeld();
+  }
+
+  isDoorTransitionLocked() {
+    return (
+      this.isTransitioning ||
+      this.requireActionReleaseAfterDoor ||
+      performance.now() < this.doorCooldownUntil
+    );
   }
 
   isActionJustPressed() {
@@ -1691,7 +1726,10 @@ export class WorldScene extends Phaser.Scene {
 
     this.activeTarget = closest;
 
-    if (closest) {
+    const isWarpTarget = Boolean(
+      closest && (closest.kind === 'door' || closest.name === 'elevator_academic')
+    );
+    if (closest && !(isWarpTarget && this.isDoorTransitionLocked())) {
       const prefix = closest.kind === 'door' ? '[E] GO:' : '[E]';
       this.worldHud?.setNearHint(`${prefix} ${closest.label}`);
     } else {
@@ -1701,6 +1739,12 @@ export class WorldScene extends Phaser.Scene {
 
   triggerInteraction() {
     if (!this.activeTarget) return;
+
+    const isWarpTarget =
+      this.activeTarget.kind === 'door' || this.activeTarget.name === 'elevator_academic';
+    if (isWarpTarget && this.isDoorTransitionLocked()) {
+      return;
+    }
 
     const flags = this.registry.get('storyFlags') || {};
     const earnedSeals = this.registry.get('earnedSeals') || [];
@@ -2951,6 +2995,8 @@ export class WorldScene extends Phaser.Scene {
       this.cutscene?.isPlaying ||
       this.dialogueBox?.isOpen ||
       cyberDeck.isOpen ||
+      settingsOverlay.isOpen ||
+      creditsOverlay.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
       gymTrackOverlay.isOpen ||
@@ -2988,12 +3034,57 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
-  openCyberDeck(initialApp = 'home', standaloneSettings = false) {
+  openSettings() {
+    if (
+      this.isTransitioning ||
+      this.cutscene?.isPlaying ||
+      this.dialogueBox?.isOpen ||
+      cyberDeck.isOpen ||
+      questBookOverlay.isOpen ||
+      creditsOverlay.isOpen ||
+      terminalOverlay.isOpen ||
+      sqlHubOverlay.isOpen ||
+      gymTrackOverlay.isOpen ||
+      wardrobeOverlay.isOpen ||
+      bitBotTrivia.isOpen ||
+      arcadeCabinet.isOpen ||
+      blueShieldCeremony.isOpen ||
+      elevatorOverlay.isOpen
+    ) {
+      return;
+    }
+    touchControls.reset();
+    settingsOverlay.open({
+      getState: () => ({
+        playerName: this.registry.get('playerName') || 'Cadet',
+        mapTitle: MAP_TITLES[this.mapKey] || this.mapKey.toUpperCase(),
+        earnedSeals: this.registry.get('earnedSeals') || [],
+        triviaBestScore: this.registry.get('triviaBestScore') || 0,
+        triviaBestStreak: this.registry.get('triviaBestStreak') || 0,
+        savedAt: this.registry.get('savedAt') || null,
+        saveStatus: saveManager.lastStatus
+      }),
+      onManualSave: () => this.persistSave(true),
+      onOpenTutorial: () => tutorialOverlay.open(),
+      onReturnTitle: () => {
+        this.persistSave(false);
+        this.scene.start('TitleScene');
+      },
+      onResetSave: () => {
+        saveManager.reset();
+        this.scene.start('TitleScene');
+      }
+    });
+  }
+
+  openCyberDeck(initialApp = 'home') {
     if (
       this.isTransitioning ||
       this.cutscene?.isPlaying ||
       this.dialogueBox?.isOpen ||
       questBookOverlay.isOpen ||
+      settingsOverlay.isOpen ||
+      creditsOverlay.isOpen ||
       terminalOverlay.isOpen ||
       sqlHubOverlay.isOpen ||
       gymTrackOverlay.isOpen ||
@@ -3008,7 +3099,6 @@ export class WorldScene extends Phaser.Scene {
     touchControls.reset();
     cyberDeck.open({
       initialApp,
-      standaloneSettings,
       getState: () => {
         const flags = this.registry.get('storyFlags') || {};
         const earnedSeals = this.registry.get('earnedSeals') || [];
@@ -3024,43 +3114,30 @@ export class WorldScene extends Phaser.Scene {
           guideCards: this.registry.get('guideCards') || [],
           masteryStars: this.registry.get('masteryStars') || {},
           triviaBestScore: this.registry.get('triviaBestScore') || 0,
-          triviaBestStreak: this.registry.get('triviaBestStreak') || 0,
-          savedAt: this.registry.get('savedAt') || null,
-          checksum: this.registry.get('saveChecksum') || '',
-          saveStatus: saveManager.lastStatus
+          triviaBestStreak: this.registry.get('triviaBestStreak') || 0
         };
       },
-      onManualSave: () => this.persistSave(true),
       onFastTravel: (targetMap, targetSpawn) => {
         this.transitionToMap(targetMap, targetSpawn);
       },
       onQuickJumpChapter: (presetId) => {
         this.applyQaChapterPreset(presetId);
-      },
-      onOpenTutorial: () => tutorialOverlay.open(),
-      onReturnTitle: () => {
-        this.persistSave(false);
-        this.scene.start('TitleScene');
-      },
-      onResetSave: () => {
-        saveManager.reset();
-        this.scene.start('TitleScene');
       }
     });
   }
 
   applyQaChapterPreset(presetId) {
     this.registry.set('activeNav', null);
-    // Testing-only preset loader: sets Seals, Flags, and Guide Cards cleanly while preserving Cadet Name & Wardrobe look!
+    // QA Developer Mode story checkpoint loader (Acts 1-3 Main Story ONLY, preserving Cadet Name & Outfit)
     const baseFlags = {
-      readRejectionText: true,
-      metDeanVera: true,
-      gotCyberDeck: true,
-      cleared101A: presetId !== 'act1',
-      cleared101B: presetId !== 'act1',
-      cleared101C: presetId !== 'act1',
-      cleared101D: presetId !== 'act1',
-      seenAct1AlarmCutscene: presetId !== 'act1',
+      readRejectionText: false,
+      metDeanVera: false,
+      gotCyberDeck: false,
+      cleared101A: false,
+      cleared101B: false,
+      cleared101C: false,
+      cleared101D: false,
+      seenAct1AlarmCutscene: false,
       skippedBootcamp: false,
       inspectedOsintBoard: false,
       inspectedRosterBook: false,
@@ -3092,17 +3169,62 @@ export class WorldScene extends Phaser.Scene {
       inspectedWifiNotice2F: false,
       clearedCafe2fWifiQuest: false,
       sawMikaAtTower: false,
-      unmaskedPhantomPacket: false
+      unmaskedPhantomPacket: false,
+      startedAct3Crucible: false,
+      clearedAct3Osi: false,
+      reportedAct3Osi: false,
+      clearedAct3Firewall: false,
+      reportedAct3Firewall: false,
+      clearedAct3Crypto: false,
+      completedAct3Crucible: false
     };
 
     const seals = [];
     const puzzles = [];
     const cardIds = [];
     const stars = {};
-    const journal = ["Status: Time to lock in. At least packets don't ghost me."];
-    let targetMap = 'orientation_hall';
-    let targetSpawn = 'from_quad';
+    const journal = [];
+    let targetMap = 'dorm_room';
+    let targetSpawn = 'player_spawn';
 
+    const clearPrologue = () => {
+      baseFlags.readRejectionText = true;
+      baseFlags.metDeanVera = true;
+      baseFlags.gotCyberDeck = true;
+      journal.push("Status: Time to lock in. At least packets don't ghost me.");
+    };
+    const clear101A = () => {
+      baseFlags.cleared101A = true;
+      puzzles.push(CYBER101_A_DATA.id);
+      if (CYBER101_A_DATA.guideCard?.id) cardIds.push(CYBER101_A_DATA.guideCard.id);
+      if (CYBER101_A_DATA.journalEntry) journal.push(CYBER101_A_DATA.journalEntry);
+    };
+    const clear101B = () => {
+      baseFlags.cleared101B = true;
+      puzzles.push(CYBER101_B_DATA.id);
+      if (CYBER101_B_DATA.guideCard?.id) cardIds.push(CYBER101_B_DATA.guideCard.id);
+      if (CYBER101_B_DATA.journalEntry) journal.push(CYBER101_B_DATA.journalEntry);
+    };
+    const clear101C = () => {
+      baseFlags.cleared101C = true;
+      puzzles.push(CYBER101_C_DATA.id);
+      if (CYBER101_C_DATA.guideCard?.id) cardIds.push(CYBER101_C_DATA.guideCard.id);
+      if (CYBER101_C_DATA.journalEntry) journal.push(CYBER101_C_DATA.journalEntry);
+    };
+    const clear101D = () => {
+      baseFlags.cleared101D = true;
+      baseFlags.seenAct1AlarmCutscene = true;
+      puzzles.push(CYBER101_D_DATA.id);
+      if (CYBER101_D_DATA.guideCard?.id) cardIds.push(CYBER101_D_DATA.guideCard.id);
+      if (CYBER101_D_DATA.journalEntry) journal.push(CYBER101_D_DATA.journalEntry);
+    };
+    const clearAct1All = () => {
+      clearPrologue();
+      clear101A();
+      clear101B();
+      clear101C();
+      clear101D();
+    };
     const clearCh1 = () => {
       baseFlags.inspectedOsintBoard = true;
       baseFlags.inspectedRosterBook = true;
@@ -3176,26 +3298,86 @@ export class WorldScene extends Phaser.Scene {
         )
       );
     };
+    const clearAct2All = () => {
+      clearAct1All();
+      clearCh1();
+      clearCh2();
+      clearCh3();
+      clearCh4();
+      clearCh5();
+      clearCh6();
+    };
+    const clearAct3T1 = () => {
+      baseFlags.startedAct3Crucible = true;
+      baseFlags.clearedAct3Osi = true;
+      baseFlags.reportedAct3Osi = true;
+      puzzles.push(ACT3_OSI_DATA.id);
+      if (ACT3_OSI_DATA.guideCard?.id) cardIds.push(ACT3_OSI_DATA.guideCard.id);
+      stars[ACT3_OSI_DATA.starKey] = 3;
+    };
+    const clearAct3T2 = () => {
+      baseFlags.clearedAct3Firewall = true;
+      baseFlags.reportedAct3Firewall = true;
+      puzzles.push(ACT3_FIREWALL_DATA.id);
+      if (ACT3_FIREWALL_DATA.guideCard?.id) cardIds.push(ACT3_FIREWALL_DATA.guideCard.id);
+      stars[ACT3_FIREWALL_DATA.starKey] = 3;
+    };
+    const clearAct3T3 = () => {
+      baseFlags.clearedAct3Crypto = true;
+      puzzles.push(ACT3_CRYPTO_DATA.id);
+      if (ACT3_CRYPTO_DATA.guideCard?.id) cardIds.push(ACT3_CRYPTO_DATA.guideCard.id);
+      stars[ACT3_CRYPTO_DATA.starKey] = 3;
+    };
 
-    if (presetId === 'act1') {
+    if (presetId === 'prologue') {
       targetMap = 'dorm_room';
       targetSpawn = 'player_spawn';
+    } else if (presetId === 'act1' || presetId === 'act1_101a') {
+      clearPrologue();
+      targetMap = 'dorm_room';
+      targetSpawn = 'player_spawn';
+    } else if (presetId === 'act1_101b') {
+      clearPrologue();
+      clear101A();
+      targetMap = 'academic_2f';
+      targetSpawn = 'from_elevator';
+    } else if (presetId === 'act1_101c') {
+      clearPrologue();
+      clear101A();
+      clear101B();
+      targetMap = 'academic_2f';
+      targetSpawn = 'from_elevator';
+    } else if (presetId === 'act1_101d') {
+      clearPrologue();
+      clear101A();
+      clear101B();
+      clear101C();
+      targetMap = 'academic_3f';
+      targetSpawn = 'from_elevator';
+    } else if (presetId === 'ch1') {
+      clearAct1All();
+      targetMap = 'orientation_hall';
+      targetSpawn = 'from_quad';
     } else if (presetId === 'ch2') {
+      clearAct1All();
       clearCh1();
       targetMap = 'cafe_linux_lab';
       targetSpawn = 'from_quad';
     } else if (presetId === 'ch3') {
+      clearAct1All();
       clearCh1();
       clearCh2();
       targetMap = 'arcade_merch_wing';
       targetSpawn = 'from_south';
     } else if (presetId === 'ch4') {
+      clearAct1All();
       clearCh1();
       clearCh2();
       clearCh3();
       targetMap = 'ai_robotics_studio';
       targetSpawn = 'from_south';
     } else if (presetId === 'ch5') {
+      clearAct1All();
       clearCh1();
       clearCh2();
       clearCh3();
@@ -3203,6 +3385,7 @@ export class WorldScene extends Phaser.Scene {
       targetMap = 'forensics_tower';
       targetSpawn = 'from_south';
     } else if (presetId === 'ch6') {
+      clearAct1All();
       clearCh1();
       clearCh2();
       clearCh3();
@@ -3211,69 +3394,48 @@ export class WorldScene extends Phaser.Scene {
       targetMap = 'soc_command';
       targetSpawn = 'from_south';
     } else if (presetId === 'all6') {
-      clearCh1();
-      clearCh2();
-      clearCh3();
-      clearCh4();
-      clearCh5();
-      clearCh6();
+      clearAct2All();
       targetMap = 'soc_2f';
       targetSpawn = 'player_spawn';
     } else if (presetId === 'act3') {
-      clearCh1();
-      clearCh2();
-      clearCh3();
-      clearCh4();
-      clearCh5();
-      clearCh6();
-      baseFlags.startedAct3Crucible = false;
-      baseFlags.clearedAct3Osi = false;
-      baseFlags.reportedAct3Osi = false;
-      baseFlags.clearedAct3Firewall = false;
-      baseFlags.reportedAct3Firewall = false;
-      baseFlags.clearedAct3Crypto = false;
-      baseFlags.completedAct3Crucible = false;
+      clearAct2All();
       targetMap = 'academic_3f';
       targetSpawn = 'from_elevator';
-    } else if (presetId === 'act3_t2') {
-      clearCh1();
-      clearCh2();
-      clearCh3();
-      clearCh4();
-      clearCh5();
-      clearCh6();
+    } else if (presetId === 'act3_t1') {
+      clearAct2All();
       baseFlags.startedAct3Crucible = true;
-      baseFlags.clearedAct3Osi = true;
-      baseFlags.reportedAct3Osi = true;
-      baseFlags.clearedAct3Firewall = false;
-      baseFlags.reportedAct3Firewall = false;
-      baseFlags.clearedAct3Crypto = false;
-      baseFlags.completedAct3Crucible = false;
-      puzzles.push(ACT3_OSI_DATA.id);
-      cardIds.push(ACT3_OSI_DATA.guideCard.id);
-      stars[ACT3_OSI_DATA.starKey] = 3;
+      targetMap = 'cafe_2f';
+      targetSpawn = 'player_spawn';
+    } else if (presetId === 'act3_t2') {
+      clearAct2All();
+      clearAct3T1();
       targetMap = 'soc_2f';
       targetSpawn = 'player_spawn';
     } else if (presetId === 'act3_t3') {
-      clearCh1();
-      clearCh2();
-      clearCh3();
-      clearCh4();
-      clearCh5();
-      clearCh6();
-      baseFlags.startedAct3Crucible = true;
-      baseFlags.clearedAct3Osi = true;
-      baseFlags.reportedAct3Osi = true;
-      baseFlags.clearedAct3Firewall = true;
-      baseFlags.reportedAct3Firewall = true;
-      baseFlags.clearedAct3Crypto = false;
-      baseFlags.completedAct3Crucible = false;
-      puzzles.push(ACT3_OSI_DATA.id, ACT3_FIREWALL_DATA.id);
-      cardIds.push(ACT3_OSI_DATA.guideCard.id, ACT3_FIREWALL_DATA.guideCard.id);
-      stars[ACT3_OSI_DATA.starKey] = 3;
-      stars[ACT3_FIREWALL_DATA.starKey] = 3;
+      clearAct2All();
+      clearAct3T1();
+      clearAct3T2();
       targetMap = 'forensics_2f';
       targetSpawn = 'player_spawn';
+    } else if (presetId === 'act3_finale') {
+      clearAct2All();
+      clearAct3T1();
+      clearAct3T2();
+      clearAct3T3();
+      targetMap = 'academic_3f';
+      targetSpawn = 'from_elevator';
+    } else if (presetId === 'act3_complete') {
+      clearAct2All();
+      clearAct3T1();
+      clearAct3T2();
+      clearAct3T3();
+      baseFlags.completedAct3Crucible = true;
+      targetMap = 'campus_quad';
+      targetSpawn = 'player_spawn';
+    } else {
+      clearAct1All();
+      targetMap = 'orientation_hall';
+      targetSpawn = 'from_quad';
     }
 
     this.registry.set('storyFlags', baseFlags);

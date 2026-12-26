@@ -299,6 +299,7 @@ class TouchControls {
       right: false
     };
     this.actionQueued = false;
+    this.actionHeld = false;
     this.initialized = false;
     this.visible = false;
     this.gameplayHudVisible = true;
@@ -555,18 +556,27 @@ class TouchControls {
     actionBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       actionBtn.classList.add('is-active');
+      this.actionHeld = true;
       this.actionQueued = true;
     });
 
-    const clear = () => actionBtn.classList.remove('is-active');
+    const clear = () => {
+      this.actionHeld = false;
+      actionBtn.classList.remove('is-active');
+    };
     actionBtn.addEventListener('pointerup', clear);
     actionBtn.addEventListener('pointercancel', clear);
     actionBtn.addEventListener('pointerleave', clear);
+    window.addEventListener('blur', clear);
   }
 
   syncVisibility() {
     this.root.classList.toggle('is-visible', this.gameplayHudVisible && this.visible);
     this.toggleBtn.classList.toggle('is-on', this.visible);
+  }
+
+  isActionHeld() {
+    return Boolean(this.actionHeld);
   }
 
   consumeAction() {

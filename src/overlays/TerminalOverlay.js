@@ -3726,6 +3726,55 @@ const TERMINAL_CSS = `
   padding: 5px 7px;
   min-height: 30px;
 }
+.sql-preview-row.is-template {
+  align-items: flex-start;
+  padding: 5px 7px;
+}
+.sql-tpl-wrap {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  line-height: 1.4;
+}
+.sql-tpl-fixed {
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.sql-tpl-blank {
+  font-family: var(--font-code);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0369a1;
+  background: #f0f9ff;
+  border: 1.5px dashed #38bdf8;
+  border-radius: 4px;
+  padding: 2px 7px;
+  min-width: 44px;
+  text-align: center;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+.sql-tpl-blank.is-active {
+  border-style: solid;
+  border-color: #0284c7;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+}
+.sql-tpl-blank.is-filled {
+  border-style: solid;
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+}
+.sql-tpl-blank.is-filled.is-active {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+}
 .sql-preview-text {
   flex: 1;
   font-family: var(--font-code);
@@ -4275,7 +4324,8 @@ class TerminalOverlay {
 
     this.isOpen = true;
     this.backdrop.classList.add('is-open');
-    soundManager.setTaskMusicActive(true);
+    const isSqlMode = String(mode || '').startsWith('sql_');
+    soundManager.setTaskMusicActive(true, isSqlMode ? 'sql' : 'cyber');
     this.render();
   }
 

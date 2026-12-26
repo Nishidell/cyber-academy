@@ -1,11 +1,9 @@
 // Android-Style Cadet Smartphone OS ("Cyber Phone")
 // Home Screen + Instagram-style Messenger + Full-Screen Pokemon 3x2 World Map
-// + Campus Music Radio + Seals/Mastery Stars + Notes + Field Guide + Settings (Controller, Haptics & Save)
+// + Campus Music Radio + Seals + Notes + Field Guide + Developer Mode QA Jumper
 import { soundManager } from '../systems/SoundManager.js';
-import { touchControls } from './TouchControls.js';
 import { getCrushProfile, normalizePlayerName } from '../systems/PlayerProfile.js';
 import { FREE_ACCESS_SOUTH_PLAZA, ENABLE_QA_QUICK_JUMP } from '../systems/QuestManager.js';
-import { updateChecker, APP_VERSION } from '../systems/UpdateChecker.js';
 
 const UI_BASE = 'assets/ui_folder/UI%20banners';
 
@@ -1092,6 +1090,83 @@ const PHONE_CSS = `
 }
 .ph-qa-btn:hover { border-color: #38bdf8; color: #ffffff; }
 .ph-qa-btn.is-wide { grid-column: span 2; border-color: #4ade80; color: #bbf7d0; }
+.ph-dev-banner {
+  background: #172540;
+  border: 1px solid #facc15;
+  border-radius: 8px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+  font-size: 9px;
+  color: #fef08a;
+  line-height: 1.35;
+}
+.ph-dev-act {
+  margin-bottom: 9px;
+}
+.ph-dev-act-title {
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.45px;
+  padding: 0 2px 4px;
+  border-bottom: 1px solid #1e3a5f;
+  margin-bottom: 5px;
+}
+.ph-dev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ph-dev-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  text-align: left;
+  font-family: var(--font-pixel);
+  background: #13223b;
+  border: 1px solid #2b4c7e;
+  border-radius: 7px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: #ffffff;
+}
+.ph-dev-item:hover,
+.ph-dev-item:active {
+  border-color: #4ade80;
+  background: #172c4d;
+}
+.ph-dev-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+.ph-dev-name {
+  font-size: 10px;
+  font-weight: 900;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+.ph-dev-loc {
+  font-family: var(--font-code);
+  font-size: 8px;
+  font-weight: 700;
+  color: #93c5fd;
+}
+.ph-dev-go {
+  flex-shrink: 0;
+  font-family: var(--font-pixel-head);
+  font-size: 8px;
+  font-weight: 700;
+  color: #052e16;
+  background: #4ade80;
+  border-radius: 4px;
+  padding: 3px 6px;
+}
 .ph-feedback {
   margin-top: 7px;
   padding: 7px 8px;
@@ -1356,8 +1431,45 @@ const APP_TITLES = {
   journal: 'CADET NOTES',
   guide: 'FIELD GUIDE',
   map: 'WORLD MAP',
-  settings: 'SETTINGS & SAVE'
+  devmode: 'DEVELOPER MODE'
 };
+
+// Main Story Acts & Tasks ONLY (side quests excluded by design) for QA checkpoint jumping
+const DEV_STORY_ACTS = [
+  {
+    actTitle: 'ACT 1: FRESHMAN BOOTCAMP',
+    tasks: [
+      { id: 'prologue', name: 'Prologue: Dorm Check-In', loc: 'Dorm Room #04' },
+      { id: 'act1_101a', name: '101-A: Passwords & MFA', loc: 'Dorm Desk PC' },
+      { id: 'act1_101b', name: '101-B: CIA & Scams', loc: 'Academic Hall 2F' },
+      { id: 'act1_101c', name: '101-C: Internet & Ports', loc: 'Academic Hall 2F' },
+      { id: 'act1_101d', name: '101-D: Malware & Decoder', loc: 'Academic Hall 3F' }
+    ]
+  },
+  {
+    actTitle: 'ACT 2: THE BADGE TRIAL',
+    tasks: [
+      { id: 'ch1', name: 'Ch 1: Identity Seal (Logs)', loc: 'Dept 1 Orientation Hall' },
+      { id: 'ch2', name: 'Ch 2: Shell Seal (Linux)', loc: 'Dept 2 Cafe & Linux Lab' },
+      { id: 'ch3', name: 'Ch 3: Web Seal (IDOR)', loc: 'Dept 3 Arcade & Merch' },
+      { id: 'ch4', name: 'Ch 4: Guardrail Seal (AI)', loc: 'Dept 4 AI & Robotics' },
+      { id: 'ch5', name: 'Ch 5: Forensics Seal (Hex)', loc: 'Dept 5 Forensics Tower' },
+      { id: 'ch6', name: 'Ch 6: SOC Seal Finale', loc: 'Dept 6 SOC Command' },
+      { id: 'all6', name: 'Blue Shield Complete (6/6)', loc: 'SOC 2F Ceremony Hall' }
+    ]
+  },
+  {
+    actTitle: 'ACT 3: PROF. VANCE CRUCIBLE',
+    tasks: [
+      { id: 'act3', name: 'Act 3 Intro: Meet Prof. Vance', loc: 'Academic Hall 3F' },
+      { id: 'act3_t1', name: 'Trial 1: OSI Signal Tower', loc: 'Dept 2 Cafe 2F' },
+      { id: 'act3_t2', name: 'Trial 2: Firewall Gatekeeper', loc: 'Dept 6 SOC 2F' },
+      { id: 'act3_t3', name: 'Trial 3: Encryption Vault', loc: 'Dept 5 Forensics 2F' },
+      { id: 'act3_finale', name: 'Act 3 Finale: Report to Vance', loc: 'Academic Hall 3F' },
+      { id: 'act3_complete', name: 'All Main Story Complete', loc: 'Campus Quad (Post-Story)' }
+    ]
+  }
+];
 
 class CyberDeckOverlay {
   constructor() {
@@ -1366,18 +1478,12 @@ class CyberDeckOverlay {
     this.openedAt = 0;
     this.backdropDown = false;
     this.activeApp = 'home';
-    this.standaloneSettings = false;
     this.activeThreadId = null;
     this.selectedSectorId = 2;
     this.musicProgressTimer = null;
-    this.saveMessage = null;
-    this.confirmReset = false;
     this.getState = null;
-    this.onManualSave = null;
-    this.onResetSave = null;
-    this.onOpenTutorial = null;
-    this.onReturnTitle = null;
     this.onFastTravel = null;
+    this.onQuickJumpChapter = null;
   }
 
   init() {
@@ -1448,16 +1554,13 @@ class CyberDeckOverlay {
 
     const handleBack = () => {
       soundManager.playSfx('tap');
-      if (this.standaloneSettings) {
-        this.close();
-      } else if (this.activeApp === 'messages' && this.activeThreadId) {
+      if (this.activeApp === 'messages' && this.activeThreadId) {
         this.activeThreadId = null;
         this.contentEl.scrollTop = 0;
         this.render();
       } else if (this.activeApp !== 'home') {
         this.activeApp = 'home';
         this.activeThreadId = null;
-        this.confirmReset = false;
         this.contentEl.scrollTop = 0;
         this.render();
       } else {
@@ -1469,13 +1572,8 @@ class CyberDeckOverlay {
     this.backdrop.querySelector('.js-nav-back').addEventListener('click', handleBack);
     this.backdrop.querySelector('.js-nav-home').addEventListener('click', () => {
       soundManager.playSfx('tap');
-      if (this.standaloneSettings) {
-        this.close();
-        return;
-      }
       this.activeApp = 'home';
       this.activeThreadId = null;
-      this.confirmReset = false;
       this.contentEl.scrollTop = 0;
       this.render();
     });
@@ -1508,29 +1606,16 @@ class CyberDeckOverlay {
 
   open({
     initialApp = 'home',
-    standaloneSettings = false,
     getState,
-    onManualSave,
-    onResetSave,
-    onOpenTutorial,
-    onReturnTitle,
     onFastTravel,
     onQuickJumpChapter
   }) {
     this.init();
     this.getState = getState;
-    this.onManualSave = onManualSave;
-    this.onResetSave = onResetSave;
-    this.onOpenTutorial = onOpenTutorial;
-    this.onReturnTitle = onReturnTitle;
     this.onFastTravel = onFastTravel;
     this.onQuickJumpChapter = onQuickJumpChapter;
     this.activeApp = initialApp;
-    this.standaloneSettings = Boolean(standaloneSettings);
     this.activeThreadId = null;
-    this.saveMessage = null;
-    this.isCheckingUpdate = false;
-    this.confirmReset = false;
 
     const st = this.getState ? this.getState() : {};
     const curSector = WORLD_SECTORS.find((s) => s.maps.includes(st.currentMap));
@@ -1560,7 +1645,6 @@ class CyberDeckOverlay {
     soundManager.playSfx(appId === 'guide' || appId === 'journal' ? 'page' : 'tap');
     this.activeApp = appId;
     this.activeThreadId = null;
-    this.confirmReset = false;
     this.contentEl.scrollTop = 0;
     this.render();
   }
@@ -1584,9 +1668,6 @@ class CyberDeckOverlay {
         const activeThread = threads.find((t) => t.contact.id === this.activeThreadId);
         this.topBackEl.textContent = '<- CHATS';
         this.topTitleEl.textContent = activeThread ? activeThread.contact.name.toUpperCase() : 'CHAT';
-      } else if (this.standaloneSettings) {
-        this.topBackEl.textContent = 'CLOSE';
-        this.topTitleEl.textContent = 'SETTINGS & SAVE';
       } else {
         this.topBackEl.textContent = '<- HOME';
         this.topTitleEl.textContent = APP_TITLES[this.activeApp] || 'CYBER PHONE';
@@ -1604,7 +1685,8 @@ class CyberDeckOverlay {
     else if (this.activeApp === 'journal') this.renderJournal(state);
     else if (this.activeApp === 'guide') this.renderGuide(state);
     else if (this.activeApp === 'map') this.renderPokemonMap(state);
-    else this.renderSettings(state);
+    else if (this.activeApp === 'devmode') this.renderDevMode();
+    else this.renderHome(state, threads);
   }
 
   renderHome(state, threads) {
@@ -1669,12 +1751,11 @@ class CyberDeckOverlay {
         <rect x="9" y="8" width="3" height="4" fill="#4ade80"/>
         <rect x="7" y="6" width="2" height="2" fill="#ef4444"/>
       </svg>`,
-      settings: `<svg viewBox="0 0 16 16" aria-hidden="true">
-        <rect x="6" y="1" width="4" height="14" fill="#94a3b8"/>
-        <rect x="1" y="6" width="14" height="4" fill="#94a3b8"/>
-        <rect x="3" y="3" width="10" height="10" fill="#cbd5e1"/>
-        <rect x="5.5" y="5.5" width="5" height="5" fill="#13223b"/>
-        <rect x="7" y="7" width="2" height="2" fill="#38bdf8"/>
+      devmode: `<svg viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+        <rect x="2" y="3" width="12" height="2.5" fill="#facc15"/>
+        <path d="M4 8.5L6.5 10L4 11.5" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+        <rect x="8" y="10.5" width="4" height="1.5" fill="#38bdf8"/>
       </svg>`
     };
 
@@ -1686,6 +1767,9 @@ class CyberDeckOverlay {
       { id: 'guide', name: 'GUIDE', badge: state.guideCards.length ? `${state.guideCards.length}` : '' },
       { id: 'map', name: 'WORLD MAP', badge: '' }
     ];
+    if (ENABLE_QA_QUICK_JUMP) {
+      apps.push({ id: 'devmode', name: 'DEV MODE', badge: 'QA' });
+    }
 
     const grid = this.contentEl.querySelector('.ph-app-grid');
     for (const app of apps) {
@@ -2705,142 +2789,37 @@ class CyberDeckOverlay {
     }
   }
 
-  renderSettings(state) {
-    const formattedTime = state.savedAt
-      ? new Date(state.savedAt).toLocaleString()
-      : 'Not saved yet';
-    const padCfg = touchControls.getSettings();
+  renderDevMode() {
+    const actsHtml = DEV_STORY_ACTS.map(
+      (act) => `
+        <div class="ph-dev-act">
+          <div class="ph-dev-act-title">${act.actTitle}</div>
+          <div class="ph-dev-list">
+            ${act.tasks
+              .map(
+                (t) => `
+                  <button type="button" class="ph-dev-item js-qa-jump" data-preset="${t.id}">
+                    <span class="ph-dev-left">
+                      <span class="ph-dev-name">${t.name}</span>
+                      <span class="ph-dev-loc">${t.loc}</span>
+                    </span>
+                    <span class="ph-dev-go">JUMP</span>
+                  </button>
+                `
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+    ).join('');
 
     this.contentEl.innerHTML = `
-      <div class="ph-setting-row">
-        <div>
-          <div style="font-weight:900;font-size:10.5px;">Vibration (Interact)</div>
-          <div style="font-size:9px;color:#f1f5f9;">Only pulses on talk/use (never walking)</div>
-        </div>
-        <button type="button" class="ph-switch ${soundManager.hapticsEnabled ? '' : 'is-off'} js-hap-toggle">
-          ${soundManager.hapticsEnabled ? 'ON' : 'OFF'}
-        </button>
+      <div class="ph-dev-banner">
+        <strong>QA STORY CHECKPOINT JUMPER (ACTS 1-3)</strong><br />
+        Main story tasks only (side quests excluded). Sets prerequisite seals, flags, and safe spawn while keeping your Cadet name and outfit.
       </div>
-      <div class="ph-slider-card">
-        <div class="ph-slider-head">
-          <span>ARROW CONTROLLER</span>
-          <button type="button" class="ph-mini-reset js-pad-reset">RESET</button>
-        </div>
-        <div class="ph-slider-row">
-          <div class="ph-slider-lbl">
-            <span>Controller Size</span>
-            <strong class="js-sz-val">${padCfg.sizePct}%</strong>
-          </div>
-          <input type="range" class="ph-range js-sz-range" min="70" max="145" step="5" value="${padCfg.sizePct}" />
-        </div>
-        <div class="ph-slider-row">
-          <div class="ph-slider-lbl">
-            <span>Controller Opacity</span>
-            <strong class="js-op-val">${padCfg.opacityPct}%</strong>
-          </div>
-          <input type="range" class="ph-range js-op-range" min="20" max="100" step="5" value="${padCfg.opacityPct}" />
-        </div>
-      </div>
-      <div class="ph-card">
-        <div class="ph-save-row"><span>Cadet:</span><strong>${normalizePlayerName(state.playerName)}</strong></div>
-        <div class="ph-save-row"><span>Location:</span><strong>${state.mapTitle || 'CADET DORM'}</strong></div>
-        <div class="ph-save-row"><span>Seals:</span><strong>${state.earnedSeals.length} / 6</strong></div>
-        <div class="ph-save-row"><span>BitBot Best:</span><strong>${state.triviaBestScore || 0} / 5 (Streak ${state.triviaBestStreak || 0})</strong></div>
-        <div class="ph-save-row"><span>Saved:</span><strong>${formattedTime}</strong></div>
-        <div class="ph-save-row"><span>Integrity:</span><strong>${state.saveStatus || 'READY'}</strong></div>
-      </div>
-      ${(() => {
-        const upd = updateChecker.getCachedResult();
-        let statusTxt = 'TAP TO CHECK';
-        let statusCol = '#94a3b8';
-        if (this.isCheckingUpdate) {
-          statusTxt = 'CHECKING...';
-          statusCol = '#38bdf8';
-        } else if (upd?.status === 'update_available') {
-          statusTxt = `UPDATE v${upd.latestVersion} READY!`;
-          statusCol = '#4ade80';
-        } else if (upd?.status === 'up_to_date') {
-          statusTxt = 'UP TO DATE';
-          statusCol = '#4ade80';
-        } else if (upd?.status === 'no_releases') {
-          statusTxt = 'UP TO DATE (v' + APP_VERSION + ')';
-          statusCol = '#7dd3fc';
-        } else if (upd?.status === 'offline') {
-          statusTxt = 'OFFLINE (LOCAL MODE)';
-          statusCol = '#facc15';
-        }
-        return `
-          <div class="ph-card" style="display:flex;flex-direction:column;gap:6px;">
-            <div class="ph-save-row">
-              <span>App Version:</span>
-              <strong style="color:#38bdf8;">v${APP_VERSION}</strong>
-            </div>
-            <div class="ph-save-row">
-              <span>Update Status:</span>
-              <strong style="color:${statusCol};">${statusTxt}</strong>
-            </div>
-            ${
-              upd?.status === 'update_available'
-                ? `<button type="button" class="ph-qa-btn is-wide js-dl-update" style="background:#4ade80;color:#052e16;border-color:#86efac;">
-                     DOWNLOAD v${upd.latestVersion} APK (IN-PLACE)
-                   </button>`
-                : ''
-            }
-            <button type="button" class="ph-qa-btn is-wide js-check-update" ${this.isCheckingUpdate ? 'disabled' : ''}>
-              ${this.isCheckingUpdate ? 'CHECKING GITHUB RELEASES...' : 'CHECK FOR UPDATES'}
-            </button>
-          </div>
-        `;
-      })()}
-      ${
-        ENABLE_QA_QUICK_JUMP
-          ? `<div class="ph-qa-card">
-               <div class="ph-qa-head">
-                 <span>QA CHAPTER QUICK-JUMP</span>
-                 <span>TEST ONLY</span>
-               </div>
-               <div class="ph-qa-sub">Sets Seals &amp; story flags and warps straight to a chapter while keeping your Cadet look!</div>
-               <div class="ph-qa-grid">
-                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="act1">ACT 1: CYBER 101 BOOTCAMP (DORM)</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch1">CH 1: DEPT 1</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch2">CH 2: DEPT 2</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch3">CH 3: DEPT 3</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch4">CH 4: DEPT 4</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch5">CH 5: DEPT 5</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="ch6">CH 6: SOC FINALE</button>
-                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="all6">ALL CLEAR (6/6 BLUE SHIELD) -&gt; SOC 2F</button>
-                 <button type="button" class="ph-qa-btn is-wide js-qa-jump" data-preset="act3">ACT 3: PROF. VANCE CRUCIBLE (ACADEMIC 3F)</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="act3_t2">ACT 3 T2: FIREWALLS</button>
-                 <button type="button" class="ph-qa-btn js-qa-jump" data-preset="act3_t3">ACT 3 T3: CRYPTO</button>
-               </div>
-             </div>`
-          : ''
-      }
+      ${actsHtml}
     `;
-
-    this.contentEl.querySelector('.js-check-update')?.addEventListener('click', () => {
-      if (this.isCheckingUpdate) return;
-      soundManager.playSfx('tap');
-      this.isCheckingUpdate = true;
-      this.render();
-      updateChecker.check({ force: true }).then((res) => {
-        this.isCheckingUpdate = false;
-        if (res?.status === 'update_available') {
-          soundManager.playSfx('chime');
-        }
-        if (this.isOpen && this.activeApp === 'settings') {
-          this.render();
-        }
-      });
-    });
-
-    this.contentEl.querySelector('.js-dl-update')?.addEventListener('click', () => {
-      soundManager.playSfx('interact');
-      const upd = updateChecker.getCachedResult();
-      if (upd?.downloadUrl) {
-        updateChecker.openDownload(upd.downloadUrl);
-      }
-    });
 
     this.contentEl.querySelectorAll('.js-qa-jump').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2852,104 +2831,6 @@ class CyberDeckOverlay {
         }
       });
     });
-
-    this.contentEl.querySelector('.js-hap-toggle').addEventListener('click', () => {
-      soundManager.toggleHaptics();
-      soundManager.playSfx('tap');
-      this.render();
-    });
-
-    const szVal = this.contentEl.querySelector('.js-sz-val');
-    const opVal = this.contentEl.querySelector('.js-op-val');
-    this.contentEl.querySelector('.js-sz-range').addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      touchControls.setSize(val);
-      szVal.textContent = `${val}%`;
-    });
-    this.contentEl.querySelector('.js-op-range').addEventListener('input', (e) => {
-      const val = Number(e.target.value);
-      touchControls.setOpacity(val);
-      opVal.textContent = `${val}%`;
-    });
-    this.contentEl.querySelector('.js-pad-reset').addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      touchControls.resetSettings();
-      this.render();
-    });
-
-    const saveBtn = document.createElement('button');
-    saveBtn.type = 'button';
-    saveBtn.className = 'ph-btn is-blue';
-    saveBtn.textContent = 'SAVE PROGRESS NOW';
-    saveBtn.addEventListener('click', () => {
-      this.confirmReset = false;
-      if (typeof this.onManualSave === 'function') {
-        const ok = this.onManualSave();
-        this.saveMessage = ok
-          ? { ok: true, text: 'Offline save verified! Reloading will resume right here.' }
-          : { ok: false, text: 'Could not write to local storage.' };
-      }
-      this.render();
-    });
-    this.contentEl.appendChild(saveBtn);
-
-    const row = document.createElement('div');
-    row.className = 'ph-btn-row';
-
-    const howBtn = document.createElement('button');
-    howBtn.type = 'button';
-    howBtn.className = 'ph-btn is-slate';
-    howBtn.textContent = 'HOW TO PLAY';
-    howBtn.addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      this.close();
-      if (typeof this.onOpenTutorial === 'function') this.onOpenTutorial();
-    });
-
-    const titleBtn = document.createElement('button');
-    titleBtn.type = 'button';
-    titleBtn.className = 'ph-btn is-slate';
-    titleBtn.textContent = 'TITLE';
-    titleBtn.addEventListener('click', () => {
-      soundManager.playSfx('tap');
-      this.close();
-      if (typeof this.onReturnTitle === 'function') this.onReturnTitle();
-    });
-
-    row.appendChild(howBtn);
-    row.appendChild(titleBtn);
-    this.contentEl.appendChild(row);
-
-    const resetBtn = document.createElement('button');
-    resetBtn.type = 'button';
-    resetBtn.className = 'ph-btn is-red';
-    resetBtn.textContent = this.confirmReset
-      ? 'TAP AGAIN TO CONFIRM RESET'
-      : 'RESET SAVE DATA';
-    resetBtn.addEventListener('click', () => {
-      if (!this.confirmReset) {
-        soundManager.playSfx('error');
-        this.confirmReset = true;
-        this.saveMessage = {
-          ok: false,
-          text: 'Warning: Clears all Seals, Texts, Notes, Wardrobe, and Guide cards. Tap Reset again to confirm.'
-        };
-        this.render();
-        return;
-      }
-      soundManager.playSfx('tap');
-      this.confirmReset = false;
-      this.close();
-      if (typeof this.onResetSave === 'function') this.onResetSave();
-    });
-    this.contentEl.appendChild(resetBtn);
-
-    if (this.saveMessage) {
-      const msg = document.createElement('div');
-      msg.className = `ph-feedback ${this.saveMessage.ok ? 'is-ok' : ''}`;
-      msg.textContent = this.saveMessage.text;
-      this.contentEl.appendChild(msg);
-    }
   }
 }
 

@@ -292,17 +292,79 @@ const QUEST_BOOK_CSS = `
   color: #4a2912;
   line-height: 1.38;
 }
-/* Quest Item Cards using Real 9-Sliced Tan & Khaki Pixel Panels */
+.qb-side-callout {
+  padding: 8px 11px 11px;
+  border-style: solid;
+  border-width: 7px 7px 10px 7px;
+  border-image-source: url('${UI_DIR}/panel_khaki_3d.png');
+  border-image-slice: 7 7 10 7 fill;
+  border-image-width: 9px 9px 13px 9px;
+  border-image-repeat: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qb-side-callout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.qb-side-callout-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #2b1405;
+}
+.qb-side-callout-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #4a2912;
+  line-height: 1.38;
+}
+.qb-side-callout-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.qb-side-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 3px 12px 6px;
+  border-style: solid;
+  border-width: 5px 6px 8px 6px;
+  border-image-source: url('${UI_DIR}/btn_khaki_3d.png');
+  border-image-slice: 6 7 10 7 fill;
+  border-image-width: 7px 8px 11px 8px;
+  border-image-repeat: stretch;
+  background: transparent;
+  image-rendering: pixelated;
+  font-family: var(--font-pixel-head);
+  font-size: 8.8px;
+  font-weight: 700;
+  color: #14532d;
+  cursor: pointer;
+}
+.qb-side-jump-btn:hover {
+  filter: brightness(1.06);
+}
+.qb-side-jump-btn:active {
+  transform: translateY(1px);
+}
+/* Quest Item Cards: Light Khaki for Available Side Quests, Darker Tan for Completed Archive */
 .qb-card {
   padding: 6px 9px;
   border-style: solid;
   border-width: 6px;
-  border-image-source: url('${UI_DIR}/panel_tan_flat.png');
+  border-image-source: url('${UI_DIR}/panel_khaki_flat.png');
   border-image-slice: 6 fill;
   border-image-width: 8px;
   border-image-repeat: stretch;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
@@ -314,9 +376,10 @@ const QUEST_BOOK_CSS = `
   border-image-width: 9px 9px 13px 9px;
 }
 .qb-card.is-done {
-  border-image-source: url('${UI_DIR}/panel_khaki_flat.png');
+  border-image-source: url('${UI_DIR}/panel_tan_flat.png');
 }
 .qb-card.is-locked {
+  border-image-source: url('${UI_DIR}/panel_tan_flat.png');
   opacity: 0.64;
   filter: saturate(0.7);
 }
@@ -541,6 +604,15 @@ class QuestBookOverlay {
       this.backdropDown = e.target === this.backdrop;
     });
     this.bodyEl.addEventListener('click', (e) => {
+      const sideJumpBtn = e.target.closest?.('.js-qb-goto-side');
+      if (sideJumpBtn) {
+        e.stopPropagation();
+        soundManager.playSfx('page');
+        this.activeTab = 'side';
+        this.bodyEl.scrollTop = 0;
+        this.render();
+        return;
+      }
       const btn = e.target.closest?.('.js-qb-nav');
       if (!btn) return;
       e.stopPropagation();
@@ -902,6 +974,7 @@ class QuestBookOverlay {
     const stateCls = isAct ? 'is-active' : isAvail ? '' : 'is-locked';
     const badgeCls = isAct ? 'is-active' : isAvail ? 'is-available' : '';
     const badgeText = isAct ? 'ACTIVE' : item.statusLabel || 'LOCKED';
+    const showBadge = Boolean(badgeText && badgeText !== 'AVAILABLE');
 
     let navBtnHtml = '';
     if (item.navSpec) {
@@ -918,9 +991,13 @@ class QuestBookOverlay {
           <div class="qb-card-desc">${item.desc}</div>
         </div>
         <div class="qb-card-right">
-          <div class="qb-status-row">
-            <span class="qb-badge ${badgeCls}">${badgeText}</span>
-          </div>
+          ${
+            showBadge
+              ? `<div class="qb-status-row">
+                   <span class="qb-badge ${badgeCls}">${badgeText}</span>
+                 </div>`
+              : ''
+          }
           ${navBtnHtml}
         </div>
       </div>
@@ -966,9 +1043,13 @@ class QuestBookOverlay {
 
     const completedMain = mainQuests.filter((q) => q.done);
     const completedSide = sideQuests.filter((q) => q.done);
+    const remainingSideAll = sideQuests.filter((q) => !q.done);
+    const availableSideNow = remainingSideAll.filter((q) => q.available);
     const totalDone = completedMain.length + completedSide.length;
 
     this.summaryEl.textContent = `${seals.length}/6 SEALS`;
+    this.tabSideEl.textContent =
+      remainingSideAll.length > 0 ? `SIDE QUESTS (${remainingSideAll.length})` : 'SIDE QUESTS';
     this.tabDoneEl.textContent = `COMPLETED (${totalDone})`;
     this.tabMainEl.classList.toggle('is-active', this.activeTab === 'main');
     this.tabSideEl.classList.toggle('is-active', this.activeTab === 'side');
@@ -984,12 +1065,35 @@ class QuestBookOverlay {
       const isMainTracked = Boolean(mainNavSpec && activeNav && activeNav.kind === 'main');
 
       if (!activeList.length && !upcomingList.length) {
+        const sideCalloutHtml =
+          remainingSideAll.length > 0
+            ? `<div class="qb-side-callout">
+                 <div class="qb-side-callout-head">
+                   <span class="qb-hero-tag">KEEP EXPLORING CAMPUS</span>
+                 </div>
+                 <div class="qb-side-callout-title">Side Quests Are Still Available!</div>
+                 <div class="qb-side-callout-sub">${availableSideNow.length} ready right now across Campus &amp; West Street: SQL quests at Byte Mart and Metro Archives, Cyber Expo specialist tracks, campus errands, Retro Arcade, and BitBot Trivia.</div>
+                 <div class="qb-side-callout-foot">
+                   <span class="qb-card-loc">Tip: Tap GO on any side quest to activate the path arrow.</span>
+                   <button type="button" class="qb-side-jump-btn js-qb-goto-side">VIEW SIDE QUESTS -&gt;</button>
+                 </div>
+               </div>`
+            : `<div class="qb-side-callout">
+                 <div class="qb-side-callout-head">
+                   <span class="qb-hero-tag">100% CLEAR</span>
+                   <span class="qb-badge is-active">ALL QUESTS DONE</span>
+                 </div>
+                 <div class="qb-side-callout-title">Every Main &amp; Side Quest Complete!</div>
+                 <div class="qb-side-callout-sub">You cleared every chapter, SQL quest, Cyber Expo track, and campus activity. Roam freely or replay your favorite minigames anytime.</div>
+               </div>`;
+
         this.bodyEl.innerHTML = `
           <div class="qb-empty">
             <img class="qb-check-ic" src="${UI_DIR}/icon_check.png" alt="Completed" draggable="false" />
-            <div class="qb-empty-title">All Main Story Quests Completed!</div>
-            <div class="qb-empty-sub">You earned all 6 Department Seals and your Blue Shield License. All cleared chapters are archived in the COMPLETED tab. Check SIDE QUESTS for more challenges!</div>
+            <div class="qb-empty-title">All Main Story Quests Complete</div>
+            <div class="qb-empty-sub">Every Act 1, Act 2, and Act 3 story chapter is cleared and safely archived in the COMPLETED tab.</div>
           </div>
+          ${sideCalloutHtml}
         `;
         return;
       }

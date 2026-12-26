@@ -94,6 +94,8 @@ export const BGM_TRACKS = [
 const PROLOGUE_JAZZ_URL = 'assets/audio/bgm/bus_shelter_jazz.mp3';
 const TASK_MUSIC_URL = 'assets/audio/bgm/whiteboard_sprint.mp3';
 const TASK_MUSIC_VOL = 0.4;
+const SQL_MUSIC_URL = 'assets/audio/bgm/the_cafe.mp3';
+const SQL_MUSIC_VOL = 0.42;
 
 const WAV_SFX_URLS = {
   page: { url: 'assets/audio/sfx/page_turn.wav', vol: 0.55 },
@@ -130,6 +132,7 @@ class SoundManager {
     this.bgmActive = false;
     this.prologueJazzActive = false;
     this.taskMusicActive = false;
+    this.taskMusicCategory = 'cyber'; // 'cyber' | 'sql'
     this.savedOverworldUrl = null;
     this.savedOverworldTime = 0;
     this.lastBlipAt = 0;
@@ -385,13 +388,17 @@ class SoundManager {
 
   getDesiredBgmUrl() {
     if (this.prologueJazzActive) return PROLOGUE_JAZZ_URL;
-    if (this.taskMusicActive) return TASK_MUSIC_URL;
+    if (this.taskMusicActive) {
+      return this.taskMusicCategory === 'sql' ? SQL_MUSIC_URL : TASK_MUSIC_URL;
+    }
     return this.getSelectedTrack().url;
   }
 
   getDesiredBgmVolume() {
     if (this.prologueJazzActive) return 0.42;
-    if (this.taskMusicActive) return TASK_MUSIC_VOL;
+    if (this.taskMusicActive) {
+      return this.taskMusicCategory === 'sql' ? SQL_MUSIC_VOL : TASK_MUSIC_VOL;
+    }
     return this.getSelectedTrack().vol ?? 0.44;
   }
 
@@ -597,6 +604,14 @@ class SoundManager {
   vibrate(pattern = 16) {
     if (!this.hapticsEnabled) return;
     try {
+      if (typeof window !== 'undefined' && window.CyberHaptics) {
+        if (Array.isArray(pattern)) {
+          window.CyberHaptics.vibratePattern(pattern.join(','));
+        } else {
+          window.CyberHaptics.vibrate(Math.max(8, Number(pattern) || 16));
+        }
+        return;
+      }
       if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         navigator.vibrate(pattern);
       }
@@ -643,17 +658,20 @@ class SoundManager {
     this.syncAmbiencePlayback();
   }
 
-  // Contextual task music: auto-plays Whiteboard Sprint during Workstation Terminals & BitBot Trivia,
-  // then seamlessly resumes the Campus Overworld track right where it left off!
-  setTaskMusicActive(active) {
+  // Contextual task music: auto-plays Whiteboard Sprint during Cyber Terminals & Trivia,
+  // plays cozy Rhodes groove (The Cafe) during SQL minigames, and resumes Overworld BGM cleanly!
+  setTaskMusicActive(active, category = 'cyber') {
     const next = Boolean(active);
-    if (this.taskMusicActive === next) return;
+    const nextCategory = category === 'sql' ? 'sql' : 'cyber';
+    if (this.taskMusicActive === next && (!next || this.taskMusicCategory === nextCategory)) {
+      return;
+    }
 
     if (
       next &&
+      !this.taskMusicActive &&
       this.bgmAudio &&
       this.loadedBgmUrl &&
-      this.loadedBgmUrl !== TASK_MUSIC_URL &&
       !this.prologueJazzActive
     ) {
       this.savedOverworldUrl = this.loadedBgmUrl;
@@ -663,6 +681,7 @@ class SoundManager {
     }
 
     this.taskMusicActive = next;
+    this.taskMusicCategory = next ? nextCategory : 'cyber';
     this.syncBgmPlayback();
     this.syncAmbiencePlayback();
   }

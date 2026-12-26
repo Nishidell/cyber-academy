@@ -803,9 +803,8 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
   return {
     id: 'q33_act3_complete',
     isCompleted: true,
-    title: 'All Main Story Quests Completed!',
-    detail:
-      'Blue Shield (6/6 Seals) & Act 3 Crucible Commendation earned! Check Side Quests or your Completed archive, or explore campus freely.',
+    title: 'All Main Story Quests Complete',
+    detail: '',
     targetsByMap: {}
   };
 }

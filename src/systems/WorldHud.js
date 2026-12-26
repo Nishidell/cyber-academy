@@ -118,6 +118,24 @@ const WORLD_HUD_CSS = `
 .whud-quest-card.is-minimized {
   display: none;
 }
+.whud-quest-card.is-complete-only {
+  position: relative;
+  gap: 5px;
+}
+.whud-quest-card.is-complete-only .whud-quest-head {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+}
+.whud-quest-card.is-complete-only .whud-quest-kicker {
+  display: none;
+}
+.whud-quest-card.is-complete-only .whud-quest-title {
+  padding-right: 22px;
+}
+.whud-quest-card.is-complete-only .whud-quest-actions {
+  justify-content: flex-end;
+}
 .whud-quest-head {
   display: flex;
   align-items: center;
@@ -245,6 +263,9 @@ const WORLD_HUD_CSS = `
 .whud-quest-more.is-hidden {
   visibility: hidden;
   pointer-events: none;
+}
+.whud-quest-more.is-removed {
+  display: none;
 }
 .whud-quest-go,
 .whud-quest-view {
@@ -608,15 +629,19 @@ export class WorldHud {
       this.questExpanded = false;
     }
 
+    if (this.questCardEl) {
+      this.questCardEl.classList.toggle('is-complete-only', isCompleted);
+    }
     if (this.questKickerEl) {
       if (isSideNav) this.questKickerEl.textContent = 'NAVIGATING SIDE QUEST';
       else if (isNavigating) this.questKickerEl.textContent = 'NAVIGATING QUEST';
-      else this.questKickerEl.textContent = isCompleted ? 'MAIN STORY COMPLETE' : 'ACTIVE QUEST';
+      else this.questKickerEl.textContent = isCompleted ? '' : 'ACTIVE QUEST';
     }
     if (this.questTitleEl) this.questTitleEl.textContent = cleanTitle;
     if (this.questDescEl) {
-      this.questDescEl.textContent = cleanDetail;
-      this.questDescEl.style.display = cleanDetail ? '' : 'none';
+      const shownDetail = isCompleted ? '' : cleanDetail;
+      this.questDescEl.textContent = shownDetail;
+      this.questDescEl.style.display = shownDetail ? '' : 'none';
     }
     if (this.questNavHintEl) {
       const hint = nav?.routeHint || '';
@@ -624,8 +649,9 @@ export class WorldHud {
       this.questNavHintEl.classList.toggle('is-visible', Boolean(hint));
     }
     if (this.questMoreBtn) {
-      const hasLongDesc = cleanDetail.length > 34;
-      this.questMoreBtn.classList.toggle('is-hidden', !hasLongDesc);
+      const hasLongDesc = !isCompleted && cleanDetail.length > 34;
+      this.questMoreBtn.classList.toggle('is-removed', isCompleted);
+      this.questMoreBtn.classList.toggle('is-hidden', !isCompleted && !hasLongDesc);
     }
     if (this.questGoBtn) {
       const canNavigate = isNavigating || !isCompleted;
