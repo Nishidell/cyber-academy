@@ -127,6 +127,11 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_hc_palm_planter', 'assets/props/prop_hc_palm_planter.png');
     this.load.image('prop_hc_bar_stool', 'assets/props/prop_hc_bar_stool.png');
     this.load.image('prop_hc_round_stool', 'assets/props/prop_hc_round_stool.png');
+    this.load.image('prop_hc_post_window', 'assets/props/prop_hc_post_window.png');
+    this.load.image('prop_hc_post_route_map', 'assets/props/prop_hc_post_route_map.png');
+    this.load.image('prop_hc_post_twin_monitor', 'assets/props/prop_hc_post_twin_monitor.png');
+    this.load.image('prop_hc_floor_box', 'assets/props/prop_hc_floor_box.png');
+    this.load.image('prop_hc_wait_bench', 'assets/props/prop_hc_wait_bench.png');
     this.load.spritesheet('prop_harbor_buoy_line', 'assets/props/prop_harbor_buoy_line.png', {
       frameWidth: 16,
       frameHeight: 16

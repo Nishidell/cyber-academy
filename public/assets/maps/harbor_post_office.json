@@ -339,9 +339,9 @@
         0,
         7,
         6,
-        0,
-        0,
-        0,
+        205,
+        206,
+        207,
         0,
         0,
         0,
@@ -434,15 +434,6 @@
         0,
         0,
         0,
-        781,
-        782,
-        0,
-        0,
-        0,
-        0,
-        0,
-        781,
-        782,
         0,
         0,
         0,
@@ -450,15 +441,24 @@
         0,
         0,
         0,
-        797,
-        798,
         0,
         0,
         0,
         0,
         0,
-        797,
-        798,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -785,12 +785,12 @@
         0,
         0,
         0,
-        1140,
-        0,
-        0,
-        0,
         0,
         1140,
+        0,
+        0,
+        1140,
+        0,
         0,
         0,
         0,
@@ -974,12 +974,12 @@
         0,
         0,
         0,
-        1124,
-        0,
-        0,
-        0,
         0,
         1124,
+        0,
+        0,
+        1124,
+        0,
         0,
         0,
         0,
@@ -1090,27 +1090,11 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         0,
         1,
         1,
         1,
         1,
-        1,
         0,
         0,
         0,
@@ -1122,7 +1106,7 @@
         0,
         0,
         0,
-        1,
+        0,
         1,
         1,
         1,
@@ -1139,8 +1123,8 @@
         0,
         0,
         0,
-        0,
-        0,
+        1,
+        1,
         1,
         1,
         0,
@@ -1175,6 +1159,22 @@
         0,
         1,
         1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
         0,
         0,
         0,
@@ -1195,12 +1195,12 @@
         0,
         0,
         0,
-        1,
-        0,
-        0,
-        0,
         0,
         1,
+        0,
+        0,
+        1,
+        0,
         0,
         0,
         0,
@@ -1240,29 +1240,29 @@
       "objects": [
         {
           "id": 1,
-          "name": "post_route_map",
+          "name": "post_window_l",
           "type": "nature",
-          "x": 88,
-          "y": 36,
-          "width": 32,
-          "height": 24,
+          "x": 64,
+          "y": 30,
+          "width": 22,
+          "height": 14,
           "rotation": 0,
           "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_network_wallmap"
+              "value": "prop_hc_post_window"
             },
             {
               "name": "anchorX",
               "type": "float",
-              "value": 16
+              "value": 11
             },
             {
               "name": "anchorY",
               "type": "float",
-              "value": 22
+              "value": 14
             },
             {
               "name": "noFade",
@@ -1273,29 +1273,29 @@
         },
         {
           "id": 2,
-          "name": "post_wall_monitor",
+          "name": "post_route_map",
           "type": "nature",
-          "x": 126,
-          "y": 34,
-          "width": 32,
-          "height": 20,
+          "x": 96,
+          "y": 30,
+          "width": 26,
+          "height": 13,
           "rotation": 0,
           "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_dual_wall_monitor"
+              "value": "prop_hc_post_route_map"
             },
             {
               "name": "anchorX",
               "type": "float",
-              "value": 16
+              "value": 13
             },
             {
               "name": "anchorY",
               "type": "float",
-              "value": 20
+              "value": 13
             },
             {
               "name": "noFade",
@@ -1306,10 +1306,76 @@
         },
         {
           "id": 3,
+          "name": "post_wall_monitor",
+          "type": "nature",
+          "x": 130,
+          "y": 30,
+          "width": 28,
+          "height": 13,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_post_twin_monitor"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 13
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "post_window_r",
+          "type": "nature",
+          "x": 164,
+          "y": 30,
+          "width": 22,
+          "height": 14,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_post_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 5,
           "name": "post_parcel_rack",
           "type": "nature",
-          "x": 34,
-          "y": 78,
+          "x": 32,
+          "y": 64,
           "width": 32,
           "height": 48,
           "rotation": 0,
@@ -1338,12 +1404,12 @@
             {
               "name": "hitboxW",
               "type": "float",
-              "value": 28
+              "value": 30
             },
             {
               "name": "hitboxH",
               "type": "float",
-              "value": 16
+              "value": 18
             },
             {
               "name": "noFade",
@@ -1353,13 +1419,61 @@
           ]
         },
         {
-          "id": 4,
+          "id": 6,
+          "name": "post_floor_box",
+          "type": "nature",
+          "x": 56,
+          "y": 62,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_floor_box"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 7,
           "name": "post_main_counter",
           "type": "nature",
-          "x": 112,
-          "y": 96,
-          "width": 64,
-          "height": 32,
+          "x": 114,
+          "y": 94,
+          "width": 68,
+          "height": 48,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1371,12 +1485,12 @@
             {
               "name": "anchorX",
               "type": "float",
-              "value": 32
+              "value": 34
             },
             {
               "name": "anchorY",
               "type": "float",
-              "value": 30
+              "value": 46
             },
             {
               "name": "solid",
@@ -1386,12 +1500,17 @@
             {
               "name": "hitboxW",
               "type": "float",
-              "value": 62
+              "value": 66
             },
             {
               "name": "hitboxH",
               "type": "float",
-              "value": 20
+              "value": 42
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
             },
             {
               "name": "noFade",
@@ -1401,11 +1520,11 @@
           ]
         },
         {
-          "id": 5,
+          "id": 8,
           "name": "post_parcel_terminal",
           "type": "interactable",
           "x": 114,
-          "y": 94,
+          "y": 92,
           "width": 36,
           "height": 20,
           "rotation": 0,
@@ -1419,11 +1538,11 @@
           ]
         },
         {
-          "id": 6,
+          "id": 9,
           "name": "post_stairs_wood",
           "type": "nature",
-          "x": 216,
-          "y": 88,
+          "x": 224,
+          "y": 86,
           "width": 32,
           "height": 48,
           "rotation": 0,
@@ -1452,10 +1571,10 @@
           ]
         },
         {
-          "id": 7,
+          "id": 10,
           "name": "post_stanchion_rope",
           "type": "nature",
-          "x": 180,
+          "x": 224,
           "y": 96,
           "width": 32,
           "height": 18,
@@ -1500,13 +1619,13 @@
           ]
         },
         {
-          "id": 8,
+          "id": 11,
           "name": "post_2f_stairs_sign",
           "type": "interactable",
-          "x": 174,
+          "x": 206,
           "y": 86,
-          "width": 62,
-          "height": 24,
+          "width": 36,
+          "height": 22,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1518,13 +1637,13 @@
           ]
         },
         {
-          "id": 9,
+          "id": 12,
           "name": "post_fragile_table",
           "type": "nature",
-          "x": 40,
-          "y": 118,
+          "x": 37,
+          "y": 114,
           "width": 42,
-          "height": 32,
+          "height": 28,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1541,7 +1660,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 30
+              "value": 26
             },
             {
               "name": "solid",
@@ -1551,7 +1670,7 @@
             {
               "name": "hitboxW",
               "type": "float",
-              "value": 38
+              "value": 40
             },
             {
               "name": "hitboxH",
@@ -1566,11 +1685,11 @@
           ]
         },
         {
-          "id": 10,
+          "id": 13,
           "name": "post_fragile_hold",
           "type": "interactable",
-          "x": 20,
-          "y": 102,
+          "x": 18,
+          "y": 96,
           "width": 44,
           "height": 24,
           "rotation": 0,
@@ -1584,20 +1703,20 @@
           ]
         },
         {
-          "id": 11,
+          "id": 14,
           "name": "post_wait_bench",
           "type": "nature",
-          "x": 36,
-          "y": 168,
+          "x": 44,
+          "y": 164,
           "width": 32,
-          "height": 18,
+          "height": 16,
           "rotation": 0,
           "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_bench_wood_h"
+              "value": "prop_hc_wait_bench"
             },
             {
               "name": "anchorX",
@@ -1607,7 +1726,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 16
+              "value": 14
             },
             {
               "name": "solid",
@@ -1623,15 +1742,20 @@
               "name": "hitboxH",
               "type": "float",
               "value": 10
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
             }
           ]
         },
         {
-          "id": 12,
+          "id": 15,
           "name": "post_self_kiosk",
           "type": "nature",
-          "x": 68,
-          "y": 152,
+          "x": 76,
+          "y": 148,
           "width": 24,
           "height": 34,
           "rotation": 0,
@@ -1666,15 +1790,20 @@
               "name": "hitboxH",
               "type": "float",
               "value": 14
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
             }
           ]
         },
         {
-          "id": 13,
+          "id": 16,
           "name": "post_stamp_kiosk",
           "type": "interactable",
-          "x": 56,
-          "y": 138,
+          "x": 64,
+          "y": 136,
           "width": 24,
           "height": 20,
           "rotation": 0,
@@ -1688,13 +1817,13 @@
           ]
         },
         {
-          "id": 14,
+          "id": 17,
           "name": "post_po_box_bank",
           "type": "nature",
-          "x": 232,
-          "y": 146,
+          "x": 233,
+          "y": 172,
           "width": 16,
-          "height": 48,
+          "height": 56,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1711,7 +1840,7 @@
             {
               "name": "anchorY",
               "type": "float",
-              "value": 46
+              "value": 54
             },
             {
               "name": "solid",
@@ -1726,7 +1855,7 @@
             {
               "name": "hitboxH",
               "type": "float",
-              "value": 42
+              "value": 50
             },
             {
               "name": "noFade",
@@ -1736,13 +1865,13 @@
           ]
         },
         {
-          "id": 15,
+          "id": 18,
           "name": "post_po_boxes",
           "type": "interactable",
           "x": 214,
-          "y": 104,
+          "y": 116,
           "width": 24,
-          "height": 48,
+          "height": 56,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -1754,11 +1883,11 @@
           ]
         },
         {
-          "id": 16,
+          "id": 19,
           "name": "post_pack_table",
           "type": "nature",
-          "x": 196,
-          "y": 158,
+          "x": 184,
+          "y": 156,
           "width": 42,
           "height": 36,
           "rotation": 0,
@@ -1802,11 +1931,11 @@
           ]
         },
         {
-          "id": 17,
+          "id": 20,
           "name": "post_stool_1",
           "type": "nature",
-          "x": 184,
-          "y": 130,
+          "x": 156,
+          "y": 150,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -1828,6 +1957,21 @@
               "value": 14
             },
             {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 8
+            },
+            {
               "name": "noFade",
               "type": "bool",
               "value": true
@@ -1835,11 +1979,11 @@
           ]
         },
         {
-          "id": 18,
+          "id": 21,
           "name": "post_stool_2",
           "type": "nature",
-          "x": 208,
-          "y": 164,
+          "x": 212,
+          "y": 150,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -1861,6 +2005,21 @@
               "value": 14
             },
             {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 8
+            },
+            {
               "name": "noFade",
               "type": "bool",
               "value": true
@@ -1868,44 +2027,11 @@
           ]
         },
         {
-          "id": 19,
-          "name": "post_glass_doors",
-          "type": "nature",
-          "x": 128,
-          "y": 178,
-          "width": 32,
-          "height": 32,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_hc_glass_doors"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 20,
+          "id": 22,
           "name": "post_welcome_mat",
           "type": "nature",
           "x": 128,
-          "y": 162,
+          "y": 170,
           "width": 36,
           "height": 16,
           "rotation": 0,
@@ -1934,11 +2060,11 @@
           ]
         },
         {
-          "id": 21,
+          "id": 23,
           "name": "npc_clerk_maya",
           "type": "npc",
-          "x": 98,
-          "y": 60,
+          "x": 102,
+          "y": 58,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -1962,11 +2088,11 @@
           ]
         },
         {
-          "id": 22,
+          "id": 24,
           "name": "npc_clerk_maya",
           "type": "interactable",
           "x": 82,
-          "y": 94,
+          "y": 92,
           "width": 36,
           "height": 20,
           "rotation": 0,
@@ -1980,11 +2106,11 @@
           ]
         },
         {
-          "id": 23,
+          "id": 25,
           "name": "npc_sora_tan",
           "type": "npc",
-          "x": 28,
-          "y": 146,
+          "x": 36,
+          "y": 151,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -2003,12 +2129,12 @@
             {
               "name": "facing",
               "type": "string",
-              "value": "down"
+              "value": "up"
             }
           ]
         },
         {
-          "id": 24,
+          "id": 26,
           "name": "player_spawn",
           "type": "spawn",
           "x": 128,
@@ -2026,7 +2152,7 @@
           ]
         },
         {
-          "id": 25,
+          "id": 27,
           "name": "from_harbor",
           "type": "spawn",
           "x": 128,
@@ -2044,7 +2170,7 @@
           ]
         },
         {
-          "id": 26,
+          "id": 28,
           "name": "door_to_harbor_side",
           "type": "door",
           "x": 112,
@@ -2080,7 +2206,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 27,
+  "nextobjectid": 29,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",
