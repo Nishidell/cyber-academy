@@ -102,6 +102,9 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_harbor_mailbox_blue', 'assets/props/prop_harbor_mailbox_blue.png');
     this.load.image('prop_harbor_parcels', 'assets/props/prop_harbor_parcels.png');
     this.load.image('prop_harbor_crate', 'assets/props/prop_harbor_crate.png');
+    this.load.image('prop_harbor_foamy_rock_lg', 'assets/props/prop_harbor_foamy_rock_lg.png');
+    this.load.image('prop_harbor_foamy_rock_md', 'assets/props/prop_harbor_foamy_rock_md.png');
+    this.load.image('prop_harbor_foamy_rock_sm', 'assets/props/prop_harbor_foamy_rock_sm.png');
     // Custom LimeZu-Matched Harbor Side Interior & Exterior Props (21-Item Locked Spec)
     this.load.image('prop_hc_stairs_wood', 'assets/props/prop_hc_stairs_wood.png');
     this.load.image('prop_hc_glass_doors', 'assets/props/prop_hc_glass_doors.png');
