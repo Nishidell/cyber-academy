@@ -30,6 +30,10 @@ export class BootScene extends Phaser.Scene {
     this.load.tilemapTiledJSON('west_archives_2f', 'assets/maps/west_archives_2f.json');
     this.load.tilemapTiledJSON('west_annex', 'assets/maps/west_annex.json');
     this.load.tilemapTiledJSON('west_konbini', 'assets/maps/west_konbini.json');
+    // Harbor Side & Beach Promenade (Route 44 Bus-Only Coastal Expansion)
+    this.load.tilemapTiledJSON('harbor_side', 'assets/maps/harbor_side.json');
+    this.load.tilemapTiledJSON('harbor_post_office', 'assets/maps/harbor_post_office.json');
+    this.load.tilemapTiledJSON('harbor_police_station', 'assets/maps/harbor_police_station.json');
 
     // Unified 16x16 3/4 top-down tilesets
     this.load.image('dorm_tiles', 'assets/tilesets/dorm_tiles.png');
@@ -40,6 +44,8 @@ export class BootScene extends Phaser.Scene {
     this.load.image('campus_cobble', 'assets/tilesets/campus_cobble.png');
     this.load.image('kitchen_more', 'assets/tilesets/kitchen_more_16x16.png');
     this.load.image('west_street_tiles', 'assets/tilesets/west_street_16x16.png');
+    this.load.image('harbor_side_tiles', 'assets/tilesets/harbor_side_16x16.png');
+    this.load.image('harbor_interiors', 'assets/tilesets/harbor_interiors_16x16.png');
 
     // Box 2 & Box 5 LimeZu Modern Exteriors Campus Buildings
     this.load.image('campus_dorm', 'assets/buildings/campus_dorm.png');
@@ -55,6 +61,92 @@ export class BootScene extends Phaser.Scene {
     this.load.image('bldg_archives', 'assets/buildings/bldg_archives.png');
     this.load.image('bldg_annex', 'assets/buildings/bldg_annex.png');
     this.load.image('bldg_konbini', 'assets/buildings/bldg_konbini.png');
+    // Harbor Side & Beach Promenade Coastal Buildings, Multi-Directional Props & Animated Wildlife
+    this.load.image('bldg_harbor_post', 'assets/buildings/bldg_harbor_post.png');
+    this.load.image('bldg_harbor_police', 'assets/buildings/bldg_harbor_police.png');
+    this.load.image('prop_harbor_delivery_truck', 'assets/props/prop_harbor_delivery_truck.png');
+    this.load.image('prop_harbor_police_car', 'assets/props/prop_harbor_police_car.png');
+    this.load.image('prop_harbor_police_box', 'assets/props/prop_harbor_police_box.png');
+    this.load.image('prop_harbor_stop_barrier', 'assets/props/prop_harbor_stop_barrier.png');
+    this.load.image('prop_harbor_bus_south', 'assets/props/prop_harbor_bus_south.png');
+    this.load.image('prop_harbor_bus_shelter_west', 'assets/props/prop_harbor_bus_shelter_west.png');
+    this.load.image('prop_harbor_ice_cream_truck', 'assets/props/prop_harbor_ice_cream_truck.png');
+    this.load.image('prop_harbor_boat', 'assets/props/prop_harbor_boat.png');
+    this.load.image('prop_harbor_lighthouse', 'assets/props/prop_harbor_lighthouse.png');
+    this.load.image('prop_harbor_shark_bar_west', 'assets/props/prop_harbor_shark_bar_west.png');
+    this.load.image('prop_harbor_tiki_bar', 'assets/props/prop_harbor_tiki_bar.png');
+    this.load.image('prop_harbor_beach_arch', 'assets/props/prop_harbor_beach_arch.png');
+    this.load.image('prop_harbor_palm', 'assets/props/prop_harbor_palm.png');
+    this.load.image('prop_harbor_umbrella_blue', 'assets/props/prop_harbor_umbrella_blue.png');
+    this.load.image('prop_harbor_umbrella_green', 'assets/props/prop_harbor_umbrella_green.png');
+    this.load.image('prop_harbor_umbrella_yellow', 'assets/props/prop_harbor_umbrella_yellow.png');
+    this.load.image('prop_harbor_towel_blue', 'assets/props/prop_harbor_towel_blue.png');
+    this.load.image('prop_harbor_towel_yellow', 'assets/props/prop_harbor_towel_yellow.png');
+    this.load.image('prop_harbor_towel_green', 'assets/props/prop_harbor_towel_green.png');
+    this.load.image('prop_harbor_towel_pink', 'assets/props/prop_harbor_towel_pink.png');
+    this.load.image('prop_harbor_sandcastle', 'assets/props/prop_harbor_sandcastle.png');
+    this.load.image('prop_harbor_volleyball', 'assets/props/prop_harbor_volleyball.png');
+    this.load.image('prop_harbor_volleyball_ball', 'assets/props/prop_harbor_volleyball_ball.png');
+    this.load.image('prop_harbor_sea_rock', 'assets/props/prop_harbor_sea_rock.png');
+    this.load.image('prop_harbor_tree_cypress', 'assets/props/prop_harbor_tree_cypress.png');
+    this.load.image('prop_harbor_tree_oval', 'assets/props/prop_harbor_tree_oval.png');
+    this.load.image('prop_harbor_tree_oak', 'assets/props/prop_harbor_tree_oak.png');
+    this.load.image('prop_harbor_tree_fruit', 'assets/props/prop_harbor_tree_fruit.png');
+    this.load.image('prop_harbor_flowerbed_mix', 'assets/props/prop_harbor_flowerbed_mix.png');
+    this.load.image('prop_harbor_flowerbed_pink', 'assets/props/prop_harbor_flowerbed_pink.png');
+    this.load.image('prop_harbor_notice_board', 'assets/props/prop_harbor_notice_board.png');
+    this.load.image('prop_harbor_lamp', 'assets/props/prop_harbor_lamp.png');
+    this.load.image('prop_harbor_phone_booth', 'assets/props/prop_harbor_phone_booth.png');
+    this.load.image('prop_harbor_container_tan', 'assets/props/prop_harbor_container_tan.png');
+    this.load.image('prop_harbor_container_blue', 'assets/props/prop_harbor_container_blue.png');
+    this.load.image('prop_harbor_mailbox_blue', 'assets/props/prop_harbor_mailbox_blue.png');
+    this.load.image('prop_harbor_parcels', 'assets/props/prop_harbor_parcels.png');
+    this.load.image('prop_harbor_crate', 'assets/props/prop_harbor_crate.png');
+    // Custom LimeZu-Matched Harbor Side Interior & Exterior Props (21-Item Locked Spec)
+    this.load.image('prop_hc_stairs_wood', 'assets/props/prop_hc_stairs_wood.png');
+    this.load.image('prop_hc_glass_doors', 'assets/props/prop_hc_glass_doors.png');
+    this.load.image('prop_hc_mat_brown', 'assets/props/prop_hc_mat_brown.png');
+    this.load.image('prop_hc_mat_blue', 'assets/props/prop_hc_mat_blue.png');
+    this.load.image('prop_hc_stanchion', 'assets/props/prop_hc_stanchion.png');
+    this.load.image('prop_hc_officer_gate', 'assets/props/prop_hc_officer_gate.png');
+    this.load.image('prop_hc_post_counter', 'assets/props/prop_hc_post_counter.png');
+    this.load.image('prop_hc_police_counter', 'assets/props/prop_hc_police_counter.png');
+    this.load.image('prop_hc_parcel_rack', 'assets/props/prop_hc_parcel_rack.png');
+    this.load.image('prop_hc_po_boxes', 'assets/props/prop_hc_po_boxes.png');
+    this.load.image('prop_hc_fragile_table', 'assets/props/prop_hc_fragile_table.png');
+    this.load.image('prop_hc_packing_table', 'assets/props/prop_hc_packing_table.png');
+    this.load.image('prop_hc_detective_desk', 'assets/props/prop_hc_detective_desk.png');
+    this.load.image('prop_hc_swivel_chair', 'assets/props/prop_hc_swivel_chair.png');
+    this.load.image('prop_hc_cctv_grid', 'assets/props/prop_hc_cctv_grid.png');
+    this.load.image('prop_hc_corkboard', 'assets/props/prop_hc_corkboard.png');
+    this.load.image('prop_hc_evidence_shelf', 'assets/props/prop_hc_evidence_shelf.png');
+    this.load.image('prop_hc_navy_sofa', 'assets/props/prop_hc_navy_sofa.png');
+    this.load.image('prop_hc_brochure_stand', 'assets/props/prop_hc_brochure_stand.png');
+    this.load.image('prop_hc_trash_bin', 'assets/props/prop_hc_trash_bin.png');
+    this.load.image('prop_hc_dock_reset', 'assets/props/prop_hc_dock_reset.png');
+    this.load.image('prop_hc_palm_planter', 'assets/props/prop_hc_palm_planter.png');
+    this.load.image('prop_hc_bar_stool', 'assets/props/prop_hc_bar_stool.png');
+    this.load.image('prop_hc_round_stool', 'assets/props/prop_hc_round_stool.png');
+    this.load.spritesheet('prop_harbor_buoy_line', 'assets/props/prop_harbor_buoy_line.png', {
+      frameWidth: 16,
+      frameHeight: 16
+    });
+    this.load.spritesheet('prop_harbor_buoy_channel', 'assets/props/prop_harbor_buoy_channel.png', {
+      frameWidth: 32,
+      frameHeight: 32
+    });
+    this.load.spritesheet('prop_harbor_seagull', 'assets/props/prop_harbor_seagull.png', {
+      frameWidth: 32,
+      frameHeight: 32
+    });
+    this.load.spritesheet('prop_harbor_crab', 'assets/props/prop_harbor_crab.png', {
+      frameWidth: 32,
+      frameHeight: 16
+    });
+    this.load.spritesheet('prop_harbor_swimmers', 'assets/props/prop_harbor_swimmers.png', {
+      frameWidth: 16,
+      frameHeight: 32
+    });
     this.load.image('prop_bus_shelter', 'assets/props/prop_bus_shelter.png');
     this.load.image('prop_vending_duo', 'assets/props/prop_vending_duo.png');
     this.load.image('prop_bike_rack', 'assets/props/prop_bike_rack.png');
@@ -113,6 +205,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_vending_soda', 'assets/props/prop_vending_soda.png');
     this.load.image('prop_vending_coffee', 'assets/props/prop_vending_coffee.png');
     this.load.image('prop_bench_wood_h', 'assets/props/prop_bench_wood_h.png');
+    this.load.image('prop_bench_wood_n', 'assets/props/prop_bench_wood_n.png');
     this.load.image('prop_bench_wood_v_right', 'assets/props/prop_bench_wood_v_right.png');
     this.load.image('prop_bench_wood_v_left', 'assets/props/prop_bench_wood_v_left.png');
     this.load.image('prop_bench_short_v_right', 'assets/props/prop_bench_short_v_right.png');
@@ -264,7 +357,9 @@ export class BootScene extends Phaser.Scene {
       'npc_stu_09',
       'npc_stu_10',
       'npc_stu_11',
-      'npc_stu_12'
+      'npc_stu_12',
+      'npc_postman_ben',
+      'npc_postman_maya'
     ];
     for (const key of npcVariants) {
       this.load.spritesheet(key, `assets/sprites/npcs/${key}.png`, {

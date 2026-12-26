@@ -133,6 +133,8 @@ class SoundManager {
     this.prologueJazzActive = false;
     this.taskMusicActive = false;
     this.taskMusicCategory = 'cyber'; // 'cyber' | 'sql'
+    this.mapBgmOverrideUrl = null;
+    this.mapBgmOverrideVol = 0.42;
     this.savedOverworldUrl = null;
     this.savedOverworldTime = 0;
     this.lastBlipAt = 0;
@@ -391,6 +393,7 @@ class SoundManager {
     if (this.taskMusicActive) {
       return this.taskMusicCategory === 'sql' ? SQL_MUSIC_URL : TASK_MUSIC_URL;
     }
+    if (this.mapBgmOverrideUrl) return this.mapBgmOverrideUrl;
     return this.getSelectedTrack().url;
   }
 
@@ -399,7 +402,16 @@ class SoundManager {
     if (this.taskMusicActive) {
       return this.taskMusicCategory === 'sql' ? SQL_MUSIC_VOL : TASK_MUSIC_VOL;
     }
+    if (this.mapBgmOverrideUrl) return this.mapBgmOverrideVol;
     return this.getSelectedTrack().vol ?? 0.44;
+  }
+
+  setMapBgmOverride(url = null, vol = 0.42) {
+    const nextUrl = url || null;
+    if (this.mapBgmOverrideUrl === nextUrl && this.mapBgmOverrideVol === vol) return;
+    this.mapBgmOverrideUrl = nextUrl;
+    this.mapBgmOverrideVol = vol;
+    this.syncBgmPlayback();
   }
 
   syncBgmPlayback(forceRestart = false) {
@@ -555,6 +567,7 @@ class SoundManager {
   selectTrack(trackId, autoPlay = false) {
     if (!TRACK_MAP[trackId]) return;
     this.selectedTrackId = trackId;
+    this.mapBgmOverrideUrl = null;
     this.savedOverworldTime = 0;
     this.savedOverworldUrl = null;
     try {

@@ -40,6 +40,7 @@ import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
 import { arcadeCabinet } from '../overlays/ArcadeCabinetOverlay.js';
 import { blueShieldCeremony } from '../overlays/BlueShieldCeremonyOverlay.js';
 import { elevatorOverlay, ACADEMIC_FLOORS } from '../overlays/ElevatorOverlay.js';
+import { busStopOverlay } from '../overlays/BusStopOverlay.js';
 import {
   applyPlayerAppearance,
   CUSTOM_PLAYER_ANIM_PREFIX
@@ -76,7 +77,10 @@ const MAP_TITLES = {
   west_archives: 'METRO ARCHIVES 1F: LIBRARY',
   west_archives_2f: 'METRO ARCHIVES 2F: RARE STACKS',
   west_annex: 'SECURITY DEFENSE ANNEX',
-  west_konbini: 'BYTE MART 24H'
+  west_konbini: 'BYTE MART 24H',
+  harbor_side: 'HARBOR SIDE & BEACH PROMENADE',
+  harbor_post_office: 'HARBOR POST OFFICE (1F)',
+  harbor_police_station: 'HARBOR POLICE PRECINCT (1F)'
 };
 
 const CHARACTER_KEYS = [
@@ -99,7 +103,9 @@ const CHARACTER_KEYS = [
   'npc_stu_09',
   'npc_stu_10',
   'npc_stu_11',
-  'npc_stu_12'
+  'npc_stu_12',
+  'npc_postman_ben',
+  'npc_postman_maya'
 ];
 
 // Depth bands keep layered tiles, ground shadows, Y-sorted trees/characters, and HUD cleanly ordered
@@ -120,6 +126,10 @@ export class WorldScene extends Phaser.Scene {
     this.interactables = [];
     this.zones = [];
     this.activeZoneTitle = '';
+    this.pierCrates = [];
+    this.pierBollards = [];
+    this.pierPushHoldMs = 0;
+    this.pierPushDir = '';
     this.critters = [];
     this.walkingNpcs = [];
     this.activeTarget = null;
@@ -151,6 +161,10 @@ export class WorldScene extends Phaser.Scene {
     this.walkingNpcs = [];
     this.zones = [];
     this.activeZoneTitle = '';
+    this.pierCrates = [];
+    this.pierBollards = [];
+    this.pierPushHoldMs = 0;
+    this.pierPushDir = '';
 
     // Ensure registry defaults exist even if WorldScene starts directly
     if (!this.registry.get('storyFlags')) {
@@ -203,13 +217,20 @@ export class WorldScene extends Phaser.Scene {
     touchControls.setQuestBookHandler(() => this.openQuestBook());
     touchControls.setSettingsHandler(() => this.openSettings());
 
-    // Play selected Campus Radio track + zone-specific outdoor ambience (birdsong on campus, city mix on West Street)
+    // Play selected Campus Radio track (or Harbor Side coastal BGM) + zone-specific outdoor ambience
     const ambienceMode =
       this.mapKey === 'west_street'
         ? 'city'
         : this.mapKey === 'campus_quad' || this.mapKey === 'south_campus'
           ? 'campus'
           : 'none';
+    if (this.mapKey === 'harbor_side') {
+      soundManager.setMapBgmOverride('assets/audio/bgm/panorama.mp3', 0.42);
+    } else if (this.mapKey === 'harbor_post_office' || this.mapKey === 'harbor_police_station') {
+      soundManager.setMapBgmOverride('assets/audio/bgm/bus_shelter_jazz.mp3', 0.4);
+    } else {
+      soundManager.setMapBgmOverride(null);
+    }
     soundManager.playBgm();
     soundManager.setZoneAmbience(ambienceMode);
 
@@ -244,6 +265,9 @@ export class WorldScene extends Phaser.Scene {
     this.zones = [];
     this.occluders = [];
     this.loadObjects(map);
+    if (this.mapKey === 'harbor_side') {
+      this.initHarborPierPuzzle();
+    }
 
     this.createPlayer(map);
     this.separateWalkersFromPlayerSpawn();
@@ -301,7 +325,8 @@ export class WorldScene extends Phaser.Scene {
     const isOutdoor =
       this.mapKey === 'campus_quad' ||
       this.mapKey === 'south_campus' ||
-      this.mapKey === 'west_street';
+      this.mapKey === 'west_street' ||
+      this.mapKey === 'harbor_side';
 
     // Reserve clean clearance beneath the top-left HUD so upper-left room furniture & "!" markers are NEVER covered!
     const topHudReserve = isOutdoor ? 0 : 28;
@@ -634,6 +659,43 @@ export class WorldScene extends Phaser.Scene {
     } else if (props.critter === 'pigeon') {
       const depthOffset = props.depthOffset || 0;
       sprite.setDepth(DEPTH_Y_BASE + obj.y + depthOffset);
+    } else if (props.critter === 'harbor_bob') {
+      sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      this.critters.push({
+        kind: 'harbor_bob',
+        sprite,
+        originY: topLeftY,
+        phase: Math.random() * Math.PI * 2,
+        amp: props.amp || 1.6,
+        speed: props.speed || 1.8
+      });
+    } else if (props.critter === 'beach_crab') {
+      sprite.setDepth(DEPTH_Y_BASE + obj.y);
+      this.critters.push({
+        kind: 'beach_crab',
+        sprite,
+        originX: topLeftX,
+        range: props.range || 20,
+        dir: Math.random() < 0.5 ? 1 : -1,
+        speed: 14,
+        pauseTimer: Phaser.Math.FloatBetween(0.4, 1.4)
+      });
+    } else if (props.critter === 'volleyball_rally') {
+      sprite.setDepth(DEPTH_Y_BASE + (props.arcCenterY || obj.y) + 60);
+      const ballShadow = this.add
+        .ellipse(obj.x, obj.y + 8, 9, 4, 0x2a2c3e, 0.28)
+        .setDepth(DEPTH_SHADOW);
+      this.critters.push({
+        kind: 'volleyball_rally',
+        sprite,
+        shadow: ballShadow,
+        x1: props.x1 ?? topLeftX - 10,
+        y1: props.y1 ?? topLeftY - 18,
+        x2: props.x2 ?? topLeftX + 10,
+        y2: props.y2 ?? topLeftY + 22,
+        arcHeight: props.arcHeight || 28,
+        speed: props.speed || 1.45
+      });
     } else if (props.critter === 'duck') {
       sprite.setDepth(DEPTH_Y_BASE + obj.y);
       this.critters.push({
@@ -923,13 +985,23 @@ export class WorldScene extends Phaser.Scene {
       { key: 'pigeon-1-peck', sheet: 'prop_pigeon_1', end: 5, frameRate: 5 },
       { key: 'pigeon-2-peck', sheet: 'prop_pigeon_2', end: 5, frameRate: 5 },
       { key: 'drinking-fountain-flow', sheet: 'prop_drinking_fountain', end: 3, frameRate: 6 },
-      { key: 'campus-drone-hover', sheet: 'prop_campus_drone', end: 2, frameRate: 14 }
+      { key: 'campus-drone-hover', sheet: 'prop_campus_drone', end: 2, frameRate: 14 },
+      { key: 'harbor-buoy-line', sheet: 'prop_harbor_buoy_line', end: 7, frameRate: 5 },
+      { key: 'harbor-buoy-channel', sheet: 'prop_harbor_buoy_channel', end: 7, frameRate: 5 },
+      { key: 'harbor-seagull-idle', sheet: 'prop_harbor_seagull', end: 5, frameRate: 4 },
+      { key: 'harbor-crab-walk', sheet: 'prop_harbor_crab', end: 5, frameRate: 7 },
+      { key: 'harbor-swimmer-1', sheet: 'prop_harbor_swimmers', start: 18, end: 23, frameRate: 5 },
+      { key: 'harbor-swimmer-2', sheet: 'prop_harbor_swimmers', start: 42, end: 47, frameRate: 5 },
+      { key: 'harbor-swimmer-3', sheet: 'prop_harbor_swimmers', start: 66, end: 71, frameRate: 5 }
     ];
 
     for (const spec of natureSpecs) {
       this.anims.create({
         key: spec.key,
-        frames: this.anims.generateFrameNumbers(spec.sheet, { start: 0, end: spec.end }),
+        frames: this.anims.generateFrameNumbers(spec.sheet, {
+          start: spec.start || 0,
+          end: spec.end
+        }),
         frameRate: spec.frameRate,
         repeat: -1
       });
@@ -1362,7 +1434,8 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       blueShieldCeremony.isOpen ||
-      elevatorOverlay.isOpen;
+      elevatorOverlay.isOpen ||
+      busStopOverlay.isOpen;
     if (this.input.keyboard) {
       this.input.keyboard.enabled = !overlayActive;
     }
@@ -1412,6 +1485,7 @@ export class WorldScene extends Phaser.Scene {
     }
 
     this.handleMovement();
+    this.updatePierCratePush(delta);
     this.updateWalkingNpcs(delta);
     this.player.setDepth(DEPTH_Y_BASE + this.player.body.bottom);
     this.updateZoneBanner();
@@ -1614,6 +1688,36 @@ export class WorldScene extends Phaser.Scene {
           c.shadow.x = c.originX + dx + 8;
           c.shadow.y = c.originY + dy + 34;
         }
+      } else if (c.kind === 'harbor_bob') {
+        c.sprite.y = c.originY + Math.sin(t * c.speed + c.phase) * c.amp;
+      } else if (c.kind === 'beach_crab') {
+        if (c.pauseTimer > 0) {
+          c.pauseTimer -= dt;
+        } else {
+          c.sprite.x += c.dir * c.speed * dt;
+          if (c.sprite.x > c.originX + c.range) {
+            c.dir = -1;
+            c.pauseTimer = Phaser.Math.FloatBetween(0.9, 2.2);
+          } else if (c.sprite.x < c.originX - c.range) {
+            c.dir = 1;
+            c.pauseTimer = Phaser.Math.FloatBetween(0.9, 2.2);
+          }
+        }
+      } else if (c.kind === 'volleyball_rally') {
+        // Smooth parabolic volley arcing back and forth over the beach volleyball net
+        const cycle = (t * c.speed) % 2;
+        const p = cycle <= 1 ? cycle : 2 - cycle;
+        const groundX = c.x1 + (c.x2 - c.x1) * p;
+        const groundY = c.y1 + (c.y2 - c.y1) * p;
+        const lift = 4 * p * (1 - p) * c.arcHeight;
+        c.sprite.x = groundX;
+        c.sprite.y = groundY - lift;
+        if (c.shadow) {
+          c.shadow.x = groundX + 8;
+          c.shadow.y = groundY + 18;
+          const s = 1 - (lift / (c.arcHeight * 2.2));
+          c.shadow.setScale(Math.max(0.55, s));
+        }
       } else if (c.kind === 'duck') {
         c.sprite.x += c.dir * c.speed * dt;
         c.sprite.y = c.originY + Math.sin(t * 1.5) * 1.5;
@@ -1787,21 +1891,43 @@ export class WorldScene extends Phaser.Scene {
     this.activeTarget = closest;
 
     const isWarpTarget = Boolean(
-      closest && (closest.kind === 'door' || closest.name === 'elevator_academic')
+      closest &&
+        (closest.kind === 'door' ||
+          closest.name === 'elevator_academic' ||
+          closest.name === 'west_bus_stop' ||
+          closest.name === 'harbor_bus_stop')
     );
     if (closest && !(isWarpTarget && this.isDoorTransitionLocked())) {
-      const prefix = closest.kind === 'door' ? '[E] GO:' : '[E]';
+      const prefix =
+        closest.kind === 'door' ||
+        closest.name === 'west_bus_stop' ||
+        closest.name === 'harbor_bus_stop'
+          ? '[E] GO:'
+          : '[E]';
       this.worldHud?.setNearHint(`${prefix} ${closest.label}`);
+    } else if (this.mapKey === 'harbor_side' && this.findPushableCrateAhead()) {
+      this.worldHud?.setNearHint('[E] PUSH CRATE');
     } else {
       this.worldHud?.setNearHint('');
     }
   }
 
   triggerInteraction() {
-    if (!this.activeTarget) return;
+    if (!this.activeTarget) {
+      if (this.mapKey === 'harbor_side') {
+        const hit = this.findPushableCrateAhead();
+        if (hit) {
+          this.tryPushCrate(hit.crate, hit.dx, hit.dy);
+        }
+      }
+      return;
+    }
 
     const isWarpTarget =
-      this.activeTarget.kind === 'door' || this.activeTarget.name === 'elevator_academic';
+      this.activeTarget.kind === 'door' ||
+      this.activeTarget.name === 'elevator_academic' ||
+      this.activeTarget.name === 'west_bus_stop' ||
+      this.activeTarget.name === 'harbor_bus_stop';
     if (isWarpTarget && this.isDoorTransitionLocked()) {
       return;
     }
@@ -1822,6 +1948,23 @@ export class WorldScene extends Phaser.Scene {
     if (this.activeTarget.kind === 'door' && this.activeTarget.targetMap) {
       soundManager.playSfx('door');
       this.transitionToMap(this.activeTarget.targetMap, this.activeTarget.targetSpawn);
+      return;
+    }
+
+    if (this.activeTarget.name === 'harbor_pier_reset') {
+      this.resetHarborPierCrates();
+      return;
+    }
+
+    if (this.activeTarget.name === 'west_bus_stop' || this.activeTarget.name === 'harbor_bus_stop') {
+      soundManager.playSfx('tap');
+      touchControls.reset();
+      busStopOverlay.open({
+        currentMap: this.mapKey,
+        onBoard: (targetMap, targetSpawn) => {
+          this.transitionToMap(targetMap, targetSpawn);
+        }
+      });
       return;
     }
 
@@ -1959,6 +2102,266 @@ export class WorldScene extends Phaser.Scene {
       if (dialogue.openCeremony) {
         this.openBlueShieldCeremony();
       }
+    });
+  }
+
+  // ======================================================
+  // PILOT OVERWORLD PUZZLE: HARBOR PIER CARGO SHIFT (WEST FREIGHT PIER)
+  // Reusable 16x16 grid push-crate mechanics with dual Action-tap + Walk-push mobile ergonomics
+  // ======================================================
+  initHarborPierPuzzle() {
+    this.pierPads = [
+      { tx: 6, ty: 22 },
+      { tx: 8, ty: 22 }
+    ];
+    this.pierCrates = [];
+    this.pierBollards = [];
+    this.pierPushHoldMs = 0;
+    this.pierPushDir = '';
+
+    const flags = this.registry.get('storyFlags') || {};
+    const solved = Boolean(flags.solvedHarborPierPuzzle);
+    const startCoords = solved
+      ? [
+          { tx: 6, ty: 22 },
+          { tx: 8, ty: 22 },
+          { tx: 6, ty: 19 }
+        ]
+      : [
+          { tx: 6, ty: 20 },
+          { tx: 7, ty: 20 },
+          { tx: 7, ty: 21 }
+        ];
+
+    for (const pos of startCoords) {
+      const sprite = this.add
+        .image(pos.tx * 16, pos.ty * 16 - 2, 'prop_harbor_crate')
+        .setOrigin(0, 0)
+        .setDepth(DEPTH_Y_BASE + pos.ty * 16 + 16);
+      const box = this.add.rectangle(pos.tx * 16 + 8, pos.ty * 16 + 8, 14, 14, 0x000000, 0);
+      this.physics.add.existing(box, true);
+      this.colliders.add(box);
+      const crate = { tx: pos.tx, ty: pos.ty, sprite, box, moving: false };
+      this.updateCrateVisualState(crate);
+      this.pierCrates.push(crate);
+    }
+
+    // Spawn 3 Retractable Dock Bollards across Row 24 (Cols 6..8) when puzzle is not yet solved
+    for (const bx of [6, 7, 8]) {
+      const cx = bx * 16 + 8;
+      const cy = 24 * 16 + 8;
+      const cont = this.add.container(cx, cy).setDepth(DEPTH_Y_BASE + cy + 2);
+      const base = this.add.rectangle(0, 0, 12, 12, 0x1e293b);
+      const body = this.add.rectangle(0, 0, 10, 10, 0xeab308);
+      const stripe1 = this.add.rectangle(0, -1, 10, 2, 0x1e293b);
+      const stripe2 = this.add.rectangle(0, 3, 10, 2, 0x1e293b);
+      const led = this.add.rectangle(0, -4, 4, 2, 0xef4444);
+      cont.add([base, body, stripe1, stripe2, led]);
+
+      const box = this.add.rectangle(cx, cy, 16, 14, 0x000000, 0);
+      this.physics.add.existing(box, true);
+      this.colliders.add(box);
+
+      if (solved) {
+        cont.setVisible(false);
+        if (box.body) box.body.enable = false;
+      }
+      this.pierBollards.push({ cont, box });
+    }
+  }
+
+  isPierPadTile(tx, ty) {
+    return (this.pierPads || []).some((p) => p.tx === tx && p.ty === ty);
+  }
+
+  updateCrateVisualState(crate) {
+    const onPad = this.isPierPadTile(crate.tx, crate.ty);
+    if (onPad) {
+      crate.sprite.setTint(0xfef08a);
+    } else {
+      crate.sprite.clearTint();
+    }
+  }
+
+  findPushableCrateAhead() {
+    if (!this.pierCrates?.length || !this.player?.body) return null;
+    const dirs = {
+      left: { dx: -1, dy: 0 },
+      right: { dx: 1, dy: 0 },
+      up: { dx: 0, dy: -1 },
+      down: { dx: 0, dy: 1 }
+    };
+    const vec = dirs[this.facing];
+    if (!vec) return null;
+    const px = this.player.body.center.x;
+    const py = this.player.body.center.y;
+    const probeX = px + vec.dx * 13;
+    const probeY = py + vec.dy * 13;
+
+    let best = null;
+    let bestD = Infinity;
+    for (const c of this.pierCrates) {
+      if (c.moving) continue;
+      const cx = c.tx * 16 + 8;
+      const cy = c.ty * 16 + 8;
+      const d = Math.hypot(probeX - cx, probeY - cy);
+      if (d <= 12 && d < bestD) {
+        best = c;
+        bestD = d;
+      }
+    }
+    return best ? { crate: best, dx: vec.dx, dy: vec.dy } : null;
+  }
+
+  updatePierCratePush(delta) {
+    if (this.mapKey !== 'harbor_side' || !this.pierCrates?.length || !this.player?.body) return;
+    const left = this.cursors.left.isDown || this.wasd.left.isDown || touchControls.state.left;
+    const right = this.cursors.right.isDown || this.wasd.right.isDown || touchControls.state.right;
+    const up = this.cursors.up.isDown || this.wasd.up.isDown || touchControls.state.up;
+    const down = this.cursors.down.isDown || this.wasd.down.isDown || touchControls.state.down;
+    const activeDir =
+      left && !right ? 'left' : right && !left ? 'right' : up && !down ? 'up' : down && !up ? 'down' : '';
+
+    if (!activeDir) {
+      this.pierPushHoldMs = 0;
+      this.pierPushDir = '';
+      return;
+    }
+
+    const hit = this.findPushableCrateAhead();
+    if (!hit || activeDir !== this.facing) {
+      this.pierPushHoldMs = 0;
+      this.pierPushDir = '';
+      return;
+    }
+
+    if (this.pierPushDir !== activeDir) {
+      this.pierPushDir = activeDir;
+      this.pierPushHoldMs = 0;
+    }
+    this.pierPushHoldMs += delta;
+    if (this.pierPushHoldMs >= 190) {
+      this.pierPushHoldMs = 0;
+      this.tryPushCrate(hit.crate, hit.dx, hit.dy);
+    }
+  }
+
+  tryPushCrate(crate, dx, dy) {
+    if (!crate || crate.moving) return false;
+    const ntx = crate.tx + dx;
+    const nty = crate.ty + dy;
+
+    // Keep crates strictly inside the West Freight Pier timber cargo deck (Cols 5..8, Rows 19..23)
+    const inBounds = ntx >= 5 && ntx <= 8 && nty >= 19 && nty <= 23;
+    const occupied = this.pierCrates.some((other) => other !== crate && other.tx === ntx && other.ty === nty);
+    if (!inBounds || occupied) {
+      soundManager.playSfx('knock');
+      return false;
+    }
+
+    crate.moving = true;
+    crate.tx = ntx;
+    crate.ty = nty;
+    soundManager.playSfx('tap');
+    soundManager.vibrate(12);
+
+    crate.box.setPosition(ntx * 16 + 8, nty * 16 + 8);
+    crate.box.body?.updateFromGameObject();
+    crate.sprite.setDepth(DEPTH_Y_BASE + nty * 16 + 16);
+
+    this.tweens.add({
+      targets: crate.sprite,
+      x: ntx * 16,
+      y: nty * 16 - 2,
+      duration: 135,
+      ease: 'Quad.easeOut',
+      onComplete: () => {
+        crate.moving = false;
+        this.updateCrateVisualState(crate);
+        this.checkHarborPierSolved();
+      }
+    });
+    return true;
+  }
+
+  resetHarborPierCrates() {
+    const flags = this.registry.get('storyFlags') || {};
+    if (flags.solvedHarborPierPuzzle) {
+      soundManager.playSfx('tap');
+      this.dialogueBox.open([
+        {
+          speaker: 'DOCK CONTROL',
+          text: 'The retractable dock bollards are already lowered! Head down to the Pier Tip Overlook anytime.'
+        }
+      ]);
+      return;
+    }
+
+    const defaults = [
+      { tx: 6, ty: 20 },
+      { tx: 7, ty: 20 },
+      { tx: 7, ty: 21 }
+    ];
+    this.pierCrates.forEach((c, idx) => {
+      const target = defaults[idx];
+      if (!target) return;
+      c.moving = false;
+      c.tx = target.tx;
+      c.ty = target.ty;
+      c.sprite.setPosition(target.tx * 16, target.ty * 16 - 2);
+      c.sprite.setDepth(DEPTH_Y_BASE + target.ty * 16 + 16);
+      c.box.setPosition(target.tx * 16 + 8, target.ty * 16 + 8);
+      c.box.body?.updateFromGameObject();
+      this.updateCrateVisualState(c);
+    });
+    soundManager.playSfx('chime');
+    this.dialogueBox.open([
+      {
+        speaker: 'DOCK CONTROL',
+        text: 'Dock crane reset! All 3 wooden cargo crates have returned to their starting tiles. Push 2 crates onto the painted yellow loading pads to lower the pier gate!'
+      }
+    ]);
+  }
+
+  checkHarborPierSolved() {
+    const flags = this.registry.get('storyFlags') || {};
+    if (flags.solvedHarborPierPuzzle) return;
+    const allCovered = (this.pierPads || []).every((pad) =>
+      this.pierCrates.some((c) => c.tx === pad.tx && c.ty === pad.ty)
+    );
+    if (!allCovered) return;
+
+    flags.solvedHarborPierPuzzle = true;
+    this.registry.set('storyFlags', flags);
+    soundManager.playSfx('seal');
+
+    for (const bol of this.pierBollards) {
+      if (bol.box?.body) bol.box.body.enable = false;
+      this.tweens.add({
+        targets: bol.cont,
+        alpha: 0,
+        scaleY: 0.1,
+        duration: 280,
+        ease: 'Quad.easeIn',
+        onComplete: () => bol.cont.setVisible(false)
+      });
+    }
+
+    this.refreshQuestHud();
+    this.persistSave(true);
+
+    this.time.delayedCall(300, () => {
+      if (!this.dialogueBox || this.dialogueBox.isOpen) return;
+      this.dialogueBox.open([
+        {
+          speaker: 'DOCK CONTROL',
+          text: 'BOTH LOADING PADS LOCKED! Retractable pier bollards lowered permanently!'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'West Freight Pier Overlook unlocked! Walk south past the green floor plates to inspect the Harbor Relay Cache.'
+        }
+      ]);
     });
   }
 
@@ -3064,7 +3467,8 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       blueShieldCeremony.isOpen ||
-      elevatorOverlay.isOpen
+      elevatorOverlay.isOpen ||
+      busStopOverlay.isOpen
     ) {
       return;
     }
@@ -3109,7 +3513,8 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       blueShieldCeremony.isOpen ||
-      elevatorOverlay.isOpen
+      elevatorOverlay.isOpen ||
+      busStopOverlay.isOpen
     ) {
       return;
     }
@@ -3152,7 +3557,8 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       blueShieldCeremony.isOpen ||
-      elevatorOverlay.isOpen
+      elevatorOverlay.isOpen ||
+      busStopOverlay.isOpen
     ) {
       return;
     }

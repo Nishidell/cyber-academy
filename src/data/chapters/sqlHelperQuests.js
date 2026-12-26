@@ -4,6 +4,7 @@
 export const SQL_QUEST_ORDER = [
   'sql_101_basics',
   'sql_quest_store',
+  'sql_quest_post',
   'sql_quest_fair'
 ];
 
@@ -11,8 +12,7 @@ export const SQL_QUEST_ORDER = [
 export const LIBRARY_SQL_QUESTS = ['sql_101_basics', 'sql_quest_fair'];
 
 // Quests hosted in other neighborhood facilities (appear in Library Replay Archive once finished!)
-// Future world boxes (like the Campus Post Office: sql_quest_post) plug cleanly into this list!
-export const WORLD_SQL_SIDE_QUESTS = ['sql_quest_store'];
+export const WORLD_SQL_SIDE_QUESTS = ['sql_quest_store', 'sql_quest_post'];
 
 export const SQL_101_DATA = {
   id: 'sql_101_basics',
@@ -281,14 +281,13 @@ export const SQL_QUEST_POST = {
   id: 'sql_quest_post',
   flagKey: 'clearedSqlQuest2',
   starKey: 'sql_quest_post',
-  prereqFlag: 'clearedSqlQuest1',
-  prereqLabel: 'Future Post Office Expansion',
-  locationLabel: 'Campus Post Office (Future Sector)',
-  comingSoon: true,
-  badge: 'POST OFFICE (COMING SOON)',
+  prereqFlag: 'clearedSql101',
+  prereqLabel: 'Requires SQL 101',
+  locationLabel: 'Harbor Side Post Office (1F)',
+  badge: 'HARBOR POST OFFICE',
   builderMode: 'freeform',
   shortTitle: 'Post Office Parcel Match',
-  subtitle: 'Campus Mailroom | INNER JOIN ... ON & WHERE',
+  subtitle: 'Harbor Mailroom | INNER JOIN ... ON & WHERE',
   stageKey: 'sql_quest_post',
   goal: 'A FRAGILE parcel on HOLD has a smudged label! JOIN parcels with students on student_id to find who owns it and their dorm room!',
   tables: {

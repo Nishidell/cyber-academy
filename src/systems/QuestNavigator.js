@@ -24,7 +24,10 @@ export const MAP_LABELS = {
   west_archives_2f: 'Metro Archives 2F',
   west_gymnasium: 'Cyber Expo Gym',
   west_konbini: 'Byte Mart 24H',
-  west_annex: 'Defense Annex'
+  west_annex: 'Defense Annex',
+  harbor_side: 'Harbor Side & Beach',
+  harbor_post_office: 'Harbor Post Office (1F)',
+  harbor_police_station: 'Harbor Police Precinct (1F)'
 };
 
 // Directed adjacency list of every walkable exit object across all maps
@@ -83,7 +86,8 @@ export const WORLD_MAP_GRAPH = {
     { objectName: 'door_to_archives', to: 'west_archives' },
     { objectName: 'door_to_gymnasium', to: 'west_gymnasium' },
     { objectName: 'door_konbini', to: 'west_konbini' },
-    { objectName: 'door_to_annex', to: 'west_annex' }
+    { objectName: 'door_to_annex', to: 'west_annex' },
+    { objectName: 'west_bus_stop', to: 'harbor_side' }
   ],
   west_archives: [
     { objectName: 'door_to_west_street', to: 'west_street' },
@@ -92,7 +96,14 @@ export const WORLD_MAP_GRAPH = {
   west_archives_2f: [{ objectName: 'stairs_to_archives_1f', to: 'west_archives' }],
   west_gymnasium: [{ objectName: 'door_to_west_street', to: 'west_street' }],
   west_konbini: [{ objectName: 'door_to_west_street', to: 'west_street' }],
-  west_annex: [{ objectName: 'door_to_west_street', to: 'west_street' }]
+  west_annex: [{ objectName: 'door_to_west_street', to: 'west_street' }],
+  harbor_side: [
+    { objectName: 'harbor_bus_stop', to: 'west_street' },
+    { objectName: 'door_to_post_office', to: 'harbor_post_office' },
+    { objectName: 'door_to_police_station', to: 'harbor_police_station' }
+  ],
+  harbor_post_office: [{ objectName: 'door_to_harbor_side', to: 'harbor_side' }],
+  harbor_police_station: [{ objectName: 'door_to_harbor_side', to: 'harbor_side' }]
 };
 
 // Exact final destination map & object name for every active main quest ID

@@ -1,0 +1,603 @@
+// Dialogue scripts & speaker colors for Harbor Side & Beach Promenade,
+// Harbor Post Office 1F (SQL_QUEST_POST), and Harbor Police Precinct 1F
+
+export const HARBOR_SPEAKER_COLORS = {
+  'CARRIER BEN': '#60a5fa',
+  'CLERK MAYA': '#38bdf8',
+  'CADET SORA TAN': '#f472b6',
+  'SGT. REYES': '#2dd4bf',
+  'OFFICER LIN': '#4ade80',
+  'VENDOR MILO': '#fb7185',
+  'PROMENADE JOGGER': '#34d399',
+  'HARBOR FISHERMAN': '#fbbf24',
+  'SPIKER KIA': '#fb923c',
+  'SETTER DEVON': '#38bdf8',
+  'BARTENDER KAIRO': '#facc15',
+  'CADET LUNA': '#f472b6',
+  'SAND ARCHITECT TEO': '#fbbf24',
+  'SUNBATHER NINA': '#c084fc',
+  'PHOTOGRAPHER REN': '#34d399',
+  'HARBOR SIGN': '#fde047',
+  'DOCK CONTROL': '#38bdf8'
+};
+
+let iceCreamIdx = 0;
+const ICE_CREAM_SCOOPS = [
+  'Grabbed a chilled [SEA-SALT SQL SWIRL]! Vendor Milo grins: "Two scoops, zero SQL injection!"',
+  'Grabbed a waffle cone of [MINT FIREWALL CHIP]! Vendor Milo says: "Best eaten on the promenade while watching the gulls."',
+  'Grabbed a cup of [STRAWBERRY PACKET SORBET]! Vendor Milo waves: "Route 44 bus drivers stop here every lunch break!"'
+];
+
+let policeCoffeeIdx = 0;
+const PRECINCT_COFFEES = [
+  'Dispensed [HARBOR WATCH ROAST] (Steaming Hot)! Sgt. Reyes nods approvingly from the front desk.',
+  'Dispensed [MIDNIGHT DISPATCH LATTE]! Keeps coastal patrol officers sharp during late-night shifts.'
+];
+
+export function getHarborSideDialogue(targetName, flags = {}) {
+  // ======================================================
+  // 1. HARBOR SIDE EXTERIOR NPCS & LANDMARKS
+  // ======================================================
+  if (targetName === 'npc_carrier_ben') {
+    if (flags.clearedSqlQuest2) {
+      return {
+        pages: [
+          {
+            speaker: 'CARRIER BEN',
+            text: 'Hey, {PLAYER}! Maya radioed me from the counter: you matched Sora Tan\'s smudged Fragile parcel using SQL INNER JOIN!'
+          },
+          {
+            speaker: 'CARRIER BEN',
+            text: 'I just loaded her Glass Lens Kit onto the campus express van. Nothing beats clean relational data!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'CARRIER BEN',
+          text: 'Welcome to Harbor Side, {PLAYER}! Fresh ocean breeze sure hits different after city traffic on West Street, huh?'
+        },
+        {
+          speaker: 'CARRIER BEN',
+          text: 'If you have a minute, step inside the Harbor Post Office right behind me. Clerk Maya has a fragile parcel on hold with a smudged shipping label!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_vendor_milo') {
+    const scoop = ICE_CREAM_SCOOPS[iceCreamIdx % ICE_CREAM_SCOOPS.length];
+    iceCreamIdx += 1;
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'VENDOR MILO',
+          text: 'Step right up to Scoops & Bytes Ice Cream, {PLAYER}! Best cones on the Harbor Promenade!'
+        },
+        {
+          speaker: 'HARBOR SIGN',
+          text: scoop
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_harbor_jogger') {
+    return {
+      pages: [
+        {
+          speaker: 'PROMENADE JOGGER',
+          text: 'Whew! Three laps from the West Freight Pier to the Lighthouse trail and back, {PLAYER}!'
+        },
+        {
+          speaker: 'PROMENADE JOGGER',
+          text: 'Love how wide and clear this seawall promenade is. No hopping over benches just to catch the sea breeze!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_harbor_fisherman') {
+    if (flags.solvedHarborPierPuzzle) {
+      return {
+        pages: [
+          {
+            speaker: 'HARBOR FISHERMAN',
+            text: 'Ha! Nice cargo work down on the West Freight Pier, {PLAYER}! Lowering those retractable bollards opened up the best sea-view bench in town.'
+          },
+          {
+            speaker: 'HARBOR FISHERMAN',
+            text: 'Did you check the Harbor Relay Cache at the tip of the pier? Old coastal radio crews used to leave postcards in there.'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR FISHERMAN',
+          text: 'Ahoy, {PLAYER}! Want to reach the quiet scenic overlook at the tip of the West Freight Pier?'
+        },
+        {
+          speaker: 'HARBOR FISHERMAN',
+          text: 'Walk down the timber deck and push 2 of the 3 wooden cargo crates onto the 2 painted yellow loading pads! Walk into a crate or tap Action facing it to slide it.'
+        },
+        {
+          speaker: 'HARBOR FISHERMAN',
+          text: 'If a crate ever gets wedged in a corner, just tap the Dock Reset Switch right at the pier entrance to reset all 3 crates cleanly!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_volley_n') {
+    return {
+      pages: [
+        {
+          speaker: 'SPIKER KIA',
+          text: 'Heads up, {PLAYER}! Devon and I are on a 24-pass rally streak right over the cove net!'
+        },
+        {
+          speaker: 'SPIKER KIA',
+          text: 'Good beach volleyball is just like a clean TCP handshake: call your pass, confirm the set, and never drop the packet in the sand!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_volley_s') {
+    return {
+      pages: [
+        {
+          speaker: 'SETTER DEVON',
+          text: 'Mine! Got it! Hey {PLAYER}, nothing beats playing volleyball by the water after finishing a long firewall lab.'
+        },
+        {
+          speaker: 'SETTER DEVON',
+          text: 'Watch the crabs near the sideline though. One tried to pinch our spare ball five minutes ago!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_bartender') {
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'BARTENDER KAIRO',
+          text: 'Welcome to Shark Cove Beach Bar, {PLAYER}! Ice-cold coconut water and pineapple fizz fresh off the ice bucket!'
+        },
+        {
+          speaker: 'BARTENDER KAIRO',
+          text: 'Quick tip from Officer Lin at the Precinct: our bar has NO public Wi-Fi, so if your phone spots "Free_Beach_Bar_WiFi", steer clear! That is a classic Evil Twin trap.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_patron') {
+    return {
+      pages: [
+        {
+          speaker: 'CADET LUNA',
+          text: 'Whew, this pineapple fizz hits the spot, {PLAYER}! Riding Route 44 out here after clearing Professor Crucible\'s trials feels like a real vacation.'
+        },
+        {
+          speaker: 'CADET LUNA',
+          text: 'Have you walked up the grassy cliff path to Harbor Point Lighthouse yet? You can see the whole beach from behind the white fence!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_builder') {
+    return {
+      pages: [
+        {
+          speaker: 'SAND ARCHITECT TEO',
+          text: 'Behold my Sandcastle Firewall, {PLAYER}! Outer sand moat for rate-limiting, thick turret walls for packet filtering, and a backup bucket ready if a wave gets through!'
+        },
+        {
+          speaker: 'SAND ARCHITECT TEO',
+          text: 'Defense-in-depth works on servers AND at high tide!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_lounger') {
+    return {
+      pages: [
+        {
+          speaker: 'SUNBATHER NINA',
+          text: 'Hey {PLAYER}! Grab some shade under one of the beach umbrellas whenever you need a break from terminal screens.'
+        },
+        {
+          speaker: 'SUNBATHER NINA',
+          text: 'I put my phone in airplane mode on the sand so no rogue beach hotspot can try auto-connecting while I relax.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_lighthouse_hiker') {
+    return {
+      pages: [
+        {
+          speaker: 'PHOTOGRAPHER REN',
+          text: 'Look at that view from the grassy headland, {PLAYER}! Wildflowers, sea rocks, and even a seagull perched right on top of the lighthouse dome!'
+        },
+        {
+          speaker: 'PHOTOGRAPHER REN',
+          text: 'Good thing they built these white safety fences along the cliff rim. You get a front-row ocean vista right outside the lighthouse steps!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_delivery_truck_sign') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'HARBOR EXPRESS PARCEL VAN: Rear doors open for campus-bound boxes. One crate has a bright red FRAGILE sticker.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_ice_cream_truck_sign') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'SCOOPS & BYTES COASTAL TRUCK: Serving Sea-Salt SQL Swirl, Mint Firewall Chip, & Strawberry Packet Sorbet! Talk to Vendor Milo for a cone.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_phone_booth') {
+    return {
+      playSfx: 'tap',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'COASTAL PAYPHONE #44: Coin slot smells faintly of sea salt. An etched sticker inside reads: "Never read your MFA code out loud on a public phone!"'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_notice_board') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'HARBOR SIDE COMMUNITY BOARD: Route 44 Coastal Express runs free for Cyber Academy Cadets between University West Street and Harbor Side!'
+        },
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'LOCAL HIGHLIGHTS: Harbor Post Office (Parcel SQL Help Needed) | Harbor Police Precinct (Coastal Wi-Fi Tips) | West Pier Cargo Shift Challenge.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_police_box') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'HARBOR POLICE CALL BOX: Direct coastal emergency line to Desk Sergeant Reyes inside the Teal Precinct next door.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_beach_bar') {
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'SHARK COVE BEACH BAR: Chilled coconut water and pineapple fizz on ice! Sign on the counter warns: "Free_Beach_Bar_WiFi is NOT ours! Ask Police Precinct about Evil Twin hotspots."'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_lighthouse_plaque') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'HARBOR POINT LIGHTHOUSE (EST. 1968): Guides ferries safely past the rocky headland. The spiral tower lantern is closed to visitors today, but the cliff view overlooks the entire cove!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'harbor_pier_cache') {
+    if (!flags.claimedHarborPierCache) {
+      return {
+        setFlag: 'claimedHarborPierCache',
+        playSfx: 'seal',
+        journalEntry:
+          'Solved the West Freight Pier Cargo Shift puzzle on Harbor Side and discovered the vintage Coastal Packet Postcard inside the Harbor Relay Cache!',
+        pages: [
+          {
+            speaker: 'DOCK CONTROL',
+            text: 'You unlatch the weatherproof Harbor Relay Cache at the tip of the West Freight Pier!'
+          },
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'Inside sits a laminated vintage postcard of Harbor Point Lighthouse with a neat handwritten note: "Every strong network starts with clean logistics. Great push-crate navigation, Cadet!"'
+          },
+          {
+            speaker: 'SYSTEM',
+            text: 'Added a coastal postcard memory to your Dorm Journal!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'HARBOR RELAY CACHE: The sea breeze ripples past the moored fishing boat. You already saved the Lighthouse Postcard note to your Dorm Journal!'
+        }
+      ]
+    };
+  }
+
+  // ======================================================
+  // 2. HARBOR POST OFFICE 1F (harbor_post_office)
+  // ======================================================
+  if (targetName === 'npc_clerk_maya') {
+    if (flags.clearedSqlQuest2) {
+      return {
+        pages: [
+          {
+            speaker: 'CLERK MAYA',
+            text: 'Thank you again, {PLAYER}! Sora Tan was so relieved to get her Glass Lens Kit safely matched to Dorm 2F-204!'
+          },
+          {
+            speaker: 'CLERK MAYA',
+            text: 'Feel free to replay the Post Office SQL INNER JOIN challenge anytime on the Parcel Database PC right beside me (or at Metro Archives\' Replay Archive).'
+          }
+        ]
+      };
+    }
+
+    if (!flags.clearedSql101) {
+      return {
+        pages: [
+          {
+            speaker: 'CLERK MAYA',
+            text: 'Welcome to Harbor Post Office, {PLAYER}! We handle all coastal mail and campus parcel deliveries.'
+          },
+          {
+            speaker: 'CLERK MAYA',
+            text: 'We have a tricky parcel (P-404) on HOLD with a smudged recipient label, so we need someone who knows SQL JOIN to match it with the Campus Dorm Directory.'
+          },
+          {
+            speaker: 'CLERK MAYA',
+            text: 'Take Route 44 back to West Street and finish SQL 101 with Archivist Iris at Metro Archives & Library first, then hop on my Parcel Database PC right here!'
+          }
+        ]
+      };
+    }
+
+    return {
+      pages: [
+        {
+          speaker: 'CLERK MAYA',
+          text: 'Oh wonderful, {PLAYER}! Carrier Ben told me you cleared SQL 101 at Metro Archives!'
+        },
+        {
+          speaker: 'CLERK MAYA',
+          text: 'A FRAGILE parcel on HOLD (sitting on our Fragile Hold table to the left) had its ink smudged in sea spray. Cadet Sora Tan is waiting on the bench hoping it is hers!'
+        },
+        {
+          speaker: 'CLERK MAYA',
+          text: 'Step up to the Parcel Database PC right next to my counter and use INNER JOIN on parcels and students to confirm who owns it and which dorm room gets the pickup slip!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'post_parcel_terminal') {
+    if (!flags.clearedSql101) {
+      return {
+        playSfx: 'error',
+        pages: [
+          {
+            speaker: 'CLERK MAYA',
+            text: 'Hold on, {PLAYER}! Our Parcel Database needs SQL JOIN queries across two tables.'
+          },
+          {
+            speaker: 'CLERK MAYA',
+            text: 'Complete SQL 101 with Archivist Iris at Metro Archives & Library on West Street first, then come right back to unlock this terminal!'
+          }
+        ]
+      };
+    }
+    return {
+      openTerminal: 'sql_quest_post',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'Opening Harbor Post Office Parcel Database (SQL Side Quest: Post Office Parcel Match)...'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_sora_tan') {
+    if (flags.clearedSqlQuest2) {
+      return {
+        pages: [
+          {
+            speaker: 'CADET SORA TAN',
+            text: 'You found my Glass Lens Kit! Dorm 2F-204 pickup slip confirmed, zero cracks! Thank you so much, {PLAYER}!'
+          },
+          {
+            speaker: 'CADET SORA TAN',
+            text: 'Now I can finally snap golden-hour photos of the Harbor Point Lighthouse for Photo Club!'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'CADET SORA TAN',
+          text: 'Fingers crossed, {PLAYER}... I ordered a fragile Glass Lens Kit for Photo Club, and Clerk Maya said a parcel on HOLD had its address smudged!'
+        },
+        {
+          speaker: 'CADET SORA TAN',
+          text: 'If you check the Parcel Database PC at the counter, could you verify whether parcel P-404 belongs to Dorm 2F-204?'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'post_fragile_hold') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'FRAGILE HOLD TABLE: Box #P-404 marked "FRAGILE - HANDLE WITH CARE". The student name is smudged by salt spray, leaving only status = HOLD and fragile = YES!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'post_stamp_kiosk') {
+    return {
+      playSfx: 'tap',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'SELF-SERVICE POSTAGE KIOSK: Commemorative Harbor Lighthouse & Blue Shield stamps now in stock! (Always verify HTTPS locks before paying at digital kiosks.)'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'post_po_boxes') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'HARBOR P.O. BOXES #101 to #160: Rows of brushed steel coastal mail lockers. Box #144 is reserved for Harbor Point Lighthouse maintenance.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'post_2f_stairs_sign') {
+    return {
+      playSfx: 'knock',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: '2F REGIONAL SORTING ARCHIVE - POSTAL STAFF ONLY. Authorized Harbor Post personnel and sorting conveyors beyond this rope barrier.'
+        }
+      ]
+    };
+  }
+
+  // ======================================================
+  // 3. HARBOR POLICE PRECINCT 1F (harbor_police_station)
+  // ======================================================
+  if (targetName === 'npc_sgt_reyes') {
+    return {
+      pages: [
+        {
+          speaker: 'SGT. REYES',
+          text: 'Welcome to Harbor Police Precinct, {PLAYER}! Dean Vera lets Cyber Academy Cadets stop by whenever you ride Route 44 out to the coast.'
+        },
+        {
+          speaker: 'SGT. REYES',
+          text: 'Things stay peaceful down by the beach, though tourists keep connecting to fake "Free_Beach_WiFi" hotspots. Chat with Officer Lin by the detective desks for our coastal cyber briefing!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_officer_lin') {
+    return {
+      pages: [
+        {
+          speaker: 'OFFICER LIN',
+          text: 'Hey Cadet {PLAYER}! Working a coastal cyber-awareness bulletin right now on Evil Twin Wi-Fi attacks.'
+        },
+        {
+          speaker: 'OFFICER LIN',
+          text: 'An Evil Twin is a rogue hotspot that copies a legit cafe or beach SSID name. Once a tourist connects, the attacker can sniff unencrypted traffic or spoof a fake login screen!'
+        },
+        {
+          speaker: 'OFFICER LIN',
+          text: 'Three coastal rules: (1) Confirm exact official SSIDs with staff, (2) Never enter bank or campus credentials on open Wi-Fi without HTTPS + VPN, and (3) Turn off auto-join for public networks!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'police_2f_stairs_sign') {
+    return {
+      playSfx: 'knock',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: '2F HARBOR DISPATCH & BRIEFING ROOM - OFFICERS ONLY. Restricted upper floor for live harbor radar and patrol radio operations.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'police_evidence_locker') {
+    return {
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'EVIDENCE & LOST-AND-FOUND: Sealed steel cabinets. Tag #08 lists three unclaimed beach sunglasses and one suspicious USB stick found in the sand (properly isolated, never plugged in!).'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'police_kiosk_interact') {
+    return {
+      playSfx: 'tap',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: 'COASTAL CYBER SAFETY KIOSK: "Found a stray USB drive on the boardwalk? Turn it in to the Precinct instead of plugging it into your laptop! Rubber Ducky payloads run in seconds."'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'police_coffee_interact') {
+    const cup = PRECINCT_COFFEES[policeCoffeeIdx % PRECINCT_COFFEES.length];
+    policeCoffeeIdx += 1;
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'HARBOR SIGN',
+          text: cup
+        }
+      ]
+    };
+  }
+
+  return null;
+}

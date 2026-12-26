@@ -7229,6 +7229,24 @@
               "value": true
             }
           ]
+        },
+        {
+          "id": 58,
+          "rotation": 0,
+          "visible": true,
+          "name": "from_bus",
+          "type": "spawn",
+          "x": 276,
+          "y": 148,
+          "width": 0,
+          "height": 0,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -7239,7 +7257,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 58,
+  "nextobjectid": 59,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

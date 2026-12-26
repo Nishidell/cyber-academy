@@ -1,9 +1,11 @@
 // Structured dialogue scripts for Prologue, Cadet Dorm, Campus Quad, Orientation Hall, Cafe & Linux Lab, South Plaza, and Arcade Wing
 
 import { WEST_SPEAKER_COLORS, getWestStreetDialogue } from './westStreet.js';
+import { HARBOR_SPEAKER_COLORS, getHarborSideDialogue } from './harborSide.js';
 
 export const SPEAKER_COLORS = {
   ...WEST_SPEAKER_COLORS,
+  ...HARBOR_SPEAKER_COLORS,
   CADET: '#38bdf8',
   'MIKA [TEXT]': '#f472b6',
   MIKA: '#f472b6',
@@ -69,6 +71,8 @@ const VENDING_FLAVORS = [
 export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', earnedSeals = []) {
   const westDialogue = getWestStreetDialogue(targetName, flags, earnedSeals);
   if (westDialogue) return westDialogue;
+  const harborDialogue = getHarborSideDialogue(targetName, flags, earnedSeals);
+  if (harborDialogue) return harborDialogue;
 
   const hasIdentitySeal = earnedSeals.includes('identity_seal');
   const hasShellSeal = earnedSeals.includes('shell_seal');

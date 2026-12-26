@@ -335,7 +335,7 @@ class SqlHubOverlay {
         : `
           <div class="sqlhub-discover-note">
             <strong>No completed off-site SQL errands archived yet!</strong><br/>
-            After clearing SQL 101, visit <strong>Byte Mart 24H</strong> (lower-right West Street) and help Clerk Hana on her Store Inventory PC. Every neighborhood SQL quest you finish across the world unlocks right here for 1-tap replay!
+            After clearing SQL 101, visit <strong>Byte Mart 24H</strong> (West Street) or ride the Route 44 Bus to <strong>Harbor Side Post Office</strong>. Every neighborhood SQL quest you finish across the world unlocks right here for 1-tap replay!
           </div>
         `;
 

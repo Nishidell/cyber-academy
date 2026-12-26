@@ -823,9 +823,10 @@ class QuestBookOverlay {
       const done = Boolean(flags[q.flagKey]);
       const unlocked = !q.prereqFlag || Boolean(flags[q.prereqFlag]);
       const isStore = id === 'sql_quest_store';
+      const isPost = id === 'sql_quest_post';
       sideQuests.push({
         navId: `side_${id}`,
-        group: 'WEST STREET COZY SQL SIDE QUESTS',
+        group: isPost ? 'HARBOR SIDE COASTAL QUESTS' : 'WEST STREET COZY SQL SIDE QUESTS',
         title: q.shortTitle,
         loc: `${q.locationLabel} | ${q.prereqLabel}`,
         desc: q.subtitle,
@@ -840,12 +841,42 @@ class QuestBookOverlay {
                 id: `side_${id}`,
                 title: q.shortTitle,
                 desc: q.subtitle,
-                destMap: isStore ? 'west_konbini' : 'west_archives',
-                destTarget: isStore ? 'konbini_pos_pc' : 'sql_detective_terminal'
+                destMap: isPost
+                  ? 'harbor_post_office'
+                  : isStore
+                    ? 'west_konbini'
+                    : 'west_archives',
+                destTarget: isPost
+                  ? 'post_parcel_terminal'
+                  : isStore
+                    ? 'konbini_pos_pc'
+                    : 'sql_detective_terminal'
               }
             : null
       });
     }
+
+    const pierDone = Boolean(flags.solvedHarborPierPuzzle);
+    sideQuests.push({
+      navId: 'side_harbor_pier_puzzle',
+      group: 'HARBOR SIDE COASTAL QUESTS',
+      title: 'Harbor Pier Cargo Shift (Overworld Puzzle)',
+      loc: 'Harbor Side -> West Freight Pier (Route 44 Bus)',
+      desc: 'Push 2 wooden cargo crates onto the yellow loading pads to lower the dock bollards and open the Pier Tip Overlook.',
+      done: pierDone,
+      available: !pierDone,
+      statusLabel: 'AVAILABLE',
+      navSpec: !pierDone
+        ? {
+            kind: 'side',
+            id: 'side_harbor_pier_puzzle',
+            title: 'Harbor Pier Cargo Shift',
+            desc: 'Ride Route 44 Bus to Harbor Side and head down to the West Freight Pier.',
+            destMap: 'harbor_side',
+            destTarget: 'npc_harbor_fisherman'
+          }
+        : null
+    });
 
     for (const tid of GYM_TRACK_ORDER) {
       const tr = GYM_TRACKS[tid];
