@@ -1316,17 +1316,7 @@
         49,
         52,
         14,
-        30,
-        30,
-        12,
-        10,
-        11,
-        10,
-        11,
-        12,
-        11,
-        10,
-        11,
+        28,
         10,
         12,
         10,
@@ -1338,8 +1328,18 @@
         10,
         11,
         10,
-        12,
+        154,
+        31,
+        31,
+        31,
+        31,
+        155,
+        11,
         10,
+        11,
+        10,
+        154,
+        31,
         13,
         13,
         14,
@@ -1366,30 +1366,30 @@
         54,
         54,
         13,
+        30,
+        155,
+        10,
+        11,
+        10,
+        12,
+        10,
+        11,
+        154,
+        31,
+        31,
+        31,
+        32,
+        14,
         13,
         13,
+        14,
         30,
         31,
         31,
         31,
         31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
-        31,
         32,
+        13,
         13,
         14,
         13,
@@ -1417,14 +1417,14 @@
         13,
         13,
         14,
-        13,
-        13,
-        14,
-        13,
-        13,
-        14,
-        13,
-        13,
+        30,
+        31,
+        31,
+        31,
+        31,
+        31,
+        31,
+        32,
         14,
         13,
         13,
@@ -4661,7 +4661,7 @@
         229,
         0,
         0,
-        166,
+        0,
         0,
         0,
         0,
@@ -4696,7 +4696,7 @@
         0,
         0,
         0,
-        165,
+        0,
         0,
         0,
         0,
@@ -4705,12 +4705,12 @@
         0,
         230,
         231,
-        231,
+        163,
         231,
         231,
         232,
         0,
-        163,
+        0,
         0,
         0,
         0,
@@ -4746,6 +4746,9 @@
         0,
         0,
         0,
+        165,
+        0,
+        0,
         0,
         0,
         0,
@@ -4758,11 +4761,8 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        163,
+        166,
         0,
         0,
         151,
@@ -4795,20 +4795,20 @@
         0,
         0,
         0,
+        162,
+        0,
+        0,
+        0,
+        165,
         0,
         0,
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        176,
+        176,
+        176,
+        176,
         0,
         0,
         0,
@@ -4844,28 +4844,28 @@
         0,
         0,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        176,
+        176,
+        176,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         176,
         176,
         176,
         176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
-        176,
+        0,
+        0,
         0,
         148,
         149,
@@ -4894,12 +4894,12 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        176,
+        176,
+        176,
+        176,
+        176,
+        176,
         0,
         0,
         0,
@@ -9893,17 +9893,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         1,
         1,
         1,
@@ -9914,6 +9903,17 @@
         0,
         0,
         0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -9933,12 +9933,12 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         1,
@@ -11403,6 +11403,110 @@
         },
         {
           "id": 36,
+          "name": "prop_post_roof_sign",
+          "type": "nature",
+          "x": 144,
+          "y": 108,
+          "width": 90,
+          "height": 46,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_post_roof_sign"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 45
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 44
+            },
+            {
+              "name": "depthOffset",
+              "type": "float",
+              "value": 240
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 37,
+          "name": "prop_post_doormat_l",
+          "type": "nature",
+          "x": 123,
+          "y": 229,
+          "width": 20,
+          "height": 9,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_post_doormat"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 4
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 38,
+          "name": "prop_post_doormat_r",
+          "type": "nature",
+          "x": 163,
+          "y": 229,
+          "width": 20,
+          "height": 9,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_post_doormat"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 4
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 39,
           "name": "door_to_post_office",
           "type": "door",
           "x": 128,
@@ -11430,7 +11534,7 @@
           ]
         },
         {
-          "id": 37,
+          "id": 40,
           "name": "bldg_harbor_police",
           "type": "nature",
           "x": 384,
@@ -11483,7 +11587,7 @@
           ]
         },
         {
-          "id": 38,
+          "id": 41,
           "name": "door_to_police_station",
           "type": "door",
           "x": 424,
@@ -11511,7 +11615,7 @@
           ]
         },
         {
-          "id": 39,
+          "id": 42,
           "name": "prop_delivery_truck",
           "type": "nature",
           "x": 49,
@@ -11559,7 +11663,7 @@
           ]
         },
         {
-          "id": 40,
+          "id": 43,
           "name": "harbor_delivery_truck_sign",
           "type": "interactable",
           "x": 26,
@@ -11577,7 +11681,7 @@
           ]
         },
         {
-          "id": 41,
+          "id": 44,
           "name": "prop_post_parcels",
           "type": "nature",
           "x": 44,
@@ -11620,10 +11724,10 @@
           ]
         },
         {
-          "id": 42,
+          "id": 45,
           "name": "prop_mailbox_1",
           "type": "nature",
-          "x": 176,
+          "x": 182,
           "y": 228,
           "width": 16,
           "height": 20,
@@ -11663,10 +11767,10 @@
           ]
         },
         {
-          "id": 43,
+          "id": 46,
           "name": "prop_mailbox_2",
           "type": "nature",
-          "x": 194,
+          "x": 199,
           "y": 228,
           "width": 16,
           "height": 20,
@@ -11706,7 +11810,7 @@
           ]
         },
         {
-          "id": 44,
+          "id": 47,
           "name": "prop_ice_cream_truck",
           "type": "nature",
           "x": 268,
@@ -11754,7 +11858,7 @@
           ]
         },
         {
-          "id": 45,
+          "id": 48,
           "name": "harbor_ice_cream_truck_sign",
           "type": "interactable",
           "x": 220,
@@ -11772,7 +11876,7 @@
           ]
         },
         {
-          "id": 46,
+          "id": 49,
           "name": "prop_plaza_notice",
           "type": "nature",
           "x": 352,
@@ -11815,7 +11919,7 @@
           ]
         },
         {
-          "id": 47,
+          "id": 50,
           "name": "harbor_notice_board",
           "type": "interactable",
           "x": 334,
@@ -11833,7 +11937,7 @@
           ]
         },
         {
-          "id": 48,
+          "id": 51,
           "name": "prop_harbor_phone",
           "type": "nature",
           "x": 232,
@@ -11876,7 +11980,7 @@
           ]
         },
         {
-          "id": 49,
+          "id": 52,
           "name": "harbor_phone_booth",
           "type": "interactable",
           "x": 216,
@@ -11894,7 +11998,7 @@
           ]
         },
         {
-          "id": 50,
+          "id": 53,
           "name": "prop_plaza_palm_ring",
           "type": "nature",
           "x": 298,
@@ -11947,7 +12051,7 @@
           ]
         },
         {
-          "id": 51,
+          "id": 54,
           "name": "prop_plaza_palm",
           "type": "nature",
           "x": 298,
@@ -11975,7 +12079,7 @@
           ]
         },
         {
-          "id": 52,
+          "id": 55,
           "name": "prop_police_callbox",
           "type": "nature",
           "x": 358,
@@ -12018,7 +12122,7 @@
           ]
         },
         {
-          "id": 53,
+          "id": 56,
           "name": "harbor_police_box",
           "type": "interactable",
           "x": 342,
@@ -12036,7 +12140,7 @@
           ]
         },
         {
-          "id": 54,
+          "id": 57,
           "name": "prop_stop_barrier",
           "type": "nature",
           "x": 520,
@@ -12079,7 +12183,7 @@
           ]
         },
         {
-          "id": 55,
+          "id": 58,
           "name": "prop_patrol_car",
           "type": "nature",
           "x": 520,
@@ -12127,7 +12231,7 @@
           ]
         },
         {
-          "id": 56,
+          "id": 59,
           "name": "prop_route44_bus",
           "type": "nature",
           "x": 658,
@@ -12175,7 +12279,7 @@
           ]
         },
         {
-          "id": 57,
+          "id": 60,
           "name": "prop_bus_shelter_w",
           "type": "nature",
           "x": 578,
@@ -12223,7 +12327,7 @@
           ]
         },
         {
-          "id": 58,
+          "id": 61,
           "name": "harbor_bus_stop",
           "type": "interactable",
           "x": 544,
@@ -12241,7 +12345,7 @@
           ]
         },
         {
-          "id": 59,
+          "id": 62,
           "name": "prop_lamp_58",
           "type": "nature",
           "x": 58,
@@ -12284,7 +12388,7 @@
           ]
         },
         {
-          "id": 60,
+          "id": 63,
           "name": "prop_lamp_232",
           "type": "nature",
           "x": 232,
@@ -12327,7 +12431,7 @@
           ]
         },
         {
-          "id": 61,
+          "id": 64,
           "name": "prop_lamp_368",
           "type": "nature",
           "x": 368,
@@ -12370,7 +12474,7 @@
           ]
         },
         {
-          "id": 62,
+          "id": 65,
           "name": "prop_lamp_504",
           "type": "nature",
           "x": 504,
@@ -12413,7 +12517,7 @@
           ]
         },
         {
-          "id": 63,
+          "id": 66,
           "name": "prop_bench_26",
           "type": "nature",
           "x": 26,
@@ -12456,7 +12560,7 @@
           ]
         },
         {
-          "id": 64,
+          "id": 67,
           "name": "prop_bench_184",
           "type": "nature",
           "x": 184,
@@ -12499,7 +12603,7 @@
           ]
         },
         {
-          "id": 65,
+          "id": 68,
           "name": "prop_bench_412",
           "type": "nature",
           "x": 412,
@@ -12542,7 +12646,7 @@
           ]
         },
         {
-          "id": 66,
+          "id": 69,
           "name": "prop_beach_arch",
           "type": "nature",
           "x": 296,
@@ -12580,7 +12684,7 @@
           ]
         },
         {
-          "id": 67,
+          "id": 70,
           "name": "prop_container_blue",
           "type": "nature",
           "x": 42,
@@ -12613,7 +12717,7 @@
           ]
         },
         {
-          "id": 68,
+          "id": 71,
           "name": "prop_container_tan",
           "type": "nature",
           "x": 42,
@@ -12646,7 +12750,7 @@
           ]
         },
         {
-          "id": 69,
+          "id": 72,
           "name": "prop_pier_tip_bench",
           "type": "nature",
           "x": 120,
@@ -12689,7 +12793,7 @@
           ]
         },
         {
-          "id": 70,
+          "id": 73,
           "name": "harbor_pier_cache",
           "type": "interactable",
           "x": 124,
@@ -12707,7 +12811,7 @@
           ]
         },
         {
-          "id": 71,
+          "id": 74,
           "name": "prop_pier_reset_post",
           "type": "nature",
           "x": 136,
@@ -12755,7 +12859,7 @@
           ]
         },
         {
-          "id": 72,
+          "id": 75,
           "name": "harbor_pier_reset",
           "type": "interactable",
           "x": 124,
@@ -12773,7 +12877,7 @@
           ]
         },
         {
-          "id": 73,
+          "id": 76,
           "name": "prop_moored_boat",
           "type": "nature",
           "x": 56,
@@ -12811,7 +12915,7 @@
           ]
         },
         {
-          "id": 74,
+          "id": 77,
           "name": "prop_beach_palm_w",
           "type": "nature",
           "x": 208,
@@ -12854,7 +12958,7 @@
           ]
         },
         {
-          "id": 75,
+          "id": 78,
           "name": "prop_beach_palm_e",
           "type": "nature",
           "x": 448,
@@ -12897,7 +13001,7 @@
           ]
         },
         {
-          "id": 76,
+          "id": 79,
           "name": "prop_beach_palm_se",
           "type": "nature",
           "x": 518,
@@ -12940,7 +13044,7 @@
           ]
         },
         {
-          "id": 77,
+          "id": 80,
           "name": "prop_towel_1",
           "type": "nature",
           "x": 238,
@@ -12973,7 +13077,7 @@
           ]
         },
         {
-          "id": 78,
+          "id": 81,
           "name": "prop_towel_2",
           "type": "nature",
           "x": 278,
@@ -13006,7 +13110,7 @@
           ]
         },
         {
-          "id": 79,
+          "id": 82,
           "name": "prop_towel_3",
           "type": "nature",
           "x": 330,
@@ -13039,7 +13143,7 @@
           ]
         },
         {
-          "id": 80,
+          "id": 83,
           "name": "prop_umb_yellow",
           "type": "nature",
           "x": 246,
@@ -13082,7 +13186,7 @@
           ]
         },
         {
-          "id": 81,
+          "id": 84,
           "name": "prop_umb_blue",
           "type": "nature",
           "x": 222,
@@ -13125,7 +13229,7 @@
           ]
         },
         {
-          "id": 82,
+          "id": 85,
           "name": "prop_umb_green",
           "type": "nature",
           "x": 316,
@@ -13168,7 +13272,7 @@
           ]
         },
         {
-          "id": 83,
+          "id": 86,
           "name": "prop_sandcastle",
           "type": "nature",
           "x": 256,
@@ -13211,7 +13315,73 @@
           ]
         },
         {
-          "id": 84,
+          "id": 87,
+          "name": "prop_beach_ball",
+          "type": "nature",
+          "x": 266,
+          "y": 360,
+          "width": 15,
+          "height": 15,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_beach_ball"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 13
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 88,
+          "name": "prop_bucket_shovel",
+          "type": "nature",
+          "x": 234,
+          "y": 434,
+          "width": 14,
+          "height": 19,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_bucket_shovel"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 17
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 89,
           "name": "prop_volleyball_net",
           "type": "nature",
           "x": 400,
@@ -13254,7 +13424,7 @@
           ]
         },
         {
-          "id": 85,
+          "id": 90,
           "name": "prop_volleyball_ball",
           "type": "nature",
           "x": 396,
@@ -13327,7 +13497,7 @@
           ]
         },
         {
-          "id": 86,
+          "id": 91,
           "name": "prop_tiki_bar",
           "type": "nature",
           "x": 484,
@@ -13370,7 +13540,7 @@
           ]
         },
         {
-          "id": 87,
+          "id": 92,
           "name": "prop_bar_stool_1",
           "type": "nature",
           "x": 474,
@@ -13418,7 +13588,7 @@
           ]
         },
         {
-          "id": 88,
+          "id": 93,
           "name": "prop_bar_stool_2",
           "type": "nature",
           "x": 494,
@@ -13466,7 +13636,7 @@
           ]
         },
         {
-          "id": 89,
+          "id": 94,
           "name": "harbor_beach_bar",
           "type": "interactable",
           "x": 462,
@@ -13484,7 +13654,7 @@
           ]
         },
         {
-          "id": 90,
+          "id": 95,
           "name": "prop_lighthouse",
           "type": "nature",
           "x": 712,
@@ -13532,7 +13702,7 @@
           ]
         },
         {
-          "id": 91,
+          "id": 96,
           "name": "harbor_lighthouse_plaque",
           "type": "interactable",
           "x": 684,
@@ -13550,7 +13720,7 @@
           ]
         },
         {
-          "id": 92,
+          "id": 97,
           "name": "prop_seagull_lighthouse",
           "type": "nature",
           "x": 713,
@@ -13593,7 +13763,7 @@
           ]
         },
         {
-          "id": 93,
+          "id": 98,
           "name": "prop_cliff_foamy_pocket_1",
           "type": "nature",
           "x": 572,
@@ -13626,7 +13796,7 @@
           ]
         },
         {
-          "id": 94,
+          "id": 99,
           "name": "prop_cliff_foamy_pocket_2",
           "type": "nature",
           "x": 614,
@@ -13659,7 +13829,7 @@
           ]
         },
         {
-          "id": 95,
+          "id": 100,
           "name": "prop_cliff_foamy_pocket_3",
           "type": "nature",
           "x": 636,
@@ -13692,7 +13862,7 @@
           ]
         },
         {
-          "id": 96,
+          "id": 101,
           "name": "prop_cove_sea_rock",
           "type": "nature",
           "x": 554,
@@ -13725,201 +13895,11 @@
           ]
         },
         {
-          "id": 97,
-          "name": "prop_buoy_line_14",
-          "type": "nature",
-          "x": 232,
-          "y": 474,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_harbor_buoy_line"
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "harbor-buoy-line"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 98,
-          "name": "prop_buoy_line_16",
-          "type": "nature",
-          "x": 264,
-          "y": 474,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_harbor_buoy_line"
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "harbor-buoy-line"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 99,
-          "name": "prop_buoy_line_18",
-          "type": "nature",
-          "x": 296,
-          "y": 474,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_harbor_buoy_line"
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "harbor-buoy-line"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 100,
-          "name": "prop_buoy_line_20",
-          "type": "nature",
-          "x": 328,
-          "y": 474,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_harbor_buoy_line"
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "harbor-buoy-line"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 101,
-          "name": "prop_buoy_line_22",
-          "type": "nature",
-          "x": 360,
-          "y": 474,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_harbor_buoy_line"
-            },
-            {
-              "name": "anim",
-              "type": "string",
-              "value": "harbor-buoy-line"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
           "id": 102,
-          "name": "prop_buoy_line_24",
+          "name": "prop_buoy_line_13",
           "type": "nature",
-          "x": 392,
-          "y": 474,
+          "x": 216,
+          "y": 492,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -13954,10 +13934,10 @@
         },
         {
           "id": 103,
-          "name": "prop_buoy_line_26",
+          "name": "prop_buoy_line_15",
           "type": "nature",
-          "x": 424,
-          "y": 474,
+          "x": 248,
+          "y": 492,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -13992,10 +13972,10 @@
         },
         {
           "id": 104,
-          "name": "prop_buoy_line_28",
+          "name": "prop_buoy_line_17",
           "type": "nature",
-          "x": 456,
-          "y": 474,
+          "x": 280,
+          "y": 492,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -14030,10 +14010,10 @@
         },
         {
           "id": 105,
-          "name": "prop_buoy_line_30",
+          "name": "prop_buoy_line_19",
           "type": "nature",
-          "x": 488,
-          "y": 474,
+          "x": 312,
+          "y": 492,
           "width": 16,
           "height": 16,
           "rotation": 0,
@@ -14068,6 +14048,234 @@
         },
         {
           "id": 106,
+          "name": "prop_buoy_line_21",
+          "type": "nature",
+          "x": 344,
+          "y": 492,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_buoy_line"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-buoy-line"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 107,
+          "name": "prop_buoy_line_23",
+          "type": "nature",
+          "x": 376,
+          "y": 492,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_buoy_line"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-buoy-line"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 108,
+          "name": "prop_buoy_line_25",
+          "type": "nature",
+          "x": 408,
+          "y": 492,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_buoy_line"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-buoy-line"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 109,
+          "name": "prop_buoy_line_27",
+          "type": "nature",
+          "x": 440,
+          "y": 492,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_buoy_line"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-buoy-line"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 110,
+          "name": "prop_buoy_line_29",
+          "type": "nature",
+          "x": 472,
+          "y": 492,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_buoy_line"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-buoy-line"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 111,
+          "name": "prop_buoy_line_31",
+          "type": "nature",
+          "x": 504,
+          "y": 492,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_buoy_line"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-buoy-line"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 112,
           "name": "prop_channel_buoy",
           "type": "nature",
           "x": 528,
@@ -14105,7 +14313,7 @@
           ]
         },
         {
-          "id": 107,
+          "id": 113,
           "name": "prop_crab_1",
           "type": "nature",
           "x": 238,
@@ -14148,11 +14356,11 @@
           ]
         },
         {
-          "id": 108,
+          "id": 114,
           "name": "prop_crab_2",
           "type": "nature",
-          "x": 462,
-          "y": 414,
+          "x": 500,
+          "y": 418,
           "width": 32,
           "height": 16,
           "rotation": 0,
@@ -14176,7 +14384,7 @@
             {
               "name": "range",
               "type": "float",
-              "value": 24
+              "value": 18
             },
             {
               "name": "anchorX",
@@ -14191,11 +14399,11 @@
           ]
         },
         {
-          "id": 109,
+          "id": 115,
           "name": "prop_swimmer_1",
           "type": "nature",
-          "x": 384,
-          "y": 466,
+          "x": 248,
+          "y": 480,
           "width": 16,
           "height": 32,
           "rotation": 0,
@@ -14234,10 +14442,10 @@
           ]
         },
         {
-          "id": 110,
+          "id": 116,
           "name": "prop_swimmer_2",
           "type": "nature",
-          "x": 420,
+          "x": 332,
           "y": 472,
           "width": 16,
           "height": 32,
@@ -14277,11 +14485,11 @@
           ]
         },
         {
-          "id": 111,
+          "id": 117,
           "name": "prop_swimmer_3",
           "type": "nature",
-          "x": 402,
-          "y": 480,
+          "x": 416,
+          "y": 458,
           "width": 16,
           "height": 32,
           "rotation": 0,
@@ -14320,7 +14528,50 @@
           ]
         },
         {
-          "id": 112,
+          "id": 118,
+          "name": "prop_swimmer_4",
+          "type": "nature",
+          "x": 494,
+          "y": 474,
+          "width": 16,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_harbor_swimmers"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "harbor-swimmer-4"
+            },
+            {
+              "name": "critter",
+              "type": "string",
+              "value": "harbor_bob"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 22
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 119,
           "name": "npc_carrier_ben",
           "type": "npc",
           "x": 88,
@@ -14348,7 +14599,7 @@
           ]
         },
         {
-          "id": 113,
+          "id": 120,
           "name": "npc_vendor_milo",
           "type": "npc",
           "x": 256,
@@ -14376,7 +14627,7 @@
           ]
         },
         {
-          "id": 114,
+          "id": 121,
           "name": "npc_harbor_jogger",
           "type": "npc",
           "x": 256,
@@ -14414,7 +14665,7 @@
           ]
         },
         {
-          "id": 115,
+          "id": 122,
           "name": "npc_harbor_fisherman",
           "type": "npc",
           "x": 154,
@@ -14442,7 +14693,7 @@
           ]
         },
         {
-          "id": 116,
+          "id": 123,
           "name": "npc_beach_volley_n",
           "type": "npc",
           "x": 376,
@@ -14470,7 +14721,7 @@
           ]
         },
         {
-          "id": 117,
+          "id": 124,
           "name": "npc_beach_volley_s",
           "type": "npc",
           "x": 404,
@@ -14498,7 +14749,7 @@
           ]
         },
         {
-          "id": 118,
+          "id": 125,
           "name": "npc_beach_bartender",
           "type": "npc",
           "x": 446,
@@ -14526,7 +14777,7 @@
           ]
         },
         {
-          "id": 119,
+          "id": 126,
           "name": "npc_beach_patron",
           "type": "npc",
           "x": 486,
@@ -14554,7 +14805,7 @@
           ]
         },
         {
-          "id": 120,
+          "id": 127,
           "name": "npc_beach_builder",
           "type": "npc",
           "x": 284,
@@ -14582,7 +14833,7 @@
           ]
         },
         {
-          "id": 121,
+          "id": 128,
           "name": "npc_beach_lounger",
           "type": "npc",
           "x": 326,
@@ -14610,7 +14861,91 @@
           ]
         },
         {
-          "id": 122,
+          "id": 129,
+          "name": "npc_beach_surfer",
+          "type": "npc",
+          "x": 202,
+          "y": 404,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_beach_surfer"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "SURFER MARCO"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "right"
+            }
+          ]
+        },
+        {
+          "id": 130,
+          "name": "npc_beach_trunks",
+          "type": "npc",
+          "x": 344,
+          "y": 396,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_beach_trunks"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "BEACHGOER KOBE"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 131,
+          "name": "npc_beach_swimmer_f",
+          "type": "npc",
+          "x": 456,
+          "y": 408,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_beach_swimmer_f"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "SWIMMER CORAL"
+            },
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 132,
           "name": "npc_lighthouse_hiker",
           "type": "npc",
           "x": 606,
@@ -14646,7 +14981,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 123,
+  "nextobjectid": 133,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

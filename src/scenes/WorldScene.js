@@ -990,9 +990,10 @@ export class WorldScene extends Phaser.Scene {
       { key: 'harbor-buoy-channel', sheet: 'prop_harbor_buoy_channel', end: 7, frameRate: 5 },
       { key: 'harbor-seagull-idle', sheet: 'prop_harbor_seagull', end: 5, frameRate: 4 },
       { key: 'harbor-crab-walk', sheet: 'prop_harbor_crab', end: 5, frameRate: 7 },
-      { key: 'harbor-swimmer-1', sheet: 'prop_harbor_swimmers', start: 18, end: 23, frameRate: 5 },
+      { key: 'harbor-swimmer-1', sheet: 'prop_harbor_swimmers', start: 0, end: 5, frameRate: 5 },
       { key: 'harbor-swimmer-2', sheet: 'prop_harbor_swimmers', start: 42, end: 47, frameRate: 5 },
-      { key: 'harbor-swimmer-3', sheet: 'prop_harbor_swimmers', start: 66, end: 71, frameRate: 5 }
+      { key: 'harbor-swimmer-3', sheet: 'prop_harbor_swimmers', start: 60, end: 65, frameRate: 5 },
+      { key: 'harbor-swimmer-4', sheet: 'prop_harbor_swimmers', start: 78, end: 83, frameRate: 5 }
     ];
 
     for (const spec of natureSpecs) {

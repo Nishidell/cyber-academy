@@ -105,6 +105,10 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_harbor_foamy_rock_lg', 'assets/props/prop_harbor_foamy_rock_lg.png');
     this.load.image('prop_harbor_foamy_rock_md', 'assets/props/prop_harbor_foamy_rock_md.png');
     this.load.image('prop_harbor_foamy_rock_sm', 'assets/props/prop_harbor_foamy_rock_sm.png');
+    this.load.image('prop_harbor_post_roof_sign', 'assets/props/prop_harbor_post_roof_sign.png');
+    this.load.image('prop_harbor_post_doormat', 'assets/props/prop_harbor_post_doormat.png');
+    this.load.image('prop_harbor_beach_ball', 'assets/props/prop_harbor_beach_ball.png');
+    this.load.image('prop_harbor_bucket_shovel', 'assets/props/prop_harbor_bucket_shovel.png');
     // Custom LimeZu-Matched Harbor Side Interior & Exterior Props (21-Item Locked Spec)
     this.load.image('prop_hc_stairs_wood', 'assets/props/prop_hc_stairs_wood.png');
     this.load.image('prop_hc_glass_doors', 'assets/props/prop_hc_glass_doors.png');
@@ -372,7 +376,10 @@ export class BootScene extends Phaser.Scene {
       'npc_stu_11',
       'npc_stu_12',
       'npc_postman_ben',
-      'npc_postman_maya'
+      'npc_postman_maya',
+      'npc_beach_surfer',
+      'npc_beach_swimmer_f',
+      'npc_beach_trunks'
     ];
     for (const key of npcVariants) {
       this.load.spritesheet(key, `assets/sprites/npcs/${key}.png`, {

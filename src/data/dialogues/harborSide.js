@@ -16,6 +16,9 @@ export const HARBOR_SPEAKER_COLORS = {
   'CADET LUNA': '#f472b6',
   'SAND ARCHITECT TEO': '#fbbf24',
   'SUNBATHER NINA': '#c084fc',
+  'SURFER MARCO': '#2dd4bf',
+  'BEACHGOER KOBE': '#fb923c',
+  'SWIMMER CORAL': '#fb7185',
   'PHOTOGRAPHER REN': '#34d399',
   'HARBOR SIGN': '#fde047',
   'DOCK CONTROL': '#38bdf8'
@@ -219,6 +222,51 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         {
           speaker: 'SUNBATHER NINA',
           text: 'I put my phone in airplane mode on the sand so no rogue beach hotspot can try auto-connecting while I relax.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_surfer') {
+    return {
+      pages: [
+        {
+          speaker: 'SURFER MARCO',
+          text: 'Chill tide out in the bay today, {PLAYER}! Perfect weather to catch some sun by the west umbrellas before paddling out.'
+        },
+        {
+          speaker: 'SURFER MARCO',
+          text: 'Pro beach tip: keep your phone zipped inside a dry pouch AND lock it with a strong passphrase so saltwater and shoulder-surfers both strike out!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_trunks') {
+    return {
+      pages: [
+        {
+          speaker: 'BEACHGOER KOBE',
+          text: 'Whoa, did you see that spike from Kia, {PLAYER}? Those two have been keeping that volleyball off the sand for ten minutes straight!'
+        },
+        {
+          speaker: 'BEACHGOER KOBE',
+          text: 'I am cooling off by the water before challenging the winner to the next set!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'npc_beach_swimmer_f') {
+    return {
+      pages: [
+        {
+          speaker: 'SWIMMER CORAL',
+          text: 'Just finished a long swim inside the buoy line, {PLAYER}! The water near the curved cove bay stays super calm all afternoon.'
+        },
+        {
+          speaker: 'SWIMMER CORAL',
+          text: 'If you grab a coconut fizz at Shark Cove Bar, remember Officer Lin\'s warning and stay off that sketchy open Wi-Fi!'
         }
       ]
     };
