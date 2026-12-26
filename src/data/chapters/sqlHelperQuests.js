@@ -5,6 +5,7 @@ export const SQL_QUEST_ORDER = [
   'sql_101_basics',
   'sql_quest_store',
   'sql_quest_post',
+  'sql_quest_post_route',
   'sql_quest_fair'
 ];
 
@@ -12,7 +13,7 @@ export const SQL_QUEST_ORDER = [
 export const LIBRARY_SQL_QUESTS = ['sql_101_basics', 'sql_quest_fair'];
 
 // Quests hosted in other neighborhood facilities (appear in Library Replay Archive once finished!)
-export const WORLD_SQL_SIDE_QUESTS = ['sql_quest_store', 'sql_quest_post'];
+export const WORLD_SQL_SIDE_QUESTS = ['sql_quest_store', 'sql_quest_post', 'sql_quest_post_route'];
 
 export const SQL_101_DATA = {
   id: 'sql_101_basics',
@@ -285,11 +286,23 @@ export const SQL_QUEST_POST = {
   prereqLabel: 'Requires SQL 101',
   locationLabel: 'Harbor Side Post Office (1F)',
   badge: 'HARBOR POST OFFICE',
-  builderMode: 'freeform',
+  builderMode: 'template',
   shortTitle: 'Post Office Parcel Match',
-  subtitle: 'Harbor Mailroom | INNER JOIN ... ON & WHERE',
+  subtitle: 'Harbor Mailroom | Template INNER JOIN & WHERE',
   stageKey: 'sql_quest_post',
-  goal: 'A FRAGILE parcel on HOLD has a smudged label! JOIN parcels with students on student_id to find who owns it and their dorm room!',
+  goal: 'Fill in the blanks! JOIN "parcels" with "students" on student_id and filter WHERE status = \'HOLD\' AND fragile = \'YES\', then tap SEND PICKUP SLIP!',
+  template: [
+    { kind: 'fixed', text: 'SELECT name, dorm_room, item FROM' },
+    { kind: 'blank', id: 'tbl1', hint: 'table 1' },
+    { kind: 'fixed', text: 'JOIN' },
+    { kind: 'blank', id: 'tbl2', hint: 'table 2' },
+    { kind: 'fixed', text: 'ON parcels.student_id =' },
+    { kind: 'blank', id: 'jcol', hint: 'matching id' },
+    { kind: 'fixed', text: 'WHERE status =' },
+    { kind: 'blank', id: 'st', hint: 'status' },
+    { kind: 'fixed', text: 'AND fragile =' },
+    { kind: 'blank', id: 'fr', hint: 'yes/no' }
+  ],
   tables: {
     parcels: {
       desc: 'Campus Post Office Parcel Desk',
@@ -317,31 +330,19 @@ export const SQL_QUEST_POST = {
     }
   },
   chips: [
-    { text: 'SELECT', kind: 'kw' },
-    { text: 'name', kind: 'col' },
-    { text: ',', kind: 'op' },
-    { text: 'dorm_room', kind: 'col' },
-    { text: 'item', kind: 'col' },
-    { text: '*', kind: 'col' },
-    { text: 'FROM', kind: 'kw' },
     { text: 'parcels', kind: 'tbl' },
-    { text: 'JOIN', kind: 'kw' },
     { text: 'students', kind: 'tbl' },
-    { text: 'ON', kind: 'kw' },
-    { text: 'parcels.student_id', kind: 'col' },
-    { text: '=', kind: 'op' },
     { text: 'students.student_id', kind: 'col' },
-    { text: 'WHERE', kind: 'kw' },
-    { text: 'status', kind: 'col' },
-    { text: 'fragile', kind: 'col' },
-    { text: 'AND', kind: 'kw' },
+    { text: 'parcels.parcel_id', kind: 'col' },
     { text: "'HOLD'", kind: 'val' },
-    { text: "'YES'", kind: 'val' }
+    { text: "'DELIVERED'", kind: 'val' },
+    { text: "'YES'", kind: 'val' },
+    { text: "'NO'", kind: 'val' }
   ],
   requireSqlCheck(history) {
-    return history.some((h) => Boolean(h.meta.joinTable));
+    return history.some((h) => Boolean(h.meta.joinTable) && h.meta.hasWhere);
   },
-  requireSqlMsg: 'Practice using JOIN! Combine parcels JOIN students ON parcels.student_id = students.student_id before sending the pickup slip!',
+  requireSqlMsg: 'Fill in the JOIN ... ON ... WHERE blanks and tap RUN QUERY first to match Sora Tan\'s parcel!',
   reportTitle: 'POST OFFICE PICKUP SLIP',
   reportBtnLabel: 'SEND PICKUP SLIP',
   questions: [
@@ -355,7 +356,7 @@ export const SQL_QUEST_POST = {
         { id: 'renzo', label: 'Renzo Cruz (Vintage Vinyl)' }
       ],
       correct: 'sora',
-      wrongHint: 'Filter your JOIN query with WHERE status = \'HOLD\' AND fragile = \'YES\'!'
+      wrongHint: 'Fill in WHERE status = \'HOLD\' AND fragile = \'YES\' and tap RUN QUERY!'
     },
     {
       id: 'q_room',
@@ -371,7 +372,156 @@ export const SQL_QUEST_POST = {
     }
   ],
   journalEntry:
-    'Helped the Campus Post Office match Sora Tan\'s fragile Glass Lens Kit to Dorm 2F-204 using SQL INNER JOIN!'
+    'Helped Harbor Post Office match Sora Tan\'s fragile Glass Lens Kit to Dorm 2F-204 using SQL INNER JOIN!'
+};
+
+export const SQL_QUEST_POST_ROUTE = {
+  id: 'sql_quest_post_route',
+  flagKey: 'clearedSqlQuestPost2',
+  starKey: 'sql_quest_post_route',
+  prereqFlag: 'clearedSqlQuest2',
+  prereqLabel: 'Requires Post Office Parcel Match',
+  locationLabel: 'Harbor Express Van / P.O. Boxes',
+  badge: 'HARBOR EXPRESS VAN',
+  shortTitle: 'Harbor Express Route & P.O. Box #144',
+  subtitle: 'Carrier Ben Delivery Van | GROUP BY SUM & Freeform JOIN',
+  tables: {
+    mail_routes: {
+      desc: 'Harbor Side Morning Express Manifest',
+      columns: ['route_id', 'zone', 'box_no', 'item', 'weight_kg', 'priority'],
+      rows: [
+        { route_id: 'R-01', zone: 'Pier', box_no: 104, item: 'Marine Rope Coil', weight_kg: 9, priority: 'NORMAL' },
+        { route_id: 'R-02', zone: 'Beach', box_no: 112, item: 'Coconut Syrup Pack', weight_kg: 7, priority: 'NORMAL' },
+        { route_id: 'R-03', zone: 'Lighthouse', box_no: 144, item: 'Lighthouse Bulb Kit', weight_kg: 16, priority: 'URGENT' },
+        { route_id: 'R-04', zone: 'Plaza', box_no: 108, item: 'Waffle Cone Box', weight_kg: 6, priority: 'NORMAL' },
+        { route_id: 'R-05', zone: 'Lighthouse', box_no: 144, item: 'Solar Relay Battery', weight_kg: 12, priority: 'NORMAL' },
+        { route_id: 'R-06', zone: 'Beach', box_no: 118, item: 'Volleyball Net Spare', weight_kg: 5, priority: 'NORMAL' },
+        { route_id: 'R-07', zone: 'Pier', box_no: 104, item: 'Weatherproof Tape', weight_kg: 4, priority: 'NORMAL' }
+      ]
+    },
+    po_boxes: {
+      desc: 'Harbor Post Office Coastal P.O. Box Directory',
+      columns: ['box_no', 'holder', 'landmark', 'pickup_code'],
+      rows: [
+        { box_no: 104, holder: 'Harbor Dockmaster', landmark: 'West Freight Pier', pickup_code: 'PIER-04' },
+        { box_no: 108, holder: 'Vendor Milo', landmark: 'Scoops & Bytes Truck', pickup_code: 'CONE-08' },
+        { box_no: 112, holder: 'Bartender Kairo', landmark: 'Shark Cove Beach Bar', pickup_code: 'COVE-12' },
+        { box_no: 118, holder: 'Spiker Kia', landmark: 'Swimming Beach Cove', pickup_code: 'VOLLEY-18' },
+        { box_no: 144, holder: 'Lighthouse Crew', landmark: 'Harbor Point Lighthouse', pickup_code: 'BEACON-44' }
+      ]
+    }
+  },
+  stage1: {
+    stageKey: 'sql_post_route_load',
+    builderMode: 'template',
+    label: 'STAGE 1 / 2: VAN LOAD BY ZONE (TEMPLATE)',
+    goal: 'Fill in the blanks! Sum cargo weight_kg per Harbor zone using GROUP BY zone and sort heaviest first (DESC).',
+    template: [
+      { kind: 'fixed', text: 'SELECT zone,' },
+      { kind: 'blank', id: 'agg', hint: 'aggregate' },
+      { kind: 'fixed', text: 'FROM' },
+      { kind: 'blank', id: 'tbl', hint: 'table' },
+      { kind: 'blank', id: 'grp', hint: 'group keyword' },
+      { kind: 'fixed', text: 'zone ORDER BY SUM(weight_kg)' },
+      { kind: 'blank', id: 'dir', hint: 'direction' }
+    ],
+    chips: [
+      { text: 'SUM(weight_kg)', kind: 'col' },
+      { text: 'COUNT(*)', kind: 'col' },
+      { text: 'mail_routes', kind: 'tbl' },
+      { text: 'po_boxes', kind: 'tbl' },
+      { text: 'GROUP BY', kind: 'kw' },
+      { text: 'WHERE', kind: 'kw' },
+      { text: 'DESC', kind: 'kw' },
+      { text: 'ASC', kind: 'kw' }
+    ],
+    verify(res) {
+      if (!res.meta.hasGroupBy) {
+        return { ok: false, msg: 'Use GROUP BY zone to sum cargo weight for each coastal zone!' };
+      }
+      const hasSum = res.columns.some((c) => c.toUpperCase().includes('SUM'));
+      if (!hasSum) {
+        return { ok: false, msg: 'Pick SUM(weight_kg) so Carrier Ben sees total kilograms per zone!' };
+      }
+      if (res.meta.orderDir !== 'DESC' || res.rows[0]?.zone !== 'Lighthouse') {
+        return { ok: false, msg: 'Sort ORDER BY SUM(weight_kg) DESC so the heaviest zone (Lighthouse, 28 kg) appears first!' };
+      }
+      return {
+        ok: true,
+        msg: 'Balanced! Lighthouse carries 28 kg of morning gear! Now JOIN mail_routes with po_boxes to dispatch the URGENT drop!'
+      };
+    }
+  },
+  stage2: {
+    stageKey: 'sql_post_route_box',
+    builderMode: 'freeform',
+    label: 'STAGE 2 / 2: URGENT P.O. BOX DISPATCH (FREEFORM)',
+    goal: 'Build a JOIN query yourself! Combine mail_routes JOIN po_boxes ON mail_routes.box_no = po_boxes.box_no WHERE priority = \'URGENT\', then tap DISPATCH EXPRESS VAN!',
+    chips: [
+      { text: 'SELECT', kind: 'kw' },
+      { text: 'holder', kind: 'col' },
+      { text: ',', kind: 'op' },
+      { text: 'landmark', kind: 'col' },
+      { text: 'pickup_code', kind: 'col' },
+      { text: 'item', kind: 'col' },
+      { text: '*', kind: 'col' },
+      { text: 'FROM', kind: 'kw' },
+      { text: 'mail_routes', kind: 'tbl' },
+      { text: 'JOIN', kind: 'kw' },
+      { text: 'po_boxes', kind: 'tbl' },
+      { text: 'ON', kind: 'kw' },
+      { text: 'mail_routes.box_no', kind: 'col' },
+      { text: '=', kind: 'op' },
+      { text: 'po_boxes.box_no', kind: 'col' },
+      { text: 'WHERE', kind: 'kw' },
+      { text: 'priority', kind: 'col' },
+      { text: "'URGENT'", kind: 'val' }
+    ],
+    requireSqlCheck(history) {
+      return history.some((h) => Boolean(h.meta.joinTable) && h.meta.hasWhere);
+    },
+    requireSqlMsg: 'Run a JOIN query combining mail_routes and po_boxes with WHERE priority = \'URGENT\' before dispatching Carrier Ben!',
+    reportTitle: 'HARBOR EXPRESS DISPATCH SLIP',
+    reportBtnLabel: 'DISPATCH EXPRESS VAN',
+    questions: [
+      {
+        id: 'q_landmark',
+        prompt: '1. Which Harbor landmark gets the URGENT Lighthouse Bulb Kit (Box #144)?',
+        options: [
+          { id: 'pier', label: 'West Freight Pier (Harbor Dockmaster)' },
+          { id: 'bar', label: 'Shark Cove Beach Bar (Bartender Kairo)' },
+          { id: 'lighthouse', label: 'Harbor Point Lighthouse (Lighthouse Crew)' },
+          { id: 'truck', label: 'Scoops & Bytes Truck (Vendor Milo)' }
+        ],
+        correct: 'lighthouse',
+        wrongHint: 'JOIN mail_routes and po_boxes ON mail_routes.box_no = po_boxes.box_no WHERE priority = \'URGENT\'!'
+      },
+      {
+        id: 'q_code',
+        prompt: '2. Which pickup code unlocks Box #144 for Carrier Ben?',
+        options: [
+          { id: 'pier04', label: 'PIER-04' },
+          { id: 'cove12', label: 'COVE-12' },
+          { id: 'beacon44', label: 'BEACON-44' },
+          { id: 'cone08', label: 'CONE-08' }
+        ],
+        correct: 'beacon44',
+        wrongHint: 'Inspect the pickup_code column returned for Box #144 in your joined table!'
+      }
+    ]
+  },
+  guideCard: {
+    id: 'guide_harbor_sql_route',
+    title: 'Harbor SQL Logistics: SUM() & Multi-Table Dispatch',
+    bullets: [
+      'SUM(column) + GROUP BY: Adds numeric totals per category (example: SELECT zone, SUM(weight_kg) FROM mail_routes GROUP BY zone).',
+      'ORDER BY SUM(col) DESC: Places the heaviest or highest-priority group right at row #1.',
+      'Freeform INNER JOIN: Connect operational manifests (mail_routes) to reference directories (po_boxes) via shared keys like box_no.',
+      'Clean relational lookup keeps contact codes in one table instead of duplicating them across every shipment!'
+    ]
+  },
+  journalEntry:
+    'Helped Carrier Ben balance the Harbor Express van with GROUP BY SUM(weight_kg) and dispatched the URGENT Lighthouse Bulb Kit to P.O. Box #144 (BEACON-44)!'
 };
 
 export const SQL_QUEST_FAIR = {
@@ -516,5 +666,6 @@ export const ALL_SQL_QUESTS = {
   sql_101_basics: SQL_101_DATA,
   sql_quest_store: SQL_QUEST_STORE,
   sql_quest_post: SQL_QUEST_POST,
+  sql_quest_post_route: SQL_QUEST_POST_ROUTE,
   sql_quest_fair: SQL_QUEST_FAIR
 };

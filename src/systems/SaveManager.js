@@ -24,8 +24,12 @@ const VALID_MAPS = new Set([
   'west_street',
   'west_gymnasium',
   'west_archives',
+  'west_archives_2f',
   'west_annex',
-  'west_konbini'
+  'west_konbini',
+  'harbor_side',
+  'harbor_post_office',
+  'harbor_police_station'
 ]);
 
 export function createDefaultSave() {
@@ -97,7 +101,18 @@ export function createDefaultSave() {
         clearedSql101: false,
         clearedSqlQuest1: false,
         clearedSqlQuest2: false,
-        clearedSqlQuest3: false
+        clearedSqlQuest3: false,
+        clearedSqlQuestPost2: false,
+        solvedHarborPierPuzzle: false,
+        claimedHarborPierCache: false,
+        clearedLighthouseBeacon: false,
+        startedHarborScavenger: false,
+        stampedHarborPier: false,
+        stampedHarborBar: false,
+        stampedHarborTruck: false,
+        stampedHarborLighthouse: false,
+        completedHarborScavenger: false,
+        clearedBeachVolleyball: false
       }
     },
     reviewer: {
@@ -112,7 +127,8 @@ export function createDefaultSave() {
         entropy: 0,
         sweeper: 0,
         invaders: 0,
-        chaser: 0
+        chaser: 0,
+        volleyball: 0
       }
     },
     checksum: ''
@@ -222,6 +238,9 @@ function normalizeSave(raw) {
           : 0,
         chaser: Number.isFinite(raw.reviewer?.arcadeScores?.chaser)
           ? raw.reviewer.arcadeScores.chaser
+          : 0,
+        volleyball: Number.isFinite(raw.reviewer?.arcadeScores?.volleyball)
+          ? raw.reviewer.arcadeScores.volleyball
           : 0
       }
     },

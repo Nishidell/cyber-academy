@@ -1,5 +1,6 @@
 // Dialogue scripts & speaker colors for Harbor Side & Beach Promenade,
-// Harbor Post Office 1F (SQL_QUEST_POST), and Harbor Police Precinct 1F
+// Harbor Post Office 1F (SQL_QUEST_POST & SQL_QUEST_POST_ROUTE), and Harbor Police Precinct 1F
+import { countHarborStamps } from '../chapters/harborSideQuests.js';
 
 export const HARBOR_SPEAKER_COLORS = {
   'CARRIER BEN': '#60a5fa',
@@ -42,16 +43,36 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   // 1. HARBOR SIDE EXTERIOR NPCS & LANDMARKS
   // ======================================================
   if (targetName === 'npc_carrier_ben') {
-    if (flags.clearedSqlQuest2) {
+    if (flags.clearedSqlQuestPost2) {
       return {
+        openTerminal: 'sql_quest_post_route',
         pages: [
           {
             speaker: 'CARRIER BEN',
-            text: 'Hey, {PLAYER}! Maya radioed me from the counter: you matched Sora Tan\'s smudged Fragile parcel using SQL INNER JOIN!'
+            text: 'Hey {PLAYER}! Thanks to your GROUP BY SUM + JOIN manifest, the Lighthouse Crew already picked up their urgent Bulb Kit from Box #144 (BEACON-44)!'
           },
           {
             speaker: 'CARRIER BEN',
-            text: 'I just loaded her Glass Lens Kit onto the campus express van. Nothing beats clean relational data!'
+            text: 'Opening my Harbor Express Route tablet in case you want to replay the coastal SQL dispatch challenge!'
+          }
+        ]
+      };
+    }
+    if (flags.clearedSqlQuest2) {
+      return {
+        openTerminal: 'sql_quest_post_route',
+        pages: [
+          {
+            speaker: 'CARRIER BEN',
+            text: 'Awesome SQL work inside with Clerk Maya, {PLAYER}! Sora Tan\'s Glass Lens Kit is safely strapped in the express van.'
+          },
+          {
+            speaker: 'CARRIER BEN',
+            text: 'Got one more quick coastal favor! My morning van manifest has 7 harbor crates and an URGENT P.O. Box shipment mixed together.'
+          },
+          {
+            speaker: 'CARRIER BEN',
+            text: 'Check my Express Dispatch tablet to sum cargo weights per zone (GROUP BY SUM) and JOIN mail_routes with po_boxes so I deliver the urgent crate first!'
           }
         ]
       };
@@ -64,7 +85,7 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         },
         {
           speaker: 'CARRIER BEN',
-          text: 'If you have a minute, step inside the Harbor Post Office right behind me. Clerk Maya has a fragile parcel on hold with a smudged shipping label!'
+          text: 'Step inside Harbor Post Office right behind me first: Clerk Maya has a smudged fragile parcel on hold! Once you help her, swing back by my van for a second coastal SQL route challenge!'
         }
       ]
     };
@@ -73,8 +94,12 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   if (targetName === 'npc_vendor_milo') {
     const scoop = ICE_CREAM_SCOOPS[iceCreamIdx % ICE_CREAM_SCOOPS.length];
     iceCreamIdx += 1;
+    const stampNote = !flags.stampedHarborTruck
+      ? ' [Coastal Photo Stamp logged: Scoops & Bytes Truck!]'
+      : '';
     return {
       playSfx: 'coffee',
+      setFlag: 'stampedHarborTruck',
       pages: [
         {
           speaker: 'VENDOR MILO',
@@ -82,7 +107,7 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         },
         {
           speaker: 'HARBOR SIGN',
-          text: scoop
+          text: `${scoop}${stampNote}`
         }
       ]
     };
@@ -138,14 +163,15 @@ export function getHarborSideDialogue(targetName, flags = {}) {
 
   if (targetName === 'npc_beach_volley_n') {
     return {
+      openVolleyball: true,
       pages: [
         {
           speaker: 'SPIKER KIA',
-          text: 'Heads up, {PLAYER}! Devon and I are on a 24-pass rally streak right over the cove net!'
+          text: 'Heads up, {PLAYER}! Devon and I are running a TCP Packet Rally right over the cove net!'
         },
         {
           speaker: 'SPIKER KIA',
-          text: 'Good beach volleyball is just like a clean TCP handshake: call your pass, confirm the set, and never drop the packet in the sand!'
+          text: 'Jump in on the right court! Tap SPIKE / PASS when the timing bar hits GREEN or GOLD to score 10+ points without dropping a packet!'
         }
       ]
     };
@@ -153,22 +179,27 @@ export function getHarborSideDialogue(targetName, flags = {}) {
 
   if (targetName === 'npc_beach_volley_s') {
     return {
+      openVolleyball: true,
       pages: [
         {
           speaker: 'SETTER DEVON',
-          text: 'Mine! Got it! Hey {PLAYER}, nothing beats playing volleyball by the water after finishing a long firewall lab.'
+          text: 'Mine! Got it! Hey {PLAYER}, want to tag in for a quick Beach Volleyball Packet Rally?'
         },
         {
           speaker: 'SETTER DEVON',
-          text: 'Watch the crabs near the sideline though. One tried to pinch our spare ball five minutes ago!'
+          text: 'Time your hits for PERFECT (+2) spikes and watch out for crabs when a ball hits the sand!'
         }
       ]
     };
   }
 
   if (targetName === 'npc_beach_bartender') {
+    const stampNote = !flags.stampedHarborBar
+      ? ' [Coastal Photo Stamp logged: Shark Cove Beach Bar!]'
+      : '';
     return {
       playSfx: 'coffee',
+      setFlag: 'stampedHarborBar',
       pages: [
         {
           speaker: 'BARTENDER KAIRO',
@@ -176,7 +207,7 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         },
         {
           speaker: 'BARTENDER KAIRO',
-          text: 'Quick tip from Officer Lin at the Precinct: our bar has NO public Wi-Fi, so if your phone spots "Free_Beach_Bar_WiFi", steer clear! That is a classic Evil Twin trap.'
+          text: `Quick tip from Officer Lin at the Precinct: our bar has NO public Wi-Fi, so if your phone spots "Free_Beach_Bar_WiFi", steer clear! That is a classic Evil Twin trap.${stampNote}`
         }
       ]
     };
@@ -273,37 +304,99 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'npc_lighthouse_hiker') {
+    const st = countHarborStamps(flags);
+    if (flags.completedHarborScavenger) {
+      return {
+        pages: [
+          {
+            speaker: 'PHOTOGRAPHER REN',
+            text: 'Those 4 Harbor Side coastal snaps turned out awesome, {PLAYER}! Your Sunset Photo Album is saved in your Dorm Journal!'
+          },
+          {
+            speaker: 'PHOTOGRAPHER REN',
+            text: 'Don\'t forget to check the Harbor Point Lighthouse Plaque right beside the tower door if you want to replay the Coastal Signal & Parity Decoder!'
+          }
+        ]
+      };
+    }
+    if (st.count >= 4) {
+      return {
+        setFlag: 'completedHarborScavenger',
+        playSfx: 'seal',
+        journalEntry:
+          'Completed Photographer Ren\'s Harbor Side Coastal Photo Walk (4/4 Landmarks: Scoops & Bytes Truck, Shark Cove Bar, West Freight Pier Cache, and Harbor Point Lighthouse)!',
+        pages: [
+          {
+            speaker: 'PHOTOGRAPHER REN',
+            text: 'WHOA! You logged ALL 4/4 Harbor Side coastal landmarks, {PLAYER}!! Let me print your golden-hour contact sheet right now!'
+          },
+          {
+            speaker: 'PHOTOGRAPHER REN',
+            text: 'Ice Cream Truck, Shark Cove Bar, West Freight Pier Cache, AND Harbor Point Lighthouse! Best coastal field trip ever!'
+          },
+          {
+            speaker: 'SYSTEM',
+            text: 'Coastal Photo Walk Complete (4/4)! Added the Harbor Side Sunset Photo Album to your Dorm Journal!'
+          }
+        ]
+      };
+    }
+    const missing = [];
+    if (!st.truck) missing.push('Scoops & Bytes Ice Cream Truck (Plaza)');
+    if (!st.bar) missing.push('Shark Cove Beach Bar (East Beach)');
+    if (!st.pier) missing.push('West Freight Pier Cache (solve push-crate puzzle!)');
+    if (!st.lighthouse) missing.push('Harbor Point Lighthouse Plaque (right ahead!)');
     return {
+      setFlag: 'startedHarborScavenger',
       pages: [
         {
           speaker: 'PHOTOGRAPHER REN',
-          text: 'Look at that view from the grassy headland, {PLAYER}! Wildflowers, sea rocks, and even a seagull perched right on top of the lighthouse dome!'
+          text: `Look at that view from the grassy headland, {PLAYER}! I am putting together a 4-spot Harbor Side Coastal Photo Album (currently ${st.count}/4 logged!).`
         },
         {
           speaker: 'PHOTOGRAPHER REN',
-          text: 'Good thing they built these white safety fences along the cliff rim. You get a front-row ocean vista right outside the lighthouse steps!'
+          text: `Inspect these remaining spots around Harbor Side and report back to me: ${missing.join(' | ')}.`
+        },
+        {
+          speaker: 'PHOTOGRAPHER REN',
+          text: 'Tip: Inspecting the Lighthouse Plaque just down this trail also opens the interactive Beacon Signal & Parity Decoder!'
         }
       ]
     };
   }
 
   if (targetName === 'harbor_delivery_truck_sign') {
+    if (flags.clearedSqlQuest2) {
+      return {
+        openTerminal: 'sql_quest_post_route',
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'HARBOR EXPRESS PARCEL VAN: Opening Carrier Ben\'s Coastal Route Manifest & P.O. Box Dispatch Console...'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'HARBOR EXPRESS PARCEL VAN: Rear doors open for campus-bound boxes. One crate has a bright red FRAGILE sticker.'
+          text: 'HARBOR EXPRESS PARCEL VAN: Rear doors open for campus-bound boxes. Clear Clerk Maya\'s Parcel Match inside Harbor Post Office first to unlock Carrier Ben\'s Route SQL Manifest!'
         }
       ]
     };
   }
 
   if (targetName === 'harbor_ice_cream_truck_sign') {
+    const stampNote = !flags.stampedHarborTruck
+      ? ' [Coastal Photo Stamp logged: Scoops & Bytes Truck!]'
+      : '';
     return {
+      setFlag: 'stampedHarborTruck',
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'SCOOPS & BYTES COASTAL TRUCK: Serving Sea-Salt SQL Swirl, Mint Firewall Chip, & Strawberry Packet Sorbet! Talk to Vendor Milo for a cone.'
+          text: `SCOOPS & BYTES COASTAL TRUCK: Serving Sea-Salt SQL Swirl, Mint Firewall Chip, & Strawberry Packet Sorbet! Talk to Vendor Milo for a cone.${stampNote}`
         }
       ]
     };
@@ -348,12 +441,16 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'harbor_beach_bar') {
+    const stampNote = !flags.stampedHarborBar
+      ? ' [Coastal Photo Stamp logged: Shark Cove Beach Bar!]'
+      : '';
     return {
       playSfx: 'coffee',
+      setFlag: 'stampedHarborBar',
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'SHARK COVE BEACH BAR: Chilled coconut water and pineapple fizz on ice! Sign on the counter warns: "Free_Beach_Bar_WiFi is NOT ours! Ask Police Precinct about Evil Twin hotspots."'
+          text: `SHARK COVE BEACH BAR: Chilled coconut water and pineapple fizz on ice! Sign on the counter warns: "Free_Beach_Bar_WiFi is NOT ours! Ask Police Precinct about Evil Twin hotspots."${stampNote}`
         }
       ]
     };
@@ -361,10 +458,16 @@ export function getHarborSideDialogue(targetName, flags = {}) {
 
   if (targetName === 'harbor_lighthouse_plaque') {
     return {
+      setFlag: 'stampedHarborLighthouse',
+      openTerminal: 'harbor_lighthouse_beacon',
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'HARBOR POINT LIGHTHOUSE (EST. 1968): Guides ferries safely past the rocky headland. The spiral tower lantern is closed to visitors today, but the cliff view overlooks the entire cove!'
+          text: 'HARBOR POINT LIGHTHOUSE (EST. 1968): Automated coastal beacon relay console detected! [Coastal Photo Stamp logged: Harbor Point Lighthouse!]'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: 'Opening Harbor Point Lighthouse Signal & Even-Parity Integrity Console...'
         }
       ]
     };
@@ -384,7 +487,7 @@ export function getHarborSideDialogue(targetName, flags = {}) {
           },
           {
             speaker: 'HARBOR SIGN',
-            text: 'Inside sits a laminated vintage postcard of Harbor Point Lighthouse with a neat handwritten note: "Every strong network starts with clean logistics. Great push-crate navigation, Cadet!"'
+            text: 'Inside sits a laminated vintage postcard of Harbor Point Lighthouse with a neat handwritten note: "Every strong network starts with clean logistics. Great push-crate navigation, Cadet!" [Coastal Photo Stamp logged: West Freight Pier!]'
           },
           {
             speaker: 'SYSTEM',
@@ -394,10 +497,11 @@ export function getHarborSideDialogue(targetName, flags = {}) {
       };
     }
     return {
+      setFlag: 'stampedHarborPier',
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'HARBOR RELAY CACHE: The sea breeze ripples past the moored fishing boat. You already saved the Lighthouse Postcard note to your Dorm Journal!'
+          text: 'HARBOR RELAY CACHE: The sea breeze ripples past the moored fishing boat. You already saved the Lighthouse Postcard note & Pier Photo Stamp!'
         }
       ]
     };
@@ -539,11 +643,22 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'post_po_boxes') {
+    if (flags.clearedSqlQuest2) {
+      return {
+        openTerminal: 'sql_quest_post_route',
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'HARBOR P.O. BOXES #101 to #160: Box #144 is reserved for Harbor Point Lighthouse maintenance. Opening Harbor Express Route & P.O. Box Dispatch Console...'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'HARBOR P.O. BOXES #101 to #160: Rows of brushed steel coastal mail lockers. Box #144 is reserved for Harbor Point Lighthouse maintenance.'
+          text: 'HARBOR P.O. BOXES #101 to #160: Rows of brushed steel coastal mail lockers. Box #144 is reserved for Harbor Point Lighthouse maintenance. Clear Clerk Maya\'s Parcel Match first to unlock the P.O. Box Dispatch quest!'
         }
       ]
     };

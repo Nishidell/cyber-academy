@@ -25,6 +25,7 @@ import {
   ACT3_CRYPTO_DATA
 } from '../data/chapters/act3_crucible.js';
 import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
+import { HARBOR_LIGHTHOUSE_DATA } from '../data/chapters/harborSideQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
@@ -38,6 +39,7 @@ import { tutorialOverlay } from '../overlays/TutorialOverlay.js';
 import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
 import { arcadeCabinet } from '../overlays/ArcadeCabinetOverlay.js';
+import { beachVolleyballOverlay } from '../overlays/BeachVolleyballOverlay.js';
 import { blueShieldCeremony } from '../overlays/BlueShieldCeremonyOverlay.js';
 import { elevatorOverlay, ACADEMIC_FLOORS } from '../overlays/ElevatorOverlay.js';
 import { busStopOverlay } from '../overlays/BusStopOverlay.js';
@@ -192,7 +194,8 @@ export class WorldScene extends Phaser.Scene {
         entropy: 0,
         sweeper: 0,
         invaders: 0,
-        chaser: 0
+        chaser: 0,
+        volleyball: 0
       });
     }
     if (!this.registry.get('playerName')) this.registry.set('playerName', 'Cadet');
@@ -310,6 +313,7 @@ export class WorldScene extends Phaser.Scene {
       questBookOverlay.close();
       settingsOverlay.close();
       creditsOverlay.close();
+      beachVolleyballOverlay.close();
       this.cutscene?.destroy();
       this.dialogueBox?.destroy();
       this.worldHud?.destroy();
@@ -1434,6 +1438,7 @@ export class WorldScene extends Phaser.Scene {
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
+      beachVolleyballOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen;
@@ -2100,6 +2105,9 @@ export class WorldScene extends Phaser.Scene {
       if (dialogue.openArcade) {
         this.openArcade();
       }
+      if (dialogue.openVolleyball) {
+        this.openBeachVolleyball();
+      }
       if (dialogue.openCeremony) {
         this.openBlueShieldCeremony();
       }
@@ -2420,12 +2428,50 @@ export class WorldScene extends Phaser.Scene {
           sweeper: 0,
           invaders: 0,
           chaser: 0,
+          volleyball: 0,
           ...(this.registry.get('arcadeScores') || {})
         };
         if (value > (prev[key] || 0)) {
           prev[key] = value;
           this.registry.set('arcadeScores', prev);
           this.persistSave(false);
+        }
+      }
+    });
+  }
+
+  openBeachVolleyball() {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    beachVolleyballOverlay.open({
+      getBestScore: () => Number(this.registry.get('arcadeScores')?.volleyball || 0),
+      onRecordScore: (score) => {
+        const prev = {
+          flappy: 0,
+          cipherle: 0,
+          entropy: 0,
+          sweeper: 0,
+          invaders: 0,
+          chaser: 0,
+          volleyball: 0,
+          ...(this.registry.get('arcadeScores') || {})
+        };
+        if (score > (prev.volleyball || 0)) {
+          prev.volleyball = score;
+          this.registry.set('arcadeScores', prev);
+          this.persistSave(false);
+        }
+      },
+      onQuestGoalReached: (score) => {
+        const flags = { ...(this.registry.get('storyFlags') || {}) };
+        if (!flags.clearedBeachVolleyball) {
+          flags.clearedBeachVolleyball = true;
+          this.registry.set('storyFlags', flags);
+          this.addJournalEntry(
+            `Rallied ${score} TCP packets over the net with Spiker Kia & Setter Devon on Harbor Side's Swimming Beach Cove!`
+          );
+          this.refreshQuestHud();
+          this.persistSave(true);
         }
       }
     });
@@ -2820,7 +2866,15 @@ export class WorldScene extends Phaser.Scene {
         playerAppearance: this.registry.get('playerAppearance'),
         masteryStars: this.registry.get('masteryStars') || {},
         triviaBestScore: this.registry.get('triviaBestScore') || 0,
-        arcadeScores: this.registry.get('arcadeScores') || { flappy: 0, cipherle: 0, entropy: 0 }
+        arcadeScores: this.registry.get('arcadeScores') || {
+          flappy: 0,
+          cipherle: 0,
+          entropy: 0,
+          sweeper: 0,
+          invaders: 0,
+          chaser: 0,
+          volleyball: 0
+        }
       }
     });
   }
@@ -3330,6 +3384,41 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       });
+      return;
+    }
+
+    if (terminalId === 'harbor_lighthouse_beacon') {
+      terminalOverlay.open({
+        mode: 'harbor_lighthouse_beacon',
+        getState: readState,
+        onHarborLighthouseSolved: (stars = 3) => {
+          const flags = {
+            ...(this.registry.get('storyFlags') || {}),
+            clearedLighthouseBeacon: true,
+            stampedHarborLighthouse: true
+          };
+          this.registry.set('storyFlags', flags);
+          recordStars(HARBOR_LIGHTHOUSE_DATA.starKey, stars);
+
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(HARBOR_LIGHTHOUSE_DATA.id)) {
+            puzzles.push(HARBOR_LIGHTHOUSE_DATA.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+
+          const cardIds = this.registry.get('unlockedGuideCards') || [];
+          if (!cardIds.includes(HARBOR_LIGHTHOUSE_DATA.guideCard.id)) {
+            cardIds.push(HARBOR_LIGHTHOUSE_DATA.guideCard.id);
+            this.registry.set('unlockedGuideCards', cardIds);
+            this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+          }
+
+          this.addJournalEntry(HARBOR_LIGHTHOUSE_DATA.journalEntry);
+          this.syncStoryNpcs();
+          this.refreshQuestHud();
+          this.persistSave(true);
+        }
+      });
     }
   }
 
@@ -3433,7 +3522,15 @@ export class WorldScene extends Phaser.Scene {
         masteryStars: this.registry.get('masteryStars') || {},
         triviaBestScore: this.registry.get('triviaBestScore') || 0,
         triviaBestStreak: this.registry.get('triviaBestStreak') || 0,
-        arcadeScores: this.registry.get('arcadeScores') || { flappy: 0, cipherle: 0, entropy: 0 }
+        arcadeScores: this.registry.get('arcadeScores') || {
+          flappy: 0,
+          cipherle: 0,
+          entropy: 0,
+          sweeper: 0,
+          invaders: 0,
+          chaser: 0,
+          volleyball: 0
+        }
       }
     });
 
@@ -3467,6 +3564,7 @@ export class WorldScene extends Phaser.Scene {
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
+      beachVolleyballOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen
@@ -3513,6 +3611,7 @@ export class WorldScene extends Phaser.Scene {
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
+      beachVolleyballOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen
@@ -3557,6 +3656,7 @@ export class WorldScene extends Phaser.Scene {
       wardrobeOverlay.isOpen ||
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
+      beachVolleyballOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen

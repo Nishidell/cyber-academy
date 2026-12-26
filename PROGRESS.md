@@ -8,8 +8,16 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 
 ## 1. Current Release & Tech Baseline
 
-- **Current Version:** `v1.5.3` (pushed on `main`, commit `86a50d3`)
-- **Uncommitted Work-in-Progress (Ready for User QA):** Full **Harbor Side & Beach Promenade** expansion built from the locked visual blueprints (`.agents/blueprints/harbor-side/harbor-side-blueprint.md` and `.agents/blueprints/harbor-side/harbor-props-spec.md`), including `harbor_side.json` (50x34), `harbor_post_office.json` (16x12 1F + restricted 2F stairs + live `SQL_QUEST_POST`), `harbor_police_station.json` (18x13 1F + restricted 2F stairs), Route 44 Coastal Express Bus (`BusStopOverlay.js`), the optional **Harbor Pier Cargo Shift** push-crate overworld puzzle, live beach volleyball & coastal NPCs, and all 21 upgraded LimeZu-matched exterior/interior props (`harbor_interiors_16x16.png` + 24 `prop_hc_*` PNGs).
+- **Current Version:** `v1.6.0` (Harbor Side & Beach Promenade Major Update)
+- **Shipped in `v1.6.0`:** Full **Harbor Side & Beach Promenade** expansion built and visually locked from `.agents/blueprints/harbor-side/`, complete with full coastal gameplay content:
+  - **Maps & Visual Polish:** `harbor_side.json` (50x34 with overlapping northern treeline, continuous stepped diagonal Lighthouse cliff + seafoam boulders, Post Office rooftop mail sign + envelope doormats, dynamic curved sand-to-water cove shoreline, 3 LimeZu swimwear beachgoers, 4-direction scattered swimmers), `harbor_post_office.json` (16x12 1F + ceiling-flush 2F stairs), and `harbor_police_station.json` (18x13 1F + ceiling-flush 2F stairs + L-shaped oak detective nook + West-facing east-wall lounge sofa + north-wall anchored kiosk/flyer rack/coffee row).
+  - **Harbor Side Gameplay Content (Cozy Coastal Side Quests):**
+    1. **Post Office SQL Suite:** Upgraded `SQL_QUEST_POST` (*Post Office Parcel Match*) to DataCamp-style template fill-in-the-blank `INNER JOIN` mode + added 2nd Post Office SQL Quest `SQL_QUEST_POST_ROUTE` (*Harbor Express Route & P.O. Box Dispatch*: Stage 1 template `GROUP BY zone` + `SUM(weight_kg) DESC`, Stage 2 freeform `JOIN mail_routes + po_boxes WHERE priority = 'URGENT'` -> Box #144 `BEACON-44`, triggered via Carrier Ben / Delivery Van / P.O. Boxes).
+    2. **Harbor Point Lighthouse Signal Decoder (`harbor_lighthouse_beacon`):** 2-stage interactive coastal mini-game at the Lighthouse Plaque (Stage 1 animated twilight Lighthouse Morse beam decoder + Stage 2 Even-Parity buoy triage & bit-flip repair) + Field Guide card `guide_harbor_beacon`.
+    3. **Photographer Ren's 4-Landmark Coastal Photo Stamp Walk:** Overworld exploration quest tracking stamps at Scoops & Bytes Truck, Shark Cove Bar, West Freight Pier Cache, and Harbor Point Lighthouse Plaque.
+    4. **Beach Volleyball Packet Rally (`BeachVolleyballOverlay.js`):** Mobile-first one-tap TCP packet timing rally with Spiker Kia & Setter Devon, persistent `arcadeScores.volleyball` high score, and 10+ point Quest Book clear.
+    5. **West Freight Pier Cargo Shift:** Push 2 of 3 wooden crates onto yellow pads -> permanently lowers dock bollards -> unlocks Harbor Relay Cache.
+  - **Save Fix:** Added `west_archives_2f`, `harbor_side`, `harbor_post_office`, and `harbor_police_station` to `SaveManager.js` `VALID_MAPS` + persisted all Harbor story flags and volleyball high score.
 - **Engine & Stack:** Phaser 4 (`^4.3.0`), Vite 8, Tiled 16x16 JSON maps, Capacitor 8 (offline Android APK via GitHub Actions), vanilla JavaScript.
 - **Hardware & APK Constraints:** Offline-first mobile game developed on a 4GB RAM laptop. Keep extracted asset footprint in `public/assets/` lean (only slice/copy what is actively used; `raw_assets/` is gitignored and excluded from APK builds).
 - **Text Style Constraint:** Never use em-dashes or en-dashes in UI text, dialogue, documentation, or code comments. Never use `border-left:` CSS.
@@ -23,7 +31,7 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 - **Box 2 (Main Campus Quad - `campus_quad.json`):** North campus hub with Cadet Dorm, Orientation Hall (Dept 1), Campus Cafe & Linux Lab (Dept 2), central fountain, Eco-Pond, and South Gate.
 - **Box 5 (South Campus Plaza - `south_campus.json`):** South campus courtyard with Dept 3 (Arcade & Merch), Dept 4 (AI & Robotics Studio), Dept 5 (Forensics Tower), Dept 6 (SOC Command), statue fountain, hovering AI drone, and West Expansion Gate.
 - **Box 4 (University West Street - `west_street.json`):** Urban off-campus city strip connected west of South Campus. Features 2-way animated street traffic, sidewalks, Route 44 Bus Shelter, South Pocket Park (Busker Rey + drinking fountain), Metro Archives Library, Cyber Expo / Gymnasium, Security Defense Annex, and Byte Mart 24H.
-- **Off-Campus Coastal Zone (Bus-Only Access):** **Harbor Side / Beach Side** (NOT stitched directly to the campus grid; accessed exclusively via the Route 44 Coastal Express Bus Stop on West Street). **Status: Built from approved visual blueprint (`harbor_side.json`, `harbor_post_office.json`, `harbor_police_station.json`) - Ready for live QA testing.**
+- **Off-Campus Coastal Zone (Bus-Only Access):** **Harbor Side / Beach Side** (NOT stitched directly to the campus grid; accessed exclusively via the Route 44 Coastal Express Bus Stop on West Street). **Status: Shipped in `v1.6.0` (`harbor_side.json`, `harbor_post_office.json`, `harbor_police_station.json` + full coastal gameplay suite).**
 
 ---
 
@@ -91,9 +99,13 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
   - `ByteMart 24H Snackers` (inside `west_konbini.json`)
   - `Library Book Order` (inside `west_archives.json`)
   - `Campus Cyber Fair` (inside `west_gymnasium.json` / Library archive replay)
-  - `Post Office Parcel Quest` (`SQL_QUEST_POST` live inside `harbor_post_office.json`, INNER JOIN on parcels & students!)
-- **Overworld Exploration Puzzles:**
+  - `Post Office Parcel Quest` (`SQL_QUEST_POST` live inside `harbor_post_office.json`, DataCamp-style template fill-in-the-blank INNER JOIN on parcels & students!)
+  - `Harbor Express Route & P.O. Box Dispatch` (`SQL_QUEST_POST_ROUTE` via Carrier Ben / Delivery Van / P.O. Boxes after `SQL_QUEST_POST`: Stage 1 template `GROUP BY SUM DESC`, Stage 2 freeform `JOIN + WHERE` -> Box #144)
+- **Harbor Side Coastal Activities & Overworld Exploration:**
   - **Harbor Pier Cargo Shift** (Pilot push-crate puzzle on `harbor_side.json` West Freight Pier: push 2 of 3 wooden crates onto yellow loading pads via Action tap or steady walk-push -> lowers retractable dock bollards permanently -> unlocks Pier Tip Overlook & Harbor Relay Cache).
+  - **Harbor Point Lighthouse Signal Decoder** (`harbor_lighthouse_beacon` at the Lighthouse Plaque: animated twilight Morse beam flashes + Even-Parity integrity check & bit repair).
+  - **Coastal Photo Stamp Walk** (Photographer Ren's 4-landmark exploration walk across Ice Cream Truck, Shark Cove Bar, West Pier Cache, and Lighthouse Plaque).
+  - **Beach Volleyball Packet Rally** (`BeachVolleyballOverlay.js` via Spiker Kia / Setter Devon: mobile one-tap TCP packet timing rally with persistent high score & 10+ point side quest).
 - **Retro Cyber Arcade:** Botnet Invaders, Log Sweeper, Packet Chaser (`ArcadeCabinetOverlay.js`).
 - **BitBot Trivia & Speedrun Drills:** Campus quiz + mastery stars.
 - **Street Ambience:** Busker Rey on West Street + hovering campus drone + Quest Navigation follow-arrow.
@@ -149,9 +161,10 @@ Every blueprint from `cyber-academy-designer` MUST enforce these rules:
 
 ## 7. Active Roadmap (Priority Order)
 
-1. **[BUILT - READY FOR USER QA] Harbor Side / Beach Side:**
-   - Implemented from locked visual blueprints (`.agents/blueprints/harbor-side/harbor-side-blueprint.md` and `.agents/blueprints/harbor-side/harbor-props-spec.md`): `harbor_side.json` (50x34), `harbor_post_office.json` (16x12, live `SQL_QUEST_POST`), `harbor_police_station.json` (18x13), Route 44 Bus transit (`BusStopOverlay.js`), coastal BGM overrides, beach-activity NPCs + live volleyball rally, all 21 LimeZu-harmonized custom props (`prop_hc_*` + `harbor_interiors_16x16.png`), and the **Harbor Pier Cargo Shift** pilot push-crate puzzle.
-   - Pending live playtest feedback before version bump / commit.
+1. **[SHIPPED IN v1.6.0] Harbor Side / Beach Side:**
+   - Implemented & visually locked from `.agents/blueprints/harbor-side/`: `harbor_side.json` (50x34), `harbor_post_office.json` (16x12), `harbor_police_station.json` (18x13), Route 44 Bus transit (`BusStopOverlay.js`), all 21 LimeZu-harmonized custom props, dense treeline, stepped diagonal Lighthouse cliff, curved beach cove shoreline, swimwear beachgoers, and 4-direction swimmers.
+   - Full Cozy Harbor Side Gameplay Suite wired & Quest Book tracked: `SQL_QUEST_POST` (template JOIN), `SQL_QUEST_POST_ROUTE` (GROUP BY SUM + JOIN dispatch), **Harbor Pier Cargo Shift** push-crate puzzle, **Harbor Point Lighthouse Signal Decoder** (Morse + Even-Parity), **Coastal Photo Stamp Walk** (4 landmarks), and **Beach Volleyball Packet Rally** (`BeachVolleyballOverlay.js`).
+   - Ready for mobile QA testing on `v1.6.0`.
 2. **Interior Quality & Theme Overhaul:** Audit existing campus/city interiors for layout, spacing, prop alignment, and stronger university/city cohesion using owned local assets.
 3. **Overworld Navigation Puzzles (Pokemon-Style):** Reusable interactive map puzzles (pushable crates/boulders, switch plates, path puzzles) designed for mobile touch D-pad + Action button.
 4. **Multi-Directional Building Orientations:** Roll out east/west-facing facades alongside south-facing buildings across Harbor Side and incrementally across existing exterior maps.

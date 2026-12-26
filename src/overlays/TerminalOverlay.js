@@ -21,8 +21,10 @@ import {
   SQL_101_DATA,
   SQL_QUEST_STORE,
   SQL_QUEST_POST,
+  SQL_QUEST_POST_ROUTE,
   SQL_QUEST_FAIR
 } from '../data/chapters/sqlHelperQuests.js';
+import { HARBOR_LIGHTHOUSE_DATA } from '../data/chapters/harborSideQuests.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
@@ -41,6 +43,7 @@ import { Act3OsiMinigame } from './minigames/act3OsiMinigame.js';
 import { Act3FirewallMinigame } from './minigames/act3FirewallMinigame.js';
 import { Act3CryptoMinigame } from './minigames/act3CryptoMinigame.js';
 import { SqlHelperMinigame } from './minigames/sqlHelperMinigame.js';
+import { HarborLighthouseMinigame } from './minigames/harborLighthouseMinigame.js';
 import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
 
@@ -180,13 +183,32 @@ const MODE_META = {
   },
   sql_quest_post: {
     title: 'PostSQL // Post Office Parcel Match',
-    chin: 'CAMPUS POST OFFICE // PARCEL DESK PC',
+    chin: 'HARBOR POST OFFICE // PARCEL DESK PC',
     sealId: null,
     flagKey: SQL_QUEST_POST.flagKey,
     starKey: SQL_QUEST_POST.starKey,
     isSqlQuest: true,
     victoryMsg:
-      'Pickup slip dispatched to Sora Tan at Dorm 2F-204! Your INNER JOIN saved the fragile Glass Lens Kit, and this quest is now saved in Metro Archives\' World SQL Replay Archive!'
+      'Pickup slip dispatched to Sora Tan at Dorm 2F-204! Your INNER JOIN saved the fragile Glass Lens Kit, and Carrier Ben outside now has a follow-up Harbor Express Route SQL errand ready for you!'
+  },
+  sql_quest_post_route: {
+    title: 'PostSQL // Harbor Express Route & P.O. Box #144',
+    chin: 'HARBOR EXPRESS VAN // COASTAL DISPATCH PC',
+    sealId: null,
+    flagKey: SQL_QUEST_POST_ROUTE.flagKey,
+    starKey: SQL_QUEST_POST_ROUTE.starKey,
+    isSqlQuest: true,
+    victoryMsg:
+      'Express manifest balanced (Lighthouse 28 kg) & URGENT Lighthouse Bulb Kit dispatched to P.O. Box #144 (BEACON-44)! Harbor SQL Logistics Field Guide Card unlocked and saved to the Library Replay Archive!'
+  },
+  harbor_lighthouse_beacon: {
+    title: 'HarborPoint // Coastal Beacon Signal & Parity Console',
+    chin: 'HARBOR POINT LIGHTHOUSE // HEADLAND RELAY',
+    sealId: null,
+    flagKey: HARBOR_LIGHTHOUSE_DATA.flagKey,
+    starKey: HARBOR_LIGHTHOUSE_DATA.starKey,
+    victoryMsg:
+      'All 3 coastal ferry beams decoded and Harbor Point\'s Even-Parity relay restored! Unlocked the Coastal Signals & Parity Checksums Field Guide Card and logged your headland stamp!'
   },
   sql_quest_fair: {
     title: 'ArchivesSQL // Library Club Fair & Safe Search',
@@ -866,6 +888,78 @@ const STAGE_GUIDES = {
         text: 'Tap directly on the matching bay on the canvas (or the buttons below) to clear all 4 cases!'
       }
     ]
+  },
+  sql_post_route_load: {
+    title: 'HOW TO PLAY // HARBOR VAN WEIGHTS (TEMPLATE)',
+    goal: 'Fill in the blanks to sum total weight_kg per Harbor zone using GROUP BY zone and sort DESC!',
+    steps: [
+      {
+        num: '1',
+        badge: 'TAP TEMPLATE CHIPS',
+        badgeCls: 'is-info',
+        text: 'Fill SUM(weight_kg), mail_routes, GROUP BY, and DESC into the blanks, then tap RUN QUERY.'
+      },
+      {
+        num: '2',
+        badge: 'VERIFY LOAD',
+        badgeCls: 'is-safe',
+        text: 'Once Lighthouse (28 kg) sits at the top row, tap VERIFY VAN LOAD to advance to Stage 2!'
+      }
+    ]
+  },
+  sql_post_route_box: {
+    title: 'HOW TO PLAY // URGENT P.O. BOX DISPATCH',
+    goal: 'Build a freeform JOIN linking mail_routes and po_boxes on box_no to find the URGENT delivery!',
+    steps: [
+      {
+        num: '1',
+        badge: 'JOIN & FILTER',
+        badgeCls: 'is-info',
+        text: 'Combine mail_routes JOIN po_boxes ON mail_routes.box_no = po_boxes.box_no WHERE priority = \'URGENT\'.'
+      },
+      {
+        num: '2',
+        badge: 'DISPATCH VAN',
+        badgeCls: 'is-safe',
+        text: 'Check the landmark & pickup_code in your result table, then tap DISPATCH EXPRESS VAN!'
+      }
+    ]
+  },
+  harbor_beacon_morse: {
+    title: 'HOW TO PLAY // LIGHTHOUSE BEAM MORSE DECODER',
+    goal: 'Watch Harbor Point\'s flashing light beam and decode 3 incoming coastal ferry signals!',
+    steps: [
+      {
+        num: '1',
+        badge: 'WATCH FLASHES',
+        badgeCls: 'is-info',
+        text: 'Short pulse = dot (.) | Long glowing beam = dash (-). Tap REPLAY BEAM anytime.'
+      },
+      {
+        num: '2',
+        badge: 'MATCH CODEBOOK',
+        badgeCls: 'is-safe',
+        text: 'Compare the rhythm against the Coastal Signal Chart and tap the matching button below!'
+      }
+    ]
+  },
+  harbor_beacon_parity: {
+    title: 'HOW TO PLAY // EVEN-PARITY INTEGRITY CHECK',
+    goal: 'Count the total 1-bits in each 5-bit buoy frame to spot corrupted signals and repair the main relay!',
+    steps: [
+      {
+        num: '1',
+        badge: 'EVEN VS. ODD',
+        badgeCls: 'is-info',
+        text: 'EVEN number of 1s (0, 2, 4) = VALID BEACON | ODD number of 1s (1, 3, 5) = CORRUPTED!'
+      },
+      {
+        num: '2',
+        badge: 'FLIP [P] TO REPAIR',
+        badgeCls: 'is-safe',
+        text: 'On the final frame, tap the [P] button so the total 1-bits become EVEN (4), then transmit!'
+      }
+    ]
   }
 };
 
@@ -902,7 +996,11 @@ const STAGE_HINTS = {
   sql_101_where: 'CONCEPT HINT (1♥): Combine both filters with AND and wrap text in quotes: WHERE category = \'Cyber\' AND available = \'YES\'',
   sql_101_order: 'CONCEPT HINT (1♥): Sort highest rating first with ORDER BY rating DESC, then keep only row #1 with LIMIT 1!',
   sql_quest_store: 'CONCEPT HINT (1♥): Filter store_inventory with WHERE category = \'Drinks\' AND stock < 5 ORDER BY stock ASC, then query SELECT * FROM suppliers to match SUP-3!',
-  sql_quest_post: 'CONCEPT HINT (1♥): Combine tables with FROM parcels JOIN students ON parcels.student_id = students.student_id WHERE status = \'HOLD\' AND fragile = \'YES\'!',
+  sql_quest_post: 'CONCEPT HINT (1♥): Fill the blanks with parcels, students, students.student_id, \'HOLD\', and \'YES\', then tap RUN QUERY!',
+  sql_post_route_load: 'CONCEPT HINT (1♥): Fill the blanks with SUM(weight_kg), mail_routes, GROUP BY, and DESC so Lighthouse (28 kg) sorts first!',
+  sql_post_route_box: 'CONCEPT HINT (1♥): Run SELECT * FROM mail_routes JOIN po_boxes ON mail_routes.box_no = po_boxes.box_no WHERE priority = \'URGENT\'!',
+  harbor_beacon_morse: 'CONCEPT HINT (1♥): Count the glowing SHORT (.) and LONG (-) chips under the lighthouse canvas and match them to the Signal Chart!',
+  harbor_beacon_parity: 'CONCEPT HINT (1♥): Count all 1s across all 5 boxes (Data + P). Even (2 or 4) = VALID; Odd (3) = CORRUPTED! Flip P to 1 on the repair frame!',
   sql_quest_fair_group: 'CONCEPT HINT (1♥): Tally each club with SELECT club, COUNT(*) FROM club_signups GROUP BY club ORDER BY COUNT(*) DESC!',
   sql_quest_fair_safe: 'CONCEPT HINT (1♥): Inspect search_logs with WHERE query_text LIKE \'%OR%\', and pick Parameterized Queries (?) so user input never becomes SQL code!',
   act3_osi_encap: 'CONCEPT HINT (1♥): Bottom-to-top mnemonic: "Please Do Not Throw Sausage Pizza Away" (1 Physical, 2 Data Link, 3 Network, 4 Transport, 5 Session, 6 Presentation, 7 Application)!',
@@ -4113,7 +4211,9 @@ class TerminalOverlay {
       sql_101_basics: new SqlHelperMinigame('sql_101_basics'),
       sql_quest_store: new SqlHelperMinigame('sql_quest_store'),
       sql_quest_post: new SqlHelperMinigame('sql_quest_post'),
-      sql_quest_fair: new SqlHelperMinigame('sql_quest_fair')
+      sql_quest_post_route: new SqlHelperMinigame('sql_quest_post_route'),
+      sql_quest_fair: new SqlHelperMinigame('sql_quest_fair'),
+      harbor_lighthouse_beacon: new HarborLighthouseMinigame()
     };
   }
 
@@ -4273,6 +4373,7 @@ class TerminalOverlay {
     onAct3FirewallSolved,
     onAct3CryptoSolved,
     onSqlQuestSolved,
+    onHarborLighthouseSolved,
     onClose
   }) {
     this.init();
@@ -4296,6 +4397,7 @@ class TerminalOverlay {
     this.onAct3FirewallSolved = onAct3FirewallSolved || null;
     this.onAct3CryptoSolved = onAct3CryptoSolved || null;
     this.onSqlQuestSolved = onSqlQuestSolved || null;
+    this.onHarborLighthouseSolved = onHarborLighthouseSolved || null;
     this.onClose = onClose || null;
 
     this.lessonSlide = 0;
@@ -4660,6 +4762,11 @@ class TerminalOverlay {
           this.onAct3CryptoSolved(this.earnedStars);
         } else if (meta?.isSqlQuest && typeof this.onSqlQuestSolved === 'function') {
           this.onSqlQuestSolved(this.mode, this.earnedStars);
+        } else if (
+          this.mode === 'harbor_lighthouse_beacon' &&
+          typeof this.onHarborLighthouseSolved === 'function'
+        ) {
+          this.onHarborLighthouseSolved(this.earnedStars);
         }
         this.isDrillMode = false;
         this.notice = null;

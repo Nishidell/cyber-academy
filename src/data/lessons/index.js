@@ -526,31 +526,91 @@ export const PRE_LESSONS = {
   },
 
   sql_quest_post: {
-    heading: 'SQL ERRAND #2 // POST OFFICE PARCEL MATCH',
+    heading: 'SQL ERRAND #2 // POST OFFICE PARCEL MATCH (TEMPLATE)',
     slides: [
       {
         badge: 'POST OFFICE 1 OF 2 - WHY WE JOIN TABLES',
         title: 'INNER JOIN Connects Two Tables by a Shared ID Badge',
         analogy:
-          'The Campus Post Office keeps package info in "parcels" (parcel_id, student_id, item, fragile, status) while dorm rooms live in "students" (student_id, name, dorm_room). INNER JOIN snaps both sheets side-by-side wherever student_id matches!',
+          'Harbor Post Office keeps package info in "parcels" (parcel_id, student_id, item, fragile, status) while dorm rooms live in "students" (student_id, name, dorm_room). INNER JOIN snaps both sheets side-by-side wherever student_id matches!',
         visual: [
           '  SELECT name, dorm_room, item',
           '  FROM parcels JOIN students ON parcels.student_id = students.student_id',
           '  WHERE status = \'HOLD\' AND fragile = \'YES\''
         ],
-        takeaway: 'JOIN table2 ON table1.shared_id = table2.shared_id combines matching rows cleanly!'
+        takeaway: 'Fill in the guided template blanks to practice JOIN ... ON ... WHERE step by step!'
       },
       {
         badge: 'POST OFFICE 2 OF 2 - MISSION GOAL',
         title: 'Match the Fragile Package on Hold to Its Student',
         analogy:
-          'Watch out: there is a non-fragile hoodie on HOLD and a fragile vinyl record still IN_TRANSIT! Combine JOIN with WHERE status = \'HOLD\' AND fragile = \'YES\' to pinpoint the exact student and dorm room in one query!',
+          'Watch out: there is a non-fragile hoodie on HOLD and a fragile vinyl record still IN_TRANSIT! Fill in the template chips for table names, matching student_id, and WHERE status = \'HOLD\' AND fragile = \'YES\'!',
         visual: [
-          '  STEP 1: Run a JOIN query combining parcels and students on student_id.',
-          '  STEP 2: Filter for status = \'HOLD\' AND fragile = \'YES\'.',
+          '  STEP 1: Tap chips to fill all 5 blanks in the guided INNER JOIN template.',
+          '  STEP 2: Tap RUN QUERY to inspect Sora Tan\'s matched row.',
           '  STEP 3: Tap SEND PICKUP SLIP to notify the lucky student!'
         ],
         takeaway: 'Tap SCHEMA anytime to check table column names without guessing!'
+      }
+    ]
+  },
+
+  sql_quest_post_route: {
+    heading: 'HARBOR EXPRESS // VAN LOAD & P.O. BOX #144 DISPATCH',
+    slides: [
+      {
+        badge: 'EXPRESS VAN 1 OF 2 - GROUP BY & SUM()',
+        title: 'Total Cargo Weight Per Coastal Zone with SUM()',
+        analogy:
+          'Carrier Ben loads packages for Pier, Beach, Plaza, and Lighthouse into his morning delivery van! Grouping rows with GROUP BY zone and adding SUM(weight_kg) calculates the exact total weight heading to each neighborhood.',
+        visual: [
+          '  SELECT zone, SUM(weight_kg) FROM mail_routes',
+          '  GROUP BY zone ORDER BY SUM(weight_kg) DESC',
+          '  -> Places the heaviest delivery zone right at row #1!'
+        ],
+        takeaway: 'GROUP BY buckets rows by category; SUM(col) adds the numbers inside each bucket!'
+      },
+      {
+        badge: 'EXPRESS VAN 2 OF 2 - FREEFORM JOIN DISPATCH',
+        title: 'Combine mail_routes & po_boxes on box_no',
+        analogy:
+          'In Stage 2, you graduate to freeform JOIN building! Link mail_routes with po_boxes on their shared box_no column and filter WHERE priority = \'URGENT\' to find which Harbor landmark and pickup code need Carrier Ben first.',
+        visual: [
+          '  SELECT holder, landmark, pickup_code, item',
+          '  FROM mail_routes JOIN po_boxes ON mail_routes.box_no = po_boxes.box_no',
+          '  WHERE priority = \'URGENT\''
+        ],
+        takeaway: 'Check SCHEMA anytime to inspect mail_routes and po_boxes columns!'
+      }
+    ]
+  },
+
+  harbor_lighthouse_beacon: {
+    heading: 'HARBOR POINT LIGHTHOUSE // SIGNALS & PARITY INTEGRITY',
+    slides: [
+      {
+        badge: 'BEACON 1 OF 2 - SIGNAL ENCODING',
+        title: 'Morse Flashes = Encoding (Clarity, Not Secrecy!)',
+        analogy:
+          'Harbor Point Lighthouse flashes short dots (.) and long dashes (-) so ferries can read warnings through sea mist. Because any sailor with the Coastal Signal Chart can decode those flashes with ZERO secret key, Morse is ENCODING (not encryption)!',
+        visual: [
+          '  . .   = CHANNEL CLEAR  |  - -   = COASTAL FOG',
+          '  . - . = APPROACH PIER  |  - . - = BAY SHELTER',
+          '  Watch the live lighthouse beam and tap REPLAY BEAM anytime!'
+        ],
+        takeaway: 'Encoding translates data into a standard format for clear travel; encryption hides it with a key!'
+      },
+      {
+        badge: 'BEACON 2 OF 2 - EVEN-PARITY INTEGRITY',
+        title: 'How One Check Bit Catches Corrupted Radio Frames',
+        analogy:
+          'Automated coastal buoys attach 1 extra Parity Bit [P] to every 4-bit signal so the total number of 1s is ALWAYS EVEN (0, 2, or 4). If sea-spray noise or a prankster flips a single bit, the total turns ODD (1, 3, or 5) and triggers an integrity alert!',
+        visual: [
+          '  [ 1 0 1 0 | P=0 ] -> Total 1s = 2 (EVEN) -> VALID BEACON!',
+          '  [ 1 1 1 0 | P=0 ] -> Total 1s = 3 (ODD!) -> CORRUPTED FRAME!',
+          '  FINAL STEP: Flip [P] from 0 to 1 to restore Harbor Point\'s relay!'
+        ],
+        takeaway: 'Parity bits and checksums guard Integrity (the "I" in CIA) by catching unexpected bit flips!'
       }
     ]
   },

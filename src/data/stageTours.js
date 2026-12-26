@@ -575,8 +575,8 @@ export const STAGE_TOURS = {
     {
       selector: '.sql-goal-box',
       prefer: 'bottom',
-      title: 'POST OFFICE PARCEL JOIN',
-      text: 'Use JOIN ... ON to snap parcels and students together by student_id, then filter with WHERE!'
+      title: 'POST OFFICE JOIN (TEMPLATE)',
+      text: 'Tap chips below to fill the 5 blanks in this guided INNER JOIN query, then tap RUN QUERY!'
     },
     {
       selector: '.sql-result-box',
@@ -588,7 +588,63 @@ export const STAGE_TOURS = {
       selector: '.term-footer-slot',
       prefer: 'top',
       title: 'SEND PICKUP SLIP',
-      text: 'Once you find the owner and dorm room, tap SEND PICKUP SLIP down here to complete Errand #2!'
+      text: 'Once you find the owner and dorm room, tap SEND PICKUP SLIP down here to complete Post Office #1!'
+    }
+  ],
+  sql_post_route_load: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'HARBOR EXPRESS VAN WEIGHTS',
+      text: 'Fill in the template blanks to sum weight_kg per Harbor zone using GROUP BY zone and sort DESC!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'VERIFY VAN LOAD',
+      text: 'Tap RUN QUERY to check all 4 coastal zone totals, then tap VERIFY VAN LOAD to advance!'
+    }
+  ],
+  sql_post_route_box: [
+    {
+      selector: '.sql-goal-box',
+      prefer: 'bottom',
+      title: 'FREEFORM P.O. BOX JOIN',
+      text: 'Build a JOIN query linking mail_routes and po_boxes on box_no with WHERE priority = \'URGENT\'!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'DISPATCH CARRIER BEN',
+      text: 'Once your joined results reveal Box #144\'s landmark and pickup code, tap DISPATCH EXPRESS VAN!'
+    }
+  ],
+  harbor_beacon_morse: [
+    {
+      selector: '.js-lh-canvas',
+      prefer: 'bottom',
+      title: 'WATCH THE LIGHTHOUSE BEAM',
+      text: 'Watch the pulsing golden light flashes (Short = dot, Long = dash) and tap REPLAY BEAM anytime!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'DECODE THE SIGNAL',
+      text: 'Match the flash rhythm to the Coastal Signal Chart and tap the matching ferry code down here!'
+    }
+  ],
+  harbor_beacon_parity: [
+    {
+      selector: '.term-body',
+      prefer: 'bottom',
+      title: 'COUNT THE 1-BITS (EVEN PARITY)',
+      text: 'Add up every 1 across Data + Parity [P]. EVEN total (0, 2, 4) = VALID; ODD total (1, 3, 5) = CORRUPTED!'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'VERIFY OR REPAIR',
+      text: 'Triage 3 buoy frames, then tap [P] on Harbor Point\'s main relay to flip it to EVEN parity and transmit!'
     }
   ],
   sql_quest_fair_group: [

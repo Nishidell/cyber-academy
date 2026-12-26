@@ -6,6 +6,7 @@ import {
   SQL_101_DATA,
   SQL_QUEST_STORE,
   SQL_QUEST_POST,
+  SQL_QUEST_POST_ROUTE,
   SQL_QUEST_FAIR
 } from '../../data/chapters/sqlHelperQuests.js';
 import { soundManager } from '../../systems/SoundManager.js';
@@ -127,6 +128,42 @@ export class SqlHelperMinigame {
       };
     }
 
+    if (this.questId === 'sql_quest_post_route') {
+      if (this.stageIdx === 0) {
+        const s1 = SQL_QUEST_POST_ROUTE.stage1;
+        return {
+          kind: 'verify_query',
+          builderMode: s1.builderMode || 'template',
+          template: s1.template || null,
+          stageKey: s1.stageKey,
+          stageLabel: s1.label,
+          goal: s1.goal,
+          tables: { mail_routes: SQL_QUEST_POST_ROUTE.tables.mail_routes },
+          chips: s1.chips,
+          verify: s1.verify,
+          isLastStage: false,
+          primaryActionLabel: 'VERIFY VAN LOAD ->'
+        };
+      }
+      const s2 = SQL_QUEST_POST_ROUTE.stage2;
+      return {
+        kind: 'discover_report',
+        builderMode: s2.builderMode || 'freeform',
+        template: s2.template || null,
+        stageKey: s2.stageKey,
+        stageLabel: s2.label,
+        goal: s2.goal,
+        tables: SQL_QUEST_POST_ROUTE.tables,
+        chips: s2.chips,
+        requireSqlCheck: s2.requireSqlCheck,
+        requireSqlMsg: s2.requireSqlMsg,
+        reportTitle: s2.reportTitle,
+        reportBtnLabel: s2.reportBtnLabel,
+        questions: s2.questions,
+        primaryActionLabel: 'DISPATCH EXPRESS VAN'
+      };
+    }
+
     // sql_quest_fair (2 stages: Stage 0 = GROUP BY verify, Stage 1 = LIKE + Safe Search Report)
     if (this.stageIdx === 0) {
       const s1 = SQL_QUEST_FAIR.stage1;
@@ -171,6 +208,8 @@ export class SqlHelperMinigame {
     else if (stageKey === 'sql_101_order') host.ensureStageGuide('sql_101_order');
     else if (stageKey === 'sql_quest_store') host.ensureStageGuide('sql_quest_store');
     else if (stageKey === 'sql_quest_post') host.ensureStageGuide('sql_quest_post');
+    else if (stageKey === 'sql_post_route_load') host.ensureStageGuide('sql_post_route_load');
+    else if (stageKey === 'sql_post_route_box') host.ensureStageGuide('sql_post_route_box');
     else if (stageKey === 'sql_quest_fair_group') host.ensureStageGuide('sql_quest_fair_group');
     else if (stageKey === 'sql_quest_fair_safe') host.ensureStageGuide('sql_quest_fair_safe');
   }

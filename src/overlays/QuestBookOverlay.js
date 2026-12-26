@@ -5,6 +5,7 @@ import { getCrushProfile } from '../systems/PlayerProfile.js';
 import { resolveMainQuestDestination } from '../systems/QuestNavigator.js';
 import { GYM_TRACK_ORDER, GYM_TRACKS } from '../data/drills/gymTracks.js';
 import { ALL_SQL_QUESTS, LIBRARY_SQL_QUESTS, WORLD_SQL_SIDE_QUESTS } from '../data/chapters/sqlHelperQuests.js';
+import { countHarborStamps } from '../data/chapters/harborSideQuests.js';
 
 const UI_DIR = 'assets/ui_folder/rpg_ui';
 
@@ -824,9 +825,11 @@ class QuestBookOverlay {
       const unlocked = !q.prereqFlag || Boolean(flags[q.prereqFlag]);
       const isStore = id === 'sql_quest_store';
       const isPost = id === 'sql_quest_post';
+      const isPostRoute = id === 'sql_quest_post_route';
+      const isHarborSql = isPost || isPostRoute;
       sideQuests.push({
         navId: `side_${id}`,
-        group: isPost ? 'HARBOR SIDE COASTAL QUESTS' : 'WEST STREET COZY SQL SIDE QUESTS',
+        group: isHarborSql ? 'HARBOR SIDE COASTAL QUESTS' : 'WEST STREET COZY SQL SIDE QUESTS',
         title: q.shortTitle,
         loc: `${q.locationLabel} | ${q.prereqLabel}`,
         desc: q.subtitle,
@@ -843,14 +846,18 @@ class QuestBookOverlay {
                 desc: q.subtitle,
                 destMap: isPost
                   ? 'harbor_post_office'
-                  : isStore
-                    ? 'west_konbini'
-                    : 'west_archives',
+                  : isPostRoute
+                    ? 'harbor_side'
+                    : isStore
+                      ? 'west_konbini'
+                      : 'west_archives',
                 destTarget: isPost
                   ? 'post_parcel_terminal'
-                  : isStore
-                    ? 'konbini_pos_pc'
-                    : 'sql_detective_terminal'
+                  : isPostRoute
+                    ? 'npc_carrier_ben'
+                    : isStore
+                      ? 'konbini_pos_pc'
+                      : 'sql_detective_terminal'
               }
             : null
       });
@@ -874,6 +881,99 @@ class QuestBookOverlay {
             desc: 'Ride Route 44 Bus to Harbor Side and head down to the West Freight Pier.',
             destMap: 'harbor_side',
             destTarget: 'npc_harbor_fisherman'
+          }
+        : null
+    });
+
+    const lighthouseDone = Boolean(flags.clearedLighthouseBeacon);
+    sideQuests.push({
+      navId: 'side_harbor_lighthouse',
+      group: 'HARBOR SIDE COASTAL QUESTS',
+      title: 'Harbor Point Lighthouse Signal Decoder',
+      loc: 'Harbor Side -> South-East Grassy Headland',
+      desc: 'Decode Harbor Point\'s flashing Morse ferry signals and fix the Even-Parity check bit on the headland relay.',
+      done: lighthouseDone,
+      available: !lighthouseDone,
+      statusLabel: 'AVAILABLE',
+      stars: lighthouseDone ? stars.harbor_lighthouse_beacon || 3 : 0,
+      navSpec: !lighthouseDone
+        ? {
+            kind: 'side',
+            id: 'side_harbor_lighthouse',
+            title: 'Lighthouse Signal Decoder',
+            desc: 'Follow the grassy headland trail to the Harbor Point Lighthouse Plaque.',
+            destMap: 'harbor_side',
+            destTarget: 'harbor_lighthouse_plaque'
+          }
+        : null
+    });
+
+    const stamps = countHarborStamps(flags);
+    const scavengerDone = Boolean(flags.completedHarborScavenger);
+    const nextStampTarget =
+      stamps.count >= 4
+        ? 'npc_lighthouse_hiker'
+        : !flags.startedHarborScavenger
+          ? 'npc_lighthouse_hiker'
+          : !stamps.truck
+            ? 'npc_vendor_milo'
+            : !stamps.bar
+              ? 'npc_beach_bartender'
+              : !stamps.lighthouse
+                ? 'harbor_lighthouse_plaque'
+                : 'npc_harbor_fisherman';
+    sideQuests.push({
+      navId: 'side_harbor_scavenger',
+      group: 'HARBOR SIDE COASTAL QUESTS',
+      title: 'Coastal Photo Stamp Walk (Photographer Ren)',
+      loc: 'Harbor Side -> 4 Coastal Landmarks',
+      desc:
+        stamps.count >= 4 && !scavengerDone
+          ? 'All 4/4 landmarks stamped! Report back to Photographer Ren on the Lighthouse Trail for your Sunset Album!'
+          : `Inspect Ice Cream Truck, Shark Cove Bar, West Pier Cache, & Lighthouse Plaque (${stamps.count}/4 logged), then report to Ren.`,
+      done: scavengerDone,
+      available: !scavengerDone,
+      statusLabel:
+        stamps.count >= 4
+          ? 'REPORT TO REN'
+          : stamps.count > 0
+            ? `${stamps.count}/4 STAMPS`
+            : 'AVAILABLE',
+      navSpec: !scavengerDone
+        ? {
+            kind: 'side',
+            id: 'side_harbor_scavenger',
+            title: 'Coastal Photo Stamp Walk',
+            desc:
+              stamps.count >= 4
+                ? 'Return to Photographer Ren on the Lighthouse Headland trail!'
+                : `Next coastal photo spot (${stamps.count}/4 logged).`,
+            destMap: 'harbor_side',
+            destTarget: nextStampTarget
+          }
+        : null
+    });
+
+    const scores = state.arcadeScores || {};
+    const volleyBest = Number(scores.volleyball || 0);
+    const volleyDone = Boolean(flags.clearedBeachVolleyball) || volleyBest >= 10;
+    sideQuests.push({
+      navId: 'side_harbor_volleyball',
+      group: 'HARBOR SIDE COASTAL QUESTS',
+      title: 'Beach Volleyball Packet Rally (10+ Pts)',
+      loc: 'Harbor Side -> Swimming Beach Cove',
+      desc: 'Team up with Spiker Kia & Setter Devon for a one-tap TCP Packet Volley! Hit 10+ points in a rally.',
+      done: volleyDone,
+      available: !volleyDone,
+      statusLabel: volleyBest > 0 ? `BEST ${volleyBest}/10` : 'AVAILABLE',
+      navSpec: !volleyDone
+        ? {
+            kind: 'side',
+            id: 'side_harbor_volleyball',
+            title: 'Beach Volleyball Packet Rally',
+            desc: 'Head down to the Swimming Beach Cove and talk to Spiker Kia or Setter Devon.',
+            destMap: 'harbor_side',
+            destTarget: 'npc_beach_volley_n'
           }
         : null
     });
@@ -931,8 +1031,8 @@ class QuestBookOverlay {
         : null
     });
 
-    const scores = state.arcadeScores || {};
-    const arcadePlayed = Object.values(scores).filter((v) => Number(v) > 0).length;
+    const arcadeKeys = ['flappy', 'cipherle', 'entropy', 'sweeper', 'invaders', 'chaser'];
+    const arcadePlayed = arcadeKeys.filter((k) => Number(scores[k] || 0) > 0).length;
     sideQuests.push({
       navId: 'side_arcade',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
