@@ -2,12 +2,14 @@
 // Queries public GitHub Releases API quietly when online; fails silently & gracefully when offline.
 
 /* global __APP_VERSION__ */
+import { version as PKG_VERSION } from '../../package.json';
 
 export const GITHUB_REPO = 'Nishidell/cyber-academy';
 export const RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
 export const RELEASES_PAGE_URL = `https://github.com/${GITHUB_REPO}/releases`;
-export const APP_VERSION =
-  typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__ ? String(__APP_VERSION__) : '1.0.0';
+export const APP_VERSION = String(
+  PKG_VERSION || (typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__) || '1.0.0'
+);
 
 export function parseSemVer(raw) {
   const clean = String(raw || '')

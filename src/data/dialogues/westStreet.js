@@ -12,6 +12,7 @@ export const WEST_SPEAKER_COLORS = {
   'CLOUD MENTOR': '#60a5fa',
   'BYTE MART': '#fb923c',
   'CLERK HANA': '#fb923c',
+  'BUSKER REY': '#fde047',
   JULES: '#34d399',
   RENZO: '#fbbf24',
   STROLLER: '#93c5fd',
@@ -40,6 +41,25 @@ const WEST_DRINKS = [
   'Vending Machine dispensed [CIPHER SODA] (Ice Cold)!',
   'Vending Machine dispensed [HOT SQL ESPRESSO] (Extra Bold)!',
   'Vending Machine dispensed [FIREWALL YUZU SPARK] (Crisp & Citrusy)!'
+];
+
+let buskerLineIdx = 0;
+const BUSKER_SETS = [
+  {
+    song: 'Acoustic Cover: "Soothing Backyard (Lo-Fi Unplugged)"',
+    banter:
+      'Welcome to West Street, {PLAYER}! Nothing pairs better with city traffic and iced matcha from Byte Mart than six clean acoustic strings.'
+  },
+  {
+    song: 'Original Ballad: "SELECT * FROM Heart WHERE Trust = Verified"',
+    banter:
+      'Archivist Iris across the street taught me SQL last week! Now I write my chord charts in tables and ORDER BY vibe DESC.'
+  },
+  {
+    song: 'Street Jam: "443 Miles to the Harbor"',
+    banter:
+      'Word around the bus stop is the city is opening a coastal road down to Harbor Side soon! I already have a beach setlist ready.'
+  }
 ];
 
 export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) {
@@ -797,6 +817,40 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         {
           speaker: 'PROF. VANCE',
           text: 'Eyes front, Cadet. Clear your fundamentals downstairs before you even think about stepping onto my second floor.'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'west_drinking_fountain') {
+    return {
+      playSfx: 'coffee',
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: 'West Street Pocket Park Fountain: Crisp, chilled campus water! Refreshing after walking between Metro Archives and Cyber Expo.'
+        }
+      ]
+    };
+  }
+
+  // --- UNIVERSITY WEST STREET BUSKING GUITARIST (BUSKER REY) ---
+  if (targetName === 'npc_west_busker') {
+    const set = BUSKER_SETS[buskerLineIdx % BUSKER_SETS.length];
+    buskerLineIdx += 1;
+    const bonusLine = hasBlueShield
+      ? 'Whoa, is that an official Blue Shield pin? Take a free front-row encore, defender!'
+      : 'Need a study breather between Cyber Expo drills and library SQL? You can also swap Campus Radio tracks anytime on your Cadet Phone!';
+    return {
+      playSfx: 'save',
+      pages: [
+        {
+          speaker: 'BUSKER REY',
+          text: `Now playing -> ${set.song}! Thanks for stopping to listen!`
+        },
+        {
+          speaker: 'BUSKER REY',
+          text: `${set.banter} ${bonusLine}`
         }
       ]
     };

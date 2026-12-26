@@ -11322,6 +11322,54 @@
               "value": true
             }
           ]
+        },
+        {
+          "id": 314,
+          "rotation": 0,
+          "visible": true,
+          "name": "prop_campus_drone_1",
+          "type": "nature",
+          "x": 422,
+          "y": 138,
+          "width": 16,
+          "height": 22,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_campus_drone"
+            },
+            {
+              "name": "anim",
+              "type": "string",
+              "value": "campus-drone-hover"
+            },
+            {
+              "name": "critter",
+              "type": "string",
+              "value": "hover_drone"
+            },
+            {
+              "name": "range",
+              "type": "int",
+              "value": 24
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 11
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -11332,7 +11380,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 314,
+  "nextobjectid": 315,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

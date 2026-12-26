@@ -616,6 +616,24 @@ export class WorldScene extends Phaser.Scene {
         phase: Math.random() * Math.PI * 2,
         speed: Phaser.Math.FloatBetween(0.7, 1.1)
       });
+    } else if (props.critter === 'hover_drone') {
+      sprite.setDepth(DEPTH_FLYING);
+      const droneShadow = this.add
+        .ellipse(topLeftX + 8, topLeftY + 34, 12, 5, 0x0f172a, 0.28)
+        .setDepth(DEPTH_SHADOW);
+      this.critters.push({
+        kind: 'hover_drone',
+        sprite,
+        shadow: droneShadow,
+        originX: topLeftX,
+        originY: topLeftY,
+        range: props.range || 22,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.72
+      });
+    } else if (props.critter === 'pigeon') {
+      const depthOffset = props.depthOffset || 0;
+      sprite.setDepth(DEPTH_Y_BASE + obj.y + depthOffset);
     } else if (props.critter === 'duck') {
       sprite.setDepth(DEPTH_Y_BASE + obj.y);
       this.critters.push({
@@ -720,7 +738,8 @@ export class WorldScene extends Phaser.Scene {
 
     const isCustom = Boolean(props.customAnim);
     const isSeated = props.mode === 'sit-right' || props.mode === 'sit-left';
-    const spriteY = isCustom ? cy - 4 : isSeated ? cy - 11 : cy - 8;
+    const texH = this.textures.get(spriteKey)?.getSourceImage?.()?.height || 24;
+    const spriteY = isCustom ? (texH >= 30 ? cy - 8 : cy - 4) : isSeated ? cy - 11 : cy - 8;
     const npcSprite = this.add.sprite(cx, spriteY, spriteKey, isCustom ? 0 : 42);
     if (props.tint) {
       npcSprite.setTint(Number(props.tint));
@@ -732,6 +751,27 @@ export class WorldScene extends Phaser.Scene {
       npcSprite.play(`${spriteKey}-${props.mode}`);
     } else {
       npcSprite.play(`${spriteKey}-idle-${facing}`);
+    }
+
+    if (props.musicNotes) {
+      const noteText = this.add
+        .text(cx + 8, spriteY - 8, '♪', {
+          fontFamily: "'Pixelify Sans', monospace",
+          fontSize: '10px',
+          fontStyle: 'bold',
+          color: '#fde047',
+          stroke: '#1e1b4b',
+          strokeThickness: 2
+        })
+        .setOrigin(0.5)
+        .setDepth(DEPTH_Y_BASE + cy + 20);
+      this.critters.push({
+        kind: 'music_note',
+        sprite: noteText,
+        originX: cx + 8,
+        originY: spriteY - 6,
+        phase: Math.random() * Math.PI * 2
+      });
     }
 
     const bodyBox = this.add.rectangle(cx, cy + 4, 10, 6, 0x000000, 0);
@@ -878,7 +918,12 @@ export class WorldScene extends Phaser.Scene {
       { key: 'veh-car-green-left', sheet: 'veh_car_green_left', end: 5, frameRate: 10 },
       { key: 'veh-car-white-left', sheet: 'veh_car_white_left', end: 5, frameRate: 10 },
       { key: 'quad-fountain-loop', sheet: 'prop_quad_fountain', end: 5, frameRate: 6 },
-      { key: 'south-fountain-loop', sheet: 'prop_south_statue_fountain', end: 5, frameRate: 6 }
+      { key: 'south-fountain-loop', sheet: 'prop_south_statue_fountain', end: 5, frameRate: 6 },
+      { key: 'busker-guitar-play', sheet: 'npc_busker_guitar', end: 11, frameRate: 7 },
+      { key: 'pigeon-1-peck', sheet: 'prop_pigeon_1', end: 5, frameRate: 5 },
+      { key: 'pigeon-2-peck', sheet: 'prop_pigeon_2', end: 5, frameRate: 5 },
+      { key: 'drinking-fountain-flow', sheet: 'prop_drinking_fountain', end: 3, frameRate: 6 },
+      { key: 'campus-drone-hover', sheet: 'prop_campus_drone', end: 2, frameRate: 14 }
     ];
 
     for (const spec of natureSpecs) {
@@ -1551,9 +1596,24 @@ export class WorldScene extends Phaser.Scene {
     const dt = delta / 1000;
 
     for (const c of this.critters) {
-      if (c.kind === 'butterfly') {
+      if (c.kind === 'music_note') {
+        const cycle = ((t * 0.65 + c.phase) % 1 + 1) % 1;
+        c.sprite.x = c.originX + Math.sin(cycle * Math.PI * 2) * 4;
+        c.sprite.y = c.originY - cycle * 15;
+        c.sprite.setAlpha(Math.sin(cycle * Math.PI));
+      } else if (c.kind === 'butterfly') {
         c.sprite.x = c.originX + Math.sin(t * c.speed + c.phase) * c.range;
         c.sprite.y = c.originY + Math.sin(t * c.speed * 1.7 + c.phase) * (c.range * 0.45);
+      } else if (c.kind === 'hover_drone') {
+        const dx = Math.sin(t * c.speed + c.phase) * c.range;
+        const dy = Math.sin(t * c.speed * 2 + c.phase) * (c.range * 0.28);
+        const bob = Math.sin(t * 4.5 + c.phase) * 1.8;
+        c.sprite.x = c.originX + dx;
+        c.sprite.y = c.originY + dy + bob;
+        if (c.shadow) {
+          c.shadow.x = c.originX + dx + 8;
+          c.shadow.y = c.originY + dy + 34;
+        }
       } else if (c.kind === 'duck') {
         c.sprite.x += c.dir * c.speed * dt;
         c.sprite.y = c.originY + Math.sin(t * 1.5) * 1.5;

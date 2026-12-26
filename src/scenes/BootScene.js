@@ -203,9 +203,30 @@ export class BootScene extends Phaser.Scene {
     this.load.image('ada_core', 'assets/props/ada_core.png');
     this.load.image('signal_scope', 'assets/props/signal_scope.png');
     this.load.image('soc_holo_board', 'assets/props/soc_holo_board.png');
+    this.load.image('prop_busker_amp', 'assets/props/prop_busker_amp.png');
+    this.load.spritesheet('prop_pigeon_1', 'assets/props/prop_pigeon_1.png', {
+      frameWidth: 16,
+      frameHeight: 16
+    });
+    this.load.spritesheet('prop_pigeon_2', 'assets/props/prop_pigeon_2.png', {
+      frameWidth: 16,
+      frameHeight: 16
+    });
+    this.load.spritesheet('prop_drinking_fountain', 'assets/props/prop_drinking_fountain.png', {
+      frameWidth: 32,
+      frameHeight: 48
+    });
+    this.load.spritesheet('prop_campus_drone', 'assets/props/prop_campus_drone.png', {
+      frameWidth: 16,
+      frameHeight: 22
+    });
     this.load.spritesheet('bitbot', 'assets/props/bitbot_strip.png', {
       frameWidth: 16,
       frameHeight: 24
+    });
+    this.load.spritesheet('npc_busker_guitar', 'assets/sprites/npcs/npc_busker_guitar.png', {
+      frameWidth: 32,
+      frameHeight: 32
     });
 
     // Confirmed 384x224 character spritesheets (16x32 per frame, 24x7 grid)
