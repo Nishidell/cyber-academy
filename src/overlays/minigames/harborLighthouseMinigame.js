@@ -70,8 +70,8 @@ export class HarborLighthouseMinigame {
       .map(
         (c) => `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 7px;background:#0f1d33;border:1px solid #2b4c7e;border-radius:6px;font-size:9.5px;">
-            <span style="color:#fde047;font-weight:900;">${c.label}</span>
-            <span style="font-family:var(--font-code);color:#38bdf8;font-weight:900;letter-spacing:2px;">${c.symbols}</span>
+            <span style="color:#f8fafc;font-weight:900;">${c.label}</span>
+            <span style="font-family:var(--font-code);color:#7dd3fc;font-weight:900;letter-spacing:2px;">${c.symbols}</span>
           </div>
         `
       )
@@ -82,7 +82,7 @@ export class HarborLighthouseMinigame {
         (p, idx) => `
           <span class="js-lh-slot" data-idx="${idx}" style="display:inline-flex;align-items:center;justify-content:center;min-width:${
             p === 'DASH' ? '34px' : '18px'
-          };height:16px;padding:0 6px;border-radius:99px;background:#1e293b;border:1px solid #475569;color:#94a3b8;font-family:var(--font-code);font-size:10px;font-weight:900;transition:all 0.08s;">
+          };height:16px;padding:0 6px;border-radius:99px;background:#1e293b;border:1px solid #475569;color:#cbd5e1;font-family:var(--font-code);font-size:10px;font-weight:900;transition:all 0.08s;">
             ${p === 'DASH' ? 'LONG' : 'SHORT'}
           </span>
         `
@@ -92,9 +92,9 @@ export class HarborLighthouseMinigame {
     const choicesHtml = this.choiceOrder
       .map(
         (c) => `
-          <button type="button" class="mg-choice-btn js-lh-pick" data-id="${c.id}" style="flex:1 1 calc(50% - 6px);min-width:130px;text-align:center;padding:8px 8px;">
-            <div style="font-size:10px;font-weight:900;color:#fef08a;">${c.label}</div>
-            <div style="font-family:var(--font-code);font-size:9px;color:#93c5fd;margin-top:2px;">${c.symbols}</div>
+          <button type="button" class="js-lh-pick" data-id="${c.id}" style="flex:1 1 calc(50% - 6px);min-width:130px;text-align:center;padding:9px 8px;background:#0f2942;border:2px solid #38bdf8;border-radius:8px;cursor:pointer;font-family:var(--font-pixel);box-shadow:0 3px 0 #082036;">
+            <div style="font-size:10.5px;font-weight:900;color:#ffffff;letter-spacing:0.4px;">${c.label}</div>
+            <div style="font-family:var(--font-code);font-size:10.5px;font-weight:900;color:#7dd3fc;letter-spacing:2px;margin-top:3px;">${c.symbols}</div>
           </button>
         `
       )
@@ -105,7 +105,7 @@ export class HarborLighthouseMinigame {
         <span>STAGE 1 / 2 // LIGHTHOUSE BEAM MORSE DECODER</span>
         <span>SIGNAL ${this.roundIdx + 1} / ${this.morseQueue.length}</span>
       </div>
-      <div style="font-size:10px;color:#e2e8f0;line-height:1.4;margin-bottom:7px;">
+      <div style="font-size:10px;color:#f1f5f9;line-height:1.4;margin-bottom:7px;">
         ${round.prompt}
       </div>
       <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:8px;align-items:stretch;margin-bottom:8px;">
@@ -116,10 +116,10 @@ export class HarborLighthouseMinigame {
           </div>
         </div>
         <div style="background:#081224;border:1px solid #2b4c7e;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:5px;">
-          <div style="font-size:9px;font-weight:900;color:#38bdf8;letter-spacing:0.6px;">COASTAL SIGNAL CHART</div>
+          <div style="font-size:9px;font-weight:900;color:#7dd3fc;letter-spacing:0.6px;">COASTAL SIGNAL CHART</div>
           <div style="font-size:8.5px;color:#cbd5e1;">. = Short Flash | - = Long Beam</div>
           ${codebookHtml}
-          <button type="button" class="mg-mini-btn js-lh-replay" style="margin-top:auto;">REPLAY BEAM</button>
+          <button type="button" class="js-lh-replay" style="margin-top:auto;padding:6px 8px;background:#1e3a5f;border:2px solid #38bdf8;border-radius:6px;color:#ffffff;font-family:var(--font-pixel);font-size:9.5px;font-weight:900;cursor:pointer;">REPLAY BEAM</button>
         </div>
       </div>
       <div class="term-actions" style="flex-wrap:wrap;gap:6px;">
@@ -273,7 +273,7 @@ export class HarborLighthouseMinigame {
             `<span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:7px;background:${
               b ? '#1e3a5f' : '#0f172a'
             };border:2px solid ${b ? '#38bdf8' : '#334155'};font-family:var(--font-code);font-size:15px;font-weight:900;color:${
-              b ? '#fef08a' : '#94a3b8'
+              b ? '#ffffff' : '#94a3b8'
             };">${b}</span>`
         )
         .join('');
@@ -288,7 +288,7 @@ export class HarborLighthouseMinigame {
           <strong style="color:#4ade80;">EVEN count (0, 2, 4) = VALID</strong> | <strong style="color:#f87171;">ODD count (1, 3, 5) = CORRUPTED!</strong>
         </div>
         <div style="background:#081224;border:2px solid #2b4c7e;border-radius:10px;padding:12px 10px;text-align:center;">
-          <div style="font-size:9.5px;font-weight:900;color:#fde047;margin-bottom:8px;">${frame.label}</div>
+          <div style="font-size:10px;font-weight:900;color:#f8fafc;margin-bottom:8px;letter-spacing:0.4px;">${frame.label}</div>
           <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
             ${bitsHtml}
             <span style="font-size:13px;font-weight:900;color:#64748b;padding:0 4px;">|</span>
@@ -351,7 +351,7 @@ export class HarborLighthouseMinigame {
         ${rep.prompt}
       </div>
       <div style="background:#081224;border:2px solid ${isEven ? '#4ade80' : '#f59e0b'};border-radius:10px;padding:12px 10px;text-align:center;">
-        <div style="font-size:9.5px;font-weight:900;color:#fde047;margin-bottom:8px;">${rep.label}</div>
+        <div style="font-size:10px;font-weight:900;color:#f8fafc;margin-bottom:8px;letter-spacing:0.4px;">${rep.label}</div>
         <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
           ${bitsHtml}
           <span style="font-size:13px;font-weight:900;color:#64748b;padding:0 4px;">|</span>

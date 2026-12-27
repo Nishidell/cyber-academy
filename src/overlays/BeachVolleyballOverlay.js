@@ -19,7 +19,7 @@ const VOLLEY_CSS = `
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 10px 12px;
+  padding: 6px 8px;
   font-family: var(--font-pixel);
   color: #ffffff;
 }
@@ -28,16 +28,18 @@ const VOLLEY_CSS = `
 }
 .vb-shell {
   width: min(640px, 96vw);
-  max-height: 94vh;
+  max-height: 95dvh;
   background: #0c4a6e;
   border: 2px solid #38bdf8;
   border-radius: 14px;
-  padding: 8px;
+  padding: 6px;
   box-shadow: 0 20px 44px rgba(2, 6, 23, 0.85);
   display: flex;
   flex-direction: column;
 }
 .vb-screen {
+  flex: 1 1 auto;
+  min-height: 0;
   background: #082f49;
   border: 2px solid #7dd3fc;
   border-radius: 10px;
@@ -50,26 +52,27 @@ const VOLLEY_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 6px 10px;
   background: #0f172a;
   border-bottom: 1px solid #38bdf8;
+  flex-shrink: 0;
 }
 .vb-title {
   font-family: var(--font-pixel-head);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 900;
   color: #fde047;
   letter-spacing: 0.4px;
 }
 .vb-close-btn {
   font-family: var(--font-pixel);
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 900;
   color: #fecaca;
   background: #7f1d1d;
   border: 1px solid #f87171;
   border-radius: 6px;
-  padding: 4px 9px;
+  padding: 4px 8px;
   cursor: pointer;
 }
 .vb-stats {
@@ -77,12 +80,13 @@ const VOLLEY_CSS = `
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 6px 11px;
+  padding: 5px 10px;
   background: #0c4a6e;
   border-bottom: 1px solid #0284c7;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 .vb-hearts {
   color: #fb7185;
@@ -95,29 +99,44 @@ const VOLLEY_CSS = `
   color: #bae6fd;
 }
 .vb-body {
-  padding: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 6px;
   background: #082f49;
+  overflow: hidden;
+}
+.vb-canvas-stage {
+  flex: 1 1 auto;
+  min-height: 82px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 .vb-canvas {
-  width: 100%;
-  max-width: 540px;
+  width: min(520px, 100%, calc(44dvh * 400 / 190));
   height: auto;
+  aspect-ratio: 400 / 190;
   border-radius: 8px;
   border: 2px solid #38bdf8;
   image-rendering: pixelated;
   cursor: pointer;
   touch-action: manipulation;
+  display: block;
 }
 .vb-meter-wrap {
   width: 100%;
   max-width: 540px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
+  flex-shrink: 0;
 }
 .vb-meter-track {
   position: relative;
@@ -132,17 +151,16 @@ const VOLLEY_CSS = `
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 64%;
-  width: 24%;
-  background: rgba(74, 222, 128, 0.35);
+  background: rgba(74, 222, 128, 0.42);
+  transition: left 0.14s ease-out, width 0.14s ease-out;
 }
 .vb-zone-perfect {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 72%;
-  width: 10%;
-  background: rgba(250, 204, 21, 0.72);
+  background: rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+  transition: left 0.14s ease-out, width 0.14s ease-out;
 }
 .vb-cursor {
   position: absolute;
@@ -153,20 +171,23 @@ const VOLLEY_CSS = `
   background: #ffffff;
   border-radius: 4px;
   box-shadow: 0 0 8px #fef08a;
+  z-index: 2;
 }
 .vb-status {
-  min-height: 18px;
-  font-size: 10px;
+  min-height: 15px;
+  font-size: 9.5px;
   font-weight: 800;
   text-align: center;
   color: #fef08a;
+  line-height: 1.25;
 }
 .vb-foot {
   display: flex;
   gap: 8px;
-  padding: 8px 11px;
+  padding: 6px 10px;
   background: #0f172a;
   border-top: 1px solid #0284c7;
+  flex-shrink: 0;
 }
 .vb-hit-btn {
   flex: 1;
@@ -177,9 +198,10 @@ const VOLLEY_CSS = `
   background: #facc15;
   border: 2px solid #fef08a;
   border-radius: 8px;
-  padding: 11px 14px;
+  padding: 10px 14px;
   cursor: pointer;
   touch-action: manipulation;
+  box-shadow: 0 3px 0 #a16207;
 }
 .vb-hit-btn:active {
   transform: scale(0.98);
@@ -187,14 +209,28 @@ const VOLLEY_CSS = `
 .vb-end-card {
   width: 100%;
   max-width: 520px;
+  margin: auto;
   background: #0f172a;
   border: 2px solid #38bdf8;
   border-radius: 10px;
-  padding: 14px;
+  padding: 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+@media (max-height: 460px) {
+  .vb-backdrop { padding: 4px 6px; }
+  .vb-shell { max-height: 97dvh; padding: 4px; }
+  .vb-head { padding: 4px 8px; }
+  .vb-title { font-size: 9px; }
+  .vb-stats { padding: 3px 8px; font-size: 8.5px; }
+  .vb-body { padding: 4px 6px; gap: 4px; }
+  .vb-canvas { width: min(460px, 100%, calc(42dvh * 400 / 190)); }
+  .vb-meter-track { height: 15px; }
+  .vb-status { font-size: 8.5px; min-height: 13px; }
+  .vb-foot { padding: 5px 8px; }
+  .vb-hit-btn { padding: 8px 12px; font-size: 10px; }
 }
 `;
 
@@ -215,15 +251,56 @@ export class BeachVolleyballOverlay {
     this.bestScore = 0;
     this.packetIdx = 0;
     this.direction = 'to_player'; // 'to_player' | 'to_kia'
-    this.progress = 0; // 0..1 across court
-    this.speed = 0.66; // arcs per second
-    this.feedbackText = 'Tap SPIKE / PASS when the white bar enters the GREEN/GOLD zone!';
+    this.progress = 0; // 0..1 across timing bar
+    this.speed = 0.64; // bar sweeps per second
+    this.perfectCenter = 0.68;
+    this.perfectStart = 0.62;
+    this.perfectEnd = 0.74;
+    this.goodStart = 0.54;
+    this.goodEnd = 0.82;
+    this.feedbackText = 'Tap SPIKE / PASS when the white cursor enters the moving GREEN/GOLD zone!';
     this.feedbackColor = '#fef08a';
     this.hitFlash = 0;
     this.crabTimer = 0;
     this.lastTime = 0;
     this.hitConsumedThisArc = false;
     this.questAwardedThisRun = false;
+    this.randomizeSweetSpot(true);
+  }
+
+  // Pick a fresh random position for the GREEN / GOLD sweet spot on every single return!
+  randomizeSweetSpot(isInitial = false) {
+    const prev = this.perfectCenter;
+    let next = prev;
+    for (let tries = 0; tries < 12; tries += 1) {
+      const candidate = 0.30 + Math.random() * 0.52; // 30% to 82% along the bar
+      if (isInitial || Math.abs(candidate - prev) >= 0.16) {
+        next = candidate;
+        break;
+      }
+    }
+    const perfHalf = Math.max(0.045, 0.064 - this.score * 0.0012);
+    const goodHalf = Math.max(0.105, 0.145 - this.score * 0.0022);
+    this.perfectCenter = next;
+    this.perfectStart = Math.max(0.12, next - perfHalf);
+    this.perfectEnd = Math.min(0.94, next + perfHalf);
+    this.goodStart = Math.max(0.08, next - goodHalf);
+    this.goodEnd = Math.min(0.96, next + goodHalf);
+    this.syncSweetSpotDom();
+  }
+
+  syncSweetSpotDom() {
+    if (!this.bodyEl) return;
+    const goodEl = this.bodyEl.querySelector('.js-vb-zone-good');
+    const perfEl = this.bodyEl.querySelector('.js-vb-zone-perfect');
+    if (goodEl) {
+      goodEl.style.left = `${(this.goodStart * 100).toFixed(1)}%`;
+      goodEl.style.width = `${((this.goodEnd - this.goodStart) * 100).toFixed(1)}%`;
+    }
+    if (perfEl) {
+      perfEl.style.left = `${(this.perfectStart * 100).toFixed(1)}%`;
+      perfEl.style.width = `${((this.perfectEnd - this.perfectStart) * 100).toFixed(1)}%`;
+    }
   }
 
   init() {
@@ -334,35 +411,40 @@ export class BeachVolleyballOverlay {
     if (this.direction !== 'to_player' || this.hitConsumedThisArc) {
       return;
     }
-    // Sweet spot: Good = 0.64..0.88, Perfect = 0.72..0.82
-    if (this.progress >= 0.72 && this.progress <= 0.82) {
+    if (this.progress >= this.perfectStart && this.progress <= this.perfectEnd) {
       this.hitConsumedThisArc = true;
       this.combo += 1;
       this.score += 2;
       this.direction = 'to_kia';
       this.progress = 0;
       this.packetIdx = (this.packetIdx + 1) % TCP_LABELS.length;
-      this.speed = Math.min(1.18, 0.66 + this.score * 0.018);
+      this.speed = Math.min(1.12, 0.64 + this.score * 0.015);
       this.hitFlash = 1;
       this.feedbackText = `PERFECT SPIKE! +2 (${TCP_LABELS[this.packetIdx]} SENT!)`;
       this.feedbackColor = '#fde047';
       soundManager.playSfx('seal');
+      this.randomizeSweetSpot(false);
       this.checkScoreMilestones();
-    } else if (this.progress >= 0.64 && this.progress <= 0.88) {
+    } else if (this.progress >= this.goodStart && this.progress <= this.goodEnd) {
       this.hitConsumedThisArc = true;
       this.combo += 1;
       this.score += 1;
       this.direction = 'to_kia';
       this.progress = 0;
       this.packetIdx = (this.packetIdx + 1) % TCP_LABELS.length;
-      this.speed = Math.min(1.18, 0.66 + this.score * 0.018);
+      this.speed = Math.min(1.12, 0.64 + this.score * 0.015);
       this.hitFlash = 0.6;
       this.feedbackText = `NICE PASS! +1 (${TCP_LABELS[this.packetIdx]} ACKED!)`;
       this.feedbackColor = '#4ade80';
       soundManager.playSfx('interact');
+      this.randomizeSweetSpot(false);
       this.checkScoreMilestones();
     } else {
-      this.dropPoint(this.progress < 0.64 ? 'TOO EARLY! Wait for the bar to reach GREEN/GOLD!' : 'TOO LATE! Packet dropped in the sand!');
+      this.dropPoint(
+        this.progress < this.goodStart
+          ? 'TOO EARLY! Wait for the cursor to hit GREEN/GOLD!'
+          : 'TOO LATE! Packet splashed into the sand!'
+      );
     }
     this.updateStatsUi();
   }
@@ -403,10 +485,11 @@ export class BeachVolleyballOverlay {
       return;
     }
 
-    // Serve fresh ball from Kia's side
+    // Serve fresh ball from Kia's side with a newly randomized sweet spot!
     this.direction = 'to_player';
     this.progress = 0;
     this.hitConsumedThisArc = false;
+    this.randomizeSweetSpot(false);
   }
 
   renderView() {
@@ -448,21 +531,24 @@ export class BeachVolleyballOverlay {
     }
 
     this.bodyEl.innerHTML = `
-      <canvas class="vb-canvas js-vb-cv" width="400" height="190"></canvas>
+      <div class="vb-canvas-stage">
+        <canvas class="vb-canvas js-vb-cv" width="400" height="190"></canvas>
+      </div>
       <div class="vb-meter-wrap">
         <div class="vb-meter-track">
-          <div class="vb-zone-good"></div>
-          <div class="vb-zone-perfect"></div>
+          <div class="vb-zone-good js-vb-zone-good"></div>
+          <div class="vb-zone-perfect js-vb-zone-perfect"></div>
           <div class="vb-cursor js-vb-cursor" style="left:4%;"></div>
         </div>
         <div class="vb-status js-vb-status">${this.feedbackText}</div>
       </div>
     `;
+    this.syncSweetSpotDom();
 
     this.footEl.innerHTML =
       this.phase === 'ready'
         ? `<button type="button" class="vb-hit-btn js-vb-start">SERVE BALL! (GOAL: ${QUEST_TARGET_SCORE} PTS)</button>`
-        : `<button type="button" class="vb-hit-btn js-vb-spike">SPIKE / PASS! (TAP OR SPACE)</button>`;
+        : `<button type="button" class="vb-hit-btn js-vb-spike">SPIKE / PASS! (TAP HERE)</button>`;
 
     const cv = this.bodyEl.querySelector('.js-vb-cv');
     const ctx = cv.getContext('2d');
@@ -496,13 +582,14 @@ export class BeachVolleyballOverlay {
 
       if (this.direction === 'to_player') {
         this.progress += dt * this.speed;
-        if (this.progress >= 0.94 && !this.hitConsumedThisArc) {
+        const missThreshold = Math.min(0.98, this.goodEnd + 0.06);
+        if (this.progress >= missThreshold && !this.hitConsumedThisArc) {
           this.dropPoint('MISSED THE PASS! Ball splashed into the sand!');
           if (this.phase !== 'playing') return;
         }
       } else {
-        // Ball arcs back to Kia slightly faster, then Kia auto-returns!
-        this.progress += dt * (this.speed * 1.15);
+        // Ball arcs back to Kia quickly, then Kia serves toward the newly randomized zone!
+        this.progress += dt * (this.speed * 1.2);
         if (this.progress >= 1) {
           this.direction = 'to_player';
           this.progress = 0;
@@ -512,7 +599,7 @@ export class BeachVolleyballOverlay {
       }
 
       // Sync timing bar cursor & status text
-      const pct = this.direction === 'to_player' ? Math.min(98, this.progress * 100) : 6;
+      const pct = this.direction === 'to_player' ? Math.min(98, this.progress * 100) : 5;
       cursorEl.style.left = `${pct}%`;
       cursorEl.style.opacity = this.direction === 'to_player' ? '1' : '0.35';
       statusEl.textContent = this.feedbackText;
@@ -575,29 +662,36 @@ export class BeachVolleyballOverlay {
     for (let ny = 102; ny < 138; ny += 6) ctx.fillRect(194, ny, 12, 2);
 
     // Spiker Kia (Left side, x=84)
-    const kiaHop = this.direction === 'to_player' && this.progress < 0.16 ? -7 : 0;
+    const kiaHop = this.direction === 'to_player' && this.progress < 0.14 ? -7 : 0;
     this.drawMiniPlayer(ctx, 84, 148 + kiaHop, '#1e293b', '#fb7185', '#fde047', 'KIA');
 
     // Cadet Player (Right side, x=316)
     const pHop = this.hitFlash > 0.2 ? -10 : 0;
     this.drawMiniPlayer(ctx, 316, 148 + pHop, '#92400e', '#38bdf8', '#1e3a8a', 'YOU');
 
-    // Target sweet-spot ring on Cadet's side when ball is incoming
+    // Target sweet-spot ring on Cadet's side synced dynamically to the randomized zone!
     if (this.phase === 'playing' && this.direction === 'to_player') {
-      const inPerfect = this.progress >= 0.72 && this.progress <= 0.82;
-      const inGood = this.progress >= 0.64 && this.progress <= 0.88;
-      ctx.strokeStyle = inPerfect ? '#facc15' : inGood ? '#4ade80' : 'rgba(255,255,255,0.45)';
+      const inPerfect = this.progress >= this.perfectStart && this.progress <= this.perfectEnd;
+      const inGood = this.progress >= this.goodStart && this.progress <= this.goodEnd;
+      ctx.strokeStyle = inPerfect ? '#facc15' : inGood ? '#4ade80' : 'rgba(255,255,255,0.55)';
       ctx.lineWidth = inPerfect ? 3 : 2;
-      const ringR = Math.max(8, 30 * (1 - Math.min(0.9, this.progress)));
+      const arriveRatio = Math.min(1, this.progress / Math.max(0.25, this.perfectCenter));
+      const ringR = Math.max(8, 30 * (1 - arriveRatio * 0.72));
       ctx.beginPath();
       ctx.ellipse(316, 152, ringR, ringR * 0.45, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    // Parabolic Volleyball + TCP Packet Tag
-    const t = this.phase === 'ready' ? 0.5 : Math.min(1, this.progress);
-    const bx = this.direction === 'to_player' ? 88 + (316 - 88) * t : 316 - (316 - 88) * t;
-    const arcLift = Math.sin(Math.PI * t) * 86;
+    // Parabolic Volleyball synced so peak arrival matches the dynamic sweet spot!
+    const t =
+      this.phase === 'ready'
+        ? 0.5
+        : this.direction === 'to_player'
+          ? Math.min(1.04, this.progress / Math.max(0.26, this.perfectCenter))
+          : Math.min(1, this.progress);
+    const clampedT = Math.min(1, t);
+    const bx = this.direction === 'to_player' ? 88 + (316 - 88) * clampedT : 316 - (316 - 88) * clampedT;
+    const arcLift = Math.sin(Math.PI * clampedT) * 84;
     const by = 136 - arcLift;
 
     // Ground shadow
@@ -627,14 +721,16 @@ export class BeachVolleyballOverlay {
     ctx.arc(bx, by, 10, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Floating TCP packet label above ball
+    // Clean floating TCP packet label above ball (no background box!)
     const pkt = TCP_LABELS[this.packetIdx];
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-    ctx.fillRect(bx - 24, by - 25, 48, 12);
-    ctx.fillStyle = '#fef08a';
-    ctx.font = 'bold 8px monospace';
+    ctx.font = 'bold 9px monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(pkt, bx, by - 16);
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#0f172a';
+    ctx.strokeText(pkt, bx, by - 14);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(pkt, bx, by - 14);
 
     // Funny tiny beach crab cameo when a point is dropped!
     if (this.crabTimer > 0) {

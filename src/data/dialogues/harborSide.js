@@ -94,12 +94,10 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   if (targetName === 'npc_vendor_milo') {
     const scoop = ICE_CREAM_SCOOPS[iceCreamIdx % ICE_CREAM_SCOOPS.length];
     iceCreamIdx += 1;
-    const stampNote = !flags.stampedHarborTruck
-      ? ' [Coastal Photo Stamp logged: Scoops & Bytes Truck!]'
-      : '';
+    const needPhoto = !flags.stampedHarborTruck;
     return {
       playSfx: 'coffee',
-      setFlag: 'stampedHarborTruck',
+      ...(needPhoto ? { openPhotoCamera: 'truck' } : {}),
       pages: [
         {
           speaker: 'VENDOR MILO',
@@ -107,7 +105,9 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         },
         {
           speaker: 'HARBOR SIGN',
-          text: `${scoop}${stampNote}`
+          text: needPhoto
+            ? `${scoop} Raising Ren's Retro Harbor Camera to snap this landmark...`
+            : scoop
         }
       ]
     };
@@ -194,12 +194,10 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'npc_beach_bartender') {
-    const stampNote = !flags.stampedHarborBar
-      ? ' [Coastal Photo Stamp logged: Shark Cove Beach Bar!]'
-      : '';
+    const needPhoto = !flags.stampedHarborBar;
     return {
       playSfx: 'coffee',
-      setFlag: 'stampedHarborBar',
+      ...(needPhoto ? { openPhotoCamera: 'bar' } : {}),
       pages: [
         {
           speaker: 'BARTENDER KAIRO',
@@ -207,7 +205,9 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         },
         {
           speaker: 'BARTENDER KAIRO',
-          text: `Quick tip from Officer Lin at the Precinct: our bar has NO public Wi-Fi, so if your phone spots "Free_Beach_Bar_WiFi", steer clear! That is a classic Evil Twin trap.${stampNote}`
+          text: needPhoto
+            ? 'Quick tip from Officer Lin at the Precinct: our bar has NO public Wi-Fi, so steer clear of "Free_Beach_Bar_WiFi"! Hold up, want to snap a postcard photo of our Tiki Bar for Ren\'s Album?'
+            : 'Quick tip from Officer Lin at the Precinct: our bar has NO public Wi-Fi, so if your phone spots "Free_Beach_Bar_WiFi", steer clear! That is a classic Evil Twin trap.'
         }
       ]
     };
@@ -307,14 +307,11 @@ export function getHarborSideDialogue(targetName, flags = {}) {
     const st = countHarborStamps(flags);
     if (flags.completedHarborScavenger) {
       return {
+        openPhotoAlbum: true,
         pages: [
           {
             speaker: 'PHOTOGRAPHER REN',
-            text: 'Those 4 Harbor Side coastal snaps turned out awesome, {PLAYER}! Your Sunset Photo Album is saved in your Dorm Journal!'
-          },
-          {
-            speaker: 'PHOTOGRAPHER REN',
-            text: 'Don\'t forget to check the Harbor Point Lighthouse Plaque right beside the tower door if you want to replay the Coastal Signal & Parity Decoder!'
+            text: 'Our 4-photo Harbor Side Sunset Postcard Album looks awesome in print, {PLAYER}! Opening your Photo Album so you can view any Polaroid full-size!'
           }
         ]
       };
@@ -323,43 +320,32 @@ export function getHarborSideDialogue(targetName, flags = {}) {
       return {
         setFlag: 'completedHarborScavenger',
         playSfx: 'seal',
+        openPhotoAlbum: true,
         journalEntry:
-          'Completed Photographer Ren\'s Harbor Side Coastal Photo Walk (4/4 Landmarks: Scoops & Bytes Truck, Shark Cove Bar, West Freight Pier Cache, and Harbor Point Lighthouse)!',
+          'Completed Photographer Ren\'s Harbor Side Coastal Photo Album (4/4 Sunset Polaroids with GPS EXIF scrubbed: Scoops & Bytes Truck, Shark Cove Bar, West Freight Pier, and Harbor Point Lighthouse)!',
         pages: [
           {
             speaker: 'PHOTOGRAPHER REN',
-            text: 'WHOA! You logged ALL 4/4 Harbor Side coastal landmarks, {PLAYER}!! Let me print your golden-hour contact sheet right now!'
+            text: 'WHOA! You snapped ALL 4/4 Harbor Side coastal Polaroids, {PLAYER}!! And every photo has its GPS EXIF metadata scrubbed clean!'
           },
           {
             speaker: 'PHOTOGRAPHER REN',
-            text: 'Ice Cream Truck, Shark Cove Bar, West Freight Pier Cache, AND Harbor Point Lighthouse! Best coastal field trip ever!'
-          },
-          {
-            speaker: 'SYSTEM',
-            text: 'Coastal Photo Walk Complete (4/4)! Added the Harbor Side Sunset Photo Album to your Dorm Journal!'
+            text: 'Opening the completed Sunset Postcard Album right now! Tap any Polaroid to admire your coastal photography!'
           }
         ]
       };
     }
-    const missing = [];
-    if (!st.truck) missing.push('Scoops & Bytes Ice Cream Truck (Plaza)');
-    if (!st.bar) missing.push('Shark Cove Beach Bar (East Beach)');
-    if (!st.pier) missing.push('West Freight Pier Cache (solve push-crate puzzle!)');
-    if (!st.lighthouse) missing.push('Harbor Point Lighthouse Plaque (right ahead!)');
     return {
       setFlag: 'startedHarborScavenger',
+      openPhotoAlbum: true,
       pages: [
         {
           speaker: 'PHOTOGRAPHER REN',
-          text: `Look at that view from the grassy headland, {PLAYER}! I am putting together a 4-spot Harbor Side Coastal Photo Album (currently ${st.count}/4 logged!).`
+          text: `Hey {PLAYER}! I am building a 4-photo Harbor Side Sunset Postcard Album for the campus magazine (${st.count}/4 snapped so far)!`
         },
         {
           speaker: 'PHOTOGRAPHER REN',
-          text: `Inspect these remaining spots around Harbor Side and report back to me: ${missing.join(' | ')}.`
-        },
-        {
-          speaker: 'PHOTOGRAPHER REN',
-          text: 'Tip: Inspecting the Lighthouse Plaque just down this trail also opens the interactive Beacon Signal & Parity Decoder!'
+          text: 'Take my Retro Harbor Camera! Visit each landmark shown in my Album to frame & snap its Polaroid (GPS EXIF tags are scrubbed automatically so public pics stay private). Opening the Photo Album now!'
         }
       ]
     };
@@ -388,15 +374,15 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'harbor_ice_cream_truck_sign') {
-    const stampNote = !flags.stampedHarborTruck
-      ? ' [Coastal Photo Stamp logged: Scoops & Bytes Truck!]'
-      : '';
+    const needPhoto = !flags.stampedHarborTruck;
     return {
-      setFlag: 'stampedHarborTruck',
+      ...(needPhoto ? { openPhotoCamera: 'truck' } : {}),
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: `SCOOPS & BYTES COASTAL TRUCK: Serving Sea-Salt SQL Swirl, Mint Firewall Chip, & Strawberry Packet Sorbet! Talk to Vendor Milo for a cone.${stampNote}`
+          text: needPhoto
+            ? 'SCOOPS & BYTES COASTAL TRUCK: Bright pastel awning & sunny coastal scoops! Raising Ren\'s Retro Harbor Camera...'
+            : 'SCOOPS & BYTES COASTAL TRUCK: Serving Sea-Salt SQL Swirl, Mint Firewall Chip, & Strawberry Packet Sorbet! Talk to Vendor Milo for a cone.'
         }
       ]
     };
@@ -441,43 +427,49 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'harbor_beach_bar') {
-    const stampNote = !flags.stampedHarborBar
-      ? ' [Coastal Photo Stamp logged: Shark Cove Beach Bar!]'
-      : '';
+    const needPhoto = !flags.stampedHarborBar;
     return {
       playSfx: 'coffee',
-      setFlag: 'stampedHarborBar',
+      ...(needPhoto ? { openPhotoCamera: 'bar' } : {}),
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: `SHARK COVE BEACH BAR: Chilled coconut water and pineapple fizz on ice! Sign on the counter warns: "Free_Beach_Bar_WiFi is NOT ours! Ask Police Precinct about Evil Twin hotspots."${stampNote}`
+          text: needPhoto
+            ? 'SHARK COVE BEACH BAR: Chilled coconut fizz beneath swaying palms! Raising Ren\'s Retro Harbor Camera...'
+            : 'SHARK COVE BEACH BAR: Chilled coconut water and pineapple fizz on ice! Sign on the counter warns: "Free_Beach_Bar_WiFi is NOT ours! Ask Police Precinct about Evil Twin hotspots."'
         }
       ]
     };
   }
 
   if (targetName === 'harbor_lighthouse_plaque') {
+    const needPhoto = !flags.stampedHarborLighthouse;
     return {
-      setFlag: 'stampedHarborLighthouse',
+      ...(needPhoto ? { openPhotoCamera: 'lighthouse' } : {}),
       openTerminal: 'harbor_lighthouse_beacon',
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'HARBOR POINT LIGHTHOUSE (EST. 1968): Automated coastal beacon relay console detected! [Coastal Photo Stamp logged: Harbor Point Lighthouse!]'
+          text: needPhoto
+            ? 'HARBOR POINT LIGHTHOUSE (EST. 1968): Golden-hour view of the red-and-white tower! Raising Ren\'s Retro Harbor Camera before opening the Beacon Console...'
+            : 'HARBOR POINT LIGHTHOUSE (EST. 1968): Automated coastal beacon relay console detected!'
         },
         {
           speaker: 'SYSTEM',
-          text: 'Opening Harbor Point Lighthouse Signal & Even-Parity Integrity Console...'
+          text: needPhoto
+            ? 'Snap your Lighthouse Polaroid first, then tap CONTINUE to enter the Beacon Signal & Parity Console!'
+            : 'Opening Harbor Point Lighthouse Signal & Even-Parity Integrity Console...'
         }
       ]
     };
   }
 
   if (targetName === 'harbor_pier_cache') {
+    const needPhoto = !flags.stampedHarborPier;
     if (!flags.claimedHarborPierCache) {
       return {
-        setFlag: 'claimedHarborPierCache',
         playSfx: 'seal',
+        ...(needPhoto ? { openPhotoCamera: 'pier' } : { setFlag: 'claimedHarborPierCache' }),
         journalEntry:
           'Solved the West Freight Pier Cargo Shift puzzle on Harbor Side and discovered the vintage Coastal Packet Postcard inside the Harbor Relay Cache!',
         pages: [
@@ -487,21 +479,23 @@ export function getHarborSideDialogue(targetName, flags = {}) {
           },
           {
             speaker: 'HARBOR SIGN',
-            text: 'Inside sits a laminated vintage postcard of Harbor Point Lighthouse with a neat handwritten note: "Every strong network starts with clean logistics. Great push-crate navigation, Cadet!" [Coastal Photo Stamp logged: West Freight Pier!]'
+            text: 'Inside sits a vintage Lighthouse postcard with a note: "Every strong network starts with clean logistics. Great push-crate navigation, Cadet!"'
           },
           {
             speaker: 'SYSTEM',
-            text: 'Added a coastal postcard memory to your Dorm Journal!'
+            text: 'What a view of the moored coastal skiff! Raising Ren\'s Retro Harbor Camera...'
           }
         ]
       };
     }
     return {
-      setFlag: 'stampedHarborPier',
+      ...(needPhoto ? { openPhotoCamera: 'pier' } : {}),
       pages: [
         {
           speaker: 'HARBOR SIGN',
-          text: 'HARBOR RELAY CACHE: The sea breeze ripples past the moored fishing boat. You already saved the Lighthouse Postcard note & Pier Photo Stamp!'
+          text: needPhoto
+            ? 'HARBOR RELAY CACHE: Great angle of the moored fishing boat & timber pier! Raising Ren\'s Retro Harbor Camera...'
+            : 'HARBOR RELAY CACHE: The sea breeze ripples past the moored fishing boat. You already snapped the West Freight Pier Polaroid!'
         }
       ]
     };

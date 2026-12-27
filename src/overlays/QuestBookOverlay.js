@@ -925,19 +925,19 @@ class QuestBookOverlay {
     sideQuests.push({
       navId: 'side_harbor_scavenger',
       group: 'HARBOR SIDE COASTAL QUESTS',
-      title: 'Coastal Photo Stamp Walk (Photographer Ren)',
-      loc: 'Harbor Side -> 4 Coastal Landmarks',
+      title: 'Harbor Sunset Photo Album (Photographer Ren)',
+      loc: 'Harbor Side -> 4 Coastal Postcard Spots',
       desc:
         stamps.count >= 4 && !scavengerDone
-          ? 'All 4/4 landmarks stamped! Report back to Photographer Ren on the Lighthouse Trail for your Sunset Album!'
-          : `Inspect Ice Cream Truck, Shark Cove Bar, West Pier Cache, & Lighthouse Plaque (${stamps.count}/4 logged), then report to Ren.`,
+          ? 'All 4/4 Polaroids snapped! Return to Photographer Ren on the Lighthouse Trail to print the Sunset Album!'
+          : `Use Ren's Retro Camera to snap 4 coastal Polaroids (Ice Cream Truck, Shark Cove Bar, West Pier, Lighthouse: ${stamps.count}/4 snapped) with EXIF GPS scrubbed.`,
       done: scavengerDone,
       available: !scavengerDone,
       statusLabel:
         stamps.count >= 4
           ? 'REPORT TO REN'
           : stamps.count > 0
-            ? `${stamps.count}/4 STAMPS`
+            ? `${stamps.count}/4 PHOTOS`
             : 'AVAILABLE',
       navSpec: !scavengerDone
         ? {

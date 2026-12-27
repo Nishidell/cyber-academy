@@ -102,24 +102,52 @@ export const HARBOR_LIGHTHOUSE_DATA = {
 
 export const HARBOR_SCAVENGER_SPOTS = [
   {
+    id: 'truck',
     flagKey: 'stampedHarborTruck',
     label: 'Scoops & Bytes Ice Cream Truck',
-    hint: 'Central Harbor Plaza'
+    shortLabel: 'Ice Cream Truck',
+    hint: 'Central Harbor Plaza',
+    navTarget: 'npc_vendor_milo',
+    spriteUrl: 'assets/props/prop_harbor_ice_cream_truck.png',
+    caption: 'Sea-Salt SQL Swirls & pastel awnings along the Harbor Promenade!',
+    exifTip: 'EXIF GPS scrubbed! Public food-truck pics can leak exact hangout coordinates.',
+    theme: 'plaza'
   },
   {
+    id: 'bar',
     flagKey: 'stampedHarborBar',
     label: 'Shark Cove Beach Bar',
-    hint: 'East Swimming Beach Cove'
+    shortLabel: 'Shark Cove Bar',
+    hint: 'East Swimming Beach Cove',
+    navTarget: 'npc_beach_bartender',
+    spriteUrl: 'assets/props/prop_harbor_tiki_bar.png',
+    caption: 'Chilled coconut fizz under golden palms (and zero sketchy open Wi-Fi!).',
+    exifTip: 'EXIF GPS scrubbed! Stripping photo metadata hides your live beach location.',
+    theme: 'beach'
   },
   {
+    id: 'pier',
     flagKey: 'stampedHarborPier',
-    label: 'West Freight Pier Relay Cache',
-    hint: 'Tip of West Freight Pier (solve crate puzzle!)'
+    label: 'West Freight Pier Cache',
+    shortLabel: 'West Freight Pier',
+    hint: 'Tip of West Pier (solve crate puzzle)',
+    navTarget: 'npc_harbor_fisherman',
+    spriteUrl: 'assets/props/prop_harbor_boat.png',
+    caption: 'Moored coastal skiff & breezy timber overlook past the freight bollards.',
+    exifTip: 'EXIF GPS scrubbed! Safe to publish in the Cyber Academy magazine.',
+    theme: 'pier'
   },
   {
+    id: 'lighthouse',
     flagKey: 'stampedHarborLighthouse',
-    label: 'Harbor Point Lighthouse Plaque',
-    hint: 'South-East Grassy Headland'
+    label: 'Harbor Point Lighthouse',
+    shortLabel: 'Harbor Lighthouse',
+    hint: 'South-East Grassy Headland',
+    navTarget: 'harbor_lighthouse_plaque',
+    spriteUrl: 'assets/props/prop_harbor_lighthouse.png',
+    caption: 'Red-and-white coastal beacon guiding Route 44 ferries at golden hour.',
+    exifTip: 'EXIF GPS scrubbed! Always check camera privacy settings before posting.',
+    theme: 'headland'
   }
 ];
 

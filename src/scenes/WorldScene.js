@@ -25,7 +25,7 @@ import {
   ACT3_CRYPTO_DATA
 } from '../data/chapters/act3_crucible.js';
 import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
-import { HARBOR_LIGHTHOUSE_DATA } from '../data/chapters/harborSideQuests.js';
+import { HARBOR_LIGHTHOUSE_DATA, HARBOR_SCAVENGER_SPOTS } from '../data/chapters/harborSideQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
 import { cyberDeck } from '../overlays/CyberDeckOverlay.js';
@@ -40,6 +40,7 @@ import { wardrobeOverlay } from '../overlays/WardrobeOverlay.js';
 import { bitBotTrivia } from '../overlays/BitBotTriviaOverlay.js';
 import { arcadeCabinet } from '../overlays/ArcadeCabinetOverlay.js';
 import { beachVolleyballOverlay } from '../overlays/BeachVolleyballOverlay.js';
+import { harborPhotoAlbumOverlay } from '../overlays/HarborPhotoAlbumOverlay.js';
 import { blueShieldCeremony } from '../overlays/BlueShieldCeremonyOverlay.js';
 import { elevatorOverlay, ACADEMIC_FLOORS } from '../overlays/ElevatorOverlay.js';
 import { busStopOverlay } from '../overlays/BusStopOverlay.js';
@@ -314,6 +315,7 @@ export class WorldScene extends Phaser.Scene {
       settingsOverlay.close();
       creditsOverlay.close();
       beachVolleyballOverlay.close();
+      harborPhotoAlbumOverlay.close();
       this.cutscene?.destroy();
       this.dialogueBox?.destroy();
       this.worldHud?.destroy();
@@ -1439,6 +1441,7 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       beachVolleyballOverlay.isOpen ||
+      harborPhotoAlbumOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen;
@@ -2087,7 +2090,11 @@ export class WorldScene extends Phaser.Scene {
       if (shouldAutoSave) {
         this.persistSave(true);
       }
-      if (dialogue.openTerminal) {
+      if (dialogue.openPhotoCamera) {
+        this.openHarborPhotoCamera(dialogue.openPhotoCamera, dialogue.openTerminal || null);
+      } else if (dialogue.openPhotoAlbum) {
+        this.openHarborPhotoAlbum();
+      } else if (dialogue.openTerminal) {
         this.openTerminal(dialogue.openTerminal);
       }
       if (dialogue.openSqlHub) {
@@ -2474,6 +2481,39 @@ export class WorldScene extends Phaser.Scene {
           this.persistSave(true);
         }
       }
+    });
+  }
+
+  openHarborPhotoAlbum() {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    soundManager.playSfx('page');
+    harborPhotoAlbumOverlay.openAlbum({
+      getFlags: () => this.registry.get('storyFlags') || {},
+      onNavigate: (spec) => this.startQuestNavigation(spec)
+    });
+  }
+
+  openHarborPhotoCamera(spotId, afterTerminalId = null) {
+    if (this.isTransitioning || this.dialogueBox?.isOpen) return;
+    touchControls.reset();
+    harborPhotoAlbumOverlay.openCamera({
+      spotId,
+      getFlags: () => this.registry.get('storyFlags') || {},
+      onNavigate: (spec) => this.startQuestNavigation(spec),
+      onCapture: (capturedId) => {
+        const spot = HARBOR_SCAVENGER_SPOTS.find((s) => s.id === capturedId);
+        if (!spot) return;
+        const flags = { ...(this.registry.get('storyFlags') || {}) };
+        flags[spot.flagKey] = true;
+        if (capturedId === 'pier') {
+          flags.claimedHarborPierCache = true;
+        }
+        this.registry.set('storyFlags', flags);
+        this.refreshQuestHud();
+        this.persistSave(true);
+      },
+      onContinueAfterSnap: afterTerminalId ? () => this.openTerminal(afterTerminalId) : null
     });
   }
 
@@ -3565,6 +3605,7 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       beachVolleyballOverlay.isOpen ||
+      harborPhotoAlbumOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen
@@ -3612,6 +3653,7 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       beachVolleyballOverlay.isOpen ||
+      harborPhotoAlbumOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen
@@ -3657,6 +3699,7 @@ export class WorldScene extends Phaser.Scene {
       bitBotTrivia.isOpen ||
       arcadeCabinet.isOpen ||
       beachVolleyballOverlay.isOpen ||
+      harborPhotoAlbumOverlay.isOpen ||
       blueShieldCeremony.isOpen ||
       elevatorOverlay.isOpen ||
       busStopOverlay.isOpen
