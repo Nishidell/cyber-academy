@@ -66,13 +66,13 @@
         0,
         0,
         0,
-        233,
-        234,
-        234,
-        234,
-        234,
-        234,
-        234,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
         0,
         0,
         0,
@@ -80,69 +80,69 @@
         0,
         0,
         0,
-        250,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
         0,
         0,
         0,
         0,
-        233,
-        234,
-        234,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
         0,
         0,
         0,
         0,
-        250,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
         0,
         0,
         0,
         0,
-        250,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
         0,
         0,
         0,
         0,
-        250,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
-        251,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
         0,
         0,
         0,
@@ -152,8 +152,8 @@
         0,
         0,
         0,
-        251,
-        251,
+        395,
+        392,
         0,
         0,
         0,
@@ -233,13 +233,13 @@
         0,
         0,
         6,
-        290,
-        291,
-        291,
-        291,
-        291,
-        291,
-        292,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
         7,
         0,
         0,
@@ -247,20 +247,20 @@
         0,
         0,
         6,
-        307,
-        308,
-        308,
-        308,
-        308,
-        308,
-        309,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
         7,
         0,
         0,
         6,
-        290,
-        291,
-        292,
+        397,
+        397,
+        397,
         0,
         0,
         0,
@@ -272,9 +272,9 @@
         0,
         0,
         6,
-        307,
-        308,
-        309,
+        401,
+        401,
+        401,
         0,
         0,
         0,
@@ -428,10 +428,6 @@
         0,
         0,
         0,
-        600,
-        601,
-        783,
-        784,
         0,
         0,
         0,
@@ -444,8 +440,6 @@
         0,
         0,
         0,
-        799,
-        800,
         0,
         0,
         0,
@@ -455,7 +449,6 @@
         0,
         0,
         0,
-        1544,
         0,
         0,
         0,
@@ -486,23 +479,14 @@
         0,
         0,
         0,
-        1067,
-        1068,
-        1069,
         0,
         0,
         0,
         0,
         0,
         0,
-        2775,
-        2776,
-        2777,
         0,
         0,
-        1083,
-        1084,
-        1085,
         0,
         0,
         0,
@@ -511,6 +495,9 @@
         0,
         0,
         0,
+        449,
+        450,
+        451,
         0,
         0,
         0,
@@ -522,14 +509,27 @@
         0,
         0,
         0,
+        455,
+        456,
+        457,
         0,
         0,
         0,
         0,
         0,
         0,
-        723,
-        724,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -628,8 +628,6 @@
         0,
         0,
         0,
-        1167,
-        1168,
         0,
         0,
         0,
@@ -637,36 +635,15 @@
         0,
         0,
         0,
-        2584,
-        2585,
-        973,
-        974,
-        453,
-        1183,
-        1184,
         0,
         0,
         0,
         0,
-        1490,
-        1491,
         0,
-        2586,
-        2587,
-        989,
-        990,
-        469,
-        1199,
-        1200,
         0,
         0,
         0,
         0,
-        1506,
-        1507,
-        1221,
-        2588,
-        2589,
         0,
         0,
         0,
@@ -676,9 +653,6 @@
         0,
         0,
         0,
-        1522,
-        1523,
-        1237,
         0,
         0,
         0,
@@ -704,8 +678,6 @@
         0,
         0,
         0,
-        2891,
-        2892,
         0,
         0,
         0,
@@ -718,8 +690,6 @@
         0,
         0,
         0,
-        2900,
-        2901,
         0,
         0,
         0,
@@ -727,7 +697,37 @@
         0,
         0,
         0,
-        1140,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -908,7 +908,7 @@
         0,
         0,
         0,
-        1124,
+        0,
         0,
         0,
         0,
@@ -1041,22 +1041,8 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
         0,
         0,
         0,
@@ -1108,6 +1094,18 @@
         1,
         1,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
         1,
         1,
         0,
@@ -1117,7 +1115,9 @@
         0,
         0,
         0,
-        1,
+        0,
+        0,
+        0,
         1,
         1,
         1,
@@ -1179,66 +1179,564 @@
       "name": "objects",
       "objects": [
         {
-          "height": 0,
           "id": 1,
+          "name": "dorm_welcome_mat",
+          "type": "nature",
+          "x": 128,
+          "y": 159,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_mat_brown"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "dorm_window",
+          "type": "nature",
+          "x": 140,
+          "y": 47,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_post_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "dorm_bed_prop",
+          "type": "nature",
+          "x": 96,
+          "y": 94,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_dorm_bed_blue"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 40
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 30
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "dorm_pc_desk_prop",
+          "type": "nature",
+          "x": 140,
+          "y": 82,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_dorm_pc_desk"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 30
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 34
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "dorm_swivel_chair",
+          "type": "nature",
+          "x": 140,
+          "y": 92,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "dorm_wardrobe_prop",
+          "type": "nature",
+          "x": 176,
+          "y": 86,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_dorm_wardrobe"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 38
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "dorm_bookshelf_prop",
+          "type": "nature",
+          "x": 48,
+          "y": 108,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_wood_bookshelf"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 40
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "dorm_armchair_prop",
+          "type": "nature",
+          "x": 44,
+          "y": 150,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_armchair_east"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 26
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "dorm_side_table_prop",
+          "type": "nature",
+          "x": 66,
+          "y": 151,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_side_table_mug"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 9
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "dorm_plant_se",
+          "type": "nature",
+          "x": 180,
+          "y": 154,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_small_plant"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 23
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 11,
           "name": "player_spawn",
-          "point": true,
+          "type": "spawn",
+          "x": 124,
+          "y": 108,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "facing",
               "type": "string",
               "value": "right"
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 120,
-          "y": 82
+          ]
         },
         {
-          "height": 0,
-          "id": 2,
+          "id": 12,
           "name": "from_hallway",
-          "point": true,
-          "properties": [
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "up"
-            }
-          ],
-          "rotation": 0,
           "type": "spawn",
-          "visible": true,
+          "x": 128,
+          "y": 146,
           "width": 0,
-          "x": 120,
-          "y": 146
-        },
-        {
           "height": 0,
-          "id": 3,
-          "name": "from_quad",
-          "point": true,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "facing",
               "type": "string",
               "value": "up"
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 120,
-          "y": 146
+          ]
         },
         {
-          "height": 32,
-          "id": 4,
+          "id": 13,
+          "name": "from_quad",
+          "type": "spawn",
+          "x": 128,
+          "y": 146,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 14,
           "name": "bed",
+          "type": "interactable",
+          "x": 80,
+          "y": 64,
+          "width": 32,
+          "height": 32,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1250,18 +1748,18 @@
               "type": "string",
               "value": "[BED] Cozy RM 101 dorm bunk. No time for naps before the Badge Trial!"
             }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 80,
-          "y": 64
+          ]
         },
         {
-          "height": 16,
-          "id": 5,
+          "id": 15,
           "name": "desk_pc",
+          "type": "interactable",
+          "x": 122,
+          "y": 64,
+          "width": 36,
+          "height": 26,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1273,18 +1771,18 @@
               "type": "string",
               "value": "[DESK PC] Phone buzzing... Step 4 dialogue hook ready."
             }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 48,
-          "x": 112,
-          "y": 64
+          ]
         },
         {
-          "height": 16,
-          "id": 6,
+          "id": 16,
           "name": "wardrobe",
+          "type": "interactable",
+          "x": 164,
+          "y": 62,
+          "width": 26,
+          "height": 28,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1296,18 +1794,18 @@
               "type": "string",
               "value": "[WARDROBE] Customize your Cadet hairstyle, outfit, and pixel accessories!"
             }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 160,
-          "y": 64
+          ]
         },
         {
-          "height": 16,
-          "id": 7,
+          "id": 17,
           "name": "bookshelf",
+          "type": "interactable",
+          "x": 32,
+          "y": 92,
+          "width": 32,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1319,18 +1817,18 @@
               "type": "string",
               "value": "[BOOKSHELF] Networking notes, Linux cheat sheets, and old CTF writeups."
             }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 32,
-          "y": 96
+          ]
         },
         {
-          "height": 16,
-          "id": 8,
+          "id": 18,
           "name": "door_to_hallway",
+          "type": "door",
+          "x": 112,
+          "y": 160,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1347,76 +1845,6 @@
               "type": "string",
               "value": "from_mc_room"
             }
-          ],
-          "rotation": 0,
-          "type": "door",
-          "visible": true,
-          "width": 32,
-          "x": 112,
-          "y": 160
-        },
-        {
-          "id": 9,
-          "name": "col_dorm_armchair",
-          "type": "collider",
-          "x": 38,
-          "y": 138,
-          "width": 20,
-          "height": 20,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 10,
-          "name": "dorm_stool_1",
-          "type": "nature",
-          "x": 136,
-          "y": 91,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
           ]
         }
       ],
@@ -1428,7 +1856,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 11,
+  "nextobjectid": 19,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",
@@ -1448,54 +1876,28 @@
       "tilewidth": 16
     },
     {
-      "columns": 16,
+      "columns": 4,
       "firstgid": 392,
-      "image": "../tilesets/Interiors_free_16x16.png",
-      "imageheight": 1424,
-      "imagewidth": 256,
+      "image": "../tilesets/harbor_interiors_16x16.png",
+      "imageheight": 64,
+      "imagewidth": 64,
       "margin": 0,
-      "name": "interiors",
+      "name": "harbor_interiors",
       "spacing": 0,
-      "tilecount": 1424,
+      "tilecount": 16,
       "tileheight": 16,
       "tilewidth": 16
     },
     {
-      "columns": 48,
-      "firstgid": 1816,
-      "image": "../tilesets/atlas_16x.png",
-      "imageheight": 256,
-      "imagewidth": 768,
+      "columns": 8,
+      "firstgid": 408,
+      "image": "../tilesets/box2_academic_tiles_16x16.png",
+      "imageheight": 112,
+      "imagewidth": 128,
       "margin": 0,
-      "name": "atlas_16x",
+      "name": "box2_academic_tiles",
       "spacing": 0,
-      "tilecount": 768,
-      "tileheight": 16,
-      "tilewidth": 16
-    },
-    {
-      "columns": 2,
-      "firstgid": 2584,
-      "image": "../tilesets/dorm_bed.png",
-      "imageheight": 48,
-      "imagewidth": 32,
-      "margin": 0,
-      "name": "dorm_bed",
-      "spacing": 0,
-      "tilecount": 6,
-      "tileheight": 16,
-      "tilewidth": 16
-    },
-    {
-      "columns": 9,
-      "firstgid": 2590,
-      "image": "../tilesets/kitchen_more_16x16.png",
-      "imageheight": 592,
-      "imagewidth": 144,
-      "margin": 0,
-      "name": "kitchen_more",
-      "spacing": 0,
-      "tilecount": 333,
+      "tilecount": 56,
       "tileheight": 16,
       "tilewidth": 16
     }

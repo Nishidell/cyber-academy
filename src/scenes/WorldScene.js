@@ -63,8 +63,8 @@ const MAP_TITLES = {
   dorm_hallway: 'CADET DORM HALL 1F',
   campus_quad: 'CAMPUS QUAD',
   orientation_hall: 'ACADEMIC HALL 1F: ORIENTATION',
-  academic_2f: 'ACADEMIC HALL 2F: CYBER OFFICE',
-  academic_3f: 'ACADEMIC HALL 3F: DEAN COMMAND',
+  academic_2f: 'ACADEMIC HALL 2F: CYBER 101 CLASSROOM',
+  academic_3f: 'ACADEMIC HALL 3F: CRUCIBLE SUITE',
   cafe_linux_lab: 'DEPT 2: CAFE & LINUX LAB (1F)',
   cafe_2f: 'CAFE 2F: STUDY & WI-FI LAB',
   south_campus: 'SOUTH CAMPUS PLAZA',
@@ -2622,7 +2622,7 @@ export class WorldScene extends Phaser.Scene {
 
       const mika = cs.spawnTempActor({
         x: 128,
-        y: 86,
+        y: 96,
         spriteKey: crush.spriteKey,
         facing: 'right'
       });
@@ -2630,7 +2630,7 @@ export class WorldScene extends Phaser.Scene {
       await cs.wait(260);
       cs.face(mika, 'down');
       await cs.showEmote(mika, '!', '#facc15', 620);
-      await cs.walkActor(mika, [{ x: 156, y: 86 }, { x: 156, y: 108 }], 60);
+      await cs.walkActor(mika, [{ x: 128, y: 124 }], 60);
       cs.face(mika, 'down');
 
       await cs.say([
@@ -2652,7 +2652,7 @@ export class WorldScene extends Phaser.Scene {
         }
       ]);
 
-      await cs.walkActor(mika, [{ x: 178, y: 108 }, { x: 178, y: 136 }, { x: 160, y: 146 }], 68);
+      await cs.walkActor(mika, [{ x: 128, y: 168 }], 68);
       soundManager.playSfx('door');
       await cs.fadeOutActor(mika, 200);
 

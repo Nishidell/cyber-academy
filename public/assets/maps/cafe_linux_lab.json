@@ -37,6 +37,7 @@
         0,
         0,
         0,
+        423,
         0,
         0,
         0,
@@ -56,6 +57,7 @@
         0,
         0,
         0,
+        428,
         0,
         0,
         0,
@@ -64,176 +66,174 @@
         0,
         0,
         0,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
         0,
         0,
-        0,
-        131,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        166,
-        166,
-        166,
-        166,
-        166,
-        166,
-        166,
-        166,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        183,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        149,
-        183,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        0,
+        0,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        0,
+        0,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        0,
+        0,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        0,
+        0,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        0,
+        0,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        0,
+        0,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        392,
+        393,
+        394,
+        395,
+        429,
+        430,
+        429,
+        430,
+        429,
+        430,
+        429,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        393,
+        394,
         0,
         0,
         0,
@@ -258,6 +258,67 @@
     },
     {
       "data": [
+        468,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        500,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        469,
+        466,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        397,
+        423,
+        423,
+        423,
+        423,
+        423,
+        423,
+        423,
+        467,
+        466,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        401,
+        428,
+        428,
+        428,
+        428,
+        428,
+        428,
+        428,
+        467,
+        466,
         0,
         0,
         0,
@@ -276,50 +337,15 @@
         0,
         0,
         0,
+        467,
+        466,
         0,
         0,
         0,
-        6,
-        154,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        155,
-        156,
-        7,
         0,
         0,
-        6,
-        171,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        172,
-        173,
-        7,
         0,
         0,
-        6,
         0,
         0,
         0,
@@ -331,15 +357,15 @@
         0,
         0,
         0,
+        467,
+        466,
         0,
         0,
         0,
         0,
         0,
-        7,
         0,
         0,
-        6,
         0,
         0,
         0,
@@ -351,15 +377,15 @@
         0,
         0,
         0,
+        467,
+        466,
         0,
         0,
         0,
         0,
         0,
-        7,
         0,
         0,
-        6,
         0,
         0,
         0,
@@ -371,21 +397,28 @@
         0,
         0,
         0,
+        467,
+        466,
         0,
         0,
         0,
         0,
         0,
-        7,
         0,
         0,
-        6,
         0,
         0,
         0,
         0,
+        497,
         0,
         0,
+        498,
+        496,
+        496,
+        496,
+        499,
+        466,
         0,
         0,
         0,
@@ -396,16 +429,16 @@
         0,
         0,
         0,
-        7,
         0,
         0,
-        6,
         0,
         0,
         0,
         0,
         0,
         0,
+        467,
+        466,
         0,
         0,
         0,
@@ -416,16 +449,16 @@
         0,
         0,
         0,
-        7,
         0,
         0,
-        6,
         0,
         0,
         0,
         0,
         0,
         0,
+        467,
+        466,
         0,
         0,
         0,
@@ -436,68 +469,35 @@
         0,
         0,
         0,
-        7,
         0,
         0,
         0,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
         0,
         0,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
         0,
         0,
         0,
+        467,
+        470,
+        465,
+        465,
+        465,
+        465,
+        465,
+        478,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
+        479,
+        465,
+        465,
+        465,
+        465,
+        465,
+        465,
+        465,
+        465,
+        465,
+        471
       ],
       "height": 12,
       "id": 2,
@@ -535,18 +535,12 @@
         0,
         0,
         0,
-        1045,
-        1046,
         0,
         0,
         0,
-        783,
-        784,
         0,
         0,
         0,
-        778,
-        779,
         0,
         0,
         0,
@@ -555,18 +549,10 @@
         0,
         0,
         0,
-        1061,
-        1062,
-        787,
-        788,
         0,
-        799,
-        800,
         0,
         0,
         0,
-        794,
-        795,
         0,
         0,
         0,
@@ -577,8 +563,6 @@
         0,
         0,
         0,
-        803,
-        804,
         0,
         0,
         0,
@@ -615,9 +599,6 @@
         0,
         0,
         0,
-        607,
-        608,
-        609,
         0,
         0,
         0,
@@ -635,9 +616,6 @@
         0,
         0,
         0,
-        623,
-        624,
-        625,
         0,
         0,
         0,
@@ -680,8 +658,30 @@
         0,
         0,
         0,
-        723,
-        724,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -806,18 +806,10 @@
         0,
         0,
         0,
-        682,
-        683,
         0,
         0,
-        595,
-        627,
-        453,
         0,
         0,
-        1044,
-        443,
-        523,
         0,
         0,
         0,
@@ -826,18 +818,12 @@
         0,
         0,
         0,
-        698,
-        699,
         0,
         0,
         0,
         0,
-        469,
         0,
         0,
-        1060,
-        459,
-        539,
         0,
         0,
         0,
@@ -877,9 +863,6 @@
         0,
         0,
         0,
-        969,
-        970,
-        971,
         0,
         0,
         0,
@@ -897,9 +880,6 @@
         0,
         0,
         0,
-        985,
-        986,
-        987,
         0,
         0,
         0,
@@ -926,7 +906,6 @@
         0,
         0,
         0,
-        1140,
         0,
         0,
         0,
@@ -941,7 +920,28 @@
         0,
         0,
         0,
-        1140,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -1159,7 +1159,6 @@
         0,
         0,
         0,
-        1124,
         0,
         0,
         0,
@@ -1174,7 +1173,8 @@
         0,
         0,
         0,
-        1124,
+        0,
+        0,
         0,
         0,
         0,
@@ -1331,27 +1331,47 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
         0,
         0,
-        1,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         0,
         0,
         0,
         0,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
+        0,
         0,
         0,
         0,
@@ -1362,6 +1382,7 @@
         0,
         0,
         0,
+        1,
         0,
         0,
         0,
@@ -1370,13 +1391,27 @@
         0,
         1,
         1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
+        0,
         0,
         0,
         0,
         0,
         0,
+        1,
+        1,
+        0,
         0,
         0,
         0,
@@ -1387,7 +1422,11 @@
         0,
         0,
         0,
+        1,
+        0,
         0,
+        1,
+        1,
         1,
         1,
         1,
@@ -1408,8 +1447,8 @@
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         0,
@@ -1428,9 +1467,8 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         0,
@@ -1447,50 +1485,10 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
         1,
@@ -1499,6 +1497,8 @@
         1,
         1,
         1,
+        0,
+        0,
         1,
         1,
         1,
@@ -1527,47 +1527,1125 @@
       "name": "objects",
       "objects": [
         {
-          "height": 0,
           "id": 1,
-          "name": "from_quad",
-          "point": true,
-          "properties": [
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "up"
-            }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
+          "name": "cafe_glass_wall",
+          "type": "nature",
+          "x": 195,
+          "y": 112,
           "width": 0,
-          "x": 160,
-          "y": 126
-        },
-        {
           "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_glass_server_wall_v"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 4
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 98
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
           "id": 2,
+          "name": "cafe_coolers",
+          "type": "nature",
+          "x": 36,
+          "y": 70,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_drink_coolers"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 31
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "cafe_espresso_prop",
+          "type": "nature",
+          "x": 102,
+          "y": 86,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_espresso_bar"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 52
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 48
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 98
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 22
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "cafe_menu_prop",
+          "type": "nature",
+          "x": 78,
+          "y": 43,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_cafe_menu_board"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "cafe_win_prop",
+          "type": "nature",
+          "x": 120,
+          "y": 38,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_post_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "cafe_kiosk_prop",
+          "type": "nature",
+          "x": 176,
+          "y": 68,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_cafe_kiosk"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 34
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "cafe_t1",
+          "type": "nature",
+          "x": 56,
+          "y": 126,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_cafe_table_sq"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "cafe_t1_sl",
+          "type": "nature",
+          "x": 39,
+          "y": 126,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_round_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "cafe_t1_sr",
+          "type": "nature",
+          "x": 73,
+          "y": 126,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_round_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "cafe_t2",
+          "type": "nature",
+          "x": 56,
+          "y": 158,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_cafe_table_sq"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "cafe_t2_sl",
+          "type": "nature",
+          "x": 39,
+          "y": 158,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_round_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "cafe_t2_sr",
+          "type": "nature",
+          "x": 73,
+          "y": 158,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_round_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "cafe_t3",
+          "type": "nature",
+          "x": 160,
+          "y": 126,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_cafe_table_sq"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "name": "cafe_t3_sl",
+          "type": "nature",
+          "x": 143,
+          "y": 126,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_round_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "name": "cafe_t3_sr",
+          "type": "nature",
+          "x": 177,
+          "y": 126,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_round_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "cafe_welcome_mat",
+          "type": "nature",
+          "x": 128,
+          "y": 181,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_mat_brown"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "srv_rack_compute",
+          "type": "nature",
+          "x": 216,
+          "y": 70,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_server_rack_compute"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 44
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "srv_rack_patch",
+          "type": "nature",
+          "x": 240,
+          "y": 70,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_server_rack_patch"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 44
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 19,
+          "name": "srv_wall_screen",
+          "type": "nature",
+          "x": 282,
+          "y": 42,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_linux_wall_screen"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 20,
+          "name": "srv_admin_desk",
+          "type": "nature",
+          "x": 282,
+          "y": 86,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_detective_desk"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 30
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -1
+            }
+          ]
+        },
+        {
+          "id": 21,
+          "name": "srv_admin_chair",
+          "type": "nature",
+          "x": 282,
+          "y": 99,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 22
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 22,
+          "name": "prop_cafe_stairs_up",
+          "type": "nature",
+          "x": 258,
+          "y": 176,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_stairs_2_up_e"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 36
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 23,
           "name": "player_spawn",
-          "point": true,
+          "type": "spawn",
+          "x": 128,
+          "y": 156,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "facing",
               "type": "string",
               "value": "up"
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 160,
-          "y": 126
+          ]
         },
         {
-          "height": 16,
-          "id": 3,
+          "id": 24,
+          "name": "from_quad",
+          "type": "spawn",
+          "x": 128,
+          "y": 156,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "up"
+            }
+          ]
+        },
+        {
+          "id": 25,
+          "name": "from_cafe_2f",
+          "type": "spawn",
+          "x": 240,
+          "y": 154,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "left"
+            }
+          ]
+        },
+        {
+          "id": 26,
           "name": "door_to_quad",
+          "type": "door",
+          "x": 112,
+          "y": 176,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1584,228 +2662,18 @@
               "type": "string",
               "value": "from_dept2"
             }
-          ],
-          "rotation": 0,
-          "type": "door",
-          "visible": true,
-          "width": 32,
-          "x": 144,
-          "y": 144
+          ]
         },
         {
-          "height": 16,
-          "id": 4,
-          "name": "npc_kai_cafe",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "KAI"
-            },
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "npc_adam"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "right"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "KAI: Free iced latte portal on this kiosk! Just about to enter my password..."
-            }
-          ],
-          "rotation": 0,
-          "type": "npc",
-          "visible": true,
-          "width": 16,
-          "x": 112,
-          "y": 64
-        },
-        {
-          "height": 16,
-          "id": 5,
-          "name": "cafe_kiosk_pc",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "CAFE KIOSK"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[CAFE KIOSK] Suspicious free-coffee login page open in AcademyBrowser."
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 16,
-          "x": 128,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 6,
-          "name": "linux_lab_terminal",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "LINUX TERMINAL"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[LINUX LAB] TuxOS command shell connected to /opt/cafe-kiosk."
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 192,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 7,
-          "name": "cafe_menu_board",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "CAFE MENU"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[CAFE MENU] Official Portal: https://cafe.cyber-academy.local (Notice: Staff NEVER ask for your Academy password for free coffee!)"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 64,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 8,
-          "name": "tux_poster",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "TUX CLI GUIDE"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[LINUX CHEAT SHEET] ls -la shows hidden dotfiles & permissions | cat reads files | grep searches text | chmod 644 fixes 777 files!"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 224,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 9,
-          "name": "linux_server_rack",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "KIOSK SERVER"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[SERVER RACK] Hosts /opt/cafe-kiosk web services. Activity LED is blinking rapidly!"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 16,
-          "x": 176,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 10,
-          "name": "npc_prof_tuxworth",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "PROF. TUXWORTH"
-            },
-            {
-              "name": "sprite",
-              "type": "string",
-              "value": "npc_tuxworth"
-            },
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "right"
-            }
-          ],
-          "rotation": 0,
-          "type": "npc",
-          "visible": true,
-          "width": 16,
-          "x": 184,
-          "y": 86
-        },
-        {
-          "height": 0,
-          "id": 31,
-          "name": "prop_cafe_stairs_up",
-          "point": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "stairs_up"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
-            }
-          ],
-          "rotation": 0,
-          "type": "nature",
-          "visible": true,
-          "width": 0,
-          "x": 256,
-          "y": 16
-        },
-        {
-          "height": 16,
-          "id": 32,
+          "id": 27,
           "name": "stairs_to_cafe_2f",
+          "type": "door",
+          "x": 256,
+          "y": 148,
+          "width": 24,
+          "height": 26,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1822,304 +2690,183 @@
               "type": "string",
               "value": "from_1f_stairs"
             }
-          ],
-          "rotation": 0,
-          "type": "door",
-          "visible": true,
-          "width": 32,
-          "x": 256,
-          "y": 32
+          ]
         },
         {
-          "height": 0,
-          "id": 33,
-          "name": "from_cafe_2f",
-          "point": true,
+          "id": 28,
+          "name": "cafe_menu_board",
+          "type": "interactable",
+          "x": 62,
+          "y": 30,
+          "width": 32,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
           "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "CAFE MENU"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[CAFE MENU] Official Portal: https://cafe.cyber-academy.local (Notice: Staff NEVER ask for your Academy password for free coffee!)"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "name": "cafe_kiosk_pc",
+          "type": "interactable",
+          "x": 164,
+          "y": 52,
+          "width": 24,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "CAFE KIOSK"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[CAFE KIOSK] Suspicious free-coffee login page open in AcademyBrowser."
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "linux_server_rack",
+          "type": "interactable",
+          "x": 205,
+          "y": 46,
+          "width": 46,
+          "height": 26,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "KIOSK SERVER"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[SERVER RACK] Hosts /opt/cafe-kiosk web services. Activity LED is blinking rapidly!"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "tux_poster",
+          "type": "interactable",
+          "x": 270,
+          "y": 26,
+          "width": 24,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "TUX CLI GUIDE"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[LINUX CHEAT SHEET] ls -la shows hidden dotfiles & permissions | cat reads files | grep searches text | chmod 644 fixes 777 files!"
+            }
+          ]
+        },
+        {
+          "id": 32,
+          "name": "linux_lab_terminal",
+          "type": "interactable",
+          "x": 266,
+          "y": 70,
+          "width": 32,
+          "height": 26,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "LINUX TERMINAL"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[LINUX LAB] TuxOS command shell connected to /opt/cafe-kiosk."
+            }
+          ]
+        },
+        {
+          "id": 33,
+          "name": "npc_kai_cafe",
+          "type": "npc",
+          "x": 150,
+          "y": 74,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "sprite",
+              "type": "string",
+              "value": "npc_adam"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "value": "KAI"
+            },
             {
               "name": "facing",
               "type": "string",
-              "value": "down"
+              "value": "right"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "KAI: Free iced latte portal on this kiosk! Just about to enter my password..."
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 272,
-          "y": 56
+          ]
         },
         {
           "id": 34,
-          "name": "prop_cafe_table_food",
-          "type": "nature",
-          "x": 88,
+          "name": "npc_prof_tuxworth",
+          "type": "npc",
+          "x": 240,
           "y": 92,
-          "width": 32,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "table_cafe_spread"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": false
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": false
-            }
-          ]
-        },
-        {
-          "id": 35,
-          "name": "cafe_stool_1",
-          "type": "nature",
-          "x": 74,
-          "y": 119,
           "width": 16,
           "height": 16,
           "rotation": 0,
           "visible": true,
           "properties": [
             {
-              "name": "key",
+              "name": "sprite",
               "type": "string",
-              "value": "prop_stool"
+              "value": "npc_tuxworth"
             },
             {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
+              "name": "label",
+              "type": "string",
+              "value": "PROF. TUXWORTH"
             },
             {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
+              "name": "facing",
+              "type": "string",
+              "value": "right"
             }
           ]
-        },
-        {
-          "id": 36,
-          "name": "cafe_stool_2",
-          "type": "nature",
-          "x": 102,
-          "y": 119,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 37,
-          "name": "cafe_stool_3",
-          "type": "nature",
-          "x": 218,
-          "y": 117,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 38,
-          "name": "cafe_stool_4",
-          "type": "nature",
-          "x": 246,
-          "y": 117,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 39,
-          "name": "col_cafe_table_l",
-          "type": "collider",
-          "x": 66,
-          "y": 85,
-          "width": 44,
-          "height": 21,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 40,
-          "name": "col_cafe_desk_r",
-          "type": "collider",
-          "x": 210,
-          "y": 84,
-          "width": 44,
-          "height": 20,
-          "rotation": 0,
-          "visible": true
         }
       ],
       "opacity": 1,
@@ -2130,7 +2877,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 41,
+  "nextobjectid": 35,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",
@@ -2150,15 +2897,28 @@
       "tilewidth": 16
     },
     {
-      "columns": 16,
+      "columns": 4,
       "firstgid": 392,
-      "image": "../tilesets/Interiors_free_16x16.png",
-      "imageheight": 1424,
-      "imagewidth": 256,
+      "image": "../tilesets/harbor_interiors_16x16.png",
+      "imageheight": 64,
+      "imagewidth": 64,
       "margin": 0,
-      "name": "interiors",
+      "name": "harbor_interiors",
       "spacing": 0,
-      "tilecount": 1424,
+      "tilecount": 16,
+      "tileheight": 16,
+      "tilewidth": 16
+    },
+    {
+      "columns": 8,
+      "firstgid": 408,
+      "image": "../tilesets/box2_academic_tiles_16x16.png",
+      "imageheight": 208,
+      "imagewidth": 128,
+      "margin": 0,
+      "name": "box2_academic_tiles",
+      "spacing": 0,
+      "tilecount": 104,
       "tileheight": 16,
       "tilewidth": 16
     }

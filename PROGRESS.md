@@ -48,13 +48,13 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 ### Interior Maps (21)
 | Map Key | Size | Floors / Stairs | Role & Contents |
 | :--- | :--- | :--- | :--- |
-| `dorm_hallway.json` | 26x16 | 1F (leads to `dorm_room` & `campus_quad`) | Dorm corridor, lounge, vending area |
-| `dorm_room.json` | 14x13 | Personal Suite | MC's compact bedroom, Desk PC, Wardrobe, Bed (save/prologue) |
-| `orientation_hall.json` | 20x12 | 1F -> `academic_2f` | Dept 1 Identity Seal + Academic Elevator |
-| `academic_2f.json` | 20x12 | 2F <-> `orientation_hall`, `academic_3f` | Academic classrooms + Cyber 101 fundamentals |
-| `academic_3f.json` | 20x12 | 3F -> `academic_2f` | Cyber Office + Act 3 Terror Professor Crucible wing |
-| `cafe_linux_lab.json` | 20x12 | 1F -> `cafe_2f` | Dept 2 Shell Seal, Prof. Tuxworth, Cafe & Kiosk terminal |
-| `cafe_2f.json` | 20x12 | 2F -> `cafe_linux_lab` | Upper study lounge & Linux lab |
+| `dorm_hallway.json` | 26x16 | 1F (leads to `dorm_room` & `campus_quad`) | True Reverse-L cutaway, far-west oak switchback 2F stairs (no rope), single `RM 101` door (RM 102 removed), mailboxes, TV lounge, cream-tile kitchenette |
+| `dorm_room.json` | 14x13 | Personal Suite | Stepped L-shape suite, honey-oak planks, blue bed, oak PC desk + swivel chair, wardrobe, single reading-alcove rug + armchair + mug table, open south `WELCOME` exit |
+| `orientation_hall.json` | 22x12 | 1F -> `academic_2f` | Academic Hall 1F Orientation Lobby, sandstone/emerald-teal walls, NW elevator, U-shaped Admissions Desk, Welcome Shield screen, Glass Auth Showcase, welcome lounge, top-right Stair `#1` UP North |
+| `academic_2f.json` | 22x12 | 2F <-> `orientation_hall`, `academic_3f` | Private 3-zone floor: NW elevator hall, walled 12-tile Cyber 101 Classroom (chalkboard, podium, 2x2+2x2 student desks, Milo & Saki), East Stair Hall (`#4` UP West + `#7` DOWN South) |
+| `academic_3f.json` | 22x12 | 3F -> `academic_2f` | Crucible Executive Suite, dark charcoal-slate floor, walnut/slate-navy walls, NW elevator, trophy case, 2x2 telemetry grid, crimson-and-gold rug, 180-deg north-facing U-shaped Executive Desk (Prof. Vance), Stair `#6` DOWN East, solid south wall |
+| `cafe_linux_lab.json` | 20x12 | 1F -> `cafe_2f` | Cafe 70% (oak espresso bar, glass pastry case, coolers, 3 cozy tables) + private walled glass-windowed Linux Server Room (single south door, compute + patch racks, 1 admin desk, Tuxworth) + SE Stair `#2` UP East |
+| `cafe_2f.json` | 20x12 | 2F -> `cafe_linux_lab` | Study Loft (coffee vending, pastry counter, bookshelf, oak divider rail, beige sofa + study table, Tessa) + Wi-Fi Lab (chalkboard, analyzer desk, compute rack, NE router shelf, 2 center laptop desks, Ben) + SE Stair `#6` DOWN East |
 | `arcade_merch_wing.json` | 20x12 | 1F only | Dept 3 Web Seal + Retro Cyber Arcade Cabinet (3 mini-games) |
 | `ai_robotics_studio.json` | 20x12 | 1F -> `ai_studio_2f` | Dept 4 Guardrail Seal, A.D.A. core, Dr. Solis |
 | `ai_studio_2f.json` | 20x12 | 2F -> `ai_robotics_studio` | Upper robotics workspace |

@@ -179,20 +179,20 @@ export const ACADEMIC_FLOORS = [
   {
     code: '3F',
     mapKey: 'academic_3f',
-    name: "Dean's Command & Trophies",
-    desc: 'Blue Shield Hall of Fame, Network Radar & Quad View'
+    name: 'Crucible Executive Suite',
+    desc: 'Prof. Vance Command Desk, Telemetry Grid & Trophy Case'
   },
   {
     code: '2F',
     mapKey: 'academic_2f',
-    name: 'Cyber Lab & Student Office',
-    desc: 'Office Server Side-Quest, Tech Club & Study Desks'
+    name: 'Cyber 101 Classroom',
+    desc: 'Private 2F Classroom, Lab Server & Study Desks'
   },
   {
     code: '1F',
     mapKey: 'orientation_hall',
-    name: 'Orientation Hall (Dept 1)',
-    desc: 'Lobby, Event Viewer Terminal & Exit to Campus Quad'
+    name: 'Orientation Lobby (Dept 1)',
+    desc: 'Admissions Desk, Auth Showcase & Exit to Campus Quad'
   }
 ];
 

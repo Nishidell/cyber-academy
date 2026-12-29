@@ -46,6 +46,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('west_street_tiles', 'assets/tilesets/west_street_16x16.png');
     this.load.image('harbor_side_tiles', 'assets/tilesets/harbor_side_16x16.png');
     this.load.image('harbor_interiors', 'assets/tilesets/harbor_interiors_16x16.png');
+    this.load.image('box2_academic_tiles', 'assets/tilesets/box2_academic_tiles_16x16.png');
 
     // Box 2 & Box 5 LimeZu Modern Exteriors Campus Buildings
     this.load.image('campus_dorm', 'assets/buildings/campus_dorm.png');
@@ -144,6 +145,76 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_hc_nook_divider_h', 'assets/props/prop_hc_nook_divider_h.png');
     this.load.image('prop_hc_nook_divider_v', 'assets/props/prop_hc_nook_divider_v.png');
     this.load.image('prop_hc_sofa_west', 'assets/props/prop_hc_sofa_west.png');
+    // Box 2 (Campus Quad) Interiors Overhaul Props (Directional Stairs, Dorm, Academic 1F-3F, Cafe 1F-2F)
+    this.load.image('prop_hc_stairs_2_up_e', 'assets/props/prop_hc_stairs_2_up_e.png');
+    this.load.image('prop_hc_stairs_4_up_w', 'assets/props/prop_hc_stairs_4_up_w.png');
+    this.load.image('prop_hc_stairs_6_down_e', 'assets/props/prop_hc_stairs_6_down_e.png');
+    this.load.image('prop_hc_stairs_7_down_s', 'assets/props/prop_hc_stairs_7_down_s.png');
+    this.load.image('prop_hc_dorm_mailboxes', 'assets/props/prop_hc_dorm_mailboxes.png');
+    this.load.image('prop_hc_dorm_notice', 'assets/props/prop_hc_dorm_notice.png');
+    this.load.image('prop_hc_dorm_oak_divider_post', 'assets/props/prop_hc_dorm_oak_divider_post.png');
+    this.load.image('prop_hc_stairs_wood_switchback', 'assets/props/prop_hc_stairs_wood_switchback.png');
+    this.load.image('prop_hc_dorm_door_101', 'assets/props/prop_hc_dorm_door_101.png');
+    this.load.image('prop_hc_dorm_bed_blue', 'assets/props/prop_hc_dorm_bed_blue.png');
+    this.load.image('prop_hc_dorm_pc_desk', 'assets/props/prop_hc_dorm_pc_desk.png');
+    this.load.image('prop_hc_dorm_wardrobe', 'assets/props/prop_hc_dorm_wardrobe.png');
+    this.load.image('prop_hc_armchair_east', 'assets/props/prop_hc_armchair_east.png');
+    this.load.image('prop_hc_side_table_mug', 'assets/props/prop_hc_side_table_mug.png');
+    this.load.image('prop_hc_tv_console', 'assets/props/prop_hc_tv_console.png');
+    this.load.image('prop_hc_sofa_blue_e', 'assets/props/prop_hc_sofa_blue_e.png');
+    this.load.image('prop_hc_sofa_blue_w', 'assets/props/prop_hc_sofa_blue_w.png');
+    this.load.image('prop_hc_dorm_kitchen_back', 'assets/props/prop_hc_dorm_kitchen_back.png');
+    this.load.image('prop_hc_dorm_kitchen_counter', 'assets/props/prop_hc_dorm_kitchen_counter.png');
+    this.load.image('prop_hc_elevator_modern', 'assets/props/prop_hc_elevator_modern.png');
+    this.load.image('prop_hc_lobby_counter_emerald', 'assets/props/prop_hc_lobby_counter_emerald.png');
+    this.load.image('prop_hc_welcome_shield_screen', 'assets/props/prop_hc_welcome_shield_screen.png');
+    this.load.image('prop_hc_crest_banner', 'assets/props/prop_hc_crest_banner.png');
+    this.load.image('prop_hc_lobby_sofa_teal', 'assets/props/prop_hc_lobby_sofa_teal.png');
+    this.load.image('prop_hc_lobby_sofa_teal_e', 'assets/props/prop_hc_lobby_sofa_teal_e.png');
+    this.load.image('prop_hc_lobby_table', 'assets/props/prop_hc_lobby_table.png');
+    this.load.image('prop_hc_mat_teal', 'assets/props/prop_hc_mat_teal.png');
+    this.load.image('prop_hc_server_showcase_glass', 'assets/props/prop_hc_server_showcase_glass.png');
+    this.load.image('prop_hc_it_closet_glass', 'assets/props/prop_hc_it_closet_glass.png');
+    this.load.image('prop_hc_checkin_stand_e', 'assets/props/prop_hc_checkin_stand_e.png');
+    this.load.image('prop_hc_lobby_window_wide', 'assets/props/prop_hc_lobby_window_wide.png');
+    this.load.image('prop_hc_stairs_1_up_n', 'assets/props/prop_hc_stairs_1_up_n.png');
+    this.load.image('prop_hc_av_patch_cabinet', 'assets/props/prop_hc_av_patch_cabinet.png');
+    this.load.image('prop_hc_telemetry_grid_3f', 'assets/props/prop_hc_telemetry_grid_3f.png');
+    this.load.image('prop_hc_classroom_podium', 'assets/props/prop_hc_classroom_podium.png');
+    this.load.image('prop_hc_chalkboard_green', 'assets/props/prop_hc_chalkboard_green.png');
+    this.load.image('prop_hc_student_desk_laptop', 'assets/props/prop_hc_student_desk_laptop.png');
+    this.load.image('prop_hc_student_desk_book', 'assets/props/prop_hc_student_desk_book.png');
+    this.load.image('prop_hc_wood_chair_n', 'assets/props/prop_hc_wood_chair_n.png');
+    this.load.image('prop_hc_2f_sign', 'assets/props/prop_hc_2f_sign.png');
+    this.load.image('prop_hc_exec_desk_walnut_north', 'assets/props/prop_hc_exec_desk_walnut_north.png');
+    this.load.image('prop_hc_trial_desk_walnut', 'assets/props/prop_hc_trial_desk_walnut.png');
+    this.load.image('prop_hc_walnut_bookshelf_e', 'assets/props/prop_hc_walnut_bookshelf_e.png');
+    this.load.image('prop_hc_walnut_bookshelf_w', 'assets/props/prop_hc_walnut_bookshelf_w.png');
+    this.load.image('prop_hc_trophy_case_walnut', 'assets/props/prop_hc_trophy_case_walnut.png');
+    this.load.image('prop_hc_steel_archive_cab', 'assets/props/prop_hc_steel_archive_cab.png');
+    this.load.image('prop_hc_world_map', 'assets/props/prop_hc_world_map.png');
+    this.load.image('prop_hc_ficus_tree', 'assets/props/prop_hc_ficus_tree.png');
+    this.load.image('prop_hc_small_plant', 'assets/props/prop_hc_small_plant.png');
+    this.load.image('prop_hc_palm_plant', 'assets/props/prop_hc_palm_plant.png');
+    this.load.image('prop_hc_wood_bookshelf', 'assets/props/prop_hc_wood_bookshelf.png');
+    this.load.image('prop_hc_drink_coolers', 'assets/props/prop_hc_drink_coolers.png');
+    this.load.image('prop_hc_espresso_bar', 'assets/props/prop_hc_espresso_bar.png');
+    this.load.image('prop_hc_cafe_menu_board', 'assets/props/prop_hc_cafe_menu_board.png');
+    this.load.image('prop_hc_cafe_kiosk', 'assets/props/prop_hc_cafe_kiosk.png');
+    this.load.image('prop_hc_cafe_table_sq', 'assets/props/prop_hc_cafe_table_sq.png');
+    this.load.image('prop_hc_glass_server_wall_v', 'assets/props/prop_hc_glass_server_wall_v.png');
+    this.load.image('prop_hc_server_rack_compute', 'assets/props/prop_hc_server_rack_compute.png');
+    this.load.image('prop_hc_server_rack_patch', 'assets/props/prop_hc_server_rack_patch.png');
+    this.load.image('prop_hc_linux_wall_screen', 'assets/props/prop_hc_linux_wall_screen.png');
+    this.load.image('prop_hc_wifi_chalkboard', 'assets/props/prop_hc_wifi_chalkboard.png');
+    this.load.image('prop_hc_wifi_analyzer_desk', 'assets/props/prop_hc_wifi_analyzer_desk.png');
+    this.load.image('prop_hc_router_shelf', 'assets/props/prop_hc_router_shelf.png');
+    this.load.image('prop_hc_wifi_test_cabinet', 'assets/props/prop_hc_wifi_test_cabinet.png');
+    this.load.image('prop_hc_wifi_laptop_desk', 'assets/props/prop_hc_wifi_laptop_desk.png');
+    this.load.image('prop_hc_pastry_counter_v', 'assets/props/prop_hc_pastry_counter_v.png');
+    this.load.image('prop_hc_sofa_beige_e', 'assets/props/prop_hc_sofa_beige_e.png');
+    this.load.image('prop_hc_study_table_books', 'assets/props/prop_hc_study_table_books.png');
+    this.load.image('prop_hc_oak_divider_rail', 'assets/props/prop_hc_oak_divider_rail.png');
     this.load.spritesheet('prop_harbor_buoy_line', 'assets/props/prop_harbor_buoy_line.png', {
       frameWidth: 16,
       frameHeight: 16
