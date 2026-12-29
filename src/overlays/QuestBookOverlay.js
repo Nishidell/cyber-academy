@@ -695,33 +695,33 @@ class QuestBookOverlay {
       },
       {
         act: 'ACT 1: FRESHMAN BOOTCAMP',
-        title: 'Cyber 101-A: Passwords, MFA & Least Privilege',
-        loc: 'Cadet Dorm #04 (Desk PC)',
-        desc: 'Build a strong passphrase and sort Guest Pass vs. Master Key permissions.',
-        done: Boolean(flags.cleared101A || flags.skippedBootcamp || seals.length > 0),
-        active: Boolean(flags.metDeanVera && !bootcampDone && !flags.cleared101A)
-      },
-      {
-        act: 'ACT 1: FRESHMAN BOOTCAMP',
-        title: 'Cyber 101-B: CIA Triad, Scams & Public Wi-Fi',
-        loc: 'Academic Hall 2F (Study Desk)',
-        desc: 'Master the 3 CIA shields and spot Phishing, Smishing, Vishing, & unsafe Wi-Fi.',
+        title: 'Cyber 101-1: Ethics, Devices, CIA Triad & Scams',
+        loc: 'Academic Hall 2F (Cyber 101 Classroom)',
+        desc: 'Learn the Academy Charter, Devices/IoT, the 3 CIA shields, and everyday scam & Wi-Fi traps.',
         done: Boolean(flags.cleared101B || flags.skippedBootcamp || seals.length > 0),
-        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101A && !flags.cleared101B)
+        active: Boolean(flags.metDeanVera && !bootcampDone && !flags.cleared101B)
       },
       {
         act: 'ACT 1: FRESHMAN BOOTCAMP',
-        title: 'Cyber 101-C: How the Internet Works (Ports)',
-        loc: 'Academic Hall 2F (Port Whiteboard)',
-        desc: 'Match IP, MAC, DNS, HTTPS, and route visitors to Ports 22, 53, 80, and 443.',
+        title: 'Cyber 101-2: 4 IAM Pillars, Passwords & MFA',
+        loc: 'Academic Hall 2F (Cyber 101 Classroom)',
+        desc: 'Sort the 4 IAM pillars, build a strong passphrase + 2FA, and assign RBAC Least Privilege.',
+        done: Boolean(flags.cleared101A || flags.skippedBootcamp || seals.length > 0),
+        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101B && !flags.cleared101A)
+      },
+      {
+        act: 'ACT 1: FRESHMAN BOOTCAMP',
+        title: 'Cyber 101-3: Internet Map, 4-Layer Stack & Ports',
+        loc: 'Academic Hall 2F (Cyber 101 Classroom)',
+        desc: 'Match IP/MAC/DNS/HTTPS, Private LAN IPs, TCP/UDP, Firewalls, and Ports 22, 53, 80, and 443.',
         done: Boolean(flags.cleared101C || flags.skippedBootcamp || seals.length > 0),
-        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101B && !flags.cleared101C)
+        active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101A && !flags.cleared101C)
       },
       {
         act: 'ACT 1: FRESHMAN BOOTCAMP',
-        title: 'Cyber 101-D: Malware Zoo & 3-Box Decoder',
-        loc: 'Academic Hall 3F (Radar Console)',
-        desc: 'Classify 5 malware specimens and sort Encoding vs. Hashing vs. Encryption.',
+        title: 'Cyber 101-4: Malware Zoo, Recovery & Decoder',
+        loc: 'Academic Hall 2F (Cyber 101 Classroom)',
+        desc: 'Classify 5 malware specimens, offline backups, and Encoding (Base64/32) vs. Hashing vs. Encryption.',
         done: Boolean(flags.cleared101D || flags.skippedBootcamp || seals.length > 0),
         active: Boolean(flags.metDeanVera && !bootcampDone && flags.cleared101C && !flags.cleared101D)
       },

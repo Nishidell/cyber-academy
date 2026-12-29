@@ -48,41 +48,41 @@ import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
 
 const MODE_META = {
-  cyber101_access: {
-    title: 'Cyber 101-A // Passwords, MFA & Least Privilege',
-    chin: 'FRESHMAN BOOTCAMP // DORM DESK PC',
-    sealId: null,
-    flagKey: CYBER101_A_DATA.flagKey,
-    isBootcamp: true,
-    victoryMsg:
-      'Cyber 101-A Complete (1/4)! Passphrases, MFA, & Least Privilege unlocked in your Field Guide. Next: Enter Academic Hall 1F -> take Stairs (top-right) or Elevator (top-left) to 2F -> Study Desk for Cyber 101-B!'
-  },
   cyber101_threats: {
-    title: 'Cyber 101-B // CIA Triad, Scams & Public Wi-Fi',
-    chin: 'FRESHMAN BOOTCAMP // ACADEMIC HALL 2F',
+    title: 'Cyber 101-1 // Ethics, Devices, CIA Triad & Scams',
+    chin: 'ACT 1 CLASSROOM // ACADEMIC 2F LEFT DESKS',
     sealId: null,
     flagKey: CYBER101_B_DATA.flagKey,
     isBootcamp: true,
     victoryMsg:
-      'Cyber 101-B Stamp earned! CIA Triad, Scam Spotting, & Public Wi-Fi Safety unlocked in your Field Guide. Walk across Academic 2F to the Port Whiteboard for Cyber 101-C!'
+      'Cyber 101-1 Complete (1/4)! Ethics, Devices/IoT, CIA Triad, Scams, & Public Wi-Fi Safety unlocked in your Field Guide. Next: Walk right across Academic Hall 2F Classroom to the Right Study Desks for Cyber 101-2 (4 IAM Pillars, Passwords & MFA)!'
+  },
+  cyber101_access: {
+    title: 'Cyber 101-2 // 4 IAM Pillars, Passwords, MFA & RBAC',
+    chin: 'ACT 1 CLASSROOM // ACADEMIC 2F RIGHT DESKS',
+    sealId: null,
+    flagKey: CYBER101_A_DATA.flagKey,
+    isBootcamp: true,
+    victoryMsg:
+      'Cyber 101-2 Complete (2/4)! 4 IAM Pillars, RBAC, Passphrases, MFA, & Least Privilege unlocked in your Field Guide. Next: Walk up to the center Academic 2F Chalkboard for Cyber 101-3 (Internet Map, Stack & Ports)!'
   },
   cyber101_network: {
-    title: 'Cyber 101-C // How the Internet Works (IP, MAC, DNS & Ports)',
-    chin: 'FRESHMAN BOOTCAMP // ACADEMIC 2F WHITEBOARD',
+    title: 'Cyber 101-3 // Internet Map, 4-Layer Stack & Ports',
+    chin: 'ACT 1 CLASSROOM // ACADEMIC 2F CHALKBOARD',
     sealId: null,
     flagKey: CYBER101_C_DATA.flagKey,
     isBootcamp: true,
     victoryMsg:
-      'Cyber 101-C Stamp earned! IP/MAC, DNS, HTTPS, & the Big 4 Ports unlocked in your Field Guide. Take the stairs/elevator up to Academic Hall 3F Radar Console for Cyber 101-D!'
+      'Cyber 101-3 Complete (3/4)! Client-Server, Private/Public IPs, 4-Layer Stack, Firewall, & Ports unlocked in your Field Guide. Next: Open the Locked AV Patch Cabinet (lower-right of Academic 2F Classroom) for Cyber 101-4!'
   },
   cyber101_malware_crypto: {
-    title: 'Cyber 101-D // Malware Zoo & 3-Box Decoder',
-    chin: 'FRESHMAN BOOTCAMP // ACADEMIC 3F RADAR',
+    title: 'Cyber 101-4 // Malware Zoo, Recovery & 3-Box Decoder',
+    chin: 'ACT 1 CLASSROOM // ACADEMIC 2F PATCH CABINET',
     sealId: null,
     flagKey: CYBER101_D_DATA.flagKey,
     isBootcamp: true,
     victoryMsg:
-      'FRESHMAN ROOKIE PASS EARNED! Malware Zoo & Encoding/Hashing/Encryption unlocked in your Field Guide! Close the monitor to kick off Act 2: The Badge Trial!'
+      'FRESHMAN ROOKIE PASS EARNED! Malware Zoo, Recovery, & Encoding/Hashing/Encryption unlocked in your Field Guide! Close the monitor to kick off Act 2: The Badge Trial!'
   },
   dept1_terminal: {
     title: 'AcademyOS // Orientation Event Viewer',
@@ -1350,7 +1350,7 @@ const TERMINAL_CSS = `
 }
 .les-badge {
   display: inline-block;
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 900;
   color: #020617;
   background: #facc15;
@@ -1359,16 +1359,16 @@ const TERMINAL_CSS = `
   margin-bottom: 6px;
 }
 .les-title {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 900;
   color: #f8fafc;
   margin-bottom: 6px;
 }
 .les-analogy {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
-  line-height: 1.48;
+  line-height: 1.5;
   color: #ffffff;
   margin-bottom: 8px;
 }
@@ -1380,8 +1380,8 @@ const TERMINAL_CSS = `
   color: #7dd3fc;
   font-family: var(--font-code);
   font-variant-numeric: slashed-zero tabular-nums;
-  font-size: 11px;
-  line-height: 1.5;
+  font-size: 12.5px;
+  line-height: 1.52;
   white-space: pre-wrap;
   margin-bottom: 8px;
 }
@@ -1389,7 +1389,7 @@ const TERMINAL_CSS = `
   font-family: var(--font-body);
   color: #4ade80;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13.5px;
   line-height: 1.42;
 }
 .les-nav {
@@ -1549,10 +1549,10 @@ const TERMINAL_CSS = `
 .arc-btn {
   flex: 1;
   font-family: var(--font-pixel);
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 900;
   border-radius: 6px;
-  padding: 9px 8px;
+  padding: 9px 12px;
   cursor: pointer;
   border: 2px solid transparent;
 }
@@ -1586,7 +1586,7 @@ const TERMINAL_CSS = `
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 900;
   color: #38bdf8;
   margin-bottom: 5px;
@@ -1650,16 +1650,16 @@ const TERMINAL_CSS = `
 .mg-ticket-sum {
   font-family: var(--font-body);
   font-weight: 700;
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.42;
   color: #f8fafc;
   margin-bottom: 4px;
 }
 .mg-ticket-det {
   font-family: var(--font-body);
   color: #f1f5f9;
-  font-size: 12px;
-  line-height: 1.44;
+  font-size: 13px;
+  line-height: 1.46;
 }
 .mg-stamp-row {
   display: grid;
@@ -1773,7 +1773,7 @@ const TERMINAL_CSS = `
   width: 100%;
   text-align: left;
   font-family: var(--font-pixel);
-  font-size: 10.5px;
+  font-size: 12px;
   color: #ffffff;
   background: #0c1729;
   border: 1px dashed #475569;
@@ -1789,7 +1789,7 @@ const TERMINAL_CSS = `
   background: #030813;
   font-family: var(--font-code);
   font-variant-numeric: slashed-zero tabular-nums;
-  font-size: 10.5px;
+  font-size: 12px;
 }
 .mg-scan-btn.is-caught {
   border-style: solid;
@@ -2393,13 +2393,13 @@ const TERMINAL_CSS = `
 .term-submit-btn {
   flex: 1;
   font-family: var(--font-pixel);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   color: #060d19;
   background: #4ade80;
   border: 2px solid #060d19;
   border-radius: 7px;
-  padding: 8px 12px;
+  padding: 9px 12px;
   cursor: pointer;
   box-shadow: 0 2px 0 0 #060d19;
 }
@@ -2762,11 +2762,11 @@ const TERMINAL_CSS = `
   background: #0d1d36;
   border: 1.5px solid #38bdf8;
   border-radius: 6px;
-  padding: 5px 9px;
+  padding: 6px 9px;
   margin-bottom: 5px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: #e0f2fe;
-  line-height: 1.34;
+  line-height: 1.42;
 }
 .mg-rwx-legend {
   display: flex;
@@ -3353,14 +3353,14 @@ const TERMINAL_CSS = `
   }
   .term-body {
     padding: 5px 8px;
-    font-size: 11px;
+    font-size: 12px;
   }
   .term-body.is-play-mode {
     overflow-y: auto;
     overflow-x: hidden;
   }
   .mg-stage-bar {
-    font-size: 9px;
+    font-size: 10.5px;
     margin-bottom: 3px;
     flex-shrink: 0;
   }
@@ -3418,16 +3418,16 @@ const TERMINAL_CSS = `
     padding: 1px 6px;
   }
   .mg-ticket-sum {
-    font-size: 10.5px !important;
+    font-size: 12px !important;
     margin-bottom: 2px;
   }
   .mg-ticket-det {
-    font-size: 9.5px;
+    font-size: 11px;
   }
   .term-banner {
     padding: 4px 8px;
     margin-bottom: 4px;
-    font-size: 9.5px;
+    font-size: 11px;
   }
   .mg-subtabs,
   .term-filters {
@@ -3438,8 +3438,8 @@ const TERMINAL_CSS = `
     gap: 3.5px;
   }
   .mg-scan-btn {
-    padding: 4.5px 8px;
-    font-size: 9.5px;
+    padding: 5px 8px;
+    font-size: 11px;
   }
   .mg-guards-grid {
     gap: 4px;
@@ -3515,7 +3515,7 @@ const TERMINAL_CSS = `
     padding: 4px 7px;
   }
   .mg-chef-val {
-    font-size: 10px;
+    font-size: 11.5px;
   }
   .mg-step-btn {
     width: 24px;
@@ -3527,17 +3527,17 @@ const TERMINAL_CSS = `
   }
   .arc-btn,
   .term-submit-btn {
-    padding: 6px 8px;
-    font-size: 9.5px;
+    padding: 7px 10px;
+    font-size: 11px;
   }
   .les-card {
     padding: 7px 9px;
     margin-bottom: 4px;
   }
-  .les-title { font-size: 11.5px; margin-bottom: 3px; }
-  .les-analogy { font-size: 10px; margin-bottom: 5px; }
-  .les-visual { padding: 5px 8px; font-size: 9.5px; margin-bottom: 5px; }
-  .les-takeaway { font-size: 9.5px; }
+  .les-title { font-size: 13px; margin-bottom: 3px; }
+  .les-analogy { font-size: 12px; margin-bottom: 5px; }
+  .les-visual { padding: 5px 8px; font-size: 11px; margin-bottom: 5px; }
+  .les-takeaway { font-size: 11.5px; }
   .mg-end-card {
     padding: 10px 12px;
   }
@@ -3556,7 +3556,7 @@ const TERMINAL_CSS = `
   .mg-roster-meta { font-size: 8.5px; }
   .mg-callout-ok { padding: 4px 7px; font-size: 9px; margin-bottom: 3px; }
   .mg-task-prompt { padding: 4px 7px; margin-bottom: 3px; font-size: 9.5px; }
-  .mg-vault-policy { padding: 3.5px 7px; margin-bottom: 3px; font-size: 8.8px; }
+  .mg-vault-policy { padding: 4px 7px; margin-bottom: 3px; font-size: 10.5px; }
   .mg-rwx-legend { padding: 2.5px 6px; margin-bottom: 3px; font-size: 8px; }
   .mg-vault-sum { font-size: 7.5px; }
   .phish-form-card { padding: 4px 7px; gap: 4px; }
@@ -3578,8 +3578,8 @@ const TERMINAL_CSS = `
   .soc-card-list { gap: 4px; }
   .soc-ev-card { padding: 3.5px 7px; gap: 1px; }
   .soc-ev-code { font-size: 7.2px; }
-  .soc-ev-title { font-size: 9px; }
-  .soc-ev-sub { font-size: 8px; }
+  .soc-ev-title { font-size: 10.5px; }
+  .soc-ev-sub { font-size: 9.5px; }
   .soc-board-status { padding: 4px 6px; font-size: 9px; }
   .soc-finding-card { padding: 5px 7px; gap: 6px; }
   .soc-finding-title { font-size: 9px; }

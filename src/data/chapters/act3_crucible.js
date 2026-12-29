@@ -17,7 +17,7 @@ export const ACT3_OSI_DATA = {
       name: 'APPLICATION',
       color: '#f472b6',
       shellLabel: 'APP DATA',
-      prompt: 'Floor 7 (Top): The Cafe tablet creates an HTTPS drink order ("GET /matcha"). Which layer handles user apps & protocols?',
+      prompt: 'Floor 7 (Top): The Cafe tablet sends an HTTPS order ("GET /matcha"), just like Dept 3\'s web API & Dept 5\'s DNS queries. Which layer handles user apps & protocols?',
       correctId: 'l7_app',
       options: [
         { id: 'l7_app', label: 'HTTPS / App Request' },
@@ -34,7 +34,7 @@ export const ACT3_OSI_DATA = {
       name: 'PRESENTATION',
       color: '#c084fc',
       shellLabel: 'TLS / JSON',
-      prompt: 'Floor 6: Before leaving the device, the order must be formatted (JSON) and scrambled with TLS encryption. Pick the Floor 6 module!',
+      prompt: 'Floor 6: Format data (JSON or Base64 from Dept 5) and wrap it with TLS encryption before it leaves. Pick the Floor 6 module!',
       correctId: 'l6_tls',
       options: [
         { id: 'l6_tls', label: 'TLS Encrypt & JSON Format' },
@@ -51,7 +51,7 @@ export const ACT3_OSI_DATA = {
       name: 'SESSION',
       color: '#818cf8',
       shellLabel: 'SESSION ID',
-      prompt: 'Floor 5: The Cafe tablet needs to open, keep alive, and cleanly close its conversation with the server. Snap the Floor 5 module!',
+      prompt: 'Floor 5: Track Dept 3-style session cookies, open the dialogue, keep it alive, and close it cleanly. Snap the Floor 5 module!',
       correctId: 'l5_sess',
       options: [
         { id: 'l5_sess', label: 'Session Handshake & Keep-Alive' },
@@ -68,7 +68,7 @@ export const ACT3_OSI_DATA = {
       name: 'TRANSPORT',
       color: '#38bdf8',
       shellLabel: 'TCP :443',
-      prompt: 'Floor 4: Split the order into numbered segments with delivery receipts and stamp Destination Port 443. Which module belongs here?',
+      prompt: 'Floor 4: Split data into numbered segments and stamp TCP/UDP Ports (like 22 SSH, 53 DNS, or 443 HTTPS). Which module belongs here?',
       correctId: 'l4_tcp',
       options: [
         { id: 'l4_tcp', label: 'TCP Segments + Port 443' },
@@ -85,7 +85,7 @@ export const ACT3_OSI_DATA = {
       name: 'NETWORK',
       color: '#34d399',
       shellLabel: 'IP PACKET',
-      prompt: 'Floor 3: Stamp Source IP (10.2.4.18) and Destination IP (10.5.0.44) so campus routers pick the best path across buildings!',
+      prompt: 'Floor 3: Stamp Source IP (10.2.4.18) and Destination IP (like Dept 2\'s rogue 192.168.55.99 check) so routers pick the best path across subnets!',
       correctId: 'l3_ip',
       options: [
         { id: 'l3_ip', label: 'IP Packet & Router Path' },
@@ -102,7 +102,7 @@ export const ACT3_OSI_DATA = {
       name: 'DATA LINK',
       color: '#fbbf24',
       shellLabel: 'MAC FRAME',
-      prompt: 'Floor 2: Wrap the packet into a Frame with hardware MAC addresses so the Cafe 2F Switch hops it cleanly to the next port!',
+      prompt: 'Floor 2: Wrap the packet in a Frame with hardware MAC addresses (like Dept 6\'s AA:42:7C) so the local Switch delivers it on the LAN!',
       correctId: 'l2_mac',
       options: [
         { id: 'l2_mac', label: 'Ethernet Frame + MAC Addr' },
@@ -146,7 +146,7 @@ export const ACT3_OSI_DATA = {
       id: 'fault_l2',
       layer: 2,
       title: 'SWITCH MAC PORT LOCKOUT',
-      symptom: 'A new study laptop plugs into the Cafe 2F wall jack, but the local Switch drops its Ethernet frames because port-security only allows an old MAC address.',
+      symptom: 'A new study laptop plugs into the Cafe 2F wall jack, but the local Switch drops its Ethernet frames because port-security only permits an old MAC address (like Dept 6\'s AA:42:7C).',
       clue: 'Local LAN switches, Ethernet frames, and burned-in MAC addresses.',
       okMsg: 'Correct: L2 Data Link! Switches forward or filter local Ethernet frames using hardware MAC addresses.',
       wrongHint: 'Switches and hardware MAC addresses operate one floor above cables, at L2 Data Link!'
@@ -173,20 +173,39 @@ export const ACT3_OSI_DATA = {
       id: 'fault_l6',
       layer: 6,
       title: 'BROKEN TLS CIPHER & ENCODING',
-      symptom: 'TCP Port 443 connects fine, but the browser aborts with ERR_SSL_VERSION_OR_CIPHER_MISMATCH because the server offers an outdated encryption cipher.',
+      symptom: 'TCP Port 443 connects fine, but the browser aborts with ERR_SSL_VERSION_OR_CIPHER_MISMATCH and fails to translate Base64/JSON payloads cleanly.',
       clue: 'TLS encryption/decryption, compression, and data format translation.',
-      okMsg: 'Correct: L6 Presentation! TLS encryption negotiation and format translation live at Floor 6.',
+      okMsg: 'Correct: L6 Presentation! TLS encryption negotiation and encoding translation (Base64/JSON) live at Floor 6.',
       wrongHint: 'Encryption cipher negotiation (TLS/SSL) and encoding translation belong to L6 Presentation!'
+    },
+    {
+      id: 'fault_l5_session',
+      layer: 5,
+      title: 'EXPIRED MERCH SESSION TOKEN',
+      symptom: 'During Dept 3 Merch checkout, TCP and TLS stay connected, yet the active conversation keep-alive drops and resets the user\'s logged-in session state.',
+      clue: 'Opening, maintaining keep-alive state, and closing active sessions.',
+      okMsg: 'Correct: L5 Session! Session dialogues and keep-alive checkpoints live between Transport (L4) and Presentation (L6).',
+      wrongHint: 'If TCP and TLS are healthy but the active dialogue/session keep-alive fails, check L5 Session!'
+    },
+    {
+      id: 'fault_l7_dns',
+      layer: 7,
+      title: 'DNS TUNNEL & HTTP PAYLOAD',
+      symptom: 'Dept 5 caught "U0hJ.exfil.lab" DNS queries and Dept 3 caught unauthorized "/dev-vouchers" HTTP API requests. Which layer hosts user protocols like DNS & HTTP?',
+      clue: 'User-facing network protocols (HTTP, HTTPS, DNS, SSH).',
+      okMsg: 'Correct: L7 Application! HTTP APIs and DNS queries live right at the top floor (L7 Application).',
+      wrongHint: 'User-facing protocols such as HTTP, HTTPS, and DNS operate at the very top: L7 Application!'
     }
   ],
   guideCard: {
     id: 'card_act3_osi',
-    title: 'Act 3 Trial 1: OSI 7-Layer Model & Fiber L1',
+    title: 'Act 3 Trial 1: Full 7-Layer OSI & Act 2 Map',
     bullets: [
-      '7 Layers (Bottom to Top): 1 Physical (Bits/Cable) -> 2 Data Link (MAC/Switch) -> 3 Network (IP/Router) -> 4 Transport (TCP/UDP/Ports) -> 5 Session -> 6 Presentation (TLS/Format) -> 7 Application (HTTPS/DNS).',
+      'Act 1 4-Layer -> Full 7-Layer OSI: Act 1 Application splits into L7 App + L6 Presentation + L5 Session; Link splits into L2 Data Link + L1 Physical.',
       'Easy Mnemonic (L1 -> L7): "Please Do Not Throw Sausage Pizza Away" (Physical, Data Link, Network, Transport, Session, Presentation, Application).',
-      'Encapsulation Order (Sending L7 -> L1): Data -> Segment (L4) -> Packet (L3) -> Frame (L2) -> Bits (L1). Receiving peels them back up L1 -> L7!',
-      'Layer 1 Fiber Security & Troubleshooting: Bending fiber leaks light (causing sudden dBm drops on an optical meter). Troubleshoot bottom-up from L1 cable before blaming apps!'
+      'Encapsulation Order (L7 -> L1): Data -> Segment (L4) -> Packet (L3) -> Frame (L2) -> Bits (L1). Receiving peels them back up L1 -> L7!',
+      'Act 2 Artifact Map: MAC AA:42:7C (L2) | IP 192.168.55.99 (L3) | Ports 22/53/443 (L4) | Session cookies (L5) | TLS & Base64 (L6) | HTTP & DNS (L7).',
+      'Layer 1 Fiber & Bottom-Up Rule: Bending fiber drops optical dBm power. Troubleshoot from L1 cables upward before blaming apps!'
     ]
   }
 };
@@ -204,6 +223,7 @@ export const ACT3_FIREWALL_DATA = {
       src: '10.2.8.14',
       label: 'HTTPS :443',
       stateTag: 'NEW TLS',
+      osiTag: 'L3/L4 + L7 HTTPS',
       detail: 'Encrypted student login headed to the internal Campus Grade Portal.',
       answer: 'campus',
       okMsg: 'Routed to CAMPUS LAN! Encrypted HTTPS (:443) for internal portals is allowed.',
@@ -214,16 +234,18 @@ export const ACT3_FIREWALL_DATA = {
       src: '198.51.100.7',
       label: 'TCP :443',
       stateTag: 'ESTABLISHED',
-      detail: 'Return reply packet carrying a valid Stateful Handstamp from a student\'s outbound request.',
+      osiTag: 'L5 CIRCUIT / PAT',
+      detail: 'Return reply matched via PAT source-port translation and a valid Stateful Handstamp from an outbound campus request.',
       answer: 'campus',
-      okMsg: 'Stateful pass to CAMPUS LAN! The Firewall State Table matched its outbound return handstamp.',
-      wrongHint: 'Notice the ESTABLISHED state handstamp! Stateful firewalls pass verified replies back to CAMPUS LAN!'
+      okMsg: 'Stateful pass to CAMPUS LAN! PAT mapped the shared public IP & source port straight back to the requesting student!',
+      wrongHint: 'Notice the ESTABLISHED state handstamp & PAT mapping! Route verified replies back to CAMPUS LAN!'
     },
     {
       id: 'pkt_dmz_http',
       src: '203.0.113.41',
       label: 'HTTP :80',
       stateTag: 'PUBLIC WEB',
+      osiTag: 'L7 PUBLIC WEB (DMZ)',
       detail: 'Outside visitor requesting the public Grand Showcase event schedule banner.',
       answer: 'dmz',
       okMsg: 'Isolated in DMZ! Public-facing guest web servers stay in the DMZ buffer zone, never internal LAN.',
@@ -233,7 +255,8 @@ export const ACT3_FIREWALL_DATA = {
       id: 'pkt_dmz_kiosk',
       src: '192.0.2.88',
       label: 'HTTPS :443',
-      stateTag: 'PUBLIC KIOSK',
+      stateTag: 'PUB KIOSK',
+      osiTag: 'L7 VISITOR KIOSK (DMZ)',
       detail: 'Guest web browser viewing the public Campus Visitor Map portal.',
       answer: 'dmz',
       okMsg: 'Isolated in DMZ! Keeping public visitor portals inside the DMZ protects internal student databases.',
@@ -244,6 +267,7 @@ export const ACT3_FIREWALL_DATA = {
       src: '203.0.113.99',
       label: 'SSH :22',
       stateTag: 'UNSOLICITED',
+      osiTag: 'L3/L4 PACKET FILTER',
       detail: 'Unknown external IP attempting direct root SSH login from the open Internet!',
       answer: 'drop',
       okMsg: 'DROPPED! Never expose raw inbound SSH (:22) directly to the open Internet!',
@@ -254,10 +278,22 @@ export const ACT3_FIREWALL_DATA = {
       src: '198.51.100.66',
       label: 'TELNET :23',
       stateTag: 'PLAINTEXT',
+      osiTag: 'L3/L4 PACKET FILTER',
       detail: 'Legacy unencrypted Telnet probe scanning campus admin routers.',
       answer: 'drop',
       okMsg: 'DROPPED! Telnet (:23) sends passwords in plaintext and should always be blocked.',
       wrongHint: 'Telnet (:23) is insecure plaintext remote access. Route it straight to DROP SHIELD!'
+    },
+    {
+      id: 'pkt_waf_sqli',
+      src: '203.0.113.55',
+      label: 'WAF :443',
+      stateTag: 'L7 SQLI!',
+      osiTag: 'L7 APP FIREWALL (WAF)',
+      detail: 'HTTPS request to /api/search carrying "\' OR \'1\'=\'1" SQL injection inside the payload! Only an L7 WAF catches this.',
+      answer: 'drop',
+      okMsg: 'DROPPED by L7 WAF! Packet filters only see Port 443, so an Application Firewall (WAF) inspects HTTP payloads to catch SQLi/IDOR!',
+      wrongHint: 'Port 443 looks normal at L4, but the HTTP payload contains SQL injection! Route L7 WAF alerts straight to DROP SHIELD!'
     }
   ],
   // Stage 2 (First-Match Rule-Order Laser Debugger): 2 interactive rule-ordering puzzles
@@ -267,10 +303,10 @@ export const ACT3_FIREWALL_DATA = {
       title: 'PUZZLE 1 / 2: SHADOWED DENY RULE',
       goal: 'Attacker IP 203.0.113.99 is slipping into Port 443 because ALLOW ANY sits above DENY! Reorder rules (First-Match Wins!) so specific DENY runs BEFORE broad ALLOW, and DEFAULT DENY stays at the bottom!',
       initialRules: [
-        { id: 'r_allow_443', action: 'ALLOW', text: 'ANY -> HTTPS :443 (Web)', kind: 'allow' },
-        { id: 'r_deny_bot', action: 'DENY', text: '203.0.113.99 -> ANY (Bot IP)', kind: 'deny' },
-        { id: 'r_allow_est', action: 'ALLOW', text: 'ESTABLISHED Replies (Stateful)', kind: 'allow' },
-        { id: 'r_def_deny', action: 'DENY', text: 'DEFAULT DENY ALL (Catch-All)', kind: 'default' }
+        { id: 'r_allow_443', action: 'ALLOW', text: '[L7] ANY -> HTTPS :443 (Web)', kind: 'allow' },
+        { id: 'r_deny_bot', action: 'DENY', text: '[L3/L4] 203.0.113.99 -> ANY (Bot IP)', kind: 'deny' },
+        { id: 'r_allow_est', action: 'ALLOW', text: '[L5] ESTABLISHED Replies (Stateful)', kind: 'allow' },
+        { id: 'r_def_deny', action: 'DENY', text: '[ALL] DEFAULT DENY ALL (Catch-All)', kind: 'default' }
       ],
       testPacket: { label: '203.0.113.99 -> :443', wantRuleId: 'r_deny_bot' },
       verify(rules) {
@@ -303,10 +339,10 @@ export const ACT3_FIREWALL_DATA = {
       title: 'PUZZLE 2 / 2: LOCKED-OUT CAMPUS PORTAL',
       goal: 'Kai accidentally put DEFAULT DENY at Rule #1, blocking the entire campus! Move DEFAULT DENY to the very bottom (#4), and put DENY SSH :22 ABOVE broad allows so external SSH stays blocked!',
       initialRules: [
-        { id: 'r_def_deny', action: 'DENY', text: 'DEFAULT DENY ALL (Catch-All)', kind: 'default' },
-        { id: 'r_allow_est', action: 'ALLOW', text: 'ESTABLISHED Replies (Stateful)', kind: 'allow' },
-        { id: 'r_allow_443', action: 'ALLOW', text: 'Campus -> HTTPS :443', kind: 'allow' },
-        { id: 'r_deny_ssh', action: 'DENY', text: 'External -> SSH :22', kind: 'deny' }
+        { id: 'r_def_deny', action: 'DENY', text: '[ALL] DEFAULT DENY ALL (Catch-All)', kind: 'default' },
+        { id: 'r_allow_est', action: 'ALLOW', text: '[L5] ESTABLISHED Replies (Stateful)', kind: 'allow' },
+        { id: 'r_allow_443', action: 'ALLOW', text: '[L7] Campus -> HTTPS :443', kind: 'allow' },
+        { id: 'r_deny_ssh', action: 'DENY', text: '[L3/L4] External -> SSH :22', kind: 'deny' }
       ],
       testPacket: { label: 'Student -> :443', wantRuleId: 'r_allow_443' },
       verify(rules) {
@@ -337,12 +373,13 @@ export const ACT3_FIREWALL_DATA = {
   ],
   guideCard: {
     id: 'card_act3_firewall',
-    title: 'Act 3 Trial 2: Firewalls, Stateful Tables & Rule Order',
+    title: 'Act 3 Trial 2: OSI Firewalls, DMZ & NAT/PAT',
     bullets: [
-      'First-Match Wins (Top-to-Bottom): Firewalls read rules from #1 downward and stop at the FIRST match. Always put specific DENY rules ABOVE broad ALLOW rules!',
-      'Implicit Default Deny: Always place DEFAULT DENY ALL at the very bottom so any traffic not explicitly allowed is automatically dropped.',
-      'Stateful Inspection ("Return Handstamp"): Stateful firewalls track outbound connections in a State Table so legitimate replies return safely while unsolicited inbound probes get dropped.',
-      'DMZ Segmentation: Place public-facing web/visitor servers in an isolated DMZ so an outside breach never touches internal Campus databases.'
+      'Act 1 Allow/Deny -> OSI Firewall Types: Packet Filter (L3/L4 IP & ports) | Circuit Gateway (L5 active sessions) | App Firewall / WAF (L7 HTTP payloads like SQLi/IDOR).',
+      'First-Match Wins (Top-to-Bottom): Firewalls read rules #1 downward and stop at the FIRST match. Put specific DENY rules ABOVE broad ALLOW rules!',
+      'Implicit Default Deny: Always place DEFAULT DENY ALL at the very bottom so unmatched traffic drops automatically.',
+      'DMZ Segmentation: Place public-facing guest servers in an isolated DMZ so an outside breach never touches internal Campus databases.',
+      'NAT vs. PAT: NAT maps 1 Private IP <-> 1 Public IP. PAT lets an entire campus share 1 Public IP using unique source ports!'
     ]
   }
 };
@@ -393,7 +430,7 @@ export const ACT3_CRYPTO_DATA = {
   padlockScenarios: [
     {
       id: 'pad_confidential',
-      title: 'ROUND 1 / 3: SEND SECRET PAST WI-FI SPY',
+      title: 'ROUND 1 / 4: SEND SECRET PAST WI-FI SPY',
       prompt: 'A Wi-Fi spy is sniffing the wire between you and Prof. Vance! Which key snaps the padlock shut so ONLY Prof. Vance can read your secret audit report?',
       correctId: 'vance_pub',
       options: [
@@ -406,7 +443,7 @@ export const ACT3_CRYPTO_DATA = {
     },
     {
       id: 'pad_decrypt',
-      title: 'ROUND 2 / 3: UNLOCK AT VANCE\'S DESK',
+      title: 'ROUND 2 / 4: UNLOCK AT VANCE\'S DESK',
       prompt: 'Your message box locked with Vance\'s Public Key arrives safely past the spy. Which key unlocks and decrypts it on Vance\'s desk?',
       correctId: 'vance_priv',
       options: [
@@ -419,7 +456,7 @@ export const ACT3_CRYPTO_DATA = {
     },
     {
       id: 'pad_hybrid',
-      title: 'ROUND 3 / 3: HYBRID TLS (2GB LAB BACKUP)',
+      title: 'ROUND 3 / 4: HYBRID TLS (2GB LAB BACKUP)',
       prompt: 'Asymmetric RSA is too slow for a giant 2GB backup, while Symmetric AES is super fast but needs safe key delivery. How does real HTTPS/TLS combine both?',
       correctId: 'hybrid_tls',
       options: [
@@ -429,6 +466,19 @@ export const ACT3_CRYPTO_DATA = {
       ],
       okMsg: 'Hybrid TLS mastery! Asymmetric safely delivers the tiny Session Key once, then Symmetric AES encrypts the 2GB stream at full speed!',
       wrongHint: 'Hashing is one-way (you could never recover the backup!), and RSA is too slow for 2GB. Real HTTPS uses Hybrid: Public Key sends AES Key, then AES encrypts the bulk data!'
+    },
+    {
+      id: 'pad_cert_sig',
+      title: 'ROUND 4 / 4: TLS CERTIFICATE & SIGNATURE',
+      prompt: 'Before sending your AES key to portal.cyber-academy.local, the Wi-Fi spy hands you a FAKE public padlock! How does HTTPS/TLS verify the real server AND prove non-repudiation?',
+      correctId: 'ca_cert_sig',
+      options: [
+        { id: 'ca_cert_sig', label: 'Verify CA-Signed TLS Certificate (Signature)' },
+        { id: 'trust_padlock', label: 'Trust Any Key Because URL Says https://' },
+        { id: 'base64_check', label: 'Decode the Domain Using Base64' }
+      ],
+      okMsg: 'Certificate verified! A trusted CA\'s Digital Signature proves server identity, Integrity, and Non-Repudiation before the TLS handshake!',
+      wrongHint: 'Remember Dept 2 & Act 1: Base64 is encoding, and any spy can hand out a fake padlock! Real HTTPS checks a CA-signed TLS Certificate (Digital Signature)!'
     }
   ],
   // Stage 3 (Crypto Bench Rapid Check): 4 real campus cases
@@ -436,7 +486,7 @@ export const ACT3_CRYPTO_DATA = {
     {
       id: 'bench_hash',
       title: 'STORE STUDENT PASSWORDS IN DB',
-      detail: 'The academy portal needs to verify logins without ever being able to decrypt or expose original student passwords.',
+      detail: 'Integrity & Act 1 3-Box callback: verify logins without ever being able to decrypt or expose original student passwords.',
       answer: 'hash',
       okMsg: 'Salted Hash (SHA-256/Argon2)! Passwords must be one-way hashed, never reversibly encrypted.',
       wrongHint: 'If you never want to reverse a secret back to plaintext (like stored passwords), pick SALTED HASH!'
@@ -444,7 +494,7 @@ export const ACT3_CRYPTO_DATA = {
     {
       id: 'bench_sym',
       title: 'LOCK A 4GB LAB SERVER BACKUP',
-      detail: 'Encrypt a massive 4GB thesis archive resting on an internal offline vault drive at maximum speed.',
+      detail: 'Confidentiality at speed: encrypt a massive 4GB thesis archive resting on an internal offline vault drive.',
       answer: 'sym',
       okMsg: 'Symmetric AES-256! One secret key encrypts huge gigabyte files super fast.',
       wrongHint: 'Bulk gigabyte encryption at high speed is the job of SYMMETRIC AES!'
@@ -452,7 +502,7 @@ export const ACT3_CRYPTO_DATA = {
     {
       id: 'bench_asym',
       title: 'HAND OFF SESSION KEY OVER OPEN WI-FI',
-      detail: 'Two devices that have never met before need to establish a shared secret key across untrusted public Wi-Fi.',
+      detail: 'Confidentiality + HTTPS/TLS handshake: two devices establish a shared session key across untrusted public Wi-Fi.',
       answer: 'asym',
       okMsg: 'Asymmetric Public Key! Solves the key-distribution problem safely even with eavesdroppers listening.',
       wrongHint: 'Safely exchanging a secret key with someone over open Wi-Fi without pre-sharing a password needs ASYMMETRIC PUB!'
@@ -460,20 +510,21 @@ export const ACT3_CRYPTO_DATA = {
     {
       id: 'bench_sign',
       title: 'PROVE CYBER ACADEMY APK IS GENUINE',
-      detail: 'Let every student\'s Android phone verify an update APK genuinely came from Cyber Academy and was not altered.',
+      detail: 'Integrity + Authenticity + Non-Repudiation (Accountability): verify an update APK came from Cyber Academy and was not altered.',
       answer: 'sign',
-      okMsg: 'Digital Signature! Signing with your Private Key lets anyone verify authenticity using your Public Key.',
-      wrongHint: 'Proving author identity and non-tampering (like signed Android APKs!) uses a DIGITAL SIGNATURE!'
+      okMsg: 'Digital Signature! Signing with your Private Key proves Integrity, Authenticity, and Non-Repudiation!',
+      wrongHint: 'Proving author identity, non-tampering, and non-repudiation (signed Android APKs!) uses a DIGITAL SIGNATURE!'
     }
   ],
   guideCard: {
     id: 'card_act3_crypto',
-    title: 'Act 3 Trial 3: Encryption, Decryption & Public Padlocks',
+    title: 'Act 3 Trial 3: Keys, TLS Certs & CIA Unified',
     bullets: [
-      'Encryption vs. Hashing: Encryption (Caesar, XOR, AES, RSA) is TWO-WAY and reversible with the right key. Hashing (SHA-256) is ONE-WAY (great for passwords & integrity, never decryptable).',
-      'Symmetric Encryption (AES): One shared key locks & unlocks. Super fast for gigabyte backups, but risky to share the key over open Wi-Fi.',
-      'Asymmetric Encryption (RSA / ECC): Hand out your open Public Padlock so anyone can lock messages to you; ONLY your Private Key unlocks them!',
-      'Hybrid TLS & Signatures: Real HTTPS uses Asymmetric Public Keys once to safely exchange a fast Symmetric AES Session Key. Signing with your Private Key proves authenticity!'
+      'Act 1 3-Box -> Keys: Encoding has NO key; Hashing (SHA-256) is one-way; Encryption (Caesar, XOR, AES, RSA) is two-way with a key.',
+      'Symmetric (AES) vs. Asymmetric (RSA/ECC): AES uses 1 shared key (fast bulk data). Asymmetric uses a Public Padlock (encrypt) & secret Private Key (decrypt).',
+      'HTTPS/TLS Handshake & Certificates: Browsers verify a CA-signed TLS Certificate first so spies cannot fake the padlock, then swap a fast AES Session Key.',
+      'Digital Signatures: Sign a file\'s hash with your Private Key (verify with Public Key) to prove Integrity, Authenticity, and Non-Repudiation!',
+      'CIA + Accountability Unified: Confidentiality (AES/TLS) | Integrity (Hashes/Signatures) | Availability (Firewalls/DMZ/Backups) | Accountability (Logs/SIEM/Signatures).'
     ]
   }
 };

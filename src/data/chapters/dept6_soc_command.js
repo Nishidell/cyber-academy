@@ -146,13 +146,13 @@ export const DEPT6_DATA = {
   ],
   guideCard: {
     id: 'guide_soc_command',
-    title: 'Dept 6: SOC Command, SIEM Triage & Correlation',
+    title: 'Dept 6: SOC, Log Sources, Correlation & IR',
     bullets: [
-      'Events vs. Alerts vs. Leads: Raw Events happen constantly; SIEM Alerts flag unusual rules; True Leads survive context checks (tickets, baselines).',
-      'Filtering Alert Fatigue: Always cross-check maintenance tickets (e.g. Ticket #402) and normal human typos (single Event 4625) before escalating.',
-      'Host & Network Correlation: Strong attribution links independent evidence sources (MAC/DHCP lease + physical badge swipe + timestamps + tool User-Agent).',
-      'Evidence-Based Escalation: Never accuse on instinct or delete logs - document exact timestamps, artifacts, and remediation steps for decision makers.',
-      'Purple Team Mindset: Red Teams test defenses to expose sloppy configs; Blue Teams monitor, detect, and harden systems before real attackers strike!'
+      'Defense-in-Depth Log Sources: SIEMs combine Firewall (allow/block), IDS vs. IPS (IDS alerts; IPS blocks), VPN (remote logins), and Endpoint/EDR (host processes & logins).',
+      'Triage Ladder & Tampering: Raw Events -> SIEM Alerts -> True Leads (check tickets first!). Watch for log clearing / timestomping by cross-checking independent timestamps.',
+      'Evidence-Based Correlation: Link verifiable artifacts across sources (MAC/DHCP lease + physical badge swipe + timestamps + tool User-Agent), never guesses.',
+      'Incident Response (IR) 6-Step Loop: Detect -> Analyze -> Contain -> Eradicate -> Recover -> Report / Lessons Learned.',
+      'Purple Team Mindset: Red Teams test defenses to expose sloppy configs; Blue Teams monitor, preserve evidence, and harden root causes.'
     ]
   },
   journalEntry:

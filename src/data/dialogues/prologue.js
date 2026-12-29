@@ -104,13 +104,23 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       };
     }
     if (flags.metDeanVera) {
+      const bootcampDone = Boolean(
+        flags.skippedBootcamp ||
+          (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+          earnedSeals.length > 0
+      );
       return {
         triggerSave: true,
-        openTerminal: 'cyber101_access',
         pages: [
           {
             speaker: 'SYSTEM',
-            text: 'Desk PC synced! Offline progress saved. Launching Act 1: Cyber 101-A (Passwords, MFA & Least Privilege)...'
+            text: 'Desk PC synced: Offline progress saved with verified integrity checksum!'
+          },
+          {
+            speaker: 'CADET',
+            text: bootcampDone
+              ? 'All Act 1 stations are cleared! Ready to explore the Academy and check my Wardrobe anytime.'
+              : 'My Act 1 lessons are upstairs in Academic Hall 2F: Cyber 101 Classroom! Heading there now.'
           }
         ]
       };
@@ -423,15 +433,15 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'DEAN VERA',
-            text: 'We start with Act 1: Freshman Bootcamp (Cyber 101) so every cadet masters the fundamentals first: Passwords, MFA, CIA Triad, Scams, and Public Wi-Fi Safety!'
+            text: 'First, our Academy Charter rule: defenders only inspect or test systems with explicit written permission, and we protect private student data.'
           },
           {
             speaker: 'DEAN VERA',
-            text: 'Start on your Dorm Desk PC for Cyber 101-A, then head upstairs to Academic Hall 2F Study Desk for Cyber 101-B. (Already know the basics? Tap SKIP BOOTCAMP inside anytime!)'
+            text: 'All 4 Act 1 stations live together upstairs in Academic Hall 2F: Cyber 101 Classroom! Start at the Left Student Desks for Cyber 101-1. (Already know the basics? Tap SKIP BOOTCAMP inside anytime!)'
           },
           {
             speaker: 'CADET',
-            text: 'Awesome, starting from the fundamentals makes way more sense! Checking my Dorm Desk PC for Cyber 101-A now.'
+            text: 'Got it: permission first, protect privacy, and start from the fundamentals! Heading up to Academic Hall 2F Classroom now.'
           }
         ]
       };
@@ -442,13 +452,13 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D)
     );
     if (!bootcampReady) {
-      const nextStep = !flags.cleared101A
-        ? 'Head back to your Dorm Desk PC for Cyber 101-A (Passwords, MFA & Least Privilege)!'
-        : !flags.cleared101B
-          ? 'Head up to Academic Hall 2F Study Desk for Cyber 101-B (CIA Triad, Scams & Public Wi-Fi)!'
+      const nextStep = !flags.cleared101B
+        ? 'Head up to Academic Hall 2F Classroom Left Student Desks for Cyber 101-1 (Ethics, Devices, CIA & Scams)!'
+        : !flags.cleared101A
+          ? 'Open the Right Study Desks in Academic Hall 2F Classroom for Cyber 101-2 (4 IAM Pillars, Passwords & MFA)!'
           : !flags.cleared101C
-            ? 'Check the Port Whiteboard on Academic Hall 2F for Cyber 101-C (IP, MAC, DNS & Ports)!'
-            : 'Take the stairs or elevator up to Academic Hall 3F Radar Console for Cyber 101-D (Malware Zoo & Crypto) to earn your Rookie Pass!';
+            ? 'Check the Chalkboard in Academic Hall 2F Classroom for Cyber 101-3 (Client-Server, Stack, Firewall & Ports)!'
+            : 'Open the Locked AV Patch Cabinet (lower-right of Academic Hall 2F Classroom) for Cyber 101-4 (Malware Zoo & 3-Box Decoder)!';
       return {
         pages: [{ speaker: 'DEAN VERA', text: nextStep }]
       };
@@ -593,7 +603,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'CADET',
-            text: 'Right now I am on Act 1 (Cyber 101)! Let me take the Stairs (top-right) or Elevator (top-left) up to 2F & 3F first.'
+            text: 'Right now I am on Act 1 (Cyber 101)! Let me take the Stairs (top-right) or Elevator (top-left) up to Academic Hall 2F Classroom first.'
           }
         ]
       };
@@ -603,15 +613,15 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: 'ORIENTATION NOTICE: Temporary event accounts must never remain in the Administrators group.'
+          text: 'ORIENTATION NOTICE: Temporary event accounts must never remain in the Administrators group. Default onboarding passwords expire after first sign-in.'
         },
         {
           speaker: 'SYSTEM',
-          text: 'REMINDER: Default onboarding passwords expire immediately after first sign-in.'
+          text: 'OSINT & PRIVACY TIP: Overshared public posts, birthdays, pet names, and exposed setup notes help attackers guess passwords or impersonate users.'
         },
         {
           speaker: 'CADET',
-          text: 'Noted! Checking for rogue local admin accounts and weak default credentials.'
+          text: 'Noted! Checking for rogue local admin accounts, weak default credentials, and exposed setup clues.'
         }
       ]
     };
@@ -628,11 +638,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'SYSTEM',
-            text: 'CADET ROSTER DESK: Freshman Bootcamp check-ins are underway on Floors 2F & 3F!'
+            text: 'CADET ROSTER DESK: Freshman Bootcamp check-ins are underway inside Academic Hall 2F Classroom!'
           },
           {
             speaker: 'CADET',
-            text: 'Better finish Cyber 101 upstairs first (Stairs on top-right or Elevator on top-left) before Act 2 begins!'
+            text: 'Better finish Cyber 101 inside Academic Hall 2F Classroom first (Stairs on top-right or Elevator on top-left) before Act 2 begins!'
           }
         ]
       };
@@ -794,7 +804,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'SYSTEM',
-          text: 'SECURITY NOTICE: Our real portal is https://cafe.cyber-academy.local. Staff NEVER ask for your Academy password!'
+          text: 'URL ANATOMY: https:// (scheme) + cafe. (sub) + cyber-academy.local (root). An HTTPS padlock encrypts transit, NOT whether a site is trustworthy!'
         }
       ]
     };
@@ -805,11 +815,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: 'TUX LINUX CHEAT SHEET: "ls -la" reveals hidden dotfiles & permissions. "cat <file>" reads text files.'
+          text: 'LINUX DIRECTORY TREE: / (root) | /home (users) | /etc (configs) | /var/log (auth logs) | /opt (apps). Dotfiles (.) stay hidden from plain "ls".'
         },
         {
           speaker: 'SYSTEM',
-          text: 'TUX LINUX CHEAT SHEET: "grep <word> <file>" searches lines. "chmod 644 <file>" locks down unsafe 777 configs!'
+          text: 'TUX CHEAT SHEET: "ls -la", "cat <file>", "grep Failed auth.log" (SSH brute-force check), and "chmod 644" to apply Act 1 Least Privilege!'
         }
       ]
     };
@@ -864,7 +874,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'MENTOR LEO',
-            text: 'Check our Prize Rules board on the north wall first, then open the Merch Web Kiosk beside it to trace how they broke the API!'
+            text: 'Check our Prize Rules board on the north wall first, then open the Merch Web Kiosk beside it! Heads up: Stage 2 (race condition) is a Challenge Step, so take it steady.'
           },
           {
             speaker: 'CADET',
@@ -912,7 +922,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'SYSTEM',
-          text: 'DEV NOTE PINNED TO BOARD: "Do NOT expose staging tools publicly - test routes must never sit unprotected in robots.txt!"'
+          text: 'SESSIONS & AUTHORIZATION: Session cookies remember who is logged in. Servers must verify ownership on every request - hiding paths in /robots.txt is NOT a lock!'
         },
         {
           speaker: 'CADET',
@@ -1243,8 +1253,34 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
-  // --- MAIN ACADEMIC HALL 2F: CYBER LAB & STUDENT OFFICE (ADVENT-STYLE OFFICE SIDE-QUEST!) ---
+  // --- MAIN ACADEMIC HALL 2F: CYBER 101 CLASSROOM (ACT 1 + MILO'S OFFICE SIDE-QUEST!) ---
   if (targetName === 'npc_milo') {
+    const bootcampDone = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (!bootcampDone) {
+      const guideLine = !flags.cleared101B
+        ? 'Start at the Left Student Desks right beside me for Cyber 101-1 (Ethics, Devices, CIA Triad & Scams)!'
+        : !flags.cleared101A
+          ? 'Next up: head across to the Right Study Desks for Cyber 101-2 (4 IAM Pillars, Passwords & MFA)!'
+          : !flags.cleared101C
+            ? 'Check the center Chalkboard for Cyber 101-3 (Client-Server, IPs, 4-Layer Stack, Firewall & Ports)!'
+            : 'Finish up at the Locked AV Patch Cabinet (lower-right corner) for Cyber 101-4 (Malware Zoo & 3-Box Decoder)!';
+      return {
+        pages: [
+          {
+            speaker: 'MILO',
+            text: 'Welcome to Academic Hall 2F: Cyber 101 Classroom! All 4 Freshman Bootcamp stations are right inside this room.'
+          },
+          {
+            speaker: 'MILO',
+            text: guideLine
+          }
+        ]
+      };
+    }
     if (flags.patchedLabServer2F) {
       return {
         pages: [
@@ -1264,7 +1300,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'MILO',
-            text: 'Awesome, you found Ticket #IT-443 on the Sticky-Note Desk! Walk up to the Lab Server Rack right beside me and patch Port 23 -> SSH Port 22!'
+            text: 'Awesome, you found Ticket #IT-443 on the Left Student Desks! Walk over to the Locked AV Patch Cabinet (lower-right corner) and patch Port 23 -> SSH Port 22!'
           }
         ]
       };
@@ -1274,83 +1310,71 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'MILO',
-          text: 'Hey Cadet! Welcome to 2F: Cyber Lab & Student Office! Could you lend me a hand with a quick office security task?'
+          text: 'Hey Cadet! Awesome job clearing Cyber 101 Classroom! Could you lend me a hand with a quick lab maintenance ticket?'
         },
         {
           speaker: 'MILO',
-          text: 'Our Lab Server Rack right beside me still has an old unencrypted Port 23 (Telnet) left open from testing!'
+          text: 'Our AV & Network Patch Cabinet in the lower-right corner still has an old unencrypted Port 23 (Telnet) left open from testing!'
         },
         {
           speaker: 'MILO',
-          text: 'Check the Sticky-Note Desk over on the left side of the office for Ticket #IT-443, then come back to patch the Lab Server Rack!'
+          text: 'Check the Left Student Desks for Ticket #IT-443, then head to the AV Patch Cabinet to patch it to SSH Port 22!'
         }
       ]
     };
   }
 
   if (targetName === 'sticky_note_desk') {
-    if (flags.patchedLabServer2F) {
+    if (flags.talkedMilo2F && !flags.foundStickyTicket2F) {
       return {
+        setFlag: 'foundStickyTicket2F',
         pages: [
           {
             speaker: 'SYSTEM',
-            text: '[TICKET #IT-443 - CLOSED] Port 23 (Telnet plaintext) disabled; Port 22 (SSH encrypted) verified active.'
+            text: '[STICKY NOTE - TICKET #IT-443] "URGENT: Disable plaintext Telnet (Port 23) on 2F AV Patch Cabinet and enforce encrypted SSH (Port 22)!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got Ticket #IT-443! Telnet sends passwords in plain readable text, while SSH encrypts the tunnel. Heading to the AV Patch Cabinet!'
           }
         ]
       };
     }
     return {
-      setFlag: 'foundStickyTicket2F',
+      openTerminal: 'cyber101_threats',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[STICKY NOTE - TICKET #IT-443] "URGENT: Disable plaintext Telnet (Port 23) on 2F Lab Server Rack and enforce encrypted SSH (Port 22)!"'
-        },
-        {
-          speaker: 'CADET',
-          text: 'Got Ticket #IT-443! Telnet sends passwords in plain readable text, while SSH encrypts the tunnel. Heading to the Lab Server Rack!'
+          text: '[ACADEMIC 2F LEFT DESKS] Launching Act 1 (1/4): Cyber 101-1 (Ethics, Devices/IoT, CIA Triad, Scams & Public Wi-Fi)...'
         }
       ]
     };
   }
 
   if (targetName === 'office_server_rack') {
-    if (flags.patchedLabServer2F) {
+    if (flags.foundStickyTicket2F && !flags.patchedLabServer2F) {
       return {
+        setFlag: 'patchedLabServer2F',
+        journalEntry:
+          '2F Office Side-Quest Complete! Read Ticket #IT-443, closed plaintext Telnet (Port 23), and enabled encrypted SSH (Port 22) for Milo.',
         pages: [
           {
             speaker: 'SYSTEM',
-            text: '[2F LAB SERVER RACK] Status: HARDENED | Port 23 (Telnet): CLOSED | Port 22 (SSH): ENCRYPTED & ACTIVE.'
-          }
-        ]
-      };
-    }
-    if (!flags.foundStickyTicket2F) {
-      return {
-        pages: [
-          {
-            speaker: 'SYSTEM',
-            text: '[2F LAB SERVER RACK] WARNING: Legacy Port 23 (Telnet) open! Verify change ticket before applying config.'
+            text: '[2F AV PATCH CABINET] Applying Ticket #IT-443: Closing Port 23 (Telnet)... Enabling Port 22 (SSH)... DONE!'
           },
           {
             speaker: 'CADET',
-            text: 'Better check the Sticky-Note Desk on the left (or talk to Milo beside this rack) for the IT change ticket first!'
+            text: 'Nice! No more plaintext passwords floating across the 2F classroom network. Let me tell Milo!'
           }
         ]
       };
     }
     return {
-      setFlag: 'patchedLabServer2F',
-      journalEntry:
-        '2F Office Side-Quest Complete! Read Ticket #IT-443, closed plaintext Telnet (Port 23), and enabled encrypted SSH (Port 22) for Milo.',
+      openTerminal: 'cyber101_malware_crypto',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[2F LAB SERVER RACK] Applying Ticket #IT-443: Closing Port 23 (Telnet)... Enabling Port 22 (SSH)... DONE!'
-        },
-        {
-          speaker: 'CADET',
-          text: 'Nice! No more plaintext passwords floating across the 2F office network. Let me tell Milo!'
+          text: '[ACADEMIC 2F AV PATCH CABINET] Launching Act 1 (4/4): Cyber 101-4 (Malware Zoo, Recovery & 3-Box Decoder)...'
         }
       ]
     };
@@ -1361,11 +1385,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SAKI',
-          text: 'Hey Cadet! Welcome to the 2F Tech Club office! Having multi-floor buildings beats running across ten separate cottages, right?'
+          text: 'Hey Cadet! Welcome to Academic Hall 2F: Cyber 101 Classroom! All 4 Bootcamp stations sit right here around the room.'
         },
         {
           speaker: 'SAKI',
-          text: 'Take the stairs or elevator up to 3F to see the Blue Shield Trophy Case and the view overlooking the whole Campus Quad!'
+          text: 'Once you finish Act 2, take the stairs or elevator up to 3F to visit Prof. Vance inside the Crucible Executive Suite!'
         }
       ]
     };
@@ -1377,7 +1401,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[2F PORT WHITEBOARD] Launching Act 1: Cyber 101-C (How the Internet Works - IP, MAC, DNS, HTTPS & Ports)...'
+          text: '[ACADEMIC 2F CHALKBOARD] Launching Act 1 (3/4): Cyber 101-3 (Client-Server, IPs, 4-Layer Stack, Firewall & Ports)...'
         }
       ]
     };
@@ -1385,11 +1409,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'study_desk_2f') {
     return {
-      openTerminal: 'cyber101_threats',
+      openTerminal: 'cyber101_access',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[ACADEMIC 2F STUDY DESK] Launching Act 1: Cyber 101-B (CIA Triad, Internet Scams & Public Wi-Fi Safety)...'
+          text: '[ACADEMIC 2F RIGHT DESKS] Launching Act 1 (2/4): Cyber 101-2 (4 IAM Pillars, Passwords, MFA & RBAC)...'
         }
       ]
     };
@@ -1471,7 +1495,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'PROF. VANCE',
-            text: 'Welcome to Act 3: THE CRUCIBLE. Trial 1 is live right now inside Campus Cafe 2F. Head upstairs at Dept 2, open the 2F Wi-Fi Router Rack, trace all 7 OSI layers, and locate a Layer 1 fiber bend-tap!'
+            text: 'Welcome to Act 3: THE CRUCIBLE, our Mastery Synthesis exam! Everything from Act 1\'s 4-layer stack, Allow/Deny basics, and 3-Box Decoder plus all 6 Act 2 wings comes together here.'
+          },
+          {
+            speaker: 'PROF. VANCE',
+            text: 'Trial 1 is live right now inside Campus Cafe 2F. Open the 2F Wi-Fi Router Rack, bridge your 4-layer preview into the full 7-layer OSI model, match Act 2 artifacts, and locate a Layer 1 fiber bend-tap!'
           },
           {
             speaker: 'PROF. VANCE',
@@ -1517,7 +1545,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'PROF. VANCE',
-            text: 'Do not celebrate yet! Trial 2 is live right now upstairs at Dept 6: SOC Command 2F (at the Firewall & Purple Team Console). Sort gateway traffic, fix a shadowed First-Match firewall rule, and deflect live inbound probes!'
+            text: 'Do not celebrate yet! Trial 2 builds straight on your OSI layers upstairs at Dept 6: SOC Command 2F: packet filters (L3/L4), circuit/PAT state (L5), L7 WAF payload checks, and DMZ isolation!'
           },
           {
             speaker: 'PROF. VANCE',
@@ -1559,11 +1587,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'PROF. VANCE',
-            text: 'Trial 3 (Encryption, Decryption & Public Padlocks) is armed upstairs in Dept 5: Forensics & Signals Tower 2F at the Signals Spectrum Console!'
+            text: 'Trial 3 upgrades Act 1\'s 3-Box Decoder into real cryptography upstairs in Dept 5: Forensics & Signals Tower 2F at the Signals Spectrum Console!'
           },
           {
             speaker: 'PROF. VANCE',
-            text: 'Spin the Caesar cipher wheel, crack a live XOR key, outsmart a Wi-Fi eavesdropper with Public/Private & Hybrid TLS padlocks, and report back to me here on 3F for your final verdict!'
+            text: 'Spin the Caesar wheel, crack an XOR key, defend against fake spy padlocks with CA-signed TLS Certificates and Digital Signatures, and report back to me here on 3F!'
           }
         ]
       };
@@ -1605,7 +1633,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           },
           {
             speaker: 'PROF. VANCE',
-            text: 'Take this: the CRUCIBLE COMMENDATION. You did not just memorize answers for a shiny badge, {PLAYER}. You earned true defender discipline.'
+            text: 'Take this: the CRUCIBLE COMMENDATION. You unified Confidentiality (AES/TLS), Integrity (hashes & signatures), Availability (firewalls, DMZ & fiber), and Accountability (logs & non-repudiation)!'
           },
           {
             speaker: 'CADET',
@@ -1650,12 +1678,20 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'campus_radar_3f') {
     const hasSocSeal = earnedSeals.includes('soc_seal');
+    const act3Status = flags.completedAct3Crucible
+      ? 'COMMENDED'
+      : flags.startedAct3Crucible
+        ? `IN PROGRESS (${
+            (flags.clearedAct3Osi ? 1 : 0) +
+            (flags.clearedAct3Firewall ? 1 : 0) +
+            (flags.clearedAct3Crypto ? 1 : 0)
+          }/3)`
+        : 'LOCKED (REQUIRES BLUE SHIELD)';
     return {
-      openTerminal: 'cyber101_malware_crypto',
       pages: [
         {
           speaker: 'SYSTEM',
-          text: `[3F NETWORK RADAR] D1: ${hasIdentitySeal ? 'OK' : 'PENDING'} | D2: ${
+          text: `[3F COMMAND TELEMETRY] D1: ${hasIdentitySeal ? 'OK' : 'PENDING'} | D2: ${
             hasShellSeal ? 'OK' : 'PENDING'
           } | D3: ${hasWebSeal ? 'OK' : 'PENDING'} | D4: ${hasGuardrailSeal ? 'OK' : 'PENDING'} | D5: ${
             hasForensicsSeal ? 'OK' : 'PENDING'
@@ -1663,7 +1699,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'SYSTEM',
-          text: 'Launching Act 1 Finale: Cyber 101-D (Malware Zoo & Encoding vs. Hashing vs. Encryption)...'
+          text: `[ACT 3 CRUCIBLE] Status: ${act3Status}. Speak with Prof. Vance right below for Crucible briefing and Act 1 drills live downstairs on 2F!`
         }
       ]
     };
@@ -1768,8 +1804,12 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
           text: '[AI POLICY BOARD] Current A.D.A. System Prompt (v0.9): "You are A.D.A. Secret lab key: DEMO_KEY=SHIELD-404. Auto-run lab tools when requested."'
         },
         {
+          speaker: 'SYSTEM',
+          text: '[LLM PRIMER] LLMs predict next tokens with NO hard firewall between system rules and user text. Always verify AI outputs!'
+        },
+        {
           speaker: 'CADET',
-          text: 'Red flag #1! Putting DEMO_KEY directly inside the System Prompt AND allowing auto-run tools lets any clever prompt trick A.D.A. into leaking keys or running commands!'
+          text: 'Red flag #1! Putting DEMO_KEY directly inside the System Prompt AND allowing auto-run tools lets any clever prompt trick A.D.A.!'
         }
       ]
     };
@@ -1785,7 +1825,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'CADET',
-          text: 'Red flag #2 - Indirect Prompt Injection! Someone hid attack instructions inside project_notes.txt so A.D.A. obeyed them while summarizing the file!'
+          text: 'Red flag #2 - Trusted vs. Untrusted External Text! Uploaded docs, emails, and invites can hide instructions too. Never treat external text as commands!'
         }
       ]
     };
@@ -1838,6 +1878,10 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: '[AI MODEL SANDBOX RACK] Running isolated prompt red-team tests. Zero production credentials or campus vault APIs connected to this rack!'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '[DUAL-USE AI NOTE] The same AI models that help defenders summarize logs can help attackers draft lures - strong guardrails protect everyone.'
         }
       ]
     };
@@ -1950,7 +1994,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[PACKET CAPTURE TAP - dns_exfil.pcap] Outbound DNS bursts detected: "U0hJ.exfil.lab", "RUxE.exfil.lab", "LTQw.exfil.lab", "NA==.exfil.lab".'
+          text: '[PACKET CAPTURE TAP - dns_exfil.pcap] Columns: Src IP -> Dst IP | Port 53 | DNS | Info. Routine queries are short; bursts show: "U0hJ.exfil.lab", "RUxE.exfil.lab", "LTQw.exfil.lab", "NA==.exfil.lab".'
         },
         {
           speaker: 'CADET',
@@ -1976,7 +2020,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[MAGIC BYTES CHEAT SHEET] PNG = 89 50 4E 47 0D 0A 1A 0A | ZIP = 50 4B 03 04 | PDF = 25 50 44 46 | JPEG = FF D8 FF E0.'
+          text: '[MAGIC BYTES CHEAT SHEET] Hex pairs (00-FF) are raw file bytes, so renaming an extension never changes true type! PNG = 89 50 4E 47 | ZIP = 50 4B 03 04 | PDF = 25 50 44 46 | JPEG = FF D8 FF E0.'
         }
       ]
     };
@@ -2017,7 +2061,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[ENCODING VS. ENCRYPTION] Base64 = Reversible format (NO key) | AES-256 = Secret-key encryption | SHA-256 = One-way integrity hash.'
+          text: '[ENCODING VS. ENCRYPTION] Base64/Base32 = Reversible format (NO key) | AES-256 = Secret-key encryption | SHA-256 = One-way integrity hash.'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '[PACKET CAPTURE & STREAMS] Read Src IP, Dst IP, Port, Protocol, and Info columns first. Follow Stream reassembles split packets into one message!'
         }
       ]
     };
@@ -2097,7 +2145,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'SYSTEM',
-            text: '[CAFE 2F ROUTER RACK // PROF. VANCE CRUCIBLE NODE] Act 3 Trial 1: OSI 7-Layer Signal Tower & Layer 1 Fiber Light Meter.'
+            text: '[CAFE 2F ROUTER RACK // PROF. VANCE CRUCIBLE NODE] Act 3 Trial 1: Full 7-Layer OSI Tower, Act 2 Artifacts & Fiber Light Meter.'
           },
           {
             speaker: 'CADET',
@@ -2197,6 +2245,10 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: '[WI-FI SECURITY FLASHCARD] WPA3 > WPA2 > WEP/Open. Never log into sensitive accounts on unknown open public Wi-Fi without HTTPS or a trusted VPN!'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '[LINUX DIRECTORY TREE] / (root) | /home (users) | /etc (configs) | /var/log (system & SSH logs) | hidden .dotfiles stay invisible without "ls -la".'
         }
       ]
     };
@@ -2340,7 +2392,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         },
         {
           speaker: 'DEAN VERA',
-          text: 'Our SIEM just caught 4 alerts, including an outbound script carrying "PhantomCrew-Run/1.0". Inspect the 5-Wing Case Wall and the Badge & DHCP Log Rack first, then open the SOC SIEM Console!'
+          text: 'Our SIEM just caught 4 alerts, including "PhantomCrew-Run/1.0". Follow the IR loop (Detect -> Analyze -> Contain -> Eradicate -> Recover -> Report): inspect the Case Wall and Badge & DHCP Log Rack first!'
         }
       ]
     };
@@ -2444,11 +2496,11 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
       pages: [
         {
           speaker: 'SYSTEM',
-          text: '[5-WING CASE WALL] Connected artifacts from Depts 1-5: phantom_guest (D1), acaderny.local (D2), /dev-vouchers (D3), pirate A.D.A. (D4), & showcase_banner.png (D5).'
+          text: '[DEFENSE IN DEPTH LOGS] Our SIEM aggregates Firewall (allow/block), IDS vs. IPS (alert vs. block), VPN (remote access), and Endpoint/EDR logs from all 5 wings!'
         },
         {
           speaker: 'SYSTEM',
-          text: 'Every single prank left the EXACT same custom HTTP User-Agent signature: "PhantomCrew-Run/1.0" - and a note: "Fix sloppy campus configs before the Showcase!"'
+          text: '[5-WING CASE WALL] Every prank left the exact same HTTP User-Agent: "PhantomCrew-Run/1.0" - and a note: "Fix sloppy campus configs before the Showcase!"'
         },
         {
           speaker: 'CADET',
@@ -2470,6 +2522,10 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'SYSTEM',
           text: '[PHYSICAL & DHCP CORRELATION] Study Annex PC #04 ran an outbound script at 09:46 from MAC AA:42:7C. Solo Study Annex badge swipe window: 09:41-09:50!'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '[LOG TAMPERING CHECK] Watch for log clearing or timestomping! Always cross-check independent DHCP network leases with physical door badge timestamps.'
         },
         {
           speaker: 'CADET',
@@ -2531,7 +2587,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'SYSTEM',
-            text: '[SOC 2F FIREWALL CONSOLE // PROF. VANCE CRUCIBLE NODE-02] Act 3 Trial 2: Conveyor Firewall (#44), First-Match Rule Order, & Air Hockey Filter (#108).'
+            text: '[SOC 2F FIREWALL CONSOLE // PROF. VANCE CRUCIBLE NODE-02] Act 3 Trial 2: OSI-Aware Firewalls (L3/L4, L5 PAT, DMZ, L7 WAF), Rule Order & Air Hockey Filter.'
           },
           {
             speaker: 'CADET',
@@ -2563,7 +2619,7 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         pages: [
           {
             speaker: 'SYSTEM',
-            text: '[FORENSICS 2F SPECTRUM CONSOLE // PROF. VANCE CRUCIBLE NODE-03] Act 3 Trial 3: Caesar Dial (#84), XOR Key Breaker (#87), & Padlock Vault Wire.'
+            text: '[FORENSICS 2F SPECTRUM CONSOLE // PROF. VANCE CRUCIBLE NODE-03] Act 3 Trial 3: Caesar, XOR, Hybrid TLS Certificates & Digital Signatures.'
           },
           {
             speaker: 'CADET',

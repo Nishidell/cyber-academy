@@ -10,8 +10,10 @@ const TOKEN_BANK = [
   'rm',
   '-la',
   'redirect',
+  'Failed',
   '.secret_menu',
   'kiosk.conf',
+  'auth.log',
   'menu.txt'
 ];
 
@@ -30,7 +32,8 @@ export class Dept2LinuxMinigame {
     this.progress = {
       listedAll: false,
       readSecret: false,
-      greppedRedirect: false
+      greppedRedirect: false,
+      greppedAuth: false
     };
     this.history = [
       {
@@ -57,7 +60,12 @@ export class Dept2LinuxMinigame {
   renderCliBuilder(host) {
     host.ensureStageGuide('dept2_cli');
     const p = this.progress;
-    const cliDone = p.listedAll && p.readSecret && p.greppedRedirect;
+    const cliDone = p.listedAll && p.readSecret && p.greppedRedirect && p.greppedAuth;
+    const doneCount =
+      (p.listedAll ? 1 : 0) +
+      (p.readSecret ? 1 : 0) +
+      (p.greppedRedirect ? 1 : 0) +
+      (p.greppedAuth ? 1 : 0);
     const hasDraft = Boolean(this.draft.trim());
 
     const visibleHistory = this.history.slice(-10);
@@ -76,19 +84,22 @@ export class Dept2LinuxMinigame {
       .join('');
 
     let currentTaskPrompt =
-      'TASK 1 / 3: List all files in this folder, including hidden files and permissions.';
+      'TASK 1 / 4: List all files in this folder, including hidden files and permissions.';
     if (p.listedAll && !p.readSecret) {
-      currentTaskPrompt = 'TASK 2 / 3: Open and read the contents of .secret_menu.';
+      currentTaskPrompt = 'TASK 2 / 4: Open and read the contents of .secret_menu.';
     } else if (p.listedAll && p.readSecret && !p.greppedRedirect) {
-      currentTaskPrompt = 'TASK 3 / 3: Search inside kiosk.conf for the word "redirect".';
+      currentTaskPrompt = 'TASK 3 / 4: Search inside kiosk.conf for the word "redirect".';
+    } else if (p.listedAll && p.readSecret && p.greppedRedirect && !p.greppedAuth) {
+      currentTaskPrompt =
+        'TASK 4 / 4: Bridge Dept 1 logs to Linux! Search auth.log for "Failed" SSH brute-force logins.';
     } else if (cliDone) {
-      currentTaskPrompt = 'ALL 3 CLUES FOUND! Tap the green button below to open the 9-bit rwx Vault.';
+      currentTaskPrompt = 'ALL 4 CLUES FOUND! Tap the green button below to open the 9-bit rwx Vault.';
     }
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
         <span>STAGE 1 / 2: LINUX COMMAND BUILDER</span>
-        <span>${(p.listedAll ? 1 : 0) + (p.readSecret ? 1 : 0) + (p.greppedRedirect ? 1 : 0)} / 3 CLUES</span>
+        <span>${doneCount} / 4 CLUES</span>
       </div>
       <div class="mg-split">
         <div class="mg-split-vis" style="gap:4px;">
@@ -96,7 +107,7 @@ export class Dept2LinuxMinigame {
             <div class="cli-goal ${p.listedAll ? 'is-done' : ''}">${p.listedAll ? '[OK]' : '[1]'} List all files + hidden</div>
             <div class="cli-goal ${p.readSecret ? 'is-done' : ''}">${p.readSecret ? '[OK]' : '[2]'} Read .secret_menu</div>
             <div class="cli-goal ${p.greppedRedirect ? 'is-done' : ''}">${p.greppedRedirect ? '[OK]' : '[3]'} Search "redirect"</div>
-            <div class="cli-goal ${cliDone ? 'is-done' : ''}">[4] Unlock rwx Vault</div>
+            <div class="cli-goal ${p.greppedAuth ? 'is-done' : ''}">${p.greppedAuth ? '[OK]' : '[4]'} Grep "Failed" auth.log</div>
           </div>
           <div class="cli-console" id="mg-cli-box">${historyHtml}</div>
         </div>
@@ -124,7 +135,7 @@ export class Dept2LinuxMinigame {
           ${
             cliDone
               ? 'OPEN 9-BIT rwx PERMISSION LOCK -> <span class="mg-tap-pill">TAP</span>'
-              : 'FIND ALL 3 LINUX CLUES TO UNLOCK CHMOD VAULT'
+              : 'FIND ALL 4 LINUX CLUES TO UNLOCK CHMOD VAULT'
           }
         </button>
       </div>
@@ -235,7 +246,7 @@ export class Dept2LinuxMinigame {
       soundManager.playSfx('tap');
       this.history.push({
         kind: 'out',
-        text: 'Try combining tokens: [ls] [-la] | [cat] [.secret_menu] | [grep] [redirect] [kiosk.conf]'
+        text: 'Try combining tokens: [ls] [-la] | [cat] [.secret_menu] | [grep] [redirect] [kiosk.conf] | [grep] [Failed] [auth.log]'
       });
     } else if (base === 'ls') {
       soundManager.playSfx('tap');
@@ -246,6 +257,7 @@ export class Dept2LinuxMinigame {
           kind: 'ok',
           text: [
             '-rw-r--r-- 1 root kiosk 248 Dec 22 .secret_menu',
+            '-rw-r----- 1 root adm   410 Dec 22 auth.log',
             '-rwxrwxrwx 1 root kiosk 312 Dec 22 kiosk.conf  <-- DANGER: 777!',
             '-rw-r--r-- 1 root kiosk 184 Dec 22 menu.txt'
           ].join('\n')
@@ -253,12 +265,12 @@ export class Dept2LinuxMinigame {
       } else if (f.includes('a')) {
         this.history.push({
           kind: 'out',
-          text: '.secret_menu  kiosk.conf  menu.txt  order_sync.sh\n(Nice! Hidden .secret_menu appeared - add -l as "ls -la" to inspect permissions too!)'
+          text: '.secret_menu  auth.log  kiosk.conf  menu.txt  order_sync.sh\n(Nice! Hidden .secret_menu appeared - add -l as "ls -la" to inspect permissions too!)'
         });
       } else {
         this.history.push({
           kind: 'out',
-          text: 'kiosk.conf  menu.txt  order_sync.sh\n(Hint: add "-la" to reveal hidden dotfiles and permission bits!)'
+          text: 'auth.log  kiosk.conf  menu.txt  order_sync.sh\n(Hint: add "-la" to reveal hidden dotfiles and permission bits!)'
         });
       }
     } else if (base === 'cat') {
@@ -282,10 +294,16 @@ export class Dept2LinuxMinigame {
         const matches = files[target].filter((l) => l.toLowerCase().includes(pat.toLowerCase()));
         if (matches.length) {
           soundManager.playSfx('interact');
+          let outText = matches.join('\n');
           if (target === 'kiosk.conf' && pat.toLowerCase().includes('redirect')) {
             this.progress.greppedRedirect = true;
           }
-          this.history.push({ kind: 'ok', text: matches.join('\n') });
+          if (target === 'auth.log' && pat.toLowerCase().includes('fail')) {
+            this.progress.greppedAuth = true;
+            outText +=
+              '\n# SSH brute-force burst from 192.168.55.99! Just like Dept 1 Event 4625 - rate limits & strong keys stop it.';
+          }
+          this.history.push({ kind: 'ok', text: outText });
         } else {
           soundManager.playSfx('tap');
           this.history.push({ kind: 'out', text: `(no lines matched "${pat}" in ${target})` });
@@ -398,7 +416,7 @@ export class Dept2LinuxMinigame {
         <span>LOCK DOWN kiosk.conf</span>
       </div>
       <div class="mg-vault-policy">
-        <strong>POLICY GOAL:</strong> Owner (Kiosk) can Read &amp; Edit; Group and Others are Read-Only (no editing); plain text config files never need Execute.
+        <strong>ACT 1 LEAST PRIVILEGE GOAL:</strong> Just like Guest Pass vs. Master Key, Owner (Kiosk) can Read &amp; Edit; Group and Others stay Read-Only (no editing); plain text configs never need Execute (x).
       </div>
       <div class="mg-rwx-legend font-code">
         <span><strong>r</strong> = Read (+4)</span>

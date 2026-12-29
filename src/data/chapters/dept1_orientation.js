@@ -112,11 +112,11 @@ export const DEPT1_DATA = {
     id: 'guide_identity_logs',
     title: 'Dept 1: Identity, Event Logs & OSINT',
     bullets: [
-      'Event ID 4720: A new local user account was created.',
-      'Event ID 4732: A user was added to a local security group (like Administrators).',
-      'Event ID 4624 / 4625: Successful login (4624) vs. failed login attempt (4625).',
-      'Least Privilege: Give accounts only the minimum permissions needed, never standing Admin rights.',
-      'OSINT & Credential Hygiene: Rotate or disable default onboarding passwords immediately.'
+      'Normal Log Anatomy: Every line shows Timestamp + User + Source IP + Action + Result (learn normal 4624 lines first so odd lines stand out!).',
+      'Event ID 4720 / 4732: New local user account created (4720) and added to a privileged group like Administrators (4732).',
+      'Event ID 4624 / 4625: Successful login (4624) vs. failed login attempt (4625; bursts signal brute force).',
+      'Least Privilege: Give accounts only the minimum permissions needed, never standing Admin rights or default onboarding passwords.',
+      'OSINT & Privacy Bridge: Overshared public details (birthdays, pet names, setup notes) help attackers guess passwords or impersonate users.'
     ]
   },
   journalEntry:

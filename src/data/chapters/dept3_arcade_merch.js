@@ -185,13 +185,13 @@ export const DEPT3_DATA = {
   ],
   guideCard: {
     id: 'guide_web_idor_race',
-    title: 'Dept 3: Web Enumeration, IDOR & Race Conditions',
+    title: 'Dept 3: Sessions, IDOR & Race Conditions',
     bullets: [
-      'Route Discovery (/robots.txt): robots.txt is publicly readable! Never rely on Disallow entries to protect admin or staging routes.',
-      'IDOR (Insecure Direct Object Reference): Occurs when an API trusts a user-supplied ID (like ?cadet_id=1001) without verifying object ownership on the server.',
-      'IDOR Fix: Always derive identity from the authenticated server session and enforce authorization checks on every object lookup.',
-      'Race Condition (TOCTOU): Parallel requests (e.g., 5 simultaneous POST /api/redeem hits) read the same balance before the first write completes.',
-      'Race Condition Fix: Use atomic database transactions, row locks (SELECT ... FOR UPDATE), or idempotency keys on state-changing endpoints.'
+      'Sessions, Cookies & Discovery: Session cookies remember who is logged in. Unlisted paths and /robots.txt Disallow rules are NOT security locks against basic directory discovery.',
+      'IDOR & Act 1 Authorization: IDOR happens when an API trusts a raw URL ID (?cadet_id=1001) instead of checking your server-side Authorization against the logged-in session.',
+      'IDOR Fix: Always verify object ownership on the server using the authenticated session cookie (never rely on hiding IDs).',
+      'Concurrency & Race Conditions: Parallel requests (e.g., 5 simultaneous POST /api/redeem hits) read the same balance before the first write finishes.',
+      'Race Condition Fix: Use atomic database transactions, row locks (SELECT ... FOR UPDATE), or idempotency keys (CSS hiding fails!).'
     ]
   },
   journalEntry:

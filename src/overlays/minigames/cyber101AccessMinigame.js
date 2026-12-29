@@ -2,7 +2,14 @@
 // Beginner-friendly visual mini-game designed for zero-background starters!
 import { CYBER101_A_DATA } from '../../data/chapters/cyber101_fundamentals.js';
 import { soundManager } from '../../systems/SoundManager.js';
-import { shuffleArray, shuffleNoRepeat } from '../../utils/shuffle.js';
+import { shuffleNoRepeat } from '../../utils/shuffle.js';
+
+const IAM_BUTTONS = [
+  { pillar: 'ID', label: '[ID] IDENTIFICATION' },
+  { pillar: 'AUTHN', label: '[AUTHN] AUTHENTICATION' },
+  { pillar: 'AUTHZ', label: '[AUTHZ] AUTHORIZATION (RBAC)' },
+  { pillar: 'ACCT', label: '[ACCT] ACCOUNTABILITY' }
+];
 
 const PRIV_CHOICES = [
   { id: 'standard', label: 'STANDARD USER (GUEST PASS)', isAdmin: false, cls: 'is-safe' },
@@ -24,16 +31,30 @@ const COMMON_WEAK = new Set([
 
 export class Cyber101AccessMinigame {
   constructor() {
+    this.lastIamSig = '';
     this.lastPrivSig = '';
     this.reset();
   }
 
   reset() {
-    this.stage = 1; // 1 = Interactive Passphrase Builder, 2 = Guest Pass vs. Master Key Sorter
+    this.stage = 1; // 1 = 4 IAM Pillars & RBAC, 2 = Passphrase Builder, 3 = Guest Pass vs. Master Key
+    this.iamIdx = 0;
+    this.solvedIam = new Set();
     this.passwordDraft = '';
     this.showPassword = true;
     this.mfaEnabled = false;
     this.cardIdx = 0;
+    const iamRes = shuffleNoRepeat(
+      CYBER101_A_DATA.iamPillarCards,
+      (c) => c.title,
+      this.lastIamSig
+    );
+    this.lastIamSig = iamRes.signature;
+    this.iamDeck = iamRes.list.map((card) => ({
+      ...card,
+      btnOrder: IAM_BUTTONS
+    }));
+
     const { list, signature } = shuffleNoRepeat(
       CYBER101_A_DATA.privilegeCards,
       (c) => c.role,
@@ -42,7 +63,7 @@ export class Cyber101AccessMinigame {
     this.lastPrivSig = signature;
     this.privCards = list.map((card) => ({
       ...card,
-      choiceOrder: shuffleArray(PRIV_CHOICES)
+      choiceOrder: PRIV_CHOICES
     }));
   }
 
@@ -116,18 +137,124 @@ export class Cyber101AccessMinigame {
   }
 
   render(host) {
-    if (this.stage === 1) this.renderPasswordForge(host);
+    if (this.stage === 1) this.renderIamPillars(host);
+    else if (this.stage === 2) this.renderPasswordForge(host);
     else this.renderPrivilegeSorter(host);
   }
 
-  // --- STAGE 1 / 2: INTERACTIVE PASSPHRASE & MFA BUILDER ---
+  // --- STAGE 1 / 3: THE 4 IAM PILLARS & RBAC ---
+  renderIamPillars(host) {
+    host.ensureStageGuide('c101_iam');
+    const deck = this.iamDeck;
+    const cur = deck[this.iamIdx];
+    if (!cur) {
+      this.stage = 2;
+      this.render(host);
+      return;
+    }
+
+    const pct = Math.round((this.iamIdx / deck.length) * 100);
+    const btnsHtml = cur.btnOrder
+      .map(
+        (b) =>
+          `<button type="button" class="arc-btn is-nav js-iam-opt" data-p="${b.pillar}" style="min-height:44px;padding:10px 12px;">${b.label}</button>`
+      )
+      .join('');
+
+    host.bodyEl.innerHTML = `
+      <div class="mg-stage-bar">
+        <span>STAGE 1 / 3: THE 4 IAM PILLARS &amp; RBAC</span>
+        <span>PILLAR ${this.iamIdx + 1} / ${deck.length}</span>
+      </div>
+      <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
+      <div class="mg-split">
+        <div class="mg-split-vis">
+          <div class="arc-canvas-wrap" style="margin-bottom:7px;">
+            <canvas class="arc-canvas js-iam-cv" width="380" height="84"></canvas>
+          </div>
+        </div>
+        <div class="mg-split-ctrl">
+          <div class="mg-ticket" style="margin-bottom:0;">
+            <div class="mg-ticket-head">
+              <span class="mg-code">WHICH IAM PILLAR IS THIS?</span>
+              <span class="mg-time">PICK 1 OF 4</span>
+            </div>
+            <div class="mg-ticket-sum" style="font-size:11.5px;">${cur.title}</div>
+            <div class="mg-ticket-det" style="color:#ffffff;">${cur.desc}</div>
+          </div>
+        </div>
+      </div>
+      <div class="arc-pad-row" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${btnsHtml}</div>
+    `;
+    host.renderNotice();
+
+    const cv = host.bodyEl.querySelector('.js-iam-cv');
+    this.drawIamPillars(cv.getContext('2d'), cv.width, cv.height);
+
+    host.bodyEl.querySelectorAll('.js-iam-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.p === cur.pillar) {
+          soundManager.playSfx('interact');
+          this.solvedIam.add(cur.pillar);
+          this.iamIdx += 1;
+          if (this.iamIdx >= deck.length) {
+            this.stage = 2;
+            host.setNotice(
+              'All 4 IAM Pillars mastered! Now build a strong unique passphrase + 2FA to stop Brute Force & Credential Stuffing!',
+              true
+            );
+          } else {
+            host.setNotice(cur.okMsg, true);
+          }
+          host.render();
+        } else {
+          host.loseHeart(cur.wrongHint);
+        }
+      });
+    });
+  }
+
+  drawIamPillars(ctx, W, H) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = '#050c19';
+    ctx.fillRect(0, 0, W, H);
+
+    const pillars = [
+      { key: 'ID', title: '1. IDENTIFY', sub: 'Claim ID', x: 12 },
+      { key: 'AUTHN', title: '2. AUTHN', sub: 'Pwd + MFA', x: 102 },
+      { key: 'AUTHZ', title: '3. AUTHZ', sub: 'Role / RBAC', x: 192 },
+      { key: 'ACCT', title: '4. ACCT', sub: 'Audit Logs', x: 282 }
+    ];
+
+    for (const p of pillars) {
+      const ok = this.solvedIam.has(p.key);
+      ctx.fillStyle = ok ? '#0d3324' : '#0f172a';
+      ctx.fillRect(p.x, 12, 84, 60);
+      ctx.strokeStyle = ok ? '#4ade80' : '#2b4c7e';
+      ctx.lineWidth = ok ? 2 : 1.5;
+      ctx.strokeRect(p.x, 12, 84, 60);
+
+      ctx.fillStyle = ok ? '#4ade80' : '#38bdf8';
+      ctx.fillRect(p.x + 12, 20, 60, 4);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 8.5px "Pixelify Sans", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(p.title, p.x + 42, 42);
+      ctx.fillStyle = ok ? '#bbf7d0' : '#94a3b8';
+      ctx.font = 'bold 7.5px "Pixelify Sans", monospace';
+      ctx.fillText(p.sub, p.x + 42, 58);
+    }
+  }
+
+  // --- STAGE 2 / 3: INTERACTIVE PASSPHRASE & MFA BUILDER ---
   renderPasswordForge(host) {
     host.ensureStageGuide('c101_pwd');
     const prev = this.evaluatePassword(this.passwordDraft);
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 1 / 2: BUILD A STRONG PASSPHRASE</span>
+        <span>STAGE 2 / 3: BUILD A STRONG PASSPHRASE</span>
         <span class="js-pwd-count">CHECKS: ${prev.passedCount} / 4</span>
       </div>
       <div class="mg-split">
@@ -157,7 +284,7 @@ export class Cyber101AccessMinigame {
               </button>
             </div>
             <div class="mg-pwd-tip">
-              Idea: Combine 2-3 memorable words + number + symbol (avoid common words like "password").
+              Stops Brute Force &amp; Credential Stuffing: combine 2-3 unique words + number + symbol, store in a Password Manager, and turn on 2FA.
             </div>
             <div class="mg-pwd-checks">
               <div class="mg-pwd-chk ${prev.hasLength ? 'is-met' : ''} js-chk-len">
@@ -296,7 +423,7 @@ export class Cyber101AccessMinigame {
         return;
       }
       soundManager.playSfx('interact');
-      this.stage = 2;
+      this.stage = 3;
       host.setNotice(
         this.mfaEnabled
           ? 'Strong passphrase + 2FA shield locked in! Now practice Least Privilege (Guest Pass vs. Master Key)!'
@@ -391,7 +518,7 @@ export class Cyber101AccessMinigame {
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 2 / 2: GUEST PASS VS. MASTER KEY</span>
+        <span>STAGE 3 / 3: GUEST PASS VS. MASTER KEY (RBAC)</span>
         <span>ROLE ${this.cardIdx + 1} / ${cards.length}</span>
       </div>
       <div class="mg-progress-track"><div class="mg-progress-fill" style="width:${pct}%"></div></div>
@@ -412,7 +539,7 @@ export class Cyber101AccessMinigame {
           </div>
         </div>
       </div>
-      <div class="arc-pad-row">${btnsHtml}</div>
+      <div class="arc-pad-row" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;">${btnsHtml}</div>
     `;
     host.renderNotice();
 

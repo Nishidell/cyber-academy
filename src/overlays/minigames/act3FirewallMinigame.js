@@ -110,12 +110,12 @@ export class Act3FirewallMinigame {
         </div>
         <div class="mg-split-ctrl">
           <div class="mg-ticket">
-            <div class="mg-ticket-kicker" style="color:#38bdf8;">INCOMING: ${pkt.label} | ${pkt.stateTag}</div>
+            <div class="mg-ticket-kicker" style="color:#38bdf8;">${pkt.osiTag} | ${pkt.label} (${pkt.stateTag})</div>
             <div class="mg-ticket-body">${pkt.detail}</div>
             <div style="margin-top:4px;font-size:8.8px;color:#cbd5e1;line-height:1.35;">
-              <b style="color:#4ade80;">CAMPUS:</b> Internal HTTPS / Established Replies<br/>
+              <b style="color:#4ade80;">CAMPUS:</b> Internal HTTPS / L5 Stateful &amp; PAT Replies<br/>
               <b style="color:#fbbf24;">DMZ:</b> Public Guest Web / Kiosk<br/>
-              <b style="color:#fb7185;">DROP:</b> External SSH :22 / Telnet :23
+              <b style="color:#fb7185;">DROP:</b> External SSH :22 / Telnet :23 / L7 WAF Attacks
             </div>
           </div>
         </div>
@@ -154,7 +154,7 @@ export class Act3FirewallMinigame {
         if (this.conveyorIdx >= this.conveyorDeck.length) {
           soundManager.playSfx('seal');
           host.setNotice(
-            'All 6 packets sorted onto the right gateway belts! Stage 2: Fix First-Match Firewall Rule Order!',
+            `All ${this.conveyorDeck.length} packets sorted across L3/L4, L5 PAT, DMZ & L7 WAF! Stage 2: Fix First-Match Rule Order!`,
             true
           );
           this.advanceTimer = setTimeout(() => {

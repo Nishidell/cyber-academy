@@ -69,11 +69,12 @@ export const DEPT2_DATA = {
     cwd: '/opt/cafe-kiosk',
     prompt: 'cadet@cafe-lab:/opt/cafe-kiosk$',
     briefing:
-      'Audit /opt/cafe-kiosk using real Linux commands (type below or tap quick-command chips). Reveal dotfiles, read .secret_menu, grep kiosk.conf for the hijack, and lock down its 777 permissions!',
+      'Audit /opt/cafe-kiosk using real Linux commands (type below or tap quick-command chips). Reveal dotfiles, read .secret_menu, grep kiosk.conf for the hijack, grep auth.log for SSH brute-force bursts, and lock down 777 permissions!',
     quickChips: [
       'ls -la',
       'cat .secret_menu',
       'grep redirect kiosk.conf',
+      'grep Failed auth.log',
       'chmod 644 kiosk.conf',
       'help'
     ],
@@ -84,6 +85,13 @@ export const DEPT2_DATA = {
         '# Why could ANY student hijack the Cafe Kiosk homepage?',
         '# Check kiosk.conf with grep for "redirect" and fix its sloppy 777 permissions!',
         '# Hint: Run chmod 644 kiosk.conf (or chmod 600 kiosk.conf) to lock it down.'
+      ],
+      'auth.log': [
+        'Dec 22 08:05:10 cafe-kiosk sshd[1041]: Accepted publickey for kiosk_admin from 10.10.2.15 port 22 ssh2',
+        'Dec 22 08:13:01 cafe-kiosk sshd[1088]: Failed password for invalid user admin from 192.168.55.99 port 22 ssh2',
+        'Dec 22 08:13:02 cafe-kiosk sshd[1088]: Failed password for invalid user admin from 192.168.55.99 port 22 ssh2',
+        'Dec 22 08:13:03 cafe-kiosk sshd[1089]: Failed password for invalid user root from 192.168.55.99 port 22 ssh2',
+        'Dec 22 08:13:04 cafe-kiosk sshd[1089]: Failed password for invalid user kiosk from 192.168.55.99 port 22 ssh2'
       ],
       'kiosk.conf': [
         '# Campus Cafe Kiosk Web Configuration',
@@ -116,13 +124,13 @@ export const DEPT2_DATA = {
   },
   guideCard: {
     id: 'guide_phishing_linux',
-    title: 'Dept 2: Phishing, Page Source & Linux CLI',
+    title: 'Dept 2: URLs, Phishing, Linux Tree & chmod',
     bullets: [
-      'Phishing Flags: Watch for typosquatted domains ("rn" for "m"), plain HTTP, artificial urgency, and credential forms posting to unknown hosts.',
-      'View Page Source: Inspecting HTML often reveals form destinations, hidden inputs, and forgotten developer comments (<!-- ... -->).',
-      'Linux ls -la: Lists all files including hidden dotfiles (like .secret_menu) and shows permission bits.',
-      'Linux cat & grep: Use cat to read file contents and grep <pattern> <file> to search configs fast.',
-      'Linux chmod: Never leave config files world-writable (777 / -rwxrwxrwx). Lock them down with chmod 644 (rw-r--r--) or chmod 600 (rw-------).'
+      'URL Anatomy & HTTP: Scheme + Subdomain + Root Domain (where typosquats hide) + Path + Query. GET reads, POST sends data; codes: 200 OK, 302 Redirect, 403 Forbidden, 404 Not Found, 429 Too Many Hits. An HTTPS padlock means encrypted transit, NOT a trustworthy site!',
+      'Phishing, Session Theft & Hygiene: Watch for lookalike domains, fake urgency, and info stealers targeting active browser session cookies. If a password leaks, rotate it immediately and enable MFA + rate limits.',
+      'Linux Directory Tree: / (root), /home (user files), /etc (system configs), /var/log (logs), /opt (apps), and hidden .dotfiles.',
+      'Linux ls -la, cat & grep: List hidden files/bits with ls -la, read with cat, and run grep Failed auth.log to catch SSH brute-force bursts (like Dept 1 Event 4625).',
+      'chmod = Act 1 Least Privilege: Owner/Group/Others map directly to Guest Pass vs. Master Key. Lock 777 configs down to 644 (rw-r--r--) or 600 (rw-------).'
     ]
   },
   journalEntry:

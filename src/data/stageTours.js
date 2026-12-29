@@ -3,6 +3,46 @@
 
 export const STAGE_TOURS = {
   // --- ACT 1: FRESHMAN BOOTCAMP (CYBER 101) ---
+  c101_charter: [
+    {
+      selector: '.js-charter-cv',
+      prefer: 'right',
+      title: 'CHARTER, PRIVACY & DEVICES',
+      text: 'This highlights whether the current check covers Ethics, Data Privacy, Endpoints/Servers, or Smart IoT devices.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'READ THE SCENARIO',
+      text: 'Check whether explicit permission is present, how sensitive the data is, or what role the device plays.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'PICK THE BEST MATCH',
+      text: 'Tap the matching button down here to clear all 4 Academy Charter & Device checks!'
+    }
+  ],
+  c101_iam: [
+    {
+      selector: '.js-iam-cv',
+      prefer: 'right',
+      title: 'THE 4 IAM PILLARS',
+      text: 'Each pillar lights up green once matched: Identification, Authentication, Authorization (RBAC), and Accountability.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'ACCESS CONTROL EXAMPLE',
+      text: 'Decide if the scenario is claiming an ID, proving identity, enforcing role access, or logging actions.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'TAP THE IAM PILLAR',
+      text: 'Choose [ID], [AUTHN], [AUTHZ], or [ACCT] down here to complete all 4 IAM pillars!'
+    }
+  ],
   c101_pwd: [
     {
       selector: '.js-pwd-cv',
@@ -88,7 +128,7 @@ export const STAGE_TOURS = {
       selector: '.js-street-cv',
       prefer: 'right',
       title: 'INTERNET STREET MAP',
-      text: 'Each landmark lights up green as you match IP, MAC, DNS, and HTTPS to its real-world role.'
+      text: 'All 7 networking landmarks light up green as you match IP, MAC, DNS, HTTPS, Private LAN IPs, TCP/UDP, and Firewalls.'
     },
     {
       selector: '.mg-ticket',
@@ -100,7 +140,7 @@ export const STAGE_TOURS = {
       selector: '.term-footer-slot',
       prefer: 'top',
       title: 'PICK THE BUILDING BLOCK',
-      text: 'Tap the matching button down here to complete all 4 Internet fundamentals!'
+      text: 'Tap the matching button down here to complete all 7 Internet fundamentals!'
     }
   ],
   c101_ports: [
@@ -254,7 +294,7 @@ export const STAGE_TOURS = {
       selector: '.mg-split-vis',
       prefer: 'right',
       title: 'LINUX GOALS & LIVE CONSOLE',
-      text: 'Complete the 3 safe inspection goals listed at the top and read command outputs right in the console below.'
+      text: 'Complete the 4 safe inspection goals listed at the top (including grep auth.log) and read command outputs right below.'
     },
     {
       selector: '.mg-split-ctrl',
@@ -266,7 +306,7 @@ export const STAGE_TOURS = {
       selector: '.term-footer-slot',
       prefer: 'top',
       title: 'UNLOCK PERMISSION VAULT',
-      text: 'Once all 3 Linux clues turn green, tap here to open the 9-Bit chmod Permission Vault!'
+      text: 'Once all 4 Linux clues turn green, tap here to open the 9-Bit chmod Permission Vault!'
     }
   ],
   dept2_vault: [
@@ -309,20 +349,20 @@ export const STAGE_TOURS = {
     {
       selector: '.mg-guards-grid',
       prefer: 'bottom',
-      title: 'CONFIGURE 3 SERVER GUARDS',
-      text: 'Tap each card up here to cycle options until Staging, Ownership Auth, and Redeem Lock all use safe backend rules.'
+      title: 'PICK ALL 3 SERVER DEFENSES',
+      text: 'Choose the safe option on each row (Staging Route, API Ownership, and Redeem Lock). Launch unlocks once all 3 rows are picked!'
     },
     {
       selector: '.js-race-canvas',
       prefer: 'top',
       title: '5-PACKET BURST ARENA',
-      text: 'During the burst test, let GREEN Legit #1 cross the gold gate first, then slam the lock before Red #2-#5 arrive!'
+      text: 'During the burst test, wait for GREEN Legit #1 to cross the gold gate first, then slam the lock before Red #2-#5 arrive!'
     },
     {
       selector: '.term-footer-slot',
       prefer: 'top',
-      title: 'LAUNCH & SLAM ATOMIC LOCK',
-      text: 'Tap LAUNCH to start the burst, then tap SLAM ATOMIC LOCK (or Space) right after Legit #1 passes!'
+      title: 'VERIFY, LAUNCH & SLAM LOCK',
+      text: 'Tap VERIFY & LAUNCH once all 3 defenses are chosen, then tap SLAM BLAST DOOR right after Legit #1 passes!'
     }
   ],
 
@@ -466,7 +506,7 @@ export const STAGE_TOURS = {
       selector: '.js-board-cv',
       prefer: 'bottom',
       title: 'EVIDENCE CORRELATION BOARD',
-      text: 'Tap one card on the left, then tap the matching record on the right that shares the same MAC address, Time, or User-Agent.'
+      text: 'Tap any card on the left OR right first, then tap its matching record across the board that shares the same MAC, Time, or User-Agent.'
     },
     {
       selector: '.term-footer-slot',
@@ -722,7 +762,7 @@ export const STAGE_TOURS = {
       selector: '.term-footer-slot',
       prefer: 'top',
       title: 'OR TAP LAYER BUTTONS',
-      text: 'You can also pick L1 through L7 down here to resolve all 4 campus outage tickets!'
+      text: 'You can also pick L1 through L7 down here to resolve all 5 campus outage & Act 2 artifact tickets!'
     }
   ],
 
@@ -744,7 +784,7 @@ export const STAGE_TOURS = {
       selector: '.term-footer-slot',
       prefer: 'top',
       title: 'ROUTE EACH PACKET',
-      text: 'Tap ALLOW CAMPUS, ROUTE DMZ, or DROP SHIELD down here to sort all 6 packets cleanly!'
+      text: 'Tap ALLOW CAMPUS, ROUTE DMZ, or DROP SHIELD down here to sort all 7 packets (L3/L4, L5 PAT, DMZ & L7 WAF) cleanly!'
     }
   ],
   act3_fw_order: [
@@ -834,7 +874,7 @@ export const STAGE_TOURS = {
       selector: '.js-pad-opts',
       prefer: 'left',
       title: 'CHOOSE YOUR KEY STRATEGY',
-      text: 'Public Keys snap the padlock shut (encrypt), Private Keys unlock it, and Hybrid TLS combines Public Key + fast AES!'
+      text: 'Public Keys lock, Private Keys unlock, Hybrid TLS swaps AES safely, and CA Certificates prove server identity!'
     }
   ],
   act3_crypto_bench: [

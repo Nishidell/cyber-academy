@@ -2880,7 +2880,7 @@ export class WorldScene extends Phaser.Scene {
         },
         {
           speaker: 'CADET',
-          text: 'Passwords, MFA, Scams, Ports, Malware, and Crypto - I actually know the fundamentals now! Heading down to 1F for Act 2!'
+          text: 'Ethics, IAM, Passwords, Networking, Malware, and Crypto - I actually know the fundamentals now! Heading down to 1F for Act 2!'
         }
       ]);
 
@@ -2900,6 +2900,23 @@ export class WorldScene extends Phaser.Scene {
     touchControls.reset();
     blueShieldCeremony.open({
       scene: this,
+      onContinueAct3: () => {
+        const flags = this.registry.get('storyFlags') || {};
+        const seals = this.registry.get('earnedSeals') || [];
+        const quest = getActiveQuest(flags, seals);
+        const dest = resolveMainQuestDestination(quest) || {
+          destMap: 'academic_3f',
+          destTarget: 'npc_prof_vance_3f'
+        };
+        this.startQuestNavigation({
+          kind: 'main',
+          id: `main_${quest?.id || 'act3_start'}`,
+          title: quest?.title || 'Act 3: The Crucible',
+          desc: quest?.detail || 'Visit Prof. Vance on Academic Hall 3F!',
+          destMap: dest.destMap,
+          destTarget: dest.destTarget
+        });
+      },
       state: {
         playerName: this.registry.get('playerName') || 'Cadet',
         playerGender: this.registry.get('playerGender') || 'male',
@@ -3944,25 +3961,25 @@ export class WorldScene extends Phaser.Scene {
       targetSpawn = 'player_spawn';
     } else if (presetId === 'act1' || presetId === 'act1_101a') {
       clearPrologue();
-      targetMap = 'dorm_room';
-      targetSpawn = 'player_spawn';
+      targetMap = 'academic_2f';
+      targetSpawn = 'from_elevator';
     } else if (presetId === 'act1_101b') {
       clearPrologue();
-      clear101A();
+      clear101B();
       targetMap = 'academic_2f';
       targetSpawn = 'from_elevator';
     } else if (presetId === 'act1_101c') {
       clearPrologue();
-      clear101A();
       clear101B();
+      clear101A();
       targetMap = 'academic_2f';
       targetSpawn = 'from_elevator';
     } else if (presetId === 'act1_101d') {
       clearPrologue();
-      clear101A();
       clear101B();
+      clear101A();
       clear101C();
-      targetMap = 'academic_3f';
+      targetMap = 'academic_2f';
       targetSpawn = 'from_elevator';
     } else if (presetId === 'ch1') {
       clearAct1All();

@@ -10,7 +10,8 @@ const BROWSER_ITEMS = [
     zone: 'browser',
     badge: 'NOT SECURE',
     text: 'http://cyber-acaderny.local/free-coffee',
-    caughtMsg: 'TRAP 1/3 CAUGHT! Lookalike "acaderny" ("r"+"n" mimicking "m") + plain HTTP!'
+    caughtMsg:
+      'TRAP 1/3 CAUGHT! Lookalike "acaderny" ("r"+"n" mimicking "m") + plain HTTP! Even if a fake site had an HTTPS padlock, HTTPS only encrypts transit - always spell out the root domain!'
   },
   {
     id: 'safe_header',
@@ -48,7 +49,8 @@ const SOURCE_ITEMS = [
     ln: '09',
     isTrap: true,
     code: '<form action="http://192.168.55.99/steal-creds" method="POST">',
-    caughtMsg: 'TRAP CAUGHT! The form silently POSTs Academy passwords to rogue IP 192.168.55.99/steal-creds!'
+    caughtMsg:
+      'TRAP CAUGHT! The form silently POSTs Academy passwords to rogue IP 192.168.55.99/steal-creds! Watch for info stealers & session theft too - fake sites steal active login cookies, not just passwords.'
   },
   {
     id: 'hidden_comment',
@@ -132,7 +134,10 @@ export class Dept2KioskMinigame {
     const commentCaught = this.caught.has('hidden_comment');
     const sourceLeft = (formCaught ? 0 : 1) + (commentCaught ? 0 : 1);
     const pulseBrowserTab = this.view !== 'browser' && browserLeft > 0;
-    const pulseSourceTab = this.view !== 'source' && !commentCaught && browserLeft === 0 && formCaught;
+    const pulseSourceTab =
+      this.view === 'browser' && sourceLeft > 0 && (browserLeft === 0 || this.inspectFormOpen);
+    const urlItem = BROWSER_ITEMS.find((i) => i.id === 'url_typo');
+    const urlCaught = this.caught.has('url_typo');
     const stealFormItem = SOURCE_ITEMS.find((i) => i.id === 'steal_form');
 
     host.bodyEl.innerHTML = `
@@ -172,95 +177,83 @@ export class Dept2KioskMinigame {
     const scanArea = host.bodyEl.querySelector('.mg-scan-area');
 
     if (this.view === 'browser') {
-      const hint = document.createElement('div');
-      hint.className = 'term-banner';
-      hint.textContent =
-        'Tap suspicious evidence in this cafe web page, or tap the Login Form below to inspect where it sends passwords:';
-      scanArea.appendChild(hint);
-
-      // Keep the existing clickable browser items (URL bar, promo banner, footer) + add interactive Login Form Inspector!
-      for (const item of BROWSER_ITEMS) {
-        const isFound = this.caught.has(item.id);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `mg-scan-btn ${isFound ? 'is-caught' : ''}`;
-        btn.disabled = isFound;
-        btn.innerHTML = `
-          ${item.badge ? `<span class="browser-badge is-danger">${item.badge}</span>` : ''}
-          <span style="flex:1">${item.text}</span>
-          ${isFound ? '<span class="mg-caught-tag">[TRAPPED!]</span>' : '<span style="font-size:8.5px;color:#e2e8f0;flex-shrink:0;">[TAP?]</span>'}
-        `;
-        btn.addEventListener('click', () => this.handleTap(host, item));
-        scanArea.appendChild(btn);
-
-        // Insert interactive Rendered Login Form right beneath the promo header
-        if (item.id === 'safe_header') {
-          const formCard = document.createElement('div');
-          formCard.className = `phish-form-card ${this.inspectFormOpen ? 'is-inspected' : ''}`;
-          formCard.innerHTML = `
-            <div class="phish-form-head">
-              <span>CAFE SIGN-IN FORM (PREVIEW)</span>
-              <button type="button" class="mg-mini-btn ${
-                !formCaught && !browserLeft && !this.inspectFormOpen ? 'mg-tap-cue' : ''
-              } js-inspect-form js-tool-btn">
-                ${this.inspectFormOpen ? 'HIDE HTML INSPECTOR' : 'INSPECT FORM HTML'}
-              </button>
+      const browserShell = document.createElement('div');
+      browserShell.className = 'web-browser-shell';
+      browserShell.innerHTML = `
+        <div class="web-browser-tabs">
+          <span class="web-browser-tab">FREE ICED LATTE - Cyber Acaderny</span>
+          <span class="web-browser-tab-meta">AcademyBrowser</span>
+        </div>
+        <div class="web-browser-toolbar">
+          <span class="web-nav-glyphs" aria-hidden="true">&lt; &gt; R</span>
+          <button
+            type="button"
+            class="web-browser-omnibox js-url-trap ${urlCaught ? '' : 'mg-tap-cue'}"
+            style="width:100%;text-align:left;cursor:${urlCaught ? 'default' : 'pointer'};background:${
+              urlCaught ? '#dcfce7' : '#ffffff'
+            };border:1.5px solid ${urlCaught ? '#16a34a' : '#dc2626'};padding:3px 7px;border-radius:5px;display:flex;align-items:center;gap:6px;"
+            ${urlCaught ? 'disabled' : ''}
+          >
+            <span class="browser-badge ${urlCaught ? 'is-safe' : 'is-danger'}">${
+              urlCaught ? '[TRAPPED!]' : 'NOT SECURE'
+            }</span>
+            <span class="font-code" style="flex:1;font-size:11px;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">http://cyber-acaderny.local/free-coffee</span>
+          </button>
+        </div>
+        <div class="web-browser-page" style="padding:10px 12px;gap:8px;">
+          <div style="text-align:center;background:#fef3c7;border:1.5px solid #d97706;border-radius:6px;padding:7px 10px;color:#78350f;">
+            <div style="font-weight:900;font-size:13px;">CYBER CAFE PROMO - FREE ICED LATTE!</div>
+            <div style="font-size:11px;margin-top:2px;">First 5 cadets only! <strong>00:59 LEFT</strong></div>
+          </div>
+          <div class="phish-form-card ${this.inspectFormOpen ? 'is-inspected' : ''}" style="background:#f8fafc;border-color:#94a3b8;">
+            <div class="phish-form-head" style="color:#0f172a;">
+              <span>CAFE SIGN-IN FORM (HOVER OR TAP TO PEEK HTML)</span>
             </div>
-            <div class="phish-form-fields js-form-preview" title="Tap or hover to inspect this login form's HTML">
+            <div class="phish-form-fields js-form-preview" title="Hover or tap to peek at this form's HTML">
               <span class="phish-field-mock">Academy Username</span>
               <span class="phish-field-mock">Academy Password</span>
               <span class="phish-submit-mock">CLAIM FREE LATTE</span>
             </div>
             ${
-              this.inspectFormOpen
+              this.inspectFormOpen && stealFormItem
                 ? `
               <div class="phish-inspector-drawer">
-                <button type="button" class="mg-scan-btn is-code ${formCaught ? 'is-caught' : 'mg-tap-cue'} js-trap-form-inline" ${
-                  formCaught ? 'disabled' : ''
-                }>
-                  <span class="source-ln">09</span>
-                  <span class="mg-code-txt"></span>
-                  ${
-                    formCaught
-                      ? '<span class="mg-caught-tag">[TRAPPED!]</span>'
-                      : '<span class="mg-tap-pill">TAP TO FLAG</span>'
-                  }
-                </button>
+                <div class="font-code" style="background:#0f172a;color:#fde047;border:1.5px solid #f59e0b;border-radius:5px;padding:6px 8px;font-size:11px;word-break:break-all;">
+                  &lt;form action="http://192.168.55.99/steal-creds" method="POST"&gt;
+                </div>
                 <div class="phish-plain-callout">
-                  <div><strong>action="..."</strong> = Where your username &amp; password are sent when you submit.</div>
-                  <div><strong>method="POST"</strong> = Packages and sends your form data out to that server.</div>
-                  <div><strong>192.168.55.99</strong> = Raw unknown IP instead of official <code>https://cafe.cyber-academy.local</code>!</div>
+                  <div><strong>HTML Preview:</strong> <code>action="..."</code> sends your password to rogue IP <code>192.168.55.99</code>! Info stealers also target active browser session cookies.</div>
+                  <div><strong>Next Step:</strong> Tap <strong>INSPECT / VIEW SOURCE</strong> at the top to flag both HTML traps!</div>
                 </div>
               </div>
             `
                 : ''
             }
-          `;
-          if (this.inspectFormOpen && stealFormItem) {
-            formCard.querySelector('.mg-code-txt').textContent = stealFormItem.code;
-            formCard
-              .querySelector('.js-trap-form-inline')
-              ?.addEventListener('click', () => this.handleTap(host, stealFormItem));
-          }
-          const openInspect = () => {
-            if (!this.inspectFormOpen) {
-              soundManager.playSfx('tap');
-              this.inspectFormOpen = true;
-              host.render();
+          </div>
+          <div style="font-size:10px;color:#64748b;text-align:center;">
+            ${
+              urlCaught
+                ? 'URL trap caught! Now tap INSPECT / VIEW SOURCE at the top to catch the 2 HTML traps.'
+                : 'Tip: Inspect the address bar above, and hover or tap the Sign-In Form to peek at its HTML.'
             }
-          };
-          formCard.querySelector('.js-inspect-form').addEventListener('click', () => {
-            soundManager.playSfx('tap');
-            this.inspectFormOpen = !this.inspectFormOpen;
-            host.render();
-          });
-          formCard.querySelector('.js-form-preview').addEventListener('click', openInspect);
-          formCard.querySelector('.js-form-preview').addEventListener('mouseenter', () => {
-            if (!this.inspectFormOpen) openInspect();
-          });
-          scanArea.appendChild(formCard);
+          </div>
+        </div>
+      `;
+      browserShell
+        .querySelector('.js-url-trap')
+        ?.addEventListener('click', () => {
+          if (urlItem) this.handleTap(host, urlItem);
+        });
+      const openPreview = () => {
+        if (!this.inspectFormOpen) {
+          soundManager.playSfx('tap');
+          this.inspectFormOpen = true;
+          host.render();
         }
-      }
+      };
+      browserShell.querySelector('.js-form-preview')?.addEventListener('click', openPreview);
+      browserShell.querySelector('.js-form-preview')?.addEventListener('mouseenter', openPreview);
+      scanArea.appendChild(browserShell);
     } else {
       const hint = document.createElement('div');
       hint.className = 'term-banner';
@@ -287,7 +280,7 @@ export class Dept2KioskMinigame {
       const decodeBox = document.createElement('div');
       decodeBox.className = 'phish-plain-callout';
       decodeBox.innerHTML = `
-        <div><strong>HTML Decoder:</strong> <code>action="..."</code> shows where submitted passwords go, <code>method="POST"</code> sends form data out, and a raw IP like <code>192.168.55.99</code> is NOT the official campus domain!</div>
+        <div><strong>HTML Decoder:</strong> <code>action="..."</code> shows where submitted passwords go, <code>method="POST"</code> sends form data out, and a raw IP like <code>192.168.55.99</code> is NOT the official campus domain! Info stealers also target active browser session cookies.</div>
       `;
       scanArea.appendChild(decodeBox);
     }
@@ -304,15 +297,19 @@ export class Dept2KioskMinigame {
         this.stage = 'runner';
         this.resetRunner();
         host.setNotice(
-          'Stage 1 Clear! All 3 phishing traps flagged. Now guide Kai\'s safe packets past the phishing hooks!',
+          'Stage 1 Clear! All 3 phishing traps flagged. Remember Act 1: if credentials leak, rotate passwords immediately and rely on MFA + login rate limits! Now guide Kai\'s safe packets past the phishing hooks!',
           true
         );
         host.render();
       } else {
-        if (item.id === 'url_typo' && !this.caught.has('steal_form')) {
+        if (item.id === 'url_typo') {
           this.inspectFormOpen = true;
-        } else if (this.caught.has('url_typo') && this.caught.has('steal_form') && !this.caught.has('hidden_comment')) {
-          this.view = 'source';
+          host.setNotice(
+            `${item.caughtMsg} Now tap INSPECT / VIEW SOURCE at the top to catch the 2 HTML traps!`,
+            true
+          );
+          host.render();
+          return;
         }
         host.setNotice(item.caughtMsg, true);
         host.render();

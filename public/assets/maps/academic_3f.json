@@ -2569,6 +2569,24 @@
               "value": "down"
             }
           ]
+        },
+        {
+          "id": 26,
+          "name": "npc_prof_vance_3f",
+          "type": "interactable",
+          "x": 144,
+          "y": 124,
+          "width": 64,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "PROF. VANCE"
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -2579,7 +2597,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 26,
+  "nextobjectid": 27,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

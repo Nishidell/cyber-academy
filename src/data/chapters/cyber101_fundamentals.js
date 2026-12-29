@@ -1,11 +1,47 @@
-// Act 1: Freshman Bootcamp (Cyber 101) - Batch 1 Data
-// Station 101-A: Accounts, Strong Passwords, MFA (2FA), & Least Privilege (Guest Pass vs. Master Key)
-// Station 101-B: CIA Triad, Common Internet Scams (Phishing, Smishing, Vishing, Scareware), & Public Wi-Fi Safety
+// Act 1: Freshman Bootcamp (Cyber 101 - Academic Hall 2F Classroom)
+// Station 101-1 (flag cleared101B): Ethics, Devices/IoT, CIA Triad, Scams & Public Wi-Fi Safety
+// Station 101-2 (flag cleared101A): 4 IAM Pillars, Passwords, MFA (2FA), & Least Privilege (RBAC)
+// Station 101-3 (flag cleared101C): Street Map of the Internet, 4-Layer Stack, Firewall & Ports
+// Station 101-4 (flag cleared101D): Malware Zoo, Availability/Recovery & 3-Box Decoder
 
 export const CYBER101_A_DATA = {
   id: 'cyber101_access',
   flagKey: 'cleared101A',
-  title: 'Cyber 101-A // Passwords, MFA & Least Privilege',
+  title: 'Cyber 101-2 // 4 IAM Pillars, Passwords, MFA & RBAC',
+  iamPillarCards: [
+    {
+      id: 'iam1',
+      title: 'Typing your username "cadet.2026" or swiping your Student ID card',
+      desc: 'Telling the system who you claim to be before any password or check runs.',
+      pillar: 'ID',
+      okMsg: 'IDENTIFICATION! Claiming your unique identity (username or ID card) is always step #1.',
+      wrongHint: 'Simply stating WHO you are (username or ID badge) before proving it = IDENTIFICATION!'
+    },
+    {
+      id: 'iam2',
+      title: 'Proving your identity with a 12+ char passphrase + 6-digit MFA code',
+      desc: 'Confirming you really own the account using something you know plus something you have.',
+      pillar: 'AUTHN',
+      okMsg: 'AUTHENTICATION! Proving your identity stops impostors from logging in as you.',
+      wrongHint: 'Proving you are really you with a passphrase and MFA/2FA = AUTHENTICATION!'
+    },
+    {
+      id: 'iam3',
+      title: 'RBAC letting Freshmen view grades while only Directors can edit servers',
+      desc: 'Role-Based Access Control grants permissions based on your job role, not guesswork.',
+      pillar: 'AUTHZ',
+      okMsg: 'AUTHORIZATION! Deciding WHAT an authenticated user or role is allowed to access.',
+      wrongHint: 'Controlling WHAT a verified role is permitted to do (RBAC) = AUTHORIZATION!'
+    },
+    {
+      id: 'iam4',
+      title: 'Recording timestamped security audit logs of every login and file edit',
+      desc: 'So campus defenders can trace every action back to a specific account during an audit.',
+      pillar: 'ACCT',
+      okMsg: 'ACCOUNTABILITY! Audit logs make every account responsible for its actions.',
+      wrongHint: 'Keeping timestamped logs so actions can be traced back to an account = ACCOUNTABILITY!'
+    }
+  ],
   privilegeCards: [
     {
       id: 'p1',
@@ -42,22 +78,79 @@ export const CYBER101_A_DATA = {
   ],
   guideCard: {
     id: 'guide_101_access',
-    title: 'Cyber 101-A: Passwords, MFA & Least Privilege',
+    title: 'Cyber 101-2: 4 IAM Pillars, Passwords, MFA & RBAC',
     bullets: [
-      'Length Beats Cleverness: Short passwords like "123456" or "P@ss1" crack in seconds. Aim for 12+ character passphrases (e.g. "Blue-Owl-Campus-84!").',
-      'Never Reuse Passwords: If one shopping site gets breached, attackers test that same password everywhere else (Credential Stuffing). Use a Password Manager.',
+      '4 IAM Pillars: Identification (who you claim to be), Authentication (proving it via password/MFA), Authorization/RBAC (what your role can access), Accountability (audit logs tracing actions).',
+      'Login Attacks & Defense: Short passwords fall to Brute Force; reused passwords fall to Credential Stuffing. Use 12+ character unique passphrases in a Password Manager.',
       'MFA (Multi-Factor Authentication): Combines what you KNOW (password) + what you HAVE (phone authenticator app or hardware key), blocking 99% of takeovers.',
-      'Least Privilege: Only give each person or device the minimum access needed for their job - Guest Pass for daily tasks, Master Key (Admin) only when truly required!'
+      'Least Privilege: Only give each role or device the minimum access needed for its job - Guest Pass for daily tasks, Master Key (Admin) only when truly required!'
     ]
   },
   journalEntry:
-    'Cleared Cyber 101-A (Freshman Bootcamp)! Mastered strong passphrases, MFA (2FA), and Standard vs. Admin Least Privilege on my Dorm Desk PC.'
+    'Cleared Cyber 101-2 (Academic Hall 2F Classroom)! Mastered the 4 IAM Pillars, RBAC, strong passphrases, MFA (2FA), and Standard vs. Admin Least Privilege.'
 };
 
 export const CYBER101_B_DATA = {
   id: 'cyber101_threats',
   flagKey: 'cleared101B',
-  title: 'Cyber 101-B // CIA Triad, Scams & Public Wi-Fi Safety',
+  title: 'Cyber 101-1 // Ethics, Devices, CIA Triad & Scams',
+  charterDeviceCards: [
+    {
+      id: 'ch1',
+      category: 'ACADEMY CHARTER // AUTHORIZED SCOPE',
+      title: 'Testing a classmate\'s laptop or school server without explicit written permission',
+      detail: 'Even "just curious" port checks or password guesses break the Academy Charter outside approved labs.',
+      answer: 'UNAUTHORIZED',
+      options: [
+        { value: 'AUTHORIZED', label: 'AUTHORIZED (OK)' },
+        { value: 'UNAUTHORIZED', label: 'UNAUTHORIZED (STOP)' }
+      ],
+      okMsg: 'UNAUTHORIZED! Defenders only inspect or test systems with explicit written permission.',
+      wrongHint: 'Without explicit written permission, testing any device or server is UNAUTHORIZED!'
+    },
+    {
+      id: 'ch2',
+      category: 'DATA PRIVACY CLASSIFICATION',
+      title: 'Student medical notes, grades, and home addresses stored in the Registrar database',
+      detail: 'Compare against a public campus map posted outside the Quad gate.',
+      answer: 'CONFIDENTIAL',
+      options: [
+        { value: 'PUBLIC', label: 'PUBLIC' },
+        { value: 'INTERNAL', label: 'INTERNAL' },
+        { value: 'CONFIDENTIAL', label: 'CONFIDENTIAL' }
+      ],
+      okMsg: 'CONFIDENTIAL! Private student records require strict protection and need-to-know access.',
+      wrongHint: 'Medical notes and home addresses must never be shared openly: classify them CONFIDENTIAL!'
+    },
+    {
+      id: 'ch3',
+      category: 'CAMPUS DEVICES & TOPOLOGY',
+      title: 'Your student laptop and smartphone connecting to classroom Wi-Fi each morning',
+      detail: 'Personal devices used directly by people to browse portals, read mail, and run apps.',
+      answer: 'ENDPOINT',
+      options: [
+        { value: 'ENDPOINT', label: 'ENDPOINT' },
+        { value: 'ROUTER', label: 'ROUTER' },
+        { value: 'SERVER', label: 'SERVER' }
+      ],
+      okMsg: 'ENDPOINT! Laptops, phones, and workstations are endpoints where users interact with the network.',
+      wrongHint: 'User devices like laptops and smartphones are ENDPOINTS (routers direct traffic; servers host apps).'
+    },
+    {
+      id: 'ch4',
+      category: 'SMART & IOT DEVICES',
+      title: 'Networked dorm badge reader, smart thermostat, and Wi-Fi hallway camera',
+      detail: 'Small single-purpose smart gadgets connected to the network alongside regular computers.',
+      answer: 'IOT',
+      options: [
+        { value: 'SERVER', label: 'SERVER' },
+        { value: 'IOT', label: 'SMART / IOT' },
+        { value: 'ROUTER', label: 'ROUTER' }
+      ],
+      okMsg: 'SMART / IOT! Cameras, thermostats, and badge readers are IoT devices that still need strong security!',
+      wrongHint: 'Connected smart sensors, thermostats, and hallway cameras are SMART / IOT devices!'
+    }
+  ],
   ciaItems: [
     {
       id: 'c1',
@@ -172,22 +265,23 @@ export const CYBER101_B_DATA = {
   ],
   guideCard: {
     id: 'guide_101_threats',
-    title: 'Cyber 101-B: CIA Triad, Scams & Public Wi-Fi',
+    title: 'Cyber 101-1: Ethics, Devices, CIA Triad & Scams',
     bullets: [
+      'Academy Charter & Data Privacy: Only inspect or test systems with explicit written permission. Classify data as Public (maps), Internal (schedules), or Confidential (medical/grades).',
+      'Devices & IoT: Endpoints (laptops/phones), Servers (host apps/data), Routers (direct network traffic), and Smart/IoT gadgets (cameras, thermostats, badge readers).',
       'CIA Triad: Confidentiality (keep secrets private), Integrity (prevent tampering), Availability (keep systems online & backed up).',
       'Common Internet Scams: Phishing (fake emails), Smishing (fake SMS texts), Vishing (fake phone calls asking for MFA codes), & Scareware (fake virus pop-ups).',
-      '3 Universal Scam Red Flags: Panic/urgency ("Act in 10 mins!"), misspelled domains/links, and asking for passwords, bank cards, or 6-digit MFA codes.',
       'Public Wi-Fi Safety: Open "Free_WiFi" networks can be Evil Twin traps. Prefer verified WPA3 networks, mobile data, or a trusted VPN, and always verify HTTPS!'
     ]
   },
   journalEntry:
-    'Cleared Cyber 101-B (Freshman Bootcamp)! Learned the CIA Triad, spotted Phishing/Smishing/Vishing/Scareware scams, and mastered Public Wi-Fi safety on Academic 2F.'
+    'Cleared Cyber 101-1 (Academic Hall 2F Classroom)! Learned Academy Charter ethics, Devices & IoT, the CIA Triad, everyday scams, and Public Wi-Fi safety.'
 };
 
 export const CYBER101_C_DATA = {
   id: 'cyber101_network',
   flagKey: 'cleared101C',
-  title: 'Cyber 101-C // Street Map of the Internet (IP, MAC, DNS, & Ports)',
+  title: 'Cyber 101-3 // Street Map of the Internet, Stack & Ports',
   streetItems: [
     {
       id: 'n1',
@@ -240,6 +334,45 @@ export const CYBER101_C_DATA = {
       ],
       okMsg: 'Awesome! Always look for HTTPS (the browser padlock) before entering logins or personal info!',
       wrongHint: 'Encrypted web traffic with the browser padlock = HTTPS (HTTP + TLS encryption)!'
+    },
+    {
+      id: 'n5',
+      clue: 'A campus Client laptop using 192.168.1.25 inside the dorm LAN (not reachable directly from the public web)',
+      analogy: 'Like an apartment extension inside a building vs. the building\'s main street address outside!',
+      answer: 'PRIVATE_IP',
+      options: [
+        { value: 'PRIVATE_IP', label: 'Private LAN IP' },
+        { value: 'PUBLIC_IP', label: 'Public Internet IP' },
+        { value: 'MAC', label: 'MAC Address' }
+      ],
+      okMsg: 'PRIVATE LAN IP! Ranges like 192.168.x.x and 10.x.x.x stay inside local campus or home networks.',
+      wrongHint: 'Local addresses like 192.168.1.25 or 10.0.0.5 used inside a LAN are PRIVATE LAN IPs!'
+    },
+    {
+      id: 'n6',
+      clue: 'Transport rule that guarantees every packet arrives in exact order with a delivery receipt',
+      analogy: 'Registered mail with tracking vs. tossing fast paper airplanes (UDP) during a live stream!',
+      answer: 'TCP',
+      options: [
+        { value: 'TCP', label: 'TCP (Reliable)' },
+        { value: 'UDP', label: 'UDP (Fast Stream)' },
+        { value: 'DNS', label: 'DNS Phonebook' }
+      ],
+      okMsg: 'TCP! Reliable ordered delivery with receipts (used for web logins, downloads, and SSH).',
+      wrongHint: 'Guaranteed, ordered delivery with acknowledgments = TCP (UDP skips receipts for speed)!'
+    },
+    {
+      id: 'n7',
+      clue: 'Network gatekeeper checking simple Allow vs. Deny rules before traffic enters the campus lab',
+      analogy: 'Like a lobby security guard with a clipboard checking which doors each visitor may enter!',
+      answer: 'FIREWALL',
+      options: [
+        { value: 'FIREWALL', label: 'Firewall (Allow/Deny)' },
+        { value: 'HTTPS', label: 'HTTPS Padlock' },
+        { value: 'DNS', label: 'DNS Phonebook' }
+      ],
+      okMsg: 'FIREWALL! Filters unwanted ports and addresses with Allow vs. Deny rules (expanded in Act 3!).',
+      wrongHint: 'The network bouncer enforcing Allow vs. Deny rules on traffic = FIREWALL!'
     }
   ],
   portVisitors: [
@@ -278,22 +411,23 @@ export const CYBER101_C_DATA = {
   ],
   guideCard: {
     id: 'guide_101_network',
-    title: 'Cyber 101-C: How the Internet Works (IP, MAC, DNS & Ports)',
+    title: 'Cyber 101-3: Internet Basics, 4-Layer Stack & Ports',
     bullets: [
-      'IP Address = Street Address on a network (e.g. 192.168.1.25). MAC Address = Permanent hardware ID plate on a network chip (e.g. AA:42:7C).',
-      'DNS (Domain Name System) = The Internet Phonebook turning human domain names (academy.edu) into IP numbers.',
-      'HTTP vs. HTTPS: Plain HTTP sends data like an open postcard; HTTPS wraps it in TLS encryption (browser padlock).',
+      'Client-Server & Private vs. Public IPs: Clients send requests, Servers answer. Private LAN IPs (192.168.x.x, 10.x.x.x) stay inside campus/home; Public IPs face the internet.',
+      'IP vs. MAC & DNS: IP routes packets across networks, MAC (AA:42:7C) is the physical chip plate, and DNS turns domain names into IPs.',
+      'Lite 4-Layer Stack: Application (HTTP/DNS) -> Transport (TCP reliable vs. UDP fast) -> Network (IP) -> Link (MAC). Act 3 expands this to all 7 OSI layers!',
+      'Lite Firewall & HTTPS: Firewalls apply Allow vs. Deny rules on traffic; HTTPS wraps web pages in TLS encryption.',
       'Essential Port Doors: Port 22 = SSH (encrypted shell), Port 53 = DNS (phonebook), Port 80 = HTTP (plaintext web), Port 443 = HTTPS (encrypted web)!'
     ]
   },
   journalEntry:
-    'Cleared Cyber 101-C (Freshman Bootcamp)! Mastered IP vs. MAC, DNS, HTTPS, and essential Port Doors (22, 53, 80, 443) at Academic 2F Whiteboard.'
+    'Cleared Cyber 101-3 (Academic Hall 2F Chalkboard)! Mastered Client-Server, Private vs. Public IPs, the 4-layer stack (TCP/UDP), Firewall basics, and Ports 22/53/80/443.'
 };
 
 export const CYBER101_D_DATA = {
   id: 'cyber101_malware_crypto',
   flagKey: 'cleared101D',
-  title: 'Cyber 101-D // Malware Zoo & 3-Box Decoder (Encode / Hash / Encrypt)',
+  title: 'Cyber 101-4 // Malware Zoo, Recovery & 3-Box Decoder',
   malwareSpecs: [
     {
       id: 'm1',
@@ -312,7 +446,7 @@ export const CYBER101_D_DATA = {
       icon: 'ransomware',
       answer: 'Ransomware',
       options: ['Spyware', 'Ransomware', 'Logic Bomb'],
-      okMsg: 'RANSOMWARE CAUGHT! Best defense: keep offline backups & patched systems so you never have to pay!',
+      okMsg: 'RANSOMWARE CAUGHT! It attacks Availability (the A in CIA). Offline cold backups let you recover without paying!',
       wrongHint: 'Locking/encrypting files and demanding payment to restore them = RANSOMWARE!'
     },
     {
@@ -378,19 +512,28 @@ export const CYBER101_D_DATA = {
       answer: 'HASHING',
       okMsg: 'HASHING! Websites store salted one-way hashes so even admins cannot read your raw password!',
       wrongHint: 'One-way irreversible fingerprint stored so raw passwords stay hidden = HASHING!'
+    },
+    {
+      id: 'cr5',
+      sample: 'Base32: "JBSWY3DP" -> Plain format conversion using A-Z and 2-7, reversible by anyone with NO secret key!',
+      desc: 'Common in DNS labels and QR/OTP setup codes - readable without a password!',
+      answer: 'ENCODING',
+      okMsg: 'ENCODING! Base32 (just like Base64) changes format for safe travel, with zero secrecy.',
+      wrongHint: 'Format conversion using A-Z and 2-7 that anyone can decode without a key = ENCODING!'
     }
   ],
   guideCard: {
     id: 'guide_101_malware_crypto',
-    title: 'Cyber 101-D: Malware Zoo & Encode vs. Hash vs. Encrypt',
+    title: 'Cyber 101-4: Malware Zoo, Recovery & 3-Box Decoder',
     bullets: [
       'Malware Zoo: Trojan (disguised download), Ransomware (locks files for money), Spyware (silently steals passwords), Worm (self-spreads over networks), Logic Bomb (triggers on a date/event).',
+      'Availability & Recovery: Ransomware and DDoS attacks target Availability (the A in CIA). Keeping regular offline cold backups lets you recover cleanly without paying attackers.',
       'File Extension Safety: Turn on "Show File Extensions" so an executable virus named "notes.pdf.exe" cannot pretend to be a harmless PDF!',
-      'Encoding (Base64 / Hex): Two-way format translation needing NO secret key - NEVER use encoding to hide secrets!',
+      'Encoding (Base64 / Base32 / Hex): Two-way format translation needing NO secret key - NEVER use encoding to hide secrets!',
       'Hashing (SHA-256): One-way digital fingerprint verifying file Integrity (cannot be reversed).',
       'Encryption (AES / HTTPS): Two-way locking using a secret key to protect Confidentiality!'
     ]
   },
   journalEntry:
-    'Cleared Cyber 101-D & earned my Freshman Rookie Pass! Learned the Malware Zoo and Encoding vs. Hashing vs. Encryption on Academic 3F - ready for Act 2: The Badge Trial!'
+    'Cleared Cyber 101-4 & earned my Freshman Rookie Pass! Learned the Malware Zoo, offline recovery, and Encoding/Hashing/Encryption in Academic Hall 2F Classroom - ready for Act 2!'
 };

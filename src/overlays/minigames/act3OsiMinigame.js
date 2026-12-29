@@ -32,7 +32,7 @@ export class Act3OsiMinigame {
     this.fiberFaultPos = 38 + Math.floor(Math.random() * 44); // Randomized tap location (38m..81m)
     this.fiberLocked = false;
 
-    this.faultDeck = shuffleArray(ACT3_OSI_DATA.faultCases).slice(0, 4);
+    this.faultDeck = shuffleArray(ACT3_OSI_DATA.faultCases).slice(0, 5);
     this.faultIdx = 0;
     this.faultFixedLayers = new Set();
 
@@ -101,7 +101,7 @@ export class Act3OsiMinigame {
       </div>
       <div class="term-actions">
         <span style="font-size:9.5px;color:#cbd5e1;font-weight:700;">
-          Wrap L7 down to L1: Data -> Segment -> Packet -> Frame -> Bits
+          Act 1 4-Layer -&gt; Full 7-Layer OSI: Data -&gt; Segment -&gt; Packet -&gt; Frame -&gt; Bits
         </span>
       </div>
     `;
@@ -521,7 +521,7 @@ export class Act3OsiMinigame {
         </div>
         <div class="mg-split-ctrl">
           <div class="mg-ticket">
-            <div class="mg-ticket-kicker" style="color:#fbbf24;">VANCE OUTAGE TICKET: ${curCase.title}</div>
+            <div class="mg-ticket-kicker" style="color:#fbbf24;">ACT 2 ARTIFACT &amp; OUTAGE: ${curCase.title}</div>
             <div class="mg-ticket-body">${curCase.symptom}</div>
             <div style="margin-top:4px;font-size:9.5px;color:#7dd3fc;">Tap the failing OSI Layer on the tower (or buttons below)!</div>
           </div>

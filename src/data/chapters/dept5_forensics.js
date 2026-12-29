@@ -111,13 +111,13 @@ export const DEPT5_DATA = {
   ],
   guideCard: {
     id: 'guide_forensics_signals',
-    title: 'Dept 5: Digital Forensics & Traffic Analysis',
+    title: 'Dept 5: Hex, Polyglots, PCAPs & DNS',
     bullets: [
-      'File Signatures (Magic Bytes): Files are identified by leading hex bytes, not extensions. PNG starts with 89 50 4E 47 0D 0A 1A 0A (ZIP: 50 4B 03 04, PDF: 25 50 44 46).',
-      'Polyglots & Binwalk: Image viewers stop at PNG\'s IEND chunk, so attackers append secret payloads past IEND. Binwalk scans offsets to carve hidden files.',
-      'DNS Tunneling: Attackers smuggle data out through DNS queries by stuffing encoded chunks into long subdomains (e.g., U0hJ.exfil.lab).',
-      'Encoding vs. Encryption: Base64 and Base32 are ENCODING (data format reversible by anyone without a key) - NEVER treat encoding as encryption!',
-      'Hashing vs. Encoding: Hashes (SHA-256) are one-way integrity fingerprints; Base64 (often ending in = or ==) is two-way reversible encoding.'
+      'Binary, Hex & Magic Bytes: Files are raw bytes shown as hex pairs (00-FF). Renaming an extension never changes leading Magic Bytes (PNG: 89 50 4E 47, ZIP: 50 4B 03 04, PDF: 25 50 44 46).',
+      'Containers & Binwalk (Deeper Step): Image viewers stop at PNG\'s IEND marker, so attackers append extra files past IEND. Binwalk carves embedded data after IEND.',
+      'Packet Capture Columns & Streams: Read Time, Src IP, Dst IP, Port, Protocol, and Info first. Follow Stream reassembles split packets into one readable message.',
+      'Normal DNS vs. Tunneling: Routine port 53 lookups are short readable names; tunneling packs long encoded chunks (U0hJ.exfil.lab) into subdomains.',
+      'Act 1 3-Box Callback: Base64 and Base32 are reversible ENCODING (no key) - never encryption! SHA-256 is one-way hashing; AES is secret-key encryption.'
     ]
   },
   journalEntry:

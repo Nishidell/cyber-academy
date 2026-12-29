@@ -1,7 +1,7 @@
 // Act 1 Station 101-C: How the Internet Works (IP, MAC, DNS, HTTPS & Numbered Port Doors 22/53/80/443!)
 import { CYBER101_C_DATA } from '../../data/chapters/cyber101_fundamentals.js';
 import { soundManager } from '../../systems/SoundManager.js';
-import { shuffleArray, shuffleNoRepeat } from '../../utils/shuffle.js';
+import { shuffleNoRepeat } from '../../utils/shuffle.js';
 
 const PORT_DOORS = [
   { port: '22', proto: 'SSH' },
@@ -33,7 +33,7 @@ export class Cyber101NetworkMinigame {
     this.lastStreetSig = streetRes.signature;
     this.streetDeck = streetRes.list.map((item) => ({
       ...item,
-      options: shuffleArray(item.options)
+      options: [...item.options]
     }));
 
     const visitorRes = shuffleNoRepeat(
@@ -44,9 +44,7 @@ export class Cyber101NetworkMinigame {
     this.lastVisitorSig = visitorRes.signature;
     this.visitorDeck = visitorRes.list;
 
-    const doorRes = shuffleNoRepeat(PORT_DOORS, (d) => d.port, this.lastDoorSig);
-    this.lastDoorSig = doorRes.signature;
-    this.portDoors = doorRes.list;
+    this.portDoors = PORT_DOORS;
   }
 
   cleanup() {}
@@ -71,7 +69,7 @@ export class Cyber101NetworkMinigame {
     const btnsHtml = cur.options
       .map(
         (opt) =>
-          `<button type="button" class="arc-btn is-nav js-net-opt" data-v="${opt.value}" style="font-size:9.5px;">${opt.label}</button>`
+          `<button type="button" class="arc-btn is-nav js-net-opt" data-v="${opt.value}">${opt.label}</button>`
       )
       .join('');
 
@@ -84,7 +82,7 @@ export class Cyber101NetworkMinigame {
       <div class="mg-split">
         <div class="mg-split-vis">
           <div class="arc-canvas-wrap" style="margin-bottom:7px;">
-            <canvas class="arc-canvas js-street-cv" width="380" height="86"></canvas>
+            <canvas class="arc-canvas js-street-cv" width="380" height="92"></canvas>
           </div>
         </div>
         <div class="mg-split-ctrl">
@@ -133,34 +131,43 @@ export class Cyber101NetworkMinigame {
     ctx.fillStyle = '#050c19';
     ctx.fillRect(0, 0, W, H);
 
-    // Connecting glowing fiber road across all 4 landmarks
+    // Connecting glowing fiber rails across both rows
     ctx.fillStyle = '#1e3a5f';
-    ctx.fillRect(24, 42, W - 48, 4);
+    ctx.fillRect(24, 26, W - 48, 3);
+    ctx.fillRect(58, 66, W - 116, 3);
 
-    const nodes = [
-      { id: 'IP', x: 18, title: 'IP', sub: 'House Addr' },
-      { id: 'MAC', x: 108, title: 'MAC', sub: 'Chip Plate' },
+    const row1 = [
+      { id: 'IP', x: 14, title: 'IP', sub: 'Street Addr' },
+      { id: 'MAC', x: 106, title: 'MAC', sub: 'Chip Plate' },
       { id: 'DNS', x: 198, title: 'DNS', sub: 'Phonebook' },
-      { id: 'HTTPS', x: 288, title: 'HTTPS', sub: 'TLS Lock' }
+      { id: 'HTTPS', x: 290, title: 'HTTPS', sub: 'TLS Lock' }
+    ];
+    const row2 = [
+      { id: 'PRIVATE_IP', x: 52, title: 'LAN/WAN', sub: 'Priv/Pub IP' },
+      { id: 'TCP', x: 152, title: 'TCP/UDP', sub: '4-Layer Stack' },
+      { id: 'FIREWALL', x: 252, title: 'FIREWALL', sub: 'Allow / Deny' }
     ];
 
-    for (const n of nodes) {
+    const drawNode = (n, y) => {
       const ok = this.solvedLandmarks.has(n.id);
       ctx.fillStyle = ok ? '#0d3324' : '#0f172a';
-      ctx.fillRect(n.x, 14, 76, 58);
+      ctx.fillRect(n.x, y, 76, 34);
       ctx.strokeStyle = ok ? '#4ade80' : '#2b4c7e';
       ctx.lineWidth = ok ? 2 : 1.5;
-      ctx.strokeRect(n.x, 14, 76, 58);
+      ctx.strokeRect(n.x, y, 76, 34);
 
       ctx.fillStyle = ok ? '#4ade80' : '#38bdf8';
-      ctx.font = 'bold 11px "Pixelify Sans", monospace';
+      ctx.font = 'bold 9.5px "Pixelify Sans", monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(n.title, n.x + 38, 38);
+      ctx.fillText(n.title, n.x + 38, y + 15);
 
       ctx.fillStyle = ok ? '#bbf7d0' : '#94a3b8';
-      ctx.font = 'bold 8px "Pixelify Sans", monospace';
-      ctx.fillText(n.sub, n.x + 38, 56);
-    }
+      ctx.font = 'bold 7.2px "Pixelify Sans", monospace';
+      ctx.fillText(n.sub, n.x + 38, y + 27);
+    };
+
+    for (const n of row1) drawNode(n, 10);
+    for (const n of row2) drawNode(n, 50);
   }
 
   // --- STAGE 2 / 2: NUMBERED PORT DOORS (22 / 53 / 80 / 443) ---

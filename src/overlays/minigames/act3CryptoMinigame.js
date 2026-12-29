@@ -421,7 +421,7 @@ export class Act3CryptoMinigame {
       </div>
       <div class="term-actions">
         <span style="font-size:9.5px;color:#cbd5e1;font-weight:700;">
-          Public Key = Open Padlock (locks) | Private Key = Secret Pocket Key (unlocks)
+          Public Key locks | Private Key unlocks | CA Certificate proves server identity
         </span>
       </div>
     `;
@@ -443,7 +443,7 @@ export class Act3CryptoMinigame {
             if (this.padIdx >= ACT3_CRYPTO_DATA.padlockScenarios.length) {
               soundManager.playSfx('seal');
               host.setNotice(
-                'All 3 Padlock Vault transfers secured past the Wi-Fi spy! Final Stage: Vance\'s Crypto Bench!',
+                'All 4 Padlock & TLS Certificate transfers secured past the Wi-Fi spy! Final Stage: Vance\'s Crypto Bench!',
                 true
               );
               this.stage = 4;
@@ -595,7 +595,7 @@ export class Act3CryptoMinigame {
         </div>
         <div class="mg-split-ctrl">
           <div class="mg-ticket">
-            <div class="mg-ticket-kicker" style="color:#4ade80;">VANCE CRYPTO CASE: ${cur.title}</div>
+            <div class="mg-ticket-kicker" style="color:#4ade80;">CIA + ACCOUNTABILITY BENCH: ${cur.title}</div>
             <div class="mg-ticket-body">${cur.detail}</div>
             <div style="margin-top:4px;font-size:9.5px;color:#7dd3fc;">Tap the matching tool bay on the bench (or buttons below)!</div>
           </div>

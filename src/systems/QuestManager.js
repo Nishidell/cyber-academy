@@ -63,18 +63,18 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
   );
 
   if (!bootcampDone) {
-    if (!flags.cleared101A) {
+    if (!flags.cleared101B) {
       return {
-        id: 'q2b_101a_access',
-        title: 'Act 1 (1/4): Dorm 101-A',
+        id: 'q2b_101_1_threats',
+        title: 'Act 1 (1/4): 2F Cyber 101-1',
         detail:
-          'Freshman Bootcamp! Open your Dorm Desk PC to master Strong Passwords, MFA, & Least Privilege.',
+          'Go upstairs to Academic Hall 2F Classroom and open the Left Student Desks for Cyber 101-1 (Ethics, Devices, CIA & Scams)!',
         targetsByMap: {
-          dorm_room: 'desk_pc',
-          dorm_hallway: 'door_to_mc_room',
-          campus_quad: 'door_to_dorm',
-          orientation_hall: 'door_to_quad',
-          academic_2f: 'stairs_to_1f',
+          dorm_room: 'door_to_hallway',
+          dorm_hallway: 'door_to_quad',
+          campus_quad: 'door_to_dept1',
+          orientation_hall: 'stairs_to_2f',
+          academic_2f: 'sticky_note_desk',
           academic_3f: 'stairs_to_2f',
           cafe_linux_lab: 'door_to_quad',
           cafe_2f: 'stairs_to_cafe_1f',
@@ -90,12 +90,12 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
       };
     }
 
-    if (!flags.cleared101B) {
+    if (!flags.cleared101A) {
       return {
-        id: 'q2c_101b_threats',
-        title: 'Act 1 (2/4): 2F Study 101-B',
+        id: 'q2c_101_2_access',
+        title: 'Act 1 (2/4): 2F Cyber 101-2',
         detail:
-          'Enter Academic Hall 1F -> go upstairs to 2F (Stairs or Elevator) -> open the Study Desk for Cyber 101-B!',
+          'Right in Academic Hall 2F Classroom! Open the Right Study Desks for Cyber 101-2 (4 IAM Pillars, Passwords & MFA)!',
         targetsByMap: {
           dorm_room: 'door_to_hallway',
           dorm_hallway: 'door_to_quad',
@@ -119,10 +119,10 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
 
     if (!flags.cleared101C) {
       return {
-        id: 'q2d_101c_network',
-        title: 'Act 1 (3/4): 2F Board 101-C',
+        id: 'q2d_101_3_network',
+        title: 'Act 1 (3/4): 2F Cyber 101-3',
         detail:
-          'Right on Academic Hall 2F! Open the Port Whiteboard for Cyber 101-C: How the Internet Works (IP, MAC, DNS, HTTPS, & Ports)!',
+          'Walk up to the Academic Hall 2F Chalkboard for Cyber 101-3 (Client-Server, IPs, 4-Layer Stack, Firewall & Ports)!',
         targetsByMap: {
           dorm_room: 'door_to_hallway',
           dorm_hallway: 'door_to_quad',
@@ -146,17 +146,17 @@ export function getActiveQuest(flags = {}, earnedSeals = []) {
 
     if (!flags.cleared101D) {
       return {
-        id: 'q2e_101d_malware',
-        title: 'Act 1 (4/4): 3F Radar 101-D',
+        id: 'q2e_101_4_malware',
+        title: 'Act 1 (4/4): 2F Cyber 101-4',
         detail:
-          'Head up to Academic Hall 3F (Stairs or Elevator) and use the Campus Radar Console for Cyber 101-D: Malware Zoo & 3-Box Decoder!',
+          'Open the Locked AV Patch Cabinet (lower-right of Academic 2F Classroom) for Cyber 101-4 (Malware Zoo & 3-Box Decoder)!',
         targetsByMap: {
           dorm_room: 'door_to_hallway',
           dorm_hallway: 'door_to_quad',
           campus_quad: 'door_to_dept1',
           orientation_hall: 'stairs_to_2f',
-          academic_2f: 'stairs_to_3f',
-          academic_3f: 'campus_radar_3f',
+          academic_2f: 'office_server_rack',
+          academic_3f: 'stairs_to_2f',
           cafe_linux_lab: 'door_to_quad',
           cafe_2f: 'stairs_to_cafe_1f',
           south_campus: 'door_to_quad',
@@ -846,7 +846,7 @@ export function getGateBlockMessage(targetName, flags = {}, earnedSeals = []) {
     return [
       {
         speaker: 'CADET',
-        text: 'Let me finish Act 1: Freshman Bootcamp (Cyber 101-A through 101-D) first - or tap SKIP BOOTCAMP inside any Cyber 101 monitor!'
+        text: 'Let me finish Act 1: Cyber 101 (1/4 through 4/4) upstairs in Academic Hall 2F Classroom first - or tap SKIP BOOTCAMP inside any Cyber 101 monitor!'
       }
     ];
   }

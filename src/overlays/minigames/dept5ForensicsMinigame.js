@@ -302,7 +302,7 @@ export class Dept5ForensicsMinigame {
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 2 / 4: BINWALK X-RAY POLYGLOT PEEL</span>
+        <span>STAGE 2 / 4: BINWALK POLYGLOT PEEL (DEEPER STEP)</span>
         <span>TAP A ZONE TO EXTRACT / PEEL</span>
       </div>
       <div class="mg-prompt-head">
@@ -692,6 +692,12 @@ export class Dept5ForensicsMinigame {
       <div class="mg-stage-bar">
         <span>STAGE 4 / 4: CYBERCHEF RECIPE WORKBENCH</span>
         <span>TAP A RECIPE CHIP TO BAKE</span>
+      </div>
+      <div class="mg-vault-policy" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;">
+        <div><strong>Base64 (Encoding):</strong> A-Z, a-z, 0-9, +, / (often ends in <code>=</code> or <code>==</code>)</div>
+        <div><strong>Base32 (Encoding):</strong> UPPERCASE A-Z &amp; 2-7 only (often ends in <code>===</code>)</div>
+        <div><strong>SHA-256 (Hash):</strong> 64 hex chars (<code>0-9, a-f</code>), one-way fingerprint</div>
+        <div><strong>AES (Encryption):</strong> Random unreadable bytes + needs a <strong>Secret Key</strong></div>
       </div>
       <div class="mg-chef-grid">
         <div class="mg-chef-pane">

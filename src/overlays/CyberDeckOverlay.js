@@ -1440,10 +1440,10 @@ const DEV_STORY_ACTS = [
     actTitle: 'ACT 1: FRESHMAN BOOTCAMP',
     tasks: [
       { id: 'prologue', name: 'Prologue: Dorm Check-In', loc: 'Dorm Room #04' },
-      { id: 'act1_101a', name: '101-A: Passwords & MFA', loc: 'Dorm Desk PC' },
-      { id: 'act1_101b', name: '101-B: CIA & Scams', loc: 'Academic Hall 2F' },
-      { id: 'act1_101c', name: '101-C: Internet & Ports', loc: 'Academic Hall 2F' },
-      { id: 'act1_101d', name: '101-D: Malware & Decoder', loc: 'Academic Hall 3F' }
+      { id: 'act1_101a', name: '101-1: Ethics, CIA & Scams', loc: 'Academic 2F (Left Desks)' },
+      { id: 'act1_101b', name: '101-2: 4 IAM Pillars & MFA', loc: 'Academic 2F (Right Desks)' },
+      { id: 'act1_101c', name: '101-3: Internet & Ports', loc: 'Academic 2F (Chalkboard)' },
+      { id: 'act1_101d', name: '101-4: Malware & Decoder', loc: 'Academic 2F (Patch Cabinet)' }
     ]
   },
   {

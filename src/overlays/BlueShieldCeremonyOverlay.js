@@ -214,11 +214,24 @@ const CEREMONY_CSS = `
 .bsl-go-btn {
   flex: 1;
   font-family: var(--font-pixel);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 900;
   color: #052e16;
   background: #4ade80;
   border: 2px solid #86efac;
+  border-radius: 7px;
+  padding: 9px 12px;
+  box-shadow: 0 2px 0 0 #060d19;
+  cursor: pointer;
+}
+.bsl-alt-btn {
+  flex: 0.7;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  font-weight: 900;
+  color: #e0f2fe;
+  background: #1e293b;
+  border: 2px solid #38bdf8;
   border-radius: 7px;
   padding: 9px 12px;
   box-shadow: 0 2px 0 0 #060d19;
@@ -267,19 +280,20 @@ class BlueShieldCeremonyOverlay {
     this.backdrop = document.createElement('div');
     this.backdrop.className = 'bsl-backdrop';
     this.backdrop.innerHTML = `
-      <div class="bsl-shell" role="dialog" aria-modal="true" aria-label="Official Blue Shield License">
+      <div class="bsl-shell" role="dialog" aria-modal="true" aria-label="Act 2 Complete - Official Blue Shield License">
         <div class="bsl-screen">
           <div class="bsl-head">
-            <span class="bsl-head-title">CYBER ACADEMY // OFFICIAL BLUE SHIELD LICENSE</span>
+            <span class="bsl-head-title">ACT 2 COMPLETE // OFFICIAL BLUE SHIELD LICENSE</span>
             <button type="button" class="bsl-close js-close">EXIT [X]</button>
           </div>
           <div class="bsl-body js-body"></div>
           <div class="bsl-footer">
-            <button type="button" class="bsl-go-btn js-continue">CONTINUE IN POST-GAME FREE ROAM!</button>
+            <button type="button" class="bsl-alt-btn js-explore">EXPLORE MAP</button>
+            <button type="button" class="bsl-go-btn js-act3">CONTINUE TO ACT 3 -></button>
           </div>
         </div>
         <div class="bsl-chin">
-          <span>ISSUED BY DEAN VERA // GRAND SHOWCASE EDITION</span>
+          <span>ISSUED BY DEAN VERA // ACT 2 COMPLETE</span>
           <span style="color:#4ade80;">VERIFIED 6/6 SEALS</span>
         </div>
       </div>
@@ -292,7 +306,13 @@ class BlueShieldCeremonyOverlay {
       this.close();
     };
     this.backdrop.querySelector('.js-close').addEventListener('click', closeAll);
-    this.backdrop.querySelector('.js-continue').addEventListener('click', closeAll);
+    this.backdrop.querySelector('.js-explore').addEventListener('click', closeAll);
+    this.backdrop.querySelector('.js-act3').addEventListener('click', () => {
+      soundManager.playSfx('interact');
+      const cb = this.onContinueAct3;
+      this.close();
+      if (cb) cb();
+    });
     window.addEventListener('keydown', (e) => {
       if (this.isOpen && e.key === 'Escape') {
         e.preventDefault();
@@ -301,10 +321,11 @@ class BlueShieldCeremonyOverlay {
     });
   }
 
-  open({ scene, state }) {
+  open({ scene, state, onContinueAct3 }) {
     this.init();
     this.cleanup();
     this.isOpen = true;
+    this.onContinueAct3 = typeof onContinueAct3 === 'function' ? onContinueAct3 : null;
     this.backdrop.classList.add('is-open');
     soundManager.playSfx('seal');
 
@@ -313,7 +334,6 @@ class BlueShieldCeremonyOverlay {
     const crush = getCrushProfile(gender);
     const starsMap = state.masteryStars || {};
     const totalStars = ALL_SIX_SEALS.reduce((acc, s) => acc + (starsMap[s.id] || 0), 0);
-    const arcade = state.arcadeScores || { flappy: 0, cipherle: 0, entropy: 0 };
     const licenseCode = `CA-BSL-${name.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'CADET'}`;
 
     const sealsHtml = ALL_SIX_SEALS.map((s) => {
@@ -333,31 +353,16 @@ class BlueShieldCeremonyOverlay {
             <span class="bsl-badge-pill">CERTIFIED BLUE SHIELD DEFENDER</span>
             <div class="bsl-name">${name}</div>
             <div class="bsl-sub">
-              Cleared all 6 Campus Wings, restored Cyber Academy for the Grand Showcase, and unmasked
-              <strong>${crush.name}</strong> (${crush.account}) using correlated SIEM, MAC, &amp; Badge evidence!
+              Act 2 Complete! Cleared all 6 Campus Wings, earned <strong>${totalStars} / 18 ★</strong>, and unmasked
+              <strong>${crush.name}</strong> (${crush.account}) with correlated SIEM, MAC, &amp; Badge evidence.
             </div>
           </div>
         </div>
       </div>
       <div class="bsl-seals-grid">${sealsHtml}</div>
-      <div class="bsl-stats-row">
-        <div class="bsl-stat">
-          <div class="bsl-stat-k">MASTERY STARS</div>
-          <div class="bsl-stat-v">${totalStars} / 18 ★</div>
-        </div>
-        <div class="bsl-stat">
-          <div class="bsl-stat-k">BITBOT TRIVIA</div>
-          <div class="bsl-stat-v">${state.triviaBestScore || 0} / 5</div>
-        </div>
-        <div class="bsl-stat">
-          <div class="bsl-stat-k">ARCADE FLAPPY</div>
-          <div class="bsl-stat-v">${arcade.flappy || 0} GATES</div>
-        </div>
-      </div>
       <div class="bsl-quote">
-        <strong>DORM JOURNAL (FINAL):</strong> "Came into the Trial nursing a heartbreak; walked out with
-        all 6 Department Seals, a Blue Shield License, and a Purple Team rivalry with ${crush.name}.
-        Visit SOC 2F Ceremony Hall, Dept 3 Arcade Pods, or Drill Mode anytime!"
+        <strong>NEXT UP - ACT 3: THE CRUCIBLE</strong><br/>
+        Your Blue Shield License unlocks <strong>Prof. Vance</strong> on <strong>Academic Hall 3F</strong>. Continue straight to Act 3 or explore the map and side quests first!
       </div>
     `;
 

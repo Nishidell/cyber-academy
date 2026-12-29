@@ -25,6 +25,7 @@ export class Dept6SocMinigame {
     this.stage = 1; // 1 = SIEM Triage, 2 = Red-String Evidence Board, 3 = Final Attribution Report
     this.alertIdx = 0;
     this.selectedLeft = null; // pair id or null
+    this.selectedRight = null; // pair id or null
     this.linkedPairs = new Set();
     this.particles = [];
     this.sweepAngle = 0;
@@ -219,12 +220,15 @@ export class Dept6SocMinigame {
     host.ensureStageGuide('dept6_board');
     const pairs = DEPT6_DATA.evidencePairs;
     const linkedCount = this.linkedPairs.size;
-    const selectedPair = pairs.find((p) => p.id === this.selectedLeft) || null;
+    const selectedLeftPair = pairs.find((p) => p.id === this.selectedLeft) || null;
+    const selectedRightPair = pairs.find((p) => p.id === this.selectedRight) || null;
     const rightPairs = RIGHT_ORDER.map((origIdx) => pairs[origIdx]);
 
-    const stepPrompt = selectedPair
-      ? `Selected "${subCrush(selectedPair.leftTitle, crush)}". Now tap the matching record on the right that shares the same MAC, Time, or UA.`
-      : 'Tap one card on the left, then tap the matching record on the right to link them.';
+    const stepPrompt = selectedLeftPair
+      ? `Selected "${subCrush(selectedLeftPair.leftTitle, crush)}". Now tap the matching record on the right (MAC, Time, or UA).`
+      : selectedRightPair
+        ? `Selected "${subCrush(selectedRightPair.rightTitle, crush)}". Now tap the matching artifact on the left (MAC, Time, or UA).`
+        : 'Tap any unlinked card on the left OR right, then tap its matching record across the board.';
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
@@ -242,10 +246,11 @@ export class Dept6SocMinigame {
               .map((p) => {
                 const linked = this.linkedPairs.has(p.id);
                 const selected = this.selectedLeft === p.id;
+                const readyMatch = Boolean(this.selectedRight) && !linked;
                 return `
                   <button
                     type="button"
-                    class="soc-ev-card is-left ${linked ? 'is-linked' : ''} ${selected ? 'is-selected' : ''} js-ev-left"
+                    class="soc-ev-card is-left ${linked ? 'is-linked' : ''} ${selected ? 'is-selected' : ''} ${readyMatch ? 'is-targetable' : ''} js-ev-left"
                     data-pair="${p.id}"
                     ${linked ? 'disabled' : ''}
                   >
@@ -265,11 +270,12 @@ export class Dept6SocMinigame {
             ${rightPairs
               .map((p) => {
                 const linked = this.linkedPairs.has(p.id);
+                const selected = this.selectedRight === p.id;
                 const readyMatch = Boolean(this.selectedLeft) && !linked;
                 return `
                   <button
                     type="button"
-                    class="soc-ev-card is-right ${linked ? 'is-linked' : ''} ${readyMatch ? 'is-targetable' : ''} js-ev-right"
+                    class="soc-ev-card is-right ${linked ? 'is-linked' : ''} ${selected ? 'is-selected' : ''} ${readyMatch ? 'is-targetable' : ''} js-ev-right"
                     data-pair="${p.id}"
                     ${linked ? 'disabled' : ''}
                   >
@@ -287,9 +293,11 @@ export class Dept6SocMinigame {
       <div class="arc-pad-row">
         <div class="soc-board-status">
           ${
-            selectedPair
-              ? `STEP 2: MATCHING ${subCrush(selectedPair.leftSub, crush)} -> TAP RIGHT CARD`
-              : `STEP 1: PICK ANY UNLINKED ARTIFACT ON THE LEFT (${3 - linkedCount} LEFT)`
+            selectedLeftPair
+              ? `STEP 2: MATCHING ${subCrush(selectedLeftPair.leftSub, crush)} -> TAP RIGHT CARD`
+              : selectedRightPair
+                ? `STEP 2: MATCHING ${subCrush(selectedRightPair.rightSub, crush)} -> TAP LEFT CARD`
+                : `STEP 1: PICK ANY UNLINKED CARD LEFT OR RIGHT (${3 - linkedCount} LEFT)`
           }
         </div>
       </div>
@@ -330,13 +338,44 @@ export class Dept6SocMinigame {
     window.addEventListener('resize', onResize);
     this._boardResizeHandler = onResize;
 
+    const resolvePair = (leftId, rightId) => {
+      const chosenLeft = pairs.find((p) => p.id === leftId);
+      if (leftId === rightId) {
+        soundManager.playSfx('interact');
+        this.linkedPairs.add(leftId);
+        this.selectedLeft = null;
+        this.selectedRight = null;
+        if (this.linkedPairs.size >= 3) {
+          this.cleanup();
+          this.stage = 3;
+          host.setNotice(
+            `All 3 correlations verified! MAC + Badge + User-Agent prove Phantom Packet Leader = ${crush.name} (${crush.account}). File your Final SOC Report!`,
+            true
+          );
+          host.render();
+        } else {
+          host.setNotice(subCrush(chosenLeft.okMsg, crush), true);
+          host.render();
+        }
+      } else {
+        this.selectedLeft = null;
+        this.selectedRight = null;
+        host.loseHeart(subCrush(chosenLeft.wrongHint, crush));
+      }
+    };
+
     host.bodyEl.querySelectorAll('.js-ev-left').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (host.isGuideOpen?.()) return;
         const pid = btn.dataset.pair;
         if (this.linkedPairs.has(pid)) return;
+        if (this.selectedRight) {
+          resolvePair(pid, this.selectedRight);
+          return;
+        }
         soundManager.playSfx('tap');
         this.selectedLeft = this.selectedLeft === pid ? null : pid;
+        this.selectedRight = null;
         host.setNotice(null);
         host.render();
       });
@@ -347,33 +386,15 @@ export class Dept6SocMinigame {
         if (host.isGuideOpen?.()) return;
         const pid = btn.dataset.pair;
         if (this.linkedPairs.has(pid)) return;
-        if (!this.selectedLeft) {
-          soundManager.playSfx('tap');
-          host.setNotice('Tap an unlinked card on the LEFT column first, then tap its matching record on the RIGHT.', false);
-          host.render();
+        if (this.selectedLeft) {
+          resolvePair(this.selectedLeft, pid);
           return;
         }
-        const chosenLeft = pairs.find((p) => p.id === this.selectedLeft);
-        if (pid === this.selectedLeft) {
-          soundManager.playSfx('interact');
-          this.linkedPairs.add(pid);
-          this.selectedLeft = null;
-          if (this.linkedPairs.size >= 3) {
-            this.cleanup();
-            this.stage = 3;
-            host.setNotice(
-              `All 3 correlations verified! MAC + Badge + User-Agent prove Phantom Packet Leader = ${crush.name} (${crush.account}). File your Final SOC Report!`,
-              true
-            );
-            host.render();
-          } else {
-            host.setNotice(subCrush(chosenLeft.okMsg, crush), true);
-            host.render();
-          }
-        } else {
-          this.selectedLeft = null;
-          host.loseHeart(subCrush(chosenLeft.wrongHint, crush));
-        }
+        soundManager.playSfx('tap');
+        this.selectedRight = this.selectedRight === pid ? null : pid;
+        this.selectedLeft = null;
+        host.setNotice(null);
+        host.render();
       });
     });
   }

@@ -31,10 +31,11 @@ export class Dept3WebMinigame {
     this.foundDevRoute = false;
     this.selectedId = '1042';
     this.guards = {
-      staging: 'open', // 'open' | 'blocked'
-      auth: 'trust_url', // 'trust_url' | 'session_check'
-      lock: 'none' // 'none' | 'hide_css' | 'atomic_lock'
+      staging: null, // 'open' | 'blocked'
+      auth: null, // 'trust_url' | 'session_check'
+      lock: null // 'none' | 'hide_css' | 'atomic_lock'
     };
+    this.launchGuardUntil = 0;
     this.cycledGuards = new Set();
     this.simState = 'idle'; // 'idle' | 'live' | 'breach_anim' | 'defended'
     this.packets = [];
@@ -193,7 +194,7 @@ export class Dept3WebMinigame {
           </div>
           <div class="web-browser-page">
             <div class="web-page-banner">
-              <strong>GOAL (IDOR PROOF):</strong> You are logged in as <strong>Cadet #1042</strong>. IDOR happens when changing an ID in the URL exposes another student's private record. Pick an active other student's ID below and tap <strong>CAPTURE IDOR EVIDENCE</strong>!
+              <strong>GOAL (IDOR &amp; AUTHORIZATION):</strong> You are logged in as <strong>Cadet #1042</strong>. Remember Act 1's <strong>Authorization</strong> pillar: the server must check your session cookie owns this record, not just trust URL IDs. Pick another student's active ID below and tap <strong>CAPTURE IDOR EVIDENCE</strong>!
             </div>
             <div class="term-filters js-idor-ids"></div>
             <div class="web-page-pre web-resp-box"></div>
@@ -230,7 +231,7 @@ export class Dept3WebMinigame {
           this.stage = 'defense';
           this.simState = 'idle';
           host.setNotice(
-            `IDOR PROVEN on cadet_id=${rec.id}! The server leaked ${ownerLabel}'s private voucher to your #1042 session without checking ownership. Now configure the 3 Server Guards!`,
+            `IDOR PROVEN on cadet_id=${rec.id}! Missing Act 1 Authorization let your #1042 session cookie read ${ownerLabel}'s private voucher (hiding IDs never fixes this!). Now arm the 3 Server Guards!`,
             true
           );
           host.render();
@@ -252,79 +253,75 @@ export class Dept3WebMinigame {
   renderDefenseArena(host) {
     host.ensureStageGuide('dept3_defense');
     const isRunning = this.simState === 'live' || this.simState === 'breach_anim';
-    const allArmed =
-      this.guards.staging === 'blocked' &&
-      this.guards.auth === 'session_check' &&
-      this.guards.lock === 'atomic_lock';
+    const pickedCount =
+      (this.guards.staging ? 1 : 0) +
+      (this.guards.auth ? 1 : 0) +
+      (this.guards.lock ? 1 : 0);
+    const allPicked = pickedCount === 3;
 
-    const stagingLabel =
-      this.guards.staging === 'blocked' ? 'REMOVED / 403' : 'OPEN /dev-vouchers';
-    const authLabel =
-      this.guards.auth === 'session_check' ? 'VERIFY SESSION OWNER' : 'TRUST URL cadet_id';
-    const lockLabel =
-      this.guards.lock === 'atomic_lock'
-        ? 'ATOMIC DB ROW LOCK'
-        : this.guards.lock === 'hide_css'
-          ? 'HIDE CSS BUTTON ONLY'
-          : 'NO LOCK (FAST READ)';
-
-    const stagingIdx = this.guards.staging === 'open' ? '1/2' : '2/2';
-    const authIdx = this.guards.auth === 'trust_url' ? '1/2' : '2/2';
-    const lockOrder = ['none', 'hide_css', 'atomic_lock'];
-    const lockIdx = `${lockOrder.indexOf(this.guards.lock) + 1}/3`;
-
-    const stagingCue = !isRunning && !this.cycledGuards.has('staging') ? 'mg-guard-cue' : '';
-    const authCue = !isRunning && !this.cycledGuards.has('auth') ? 'mg-guard-cue' : '';
-    const lockCue = !isRunning && !this.cycledGuards.has('lock') ? 'mg-guard-cue' : '';
+    const pillStyle = (active) =>
+      `padding:5px 7px;font-size:10px;border-radius:5px;border:1.5px solid ${
+        active ? '#7dd3fc' : '#334155'
+      };background:${active ? '#0284c7' : '#0f172a'};color:#ffffff;font-weight:800;cursor:${
+        isRunning ? 'not-allowed' : 'pointer'
+      };flex:1;`;
 
     host.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>STAGE 2 / 2: ATOMIC LOCK TIMING SHIELD</span>
-        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : 'TAP EACH GUARD CARD TO CYCLE'}</span>
+        <span>STAGE 2 / 2: ATOMIC LOCK SHIELD <span class="mg-tap-pill" style="background:#f59e0b;color:#0f172a;">CHALLENGE STEP</span></span>
+        <span>${isRunning ? 'LET GREEN #1 PASS -> SLAM ON RED!' : `DEFENSES PICKED: ${pickedCount} / 3`}</span>
       </div>
-      <div class="mg-guards-grid">
-        <button type="button" class="mg-guard-btn ${stagingCue} js-g-staging" ${isRunning ? 'disabled' : ''}>
-          <div class="mg-guard-top">
-            <span class="mg-guard-k">1. STAGING ROUTE</span>
-            <span class="mg-guard-cycle">TAP ${stagingIdx} &gt;</span>
-          </div>
-          <span class="mg-guard-v">${stagingLabel}</span>
-        </button>
-        <button type="button" class="mg-guard-btn ${authCue} js-g-auth" ${isRunning ? 'disabled' : ''}>
-          <div class="mg-guard-top">
-            <span class="mg-guard-k">2. API OWNERSHIP</span>
-            <span class="mg-guard-cycle">TAP ${authIdx} &gt;</span>
-          </div>
-          <span class="mg-guard-v">${authLabel}</span>
-        </button>
-        <button type="button" class="mg-guard-btn ${lockCue} js-g-lock" ${isRunning ? 'disabled' : ''}>
-          <div class="mg-guard-top">
-            <span class="mg-guard-k">3. REDEEM LOCK</span>
-            <span class="mg-guard-cycle">TAP ${lockIdx} &gt;</span>
-          </div>
-          <span class="mg-guard-v">${lockLabel}</span>
-        </button>
+      ${
+        !isRunning
+          ? `<div class="mg-vault-policy">
+        <strong>CONCURRENCY WARM-UP (TOUGHER THAN IDOR):</strong> T+0ms REQ #1 reads <code>uses_left=1</code> -&gt; T+1ms REQ #2 ALSO reads <code>uses_left=1</code> before DB writes <code>0</code>! Pick the 3 safe backend defenses below first.
+      </div>`
+          : ''
+      }
+      <div class="mg-guards-grid" style="display:flex;flex-direction:column;gap:5px;">
+        <div class="mg-guard-btn" style="cursor:default;flex-direction:row;align-items:center;gap:6px;padding:5px 8px;">
+          <span class="mg-guard-k" style="min-width:118px;text-align:left;">1. /dev-vouchers</span>
+          <button type="button" class="js-g-opt" data-k="staging" data-v="open" style="${pillStyle(this.guards.staging === 'open')}" ${isRunning ? 'disabled' : ''}>LEAVE OPEN</button>
+          <button type="button" class="js-g-opt" data-k="staging" data-v="blocked" style="${pillStyle(this.guards.staging === 'blocked')}" ${isRunning ? 'disabled' : ''}>REMOVE / 403</button>
+        </div>
+        <div class="mg-guard-btn" style="cursor:default;flex-direction:row;align-items:center;gap:6px;padding:5px 8px;">
+          <span class="mg-guard-k" style="min-width:118px;text-align:left;">2. API OWNERSHIP</span>
+          <button type="button" class="js-g-opt" data-k="auth" data-v="trust_url" style="${pillStyle(this.guards.auth === 'trust_url')}" ${isRunning ? 'disabled' : ''}>TRUST URL ID</button>
+          <button type="button" class="js-g-opt" data-k="auth" data-v="session_check" style="${pillStyle(this.guards.auth === 'session_check')}" ${isRunning ? 'disabled' : ''}>VERIFY SESSION</button>
+        </div>
+        <div class="mg-guard-btn" style="cursor:default;flex-direction:row;align-items:center;gap:6px;padding:5px 8px;">
+          <span class="mg-guard-k" style="min-width:118px;text-align:left;">3. REDEEM LOCK</span>
+          <button type="button" class="js-g-opt" data-k="lock" data-v="none" style="${pillStyle(this.guards.lock === 'none')}" ${isRunning ? 'disabled' : ''}>NO LOCK</button>
+          <button type="button" class="js-g-opt" data-k="lock" data-v="hide_css" style="${pillStyle(this.guards.lock === 'hide_css')}" ${isRunning ? 'disabled' : ''}>HIDE CSS BTN</button>
+          <button type="button" class="js-g-opt" data-k="lock" data-v="atomic_lock" style="${pillStyle(this.guards.lock === 'atomic_lock')}" ${isRunning ? 'disabled' : ''}>ATOMIC DB LOCK</button>
+        </div>
       </div>
       <div class="mg-race-legend">
         <span class="mg-leg-item is-green">GREEN #1: Let pass</span>
         <span class="mg-leg-item is-gold">GOLD LINE: Lock gate</span>
         <span class="mg-leg-item is-red">RED #2-#5: Slam Lock!</span>
         <span class="mg-leg-status js-race-status">${
-          isRunning ? 'HOLD: WAIT FOR GREEN #1...' : 'STATUS: READY'
+          isRunning ? 'HOLD: WAIT FOR GREEN #1...' : allPicked ? 'READY TO VERIFY!' : `SELECT ${3 - pickedCount} MORE`
         }</span>
       </div>
       <div class="arc-canvas-wrap">
-        <canvas class="arc-canvas js-race-canvas" width="360" height="130"></canvas>
+        <canvas class="arc-canvas js-race-canvas" width="360" height="122"></canvas>
       </div>
       <div class="term-actions">
         <button type="button" class="mg-mini-btn js-back-enum" ${isRunning ? 'disabled' : ''}>&lt;- ROUTES</button>
         <button type="button" class="term-submit-btn ${
           isRunning ? 'is-slam-btn js-slam' : 'js-launch'
-        }">
+        }" ${!isRunning && !allPicked ? 'disabled' : ''} ${
+          isRunning && !this.legitDelivered ? 'style="background:#92400e;color:#fef3c7;border-color:#f59e0b;"' : ''
+        }>
           ${
             isRunning
-              ? 'SLAM ATOMIC LOCK GATE! [TAP / SPACE]'
-              : 'LAUNCH 5-PACKET BURST TEST!'
+              ? this.legitDelivered
+                ? 'SLAM BLAST DOOR NOW! [TAP / SPACE]'
+                : 'HOLD... LET GREEN #1 PASS GATE FIRST!'
+              : allPicked
+                ? 'VERIFY &amp; LAUNCH 5-PACKET BURST ->'
+                : `PICK ALL 3 SERVER DEFENSES ABOVE (${pickedCount}/3)`
           }
         </button>
       </div>
@@ -339,27 +336,13 @@ export class Dept3WebMinigame {
     if (!isRunning) {
       this.drawRaceFrame(ctx, canvas.width, canvas.height, 0);
 
-      host.bodyEl.querySelector('.js-g-staging').addEventListener('click', () => {
-        soundManager.playSfx('tap');
-        this.cycledGuards.add('staging');
-        this.guards.staging = this.guards.staging === 'open' ? 'blocked' : 'open';
-        host.setNotice(null);
-        host.render();
-      });
-      host.bodyEl.querySelector('.js-g-auth').addEventListener('click', () => {
-        soundManager.playSfx('tap');
-        this.cycledGuards.add('auth');
-        this.guards.auth = this.guards.auth === 'trust_url' ? 'session_check' : 'trust_url';
-        host.setNotice(null);
-        host.render();
-      });
-      host.bodyEl.querySelector('.js-g-lock').addEventListener('click', () => {
-        soundManager.playSfx('tap');
-        this.cycledGuards.add('lock');
-        const order = ['none', 'hide_css', 'atomic_lock'];
-        this.guards.lock = order[(order.indexOf(this.guards.lock) + 1) % order.length];
-        host.setNotice(null);
-        host.render();
+      host.bodyEl.querySelectorAll('.js-g-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          soundManager.playSfx('tap');
+          this.guards[btn.dataset.k] = btn.dataset.v;
+          host.setNotice(null);
+          host.render();
+        });
       });
       host.bodyEl.querySelector('.js-back-enum').addEventListener('click', () => {
         soundManager.playSfx('tap');
@@ -368,6 +351,7 @@ export class Dept3WebMinigame {
         host.render();
       });
       host.bodyEl.querySelector('.js-launch').addEventListener('click', () => {
+        if (!allPicked) return;
         this.startBurstSimulation(host);
       });
       return;
@@ -377,6 +361,7 @@ export class Dept3WebMinigame {
     const slamBtn = host.bodyEl.querySelector('.js-slam');
     const slamLock = () => {
       if (this.simState !== 'live' || this.gateLocked) return;
+      if (performance.now() < this.launchGuardUntil) return;
       this.gateLocked = true;
       soundManager.playSfx('interact');
 
@@ -461,6 +446,10 @@ export class Dept3WebMinigame {
             }
             if (slamBtn && !this.gateLocked) {
               slamBtn.classList.add('mg-tap-cue');
+              slamBtn.style.background = '#4ade80';
+              slamBtn.style.color = '#052e16';
+              slamBtn.style.borderColor = '#bbf7d0';
+              slamBtn.textContent = 'SLAM BLAST DOOR NOW! [TAP / SPACE]';
             }
           }
           if (!p.isLegit && !this.gateLocked && p.x >= VAULT_X - 6) {
@@ -494,33 +483,49 @@ export class Dept3WebMinigame {
   }
 
   startBurstSimulation(host) {
-    soundManager.playSfx('interact');
     const g = this.guards;
-    const allArmed =
-      g.staging === 'blocked' && g.auth === 'session_check' && g.lock === 'atomic_lock';
+    if (g.staging !== 'blocked') {
+      host.loseHeart(
+        'Defense 1 insecure! Leaving /dev-vouchers open lets anyone enumerate staging tools. Pick REMOVE / 403!'
+      );
+      return;
+    }
+    if (g.auth !== 'session_check') {
+      host.loseHeart(
+        'Defense 2 insecure! Trusting raw URL cadet_id causes IDOR (missing Act 1 Authorization). Pick VERIFY SESSION!'
+      );
+      return;
+    }
+    if (g.lock !== 'atomic_lock') {
+      host.loseHeart(
+        g.lock === 'hide_css'
+          ? 'Defense 3 insecure! Hiding a CSS button never stops parallel HTTP API calls. Pick ATOMIC DB LOCK!'
+          : 'Defense 3 insecure! Without an Atomic DB Lock, all 5 requests read uses_left=1 at once. Pick ATOMIC DB LOCK!'
+      );
+      return;
+    }
 
+    soundManager.playSfx('interact');
+    this.launchGuardUntil = performance.now() + 450;
     this.gateLocked = false;
     this.doorDrop = 0;
     this.legitDelivered = false;
     this.particles = [];
 
-    // Legit Packet #1 leads nicely ahead so player has a generous, satisfying timing window (~1.0s)!
-    // Duplicates #2..#5 surge right behind it!
-    const speed = allArmed ? 102 : 165;
+    // Generous timing window (~1.3s) between Legit #1 and Duplicate Burst #2..#5!
+    const speed = 92;
     this.packets = [
       { id: 1, label: 'LEGIT #1', isLegit: true, x: 24, y: 26, vx: speed, bounced: false },
-      { id: 2, label: 'DUP #2', isLegit: false, x: -78, y: 48, vx: speed, bounced: false },
-      { id: 3, label: 'DUP #3', isLegit: false, x: -88, y: 70, vx: speed, bounced: false },
-      { id: 4, label: 'DUP #4', isLegit: false, x: -96, y: 92, vx: speed, bounced: false },
-      { id: 5, label: 'DUP #5', isLegit: false, x: -106, y: 114, vx: speed, bounced: false }
+      { id: 2, label: 'DUP #2', isLegit: false, x: -92, y: 48, vx: speed, bounced: false },
+      { id: 3, label: 'DUP #3', isLegit: false, x: -102, y: 70, vx: speed, bounced: false },
+      { id: 4, label: 'DUP #4', isLegit: false, x: -112, y: 92, vx: speed, bounced: false },
+      { id: 5, label: 'DUP #5', isLegit: false, x: -124, y: 114, vx: speed, bounced: false }
     ];
 
-    this.simState = allArmed ? 'live' : 'breach_anim';
+    this.simState = 'live';
     host.setNotice(
-      allArmed
-        ? 'HOLD! Wait for GREEN Legit #1 to pass the gold gate, then tap SLAM ATOMIC LOCK to block Red #2-#5!'
-        : 'Guards incomplete! Watch what happens when 5 parallel POST /api/redeem hits rush an unprotected server...',
-      allArmed
+      'All 3 defenses verified! HOLD until GREEN Legit #1 crosses the gold gate, then tap SLAM BLAST DOOR!',
+      true
     );
     host.render();
   }
