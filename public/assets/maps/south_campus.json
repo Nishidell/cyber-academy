@@ -2711,8 +2711,6 @@
         0,
         0,
         0,
-        802,
-        803,
         0,
         0,
         0,
@@ -2743,8 +2741,10 @@
         0,
         0,
         0,
-        818,
-        819,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -10664,29 +10664,6 @@
           ]
         },
         {
-          "height": 18,
-          "id": 201,
-          "name": "south_tip_kiosk",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "CYBER TIP KIOSK"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[CYBER TIP KIOSK] Daily active-recall security tip terminal!"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 20,
-          "x": 322,
-          "y": 236
-        },
-        {
           "height": 0,
           "id": 211,
           "name": "from_dept4",
@@ -10871,59 +10848,6 @@
               "name": "anchorY",
               "type": "int",
               "value": 124
-            }
-          ]
-        },
-        {
-          "id": 306,
-          "name": "prop_south_outdoor_kiosk",
-          "type": "nature",
-          "x": 332,
-          "y": 250,
-          "width": 23,
-          "height": 34,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_telemetry_kiosk"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 11
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 34
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 18
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
             }
           ]
         },
@@ -11370,6 +11294,44 @@
               "value": true
             }
           ]
+        },
+        {
+          "id": 317,
+          "name": "prop_south_vending_twin",
+          "type": "nature",
+          "x": 192,
+          "y": 112,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_south_vending_twin"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 32
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": false
+            }
+          ]
         }
       ],
       "opacity": 1,
@@ -11380,7 +11342,7 @@
     }
   ],
   "nextlayerid": 8,
-  "nextobjectid": 315,
+  "nextobjectid": 318,
   "orientation": "orthogonal",
   "renderorder": "right-down",
   "tiledversion": "1.10.2",

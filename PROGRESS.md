@@ -8,8 +8,14 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 
 ## 1. Current Release & Tech Baseline
 
-- **Current Version:** `v1.6.0` (Harbor Side & Beach Promenade Major Update)
-- **Shipped in `v1.6.0`:** Full **Harbor Side & Beach Promenade** expansion built and visually locked from `.agents/blueprints/harbor-side/`, complete with full coastal gameplay content:
+- **Current Version:** `v1.7.0` (Box 2 & Box 5 Interiors Overhaul, Learning Curve Revamp & 18 Cybersecurity Side Quests)
+- **Shipped in `v1.7.0`:**
+  - **Box 2 (Campus Quad) Interiors Overhaul (7 Maps):** Rebuilt `dorm_room`, `dorm_hallway`, `orientation_hall`, `academic_2f`, `academic_3f`, `cafe_linux_lab`, and `cafe_2f` to locked LimeZu blueprints with white cutaway borders, flush staircases, enclosed 1F IT auth closet, and locked 2F Wi-Fi sandbox cabinet.
+  - **Box 5 (South Campus Plaza) Interiors Overhaul (7 Maps):** Rebuilt `arcade_merch_wing` (22x14 octagon), `ai_robotics_studio` / `ai_studio_2f` (18x12), `forensics_tower` / `forensics_2f` (18x12), and `soc_command` / `soc_2f` (18x13) with dedicated `box5_interiors_16x16.png`, 86 bespoke LimeZu-matched props, Stair `#8` DOWN WEST, true 3/4 sofas/furniture, flush-to-wall stairs, and bottom-center solid hitboxes.
+  - **Main Story Learning Curve Revamp (Act 1 to Act 3):** Reordered Act 1 into `academic_2f` (`cyber101_threats` -> `cyber101_access` -> `cyber101_network` -> `cyber101_malware_crypto`), added Act 2 Dept 1 to Dept 6 bridge decks/CLI/HTML/Concurrency warm-ups, upgraded Act 3 Crucible to mastery synthesis, and applied all 8 playthrough QA fixes.
+  - **18 Cybersecurity Side Quests & 4 Multi-Step RPG Errands:** Added Quest Book category filters, 3 reusable engines (`InspectorCard`, `CipherLab`, `MeterTuner`), RPG Accept/Decline dialogue choices on all 18 side quests, and 4 multi-step errands (Dorm Fridge Atbash, Cafe 2F Extension Audit, West Street QR Sweep, Harbor Beach Bar Evil Twin Patrol) with dynamic `GO` arrow tracking.
+  - **South Campus & Harbor Minigame Polish:** Cleaned `south_arcade.png` rooftop (removed penthouse shed, aligned brick/parapet join), fixed `prop_south_vending_twin` Z-sort over the oak tree, removed central South Plaza kiosk, and polished Harbor Lighthouse/Photo Album/Volleyball mobile UX.
+- **Previously Shipped in `v1.6.0`:** Full **Harbor Side & Beach Promenade** expansion built and visually locked from `.agents/blueprints/harbor-side/`, complete with full coastal gameplay content:
   - **Maps & Visual Polish:** `harbor_side.json` (50x34 with overlapping northern treeline, continuous stepped diagonal Lighthouse cliff + seafoam boulders, Post Office rooftop mail sign + envelope doormats, dynamic curved sand-to-water cove shoreline, 3 LimeZu swimwear beachgoers, 4-direction scattered swimmers), `harbor_post_office.json` (16x12 1F + ceiling-flush 2F stairs), and `harbor_police_station.json` (18x13 1F + ceiling-flush 2F stairs + L-shaped oak detective nook + West-facing east-wall lounge sofa + north-wall anchored kiosk/flyer rack/coffee row).
   - **Harbor Side Gameplay Content (Cozy Coastal Side Quests):**
     1. **Post Office SQL Suite:** Upgraded `SQL_QUEST_POST` (*Post Office Parcel Match*) to DataCamp-style template fill-in-the-blank `INNER JOIN` mode + added 2nd Post Office SQL Quest `SQL_QUEST_POST_ROUTE` (*Harbor Express Route & P.O. Box Dispatch*: Stage 1 template `GROUP BY zone` + `SUM(weight_kg) DESC`, Stage 2 freeform `JOIN mail_routes + po_boxes WHERE priority = 'URGENT'` -> Box #144 `BEACON-44`, triggered via Carrier Ben / Delivery Van / P.O. Boxes).
@@ -55,13 +61,13 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 | `academic_3f.json` | 22x12 | 3F -> `academic_2f` | Crucible Executive Suite, dark charcoal-slate floor, walnut/slate-navy walls, NW elevator, trophy case, 2x2 telemetry grid, crimson-and-gold rug, 180-deg north-facing U-shaped Executive Desk (Prof. Vance), Stair `#6` DOWN East, solid south wall |
 | `cafe_linux_lab.json` | 20x12 | 1F -> `cafe_2f` | Cafe 70% (oak espresso bar, glass pastry case, coolers, 3 cozy tables) + private walled glass-windowed Linux Server Room (single south door, compute + patch racks, 1 admin desk, Tuxworth) + SE Stair `#2` UP East |
 | `cafe_2f.json` | 20x12 | 2F -> `cafe_linux_lab` | Study Loft (coffee vending, pastry counter, bookshelf, oak divider rail, beige sofa + study table, Tessa) + Wi-Fi Lab (chalkboard, analyzer desk, compute rack, NE router shelf, 2 center laptop desks, Ben) + SE Stair `#6` DOWN East |
-| `arcade_merch_wing.json` | 20x12 | 1F only | Dept 3 Web Seal + Retro Cyber Arcade Cabinet (3 mini-games) |
-| `ai_robotics_studio.json` | 20x12 | 1F -> `ai_studio_2f` | Dept 4 Guardrail Seal, A.D.A. core, Dr. Solis |
-| `ai_studio_2f.json` | 20x12 | 2F -> `ai_robotics_studio` | Upper robotics workspace |
-| `forensics_tower.json` | 20x12 | 1F -> `forensics_2f` | Dept 5 Forensics Seal, Prof. Kael |
-| `forensics_2f.json` | 20x12 | 2F -> `forensics_tower` | Upper signals / hex analysis deck |
-| `soc_command.json` | 20x12 | 1F -> `soc_2f` | Dept 6 SOC Seal, SIEM command center, Act 2 climax |
-| `soc_2f.json` | 20x12 | 2F -> `soc_command` | Upper SOC briefing deck |
+| `arcade_merch_wing.json` | 22x14 | 1F only | Dept 3 Web Seal + Retro Cyber Arcade (stepped octagon, 3 CRT cabinets, claw machine, BitBot standee, merch counter) |
+| `ai_robotics_studio.json` | 18x12 | 1F -> `ai_studio_2f` | Dept 4 Guardrail Seal, centered Bot A.D.A. hazard pad, Dr. Solis, 3D printer, robotic arm bench, flush SE `#2` UP EAST |
+| `ai_studio_2f.json` | 18x12 | 2F -> `ai_robotics_studio` | Centered glowing cyan Holographic Neural Pillar, drone bench, H helipad, 3/4 white lounge, flush SE `#6` DOWN EAST |
+| `forensics_tower.json` | 18x12 | 1F -> `forensics_2f` | Dept 5 Forensics Seal, Prof. Kael, Banner Easel, Signal Scope, imaging/reel-to-reel bench, UV table, flush SW `#4` UP WEST |
+| `forensics_2f.json` | 18x12 | 2F -> `forensics_tower` | Observatory windows & telescope, RF spectrum bench, woven rug, Mara, Chesterfield nook, flush SW `#8` DOWN WEST |
+| `soc_command.json` | 18x13 | 1F -> `soc_2f` | Dept 6 SOC Seal, solid Holo Board dais, SIEM console, ONLY NE glass server vault, coffee bar, flush SE `#2` UP EAST |
+| `soc_2f.json` | 18x13 | 2F -> `soc_command` | Blue Shield Ceremony Hall, navy/gold honor rug, podium & flags, banquet & medal tables, VIP lounge, flush SE `#6` DOWN EAST |
 | `west_archives.json` | 20x15 | 1F -> `west_archives_2f` | Metro Archives Library 1F (divided into 2 rooms with doorway), SQL 101 + Library SQL quests |
 | `west_archives_2f.json` | 20x15 | 2F -> `west_archives` | Metro Archives Library 2F reading/archive floor |
 | `west_gymnasium.json` | 26x18 | 1F + blocked 2F stair cue | Cyber Expo Hall & Gymnasium (1F approved as-is, 8 NPCs) |
@@ -161,11 +167,9 @@ Every blueprint from `cyber-academy-designer` MUST enforce these rules:
 
 ## 7. Active Roadmap (Priority Order)
 
-1. **[SHIPPED IN v1.6.0] Harbor Side / Beach Side:**
-   - Implemented & visually locked from `.agents/blueprints/harbor-side/`: `harbor_side.json` (50x34), `harbor_post_office.json` (16x12), `harbor_police_station.json` (18x13), Route 44 Bus transit (`BusStopOverlay.js`), all 21 LimeZu-harmonized custom props, dense treeline, stepped diagonal Lighthouse cliff, curved beach cove shoreline, swimwear beachgoers, and 4-direction swimmers.
-   - Full Cozy Harbor Side Gameplay Suite wired & Quest Book tracked: `SQL_QUEST_POST` (template JOIN), `SQL_QUEST_POST_ROUTE` (GROUP BY SUM + JOIN dispatch), **Harbor Pier Cargo Shift** push-crate puzzle, **Harbor Point Lighthouse Signal Decoder** (Morse + Even-Parity), **Coastal Photo Stamp Walk** (4 landmarks), and **Beach Volleyball Packet Rally** (`BeachVolleyballOverlay.js`).
-   - Ready for mobile QA testing on `v1.6.0`.
-2. **Interior Quality & Theme Overhaul:** Audit existing campus/city interiors for layout, spacing, prop alignment, and stronger university/city cohesion using owned local assets.
+1. **[SHIPPED IN v1.6.0 / v1.7.0] Harbor Side, Box 2 & Box 5 Interiors, Learning Curve & 18 Side Quests:**
+   - Harbor Side coastal zone + gameplay suite shipped in `v1.6.0`; Harbor minigame mobile polish, Box 2 & Box 5 full interior overhauls, Act 1 to 3 learning curve revamp, 18 cybersecurity side quests (Accept/Decline + 4 multi-step RPG errands), and South Campus polish shipped in `v1.7.0`.
+2. **Box 4 Remaining Interior Audit (Optional):** Review `west_archives.json` / `west_archives_2f.json` and `west_annex.json` (`west_konbini.json` and `west_gymnasium.json` 1F are locked as approved).
 3. **Overworld Navigation Puzzles (Pokemon-Style):** Reusable interactive map puzzles (pushable crates/boulders, switch plates, path puzzles) designed for mobile touch D-pad + Action button.
 4. **Multi-Directional Building Orientations:** Roll out east/west-facing facades alongside south-facing buildings across Harbor Side and incrementally across existing exterior maps.
 5. **[ARCHIVED - DO NOT BUILD YET] Newspaper Office (Git & GitHub Side Quest):** Major optional side quest teaching staging, commit, push, and revert via newspaper publishing.

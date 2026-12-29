@@ -47,6 +47,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('harbor_side_tiles', 'assets/tilesets/harbor_side_16x16.png');
     this.load.image('harbor_interiors', 'assets/tilesets/harbor_interiors_16x16.png');
     this.load.image('box2_academic_tiles', 'assets/tilesets/box2_academic_tiles_16x16.png');
+    this.load.image('box5_interiors', 'assets/tilesets/box5_interiors_16x16.png');
 
     // Box 2 & Box 5 LimeZu Modern Exteriors Campus Buildings
     this.load.image('campus_dorm', 'assets/buildings/campus_dorm.png');
@@ -215,6 +216,96 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_hc_sofa_beige_e', 'assets/props/prop_hc_sofa_beige_e.png');
     this.load.image('prop_hc_study_table_books', 'assets/props/prop_hc_study_table_books.png');
     this.load.image('prop_hc_oak_divider_rail', 'assets/props/prop_hc_oak_divider_rail.png');
+    // Box 5 (South Campus Plaza) Interiors Overhaul Props (Dept 3-6 + Stair #8)
+    this.load.image('prop_hc_stairs_8_down_w', 'assets/props/prop_hc_stairs_8_down_w.png');
+    [
+      'prop_b5_arcade_cab_cyan',
+      'prop_b5_arcade_cab_amber',
+      'prop_b5_arcade_cab_magenta',
+      'prop_b5_claw_machine',
+      'prop_b5_token_changer',
+      'prop_b5_neon_joystick_sign',
+      'prop_b5_arcade_vending',
+      'prop_b5_cocktail_table',
+      'prop_b5_prize_rules_board',
+      'prop_b5_bitbot_standee',
+      'prop_b5_merch_shelf_wall',
+      'prop_b5_hoodie_poster',
+      'prop_b5_merch_counter_l',
+      'prop_b5_hoodie_rack',
+      'prop_b5_floor_mirror',
+      'prop_b5_gift_boxes',
+      'prop_b5_merch_kiosk',
+      'prop_b5_ai_arena_pad',
+      'prop_b5_tool_chest_red',
+      'prop_b5_ai_louver_window',
+      'prop_b5_ai_policy_board',
+      'prop_b5_ai_guardrail_console',
+      'prop_b5_3d_printer',
+      'prop_b5_ai_notes_desk',
+      'prop_b5_minibot_dock',
+      'prop_b5_ai_parts_locker',
+      'prop_b5_robot_arm_bench',
+      'prop_b5_lab_stool',
+      'prop_b5_mat_ice_blue',
+      'prop_b5_ai_skyline_window',
+      'prop_b5_ai_safety_board',
+      'prop_b5_hydro_planter',
+      'prop_b5_holo_neural_core',
+      'prop_b5_holo_console_curve',
+      'prop_b5_holo_pedestal_pad',
+      'prop_b5_swivel_chair_e',
+      'prop_b5_swivel_chair_w',
+      'prop_b5_holo_rail_l',
+      'prop_b5_holo_rail_r',
+      'prop_b5_drone_workbench',
+      'prop_b5_drone_parts_rack',
+      'prop_b5_drone_helipad',
+      'prop_b5_ai_white_sofa',
+      'prop_b5_ai_glass_table',
+      'prop_b5_for_arch_window',
+      'prop_b5_for_twin_windows',
+      'prop_b5_banner_easel',
+      'prop_b5_studio_spotlight',
+      'prop_b5_for_console',
+      'prop_b5_for_bookshelf',
+      'prop_b5_for_bookshelf_w',
+      'prop_b5_for_imaging_bench',
+      'prop_b5_evidence_crates',
+      'prop_b5_hex_workbench',
+      'prop_b5_uv_table',
+      'prop_b5_for_filing_cab',
+      'prop_b5_for_telescope',
+      'prop_b5_for_log_desk',
+      'prop_b5_encoding_board',
+      'prop_b5_rf_spectrum_bench',
+      'prop_b5_waveform_desk',
+      'prop_b5_brass_globe',
+      'prop_b5_cipher_table',
+      'prop_b5_chesterfield_chair',
+      'prop_b5_brass_floor_lamp',
+      'prop_b5_mat_stone',
+      'prop_b5_soc_window',
+      'prop_b5_soc_dais',
+      'prop_b5_soc_case_wall',
+      'prop_b5_soc_utc_bar',
+      'prop_b5_soc_lockdown_sw',
+      'prop_b5_soc_siem_console',
+      'prop_b5_soc_glass_vault',
+      'prop_b5_soc_coffee_bar',
+      'prop_b5_soc_water_cooler',
+      'prop_b5_mat_navy_gold',
+      'prop_b5_soc_balcony_doors',
+      'prop_b5_soc_podium',
+      'prop_b5_soc_flag_stand',
+      'prop_b5_purple_team_board',
+      'prop_b5_blue_shield_plaque',
+      'prop_b5_banquet_table',
+      'prop_b5_medal_table',
+      'prop_b5_ceremony_chair',
+      'prop_b5_soc_vip_sofa_w',
+      'prop_b5_soc_oak_table'
+    ].forEach((k) => this.load.image(k, `assets/props/${k}.png`));
     this.load.spritesheet('prop_harbor_buoy_line', 'assets/props/prop_harbor_buoy_line.png', {
       frameWidth: 16,
       frameHeight: 16
@@ -247,6 +338,7 @@ export class BootScene extends Phaser.Scene {
     this.load.image('prop_indoor_kiosk', 'assets/props/prop_indoor_kiosk.png');
     this.load.image('prop_expo_podium', 'assets/props/prop_expo_podium.png');
     this.load.image('prop_telemetry_kiosk', 'assets/props/prop_telemetry_kiosk.png');
+    this.load.image('prop_south_vending_twin', 'assets/props/prop_south_vending_twin.png');
     this.load.image('prop_expo_bench', 'assets/props/prop_expo_bench.png');
     this.load.image('prop_network_wallmap', 'assets/props/prop_network_wallmap.png');
     this.load.image('prop_archive_table', 'assets/props/prop_archive_table.png');

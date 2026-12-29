@@ -2711,9 +2711,9 @@ export class WorldScene extends Phaser.Scene {
 
       const mika = cs.spawnTempActor({
         x: 192,
-        y: 82,
+        y: 106,
         spriteKey: crush.spriteKey,
-        facing: 'up'
+        facing: 'left'
       });
 
       await cs.wait(220);
@@ -2726,7 +2726,7 @@ export class WorldScene extends Phaser.Scene {
 
       cs.face(mika, 'down');
       await cs.showEmote(mika, '!', '#facc15', 620);
-      await cs.walkActor(mika, [{ x: 160, y: 82 }, { x: 160, y: 106 }], 60);
+      await cs.walkActor(mika, [{ x: 192, y: 136 }, { x: 144, y: 136 }], 62);
       cs.face(mika, 'down');
 
       await cs.say([
@@ -2740,7 +2740,7 @@ export class WorldScene extends Phaser.Scene {
         }
       ]);
 
-      await cs.walkActor(mika, [{ x: 180, y: 106 }, { x: 180, y: 136 }, { x: 160, y: 146 }], 68);
+      await cs.walkActor(mika, [{ x: 160, y: 136 }, { x: 160, y: 156 }, { x: 144, y: 178 }], 68);
       soundManager.playSfx('door');
       await cs.fadeOutActor(mika, 200);
 
@@ -2761,25 +2761,25 @@ export class WorldScene extends Phaser.Scene {
     this.cutscene.run(async (cs) => {
       touchControls.reset();
 
-      // Move Player & Dean Vera cleanly into War Room center stage
+      // Move Player & Dean Vera cleanly into War Room center stage below central dais (18x13)
       await Promise.all([
-        cs.walkActor(playerActor, [{ x: 176, y: 84 }], 72),
-        veraActor ? cs.walkActor(veraActor, [{ x: 136, y: 84 }], 56) : Promise.resolve()
+        cs.walkActor(playerActor, [{ x: 164, y: 152 }], 72),
+        veraActor ? cs.walkActor(veraActor, [{ x: 124, y: 152 }], 56) : Promise.resolve()
       ]);
       cs.face(playerActor, 'down');
       if (veraActor) cs.face(veraActor, 'down');
 
       // Pan camera toward the southern entrance -> Door chime -> Mika / Ren walks in!
-      await cs.panCamera(160, 114, 420);
+      await cs.panCamera(144, 170, 420);
       soundManager.playSfx('door');
 
       const mika = cs.spawnTempActor({
-        x: 160,
-        y: 146,
+        x: 144,
+        y: 194,
         spriteKey: crush.spriteKey,
         facing: 'up'
       });
-      await cs.walkActor(mika, [{ x: 160, y: 114 }], 56);
+      await cs.walkActor(mika, [{ x: 144, y: 170 }], 56);
       await cs.showEmote(mika, '...', '#38bdf8', 620);
 
       await cs.say([
@@ -2797,11 +2797,11 @@ export class WorldScene extends Phaser.Scene {
         }
       ]);
 
-      // Kai runs across the room with a dramatic "!" emote!
+      // Kai runs across the open lower floor with a dramatic "!" emote!
       if (kaiActor) {
         await cs.showEmote(kaiActor, '!', '#4ade80', 540);
-        await cs.walkActor(kaiActor, [{ x: 126, y: 114 }], 98);
-        cs.face(kaiActor, 'right');
+        await cs.walkActor(kaiActor, [{ x: 180, y: 170 }], 98);
+        cs.face(kaiActor, 'left');
       }
       cs.face(mika, 'left');
 

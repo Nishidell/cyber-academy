@@ -4,512 +4,244 @@
   "infinite": false,
   "layers": [
     {
-      "data": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        131,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        132,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        0,
-        0,
-        0,
-        0,
-        148,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        149,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        149,
-        149,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "height": 12,
       "id": 1,
       "name": "ground",
-      "opacity": 1,
       "type": "tilelayer",
-      "visible": true,
-      "width": 20,
+      "width": 18,
+      "height": 12,
       "x": 0,
-      "y": 0
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "data": [
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        537,
+        536,
+        538,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462,
+        462
+      ]
     },
     {
-      "data": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        6,
-        86,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        87,
-        88,
-        7,
-        0,
-        0,
-        6,
-        103,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        104,
-        105,
-        7,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        0,
-        0,
-        6,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        0,
-        0,
-        0,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        0,
-        0,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        26,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "height": 12,
       "id": 2,
       "name": "walls",
-      "opacity": 1,
       "type": "tilelayer",
-      "visible": true,
-      "width": 20,
+      "width": 18,
+      "height": 12,
       "x": 0,
-      "y": 0
-    },
-    {
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
       "data": [
         0,
         0,
@@ -530,14 +262,44 @@
         0,
         0,
         0,
+        540,
+        539,
+        540,
+        539,
+        540,
+        539,
+        540,
+        539,
+        540,
+        539,
+        540,
+        539,
+        540,
+        539,
+        540,
+        539,
         0,
         0,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
+        541,
         0,
         0,
         0,
         0,
-        778,
-        779,
         0,
         0,
         0,
@@ -556,8 +318,6 @@
         0,
         0,
         0,
-        794,
-        795,
         0,
         0,
         0,
@@ -630,58 +390,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        723,
-        724,
         0,
         0,
         0,
@@ -751,18 +459,18 @@
         0,
         0,
         0
-      ],
-      "height": 12,
+      ]
+    },
+    {
       "id": 3,
       "name": "floor_decor",
-      "opacity": 1,
       "type": "tilelayer",
-      "visible": true,
-      "width": 20,
+      "width": 18,
+      "height": 12,
       "x": 0,
-      "y": 0
-    },
-    {
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
       "data": [
         0,
         0,
@@ -786,8 +494,6 @@
         0,
         0,
         0,
-        1490,
-        1491,
         0,
         0,
         0,
@@ -806,8 +512,6 @@
         0,
         0,
         0,
-        1506,
-        1507,
         0,
         0,
         0,
@@ -815,9 +519,6 @@
         0,
         0,
         0,
-        1044,
-        453,
-        443,
         0,
         0,
         0,
@@ -826,8 +527,6 @@
         0,
         0,
         0,
-        1522,
-        1523,
         0,
         0,
         0,
@@ -835,9 +534,6 @@
         0,
         0,
         0,
-        1060,
-        469,
-        459,
         0,
         0,
         0,
@@ -868,18 +564,12 @@
         0,
         0,
         0,
-        969,
-        970,
-        971,
         0,
         0,
         0,
         0,
         0,
         0,
-        969,
-        970,
-        971,
         0,
         0,
         0,
@@ -888,18 +578,12 @@
         0,
         0,
         0,
-        985,
-        986,
-        987,
         0,
         0,
         0,
         0,
         0,
         0,
-        985,
-        986,
-        987,
         0,
         0,
         0,
@@ -926,7 +610,6 @@
         0,
         0,
         0,
-        1140,
         0,
         0,
         0,
@@ -941,7 +624,8 @@
         0,
         0,
         0,
-        1140,
+        0,
+        0,
         0,
         0,
         0,
@@ -1004,18 +688,18 @@
         0,
         0,
         0
-      ],
-      "height": 12,
+      ]
+    },
+    {
       "id": 4,
       "name": "furniture",
-      "opacity": 1,
       "type": "tilelayer",
-      "visible": true,
-      "width": 20,
+      "width": 18,
+      "height": 12,
       "x": 0,
-      "y": 0
-    },
-    {
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
       "data": [
         0,
         0,
@@ -1151,30 +835,6 @@
         0,
         0,
         0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1124,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1124,
         0,
         0,
         0,
@@ -1257,18 +917,247 @@
         0,
         0,
         0
-      ],
-      "height": 12,
-      "id": 5,
-      "name": "overhead",
-      "opacity": 1,
-      "type": "tilelayer",
-      "visible": true,
-      "width": 20,
-      "x": 0,
-      "y": 0
+      ]
     },
     {
+      "id": 5,
+      "name": "overhead",
+      "type": "tilelayer",
+      "width": 18,
+      "height": 12,
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
+      "data": [
+        468,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        464,
+        469,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        466,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        467,
+        470,
+        465,
+        465,
+        465,
+        465,
+        465,
+        465,
+        526,
+        0,
+        0,
+        527,
+        465,
+        465,
+        465,
+        465,
+        465,
+        465,
+        471
+      ]
+    },
+    {
+      "id": 6,
+      "name": "collisions",
+      "type": "tilelayer",
+      "width": 18,
+      "height": 12,
+      "x": 0,
+      "y": 0,
+      "opacity": 1,
+      "visible": true,
       "data": [
         1,
         1,
@@ -1325,31 +1214,22 @@
         1,
         1,
         1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
         0,
         0,
         0,
         0,
-        1,
-        1,
         0,
-        1,
-        1,
-        1,
         0,
         0,
         0,
         0,
-        1,
-        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         0,
@@ -1370,8 +1250,6 @@
         0,
         1,
         1,
-        1,
-        1,
         0,
         0,
         0,
@@ -1388,8 +1266,6 @@
         0,
         0,
         0,
-        1,
-        1,
         1,
         1,
         0,
@@ -1410,8 +1286,6 @@
         0,
         1,
         1,
-        1,
-        1,
         0,
         0,
         0,
@@ -1428,11 +1302,8 @@
         0,
         0,
         0,
-        1,
         1,
         1,
-        1,
-        1,
         0,
         0,
         0,
@@ -1447,52 +1318,44 @@
         0,
         0,
         0,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
+        0,
+        0,
         1,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
         1,
@@ -1502,6 +1365,8 @@
         1,
         1,
         1,
+        0,
+        0,
         1,
         1,
         1,
@@ -1510,27 +1375,712 @@
         1,
         1,
         1
-      ],
-      "height": 12,
-      "id": 6,
-      "name": "collisions",
-      "opacity": 1,
-      "type": "tilelayer",
-      "visible": false,
-      "width": 20,
-      "x": 0,
-      "y": 0
+      ]
     },
     {
-      "draworder": "topdown",
       "id": 7,
       "name": "objects",
+      "type": "objectgroup",
+      "opacity": 1,
+      "visible": true,
+      "x": 0,
+      "y": 0,
+      "draworder": "topdown",
       "objects": [
         {
-          "height": 0,
           "id": 1,
+          "name": "for1_welcome_mat",
+          "type": "nature",
+          "x": 128,
+          "y": 160,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_mat_stone"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "for1_win_l",
+          "type": "nature",
+          "x": 32,
+          "y": 44,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_for_arch_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "for1_win_r",
+          "type": "nature",
+          "x": 76,
+          "y": 44,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_for_arch_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "for1_console",
+          "type": "nature",
+          "x": 48,
+          "y": 62,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_for_console"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 32
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 44
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "for1_console_chair",
+          "type": "nature",
+          "x": 48,
+          "y": 78,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 22
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "for1_bookshelf",
+          "type": "nature",
+          "x": 120,
+          "y": 64,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_for_bookshelf"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 42
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "name": "for1_imaging_bench",
+          "type": "nature",
+          "x": 208,
+          "y": 64,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_for_imaging_bench"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 32
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 40
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 60
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 20
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "name": "for1_crates",
+          "type": "nature",
+          "x": 254,
+          "y": 92,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_evidence_crates"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "name": "for1_hex_bench",
+          "type": "nature",
+          "x": 39,
+          "y": 116,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_hex_workbench"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 23
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 34
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 42
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "name": "for1_stool_1",
+          "type": "nature",
+          "x": 30,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 9
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "name": "for1_stool_2",
+          "type": "nature",
+          "x": 52,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_stool"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 9
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "name": "for1_spotlight",
+          "type": "nature",
+          "x": 93,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_studio_spotlight"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 9
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 32
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "name": "for1_banner_easel",
+          "type": "nature",
+          "x": 118,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_banner_easel"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 38
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 24
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 14
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 14,
           "name": "prop_signal_scope",
-          "point": true,
+          "type": "nature",
+          "x": 154,
+          "y": 118,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "key",
@@ -1539,122 +2089,322 @@
             },
             {
               "name": "anchorX",
-              "type": "int",
-              "value": 0
+              "type": "float",
+              "value": 16
             },
             {
               "name": "anchorY",
-              "type": "int",
+              "type": "float",
+              "value": 32
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
               "value": 0
             },
             {
-              "name": "flat",
-              "type": "bool",
-              "value": false
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
             }
-          ],
-          "rotation": 0,
-          "type": "nature",
-          "visible": true,
-          "width": 0,
-          "x": 128,
-          "y": 32
+          ]
         },
         {
+          "id": 15,
+          "name": "for1_filing_cab",
+          "type": "nature",
+          "x": 263,
+          "y": 140,
+          "width": 0,
           "height": 0,
-          "id": 2,
-          "name": "prop_for_stairs_up",
-          "point": true,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "stairs_up"
+              "value": "prop_b5_for_filing_cab"
             },
             {
               "name": "anchorX",
-              "type": "int",
+              "type": "float",
+              "value": 9
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 38
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 16
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "name": "for1_uv_table",
+          "type": "nature",
+          "x": 209,
+          "y": 174,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_uv_table"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 23
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 30
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 42
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 18
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "name": "for1_plant_se",
+          "type": "nature",
+          "x": 255,
+          "y": 173,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_small_plant"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
+              "value": 7
+            },
+            {
+              "name": "anchorY",
+              "type": "float",
+              "value": 23
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "float",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "float",
+              "value": 10
+            },
+            {
+              "name": "hitboxOffsetX",
+              "type": "float",
+              "value": 0
+            },
+            {
+              "name": "hitboxOffsetY",
+              "type": "float",
+              "value": -2
+            }
+          ]
+        },
+        {
+          "id": 18,
+          "name": "prop_for_stairs_up",
+          "type": "nature",
+          "x": 16,
+          "y": 140,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_stairs_4_up_w"
+            },
+            {
+              "name": "anchorX",
+              "type": "float",
               "value": 0
             },
             {
               "name": "anchorY",
-              "type": "int",
+              "type": "float",
               "value": 0
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
             },
             {
               "name": "flat",
               "type": "bool",
               "value": true
             }
-          ],
-          "rotation": 0,
-          "type": "nature",
-          "visible": true,
-          "width": 0,
-          "x": 256,
-          "y": 16
+          ]
         },
         {
-          "height": 0,
-          "id": 3,
+          "id": 19,
           "name": "from_south",
-          "point": true,
+          "type": "spawn",
+          "x": 144,
+          "y": 156,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "facing",
               "type": "string",
               "value": "up"
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 160,
-          "y": 126
+          ]
         },
         {
-          "height": 0,
-          "id": 4,
+          "id": 20,
           "name": "player_spawn",
-          "point": true,
+          "type": "spawn",
+          "x": 144,
+          "y": 156,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "facing",
               "type": "string",
               "value": "up"
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 160,
-          "y": 126
+          ]
         },
         {
-          "height": 0,
-          "id": 5,
+          "id": 21,
           "name": "from_2f_stairs",
-          "point": true,
+          "type": "spawn",
+          "x": 74,
+          "y": 158,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "facing",
               "type": "string",
-              "value": "down"
+              "value": "right"
             }
-          ],
-          "rotation": 0,
-          "type": "spawn",
-          "visible": true,
-          "width": 0,
-          "x": 272,
-          "y": 56
+          ]
         },
         {
-          "height": 16,
-          "id": 6,
+          "id": 22,
           "name": "door_to_south",
+          "type": "door",
+          "x": 128,
+          "y": 172,
+          "width": 32,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1671,18 +2421,18 @@
               "type": "string",
               "value": "from_dept5"
             }
-          ],
-          "rotation": 0,
-          "type": "door",
-          "visible": true,
-          "width": 32,
-          "x": 144,
-          "y": 144
+          ]
         },
         {
-          "height": 16,
-          "id": 7,
+          "id": 23,
           "name": "stairs_to_for_2f",
+          "type": "door",
+          "x": 16,
+          "y": 142,
+          "width": 46,
+          "height": 34,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1699,87 +2449,18 @@
               "type": "string",
               "value": "from_1f_stairs"
             }
-          ],
-          "rotation": 0,
-          "type": "door",
-          "visible": true,
-          "width": 32,
-          "x": 256,
-          "y": 32
+          ]
         },
         {
-          "height": 16,
-          "id": 8,
-          "name": "corrupted_banner_easel",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "SHOWCASE_BANNER.PNG"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[CORRUPTED BANNER]"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 80,
-          "y": 32
-        },
-        {
-          "height": 16,
-          "id": 9,
-          "name": "signal_scope_1f",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "SIGNAL SCOPE"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[RF & PACKET OSCILLOSCOPE]"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 128,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 10,
-          "name": "pcap_capture_rack",
-          "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "DNS_EXFIL.PCAP"
-            },
-            {
-              "name": "promptText",
-              "type": "string",
-              "value": "[PACKET CAPTURE RACK]"
-            }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 16,
-          "x": 176,
-          "y": 48
-        },
-        {
-          "height": 16,
-          "id": 11,
+          "id": 24,
           "name": "forensics_terminal",
+          "type": "interactable",
+          "x": 24,
+          "y": 52,
+          "width": 48,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1791,18 +2472,87 @@
               "type": "string",
               "value": "[FORENSICS & SIGNALS CONSOLE]"
             }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 32,
-          "x": 192,
-          "y": 48
+          ]
         },
         {
-          "height": 16,
-          "id": 12,
+          "id": 25,
+          "name": "pcap_capture_rack",
+          "type": "interactable",
+          "x": 176,
+          "y": 52,
+          "width": 64,
+          "height": 24,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "DNS_EXFIL.PCAP"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[PACKET CAPTURE RACK]"
+            }
+          ]
+        },
+        {
+          "id": 26,
+          "name": "corrupted_banner_easel",
+          "type": "interactable",
+          "x": 104,
+          "y": 98,
+          "width": 28,
+          "height": 26,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "SHOWCASE_BANNER.PNG"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[CORRUPTED BANNER]"
+            }
+          ]
+        },
+        {
+          "id": 27,
+          "name": "signal_scope_1f",
+          "type": "interactable",
+          "x": 138,
+          "y": 100,
+          "width": 32,
+          "height": 24,
+          "rotation": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "label",
+              "type": "string",
+              "value": "SIGNAL SCOPE"
+            },
+            {
+              "name": "promptText",
+              "type": "string",
+              "value": "[RF & PACKET OSCILLOSCOPE]"
+            }
+          ]
+        },
+        {
+          "id": 28,
           "name": "forensics_hex_notes",
+          "type": "interactable",
+          "x": 16,
+          "y": 98,
+          "width": 46,
+          "height": 22,
+          "rotation": 0,
+          "visible": true,
           "properties": [
             {
               "name": "label",
@@ -1814,320 +2564,101 @@
               "type": "string",
               "value": "[MAGIC BYTES NOTES]"
             }
-          ],
-          "rotation": 0,
-          "type": "interactable",
-          "visible": true,
-          "width": 48,
-          "x": 64,
-          "y": 96
+          ]
         },
         {
-          "height": 16,
-          "id": 13,
+          "id": 29,
           "name": "npc_kael_tower",
+          "type": "npc",
+          "x": 180,
+          "y": 98,
+          "width": 16,
+          "height": 16,
+          "rotation": 0,
+          "visible": true,
           "properties": [
-            {
-              "name": "label",
-              "type": "string",
-              "value": "PROF. KAEL"
-            },
             {
               "name": "sprite",
               "type": "string",
               "value": "npc_kael"
             },
             {
+              "name": "label",
+              "type": "string",
+              "value": "PROF. KAEL"
+            },
+            {
               "name": "facing",
               "type": "string",
               "value": "down"
             }
-          ],
-          "rotation": 0,
-          "type": "npc",
-          "visible": true,
-          "width": 16,
-          "x": 112,
-          "y": 72
-        },
-        {
-          "id": 24,
-          "name": "col_for1_desk_l",
-          "type": "collider",
-          "x": 66,
-          "y": 84,
-          "width": 44,
-          "height": 20,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 25,
-          "name": "col_for1_desk_r",
-          "type": "collider",
-          "x": 210,
-          "y": 84,
-          "width": 44,
-          "height": 20,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 26,
-          "name": "for1_stool_1",
-          "type": "nature",
-          "x": 72,
-          "y": 117,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 27,
-          "name": "for1_stool_2",
-          "type": "nature",
-          "x": 104,
-          "y": 117,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 28,
-          "name": "for1_stool_3",
-          "type": "nature",
-          "x": 216,
-          "y": 117,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 29,
-          "name": "for1_stool_4",
-          "type": "nature",
-          "x": 248,
-          "y": 117,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
           ]
         }
-      ],
-      "opacity": 1,
-      "type": "objectgroup",
-      "visible": true,
-      "x": 0,
-      "y": 0
+      ]
     }
   ],
   "nextlayerid": 8,
   "nextobjectid": 30,
   "orientation": "orthogonal",
   "renderorder": "right-down",
-  "tiledversion": "1.10.2",
+  "tiledversion": "1.11.0",
   "tileheight": 16,
   "tilesets": [
     {
-      "columns": 17,
-      "firstgid": 1,
-      "image": "../tilesets/dorm_tiles.png",
-      "imageheight": 368,
-      "imagewidth": 272,
-      "margin": 0,
       "name": "dorm_tiles",
-      "spacing": 0,
+      "image": "../tilesets/dorm_tiles.png",
+      "imagewidth": 272,
+      "imageheight": 368,
+      "columns": 17,
       "tilecount": 391,
+      "tilewidth": 16,
       "tileheight": 16,
-      "tilewidth": 16
+      "margin": 0,
+      "spacing": 0,
+      "firstgid": 1
     },
     {
-      "columns": 16,
-      "firstgid": 392,
-      "image": "../tilesets/Interiors_free_16x16.png",
-      "imageheight": 1424,
-      "imagewidth": 256,
-      "margin": 0,
-      "name": "interiors",
-      "spacing": 0,
-      "tilecount": 1424,
+      "name": "harbor_interiors",
+      "image": "../tilesets/harbor_interiors_16x16.png",
+      "imagewidth": 64,
+      "imageheight": 64,
+      "columns": 4,
+      "tilecount": 16,
+      "tilewidth": 16,
       "tileheight": 16,
-      "tilewidth": 16
+      "margin": 0,
+      "spacing": 0,
+      "firstgid": 392
+    },
+    {
+      "name": "box2_academic_tiles",
+      "image": "../tilesets/box2_academic_tiles_16x16.png",
+      "imagewidth": 128,
+      "imageheight": 208,
+      "columns": 8,
+      "tilecount": 104,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "margin": 0,
+      "spacing": 0,
+      "firstgid": 408
+    },
+    {
+      "name": "box5_interiors",
+      "image": "../tilesets/box5_interiors_16x16.png",
+      "imagewidth": 128,
+      "imageheight": 160,
+      "columns": 8,
+      "tilecount": 80,
+      "tilewidth": 16,
+      "tileheight": 16,
+      "margin": 0,
+      "spacing": 0,
+      "firstgid": 512
     }
   ],
   "tilewidth": 16,
   "type": "map",
   "version": "1.10",
-  "width": 20
+  "width": 18
 }
