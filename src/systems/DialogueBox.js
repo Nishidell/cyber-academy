@@ -107,6 +107,57 @@ const DIALOGUE_CSS = `
   visibility: visible;
   animation: dlgBlink 0.72s ease-in-out infinite;
 }
+.dlg-choices {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.dlg-choices.is-visible {
+  display: flex;
+}
+.dlg-choice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 2px solid #64748b;
+  border-radius: 6px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--font-pixel-head);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 0.08s ease, filter 0.08s ease, box-shadow 0.08s ease;
+}
+.dlg-choice-btn.is-accept {
+  border-color: #34d399;
+  background: #064e3b;
+  color: #ecfdf5;
+}
+.dlg-choice-btn.is-decline {
+  border-color: #94a3b8;
+  background: #1e293b;
+  color: #cbd5e1;
+}
+.dlg-choice-btn.is-selected {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.85), 0 4px 12px rgba(0, 0, 0, 0.5);
+  filter: brightness(1.1);
+}
+.dlg-choice-btn:hover {
+  filter: brightness(1.12);
+}
+.dlg-choice-btn:active {
+  transform: translateY(1px);
+}
 @keyframes dlgBlink {
   0%, 100% { opacity: 1; transform: translateY(0); }
   50% { opacity: 0.28; transform: translateY(1.5px); }
@@ -123,6 +174,15 @@ const DIALOGUE_CSS = `
     font-size: 13.5px;
     line-height: 1.42;
   }
+  .dlg-choices {
+    margin-top: 7px;
+    gap: 6px;
+  }
+  .dlg-choice-btn {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 8.8px;
+  }
 }
 `;
 
@@ -138,6 +198,9 @@ export class DialogueBox {
     this.visibleChars = 0;
     this.typeTimer = null;
     this.onComplete = null;
+    this.choices = null;
+    this.choiceIndex = 0;
+    this.showingChoices = false;
     this.rootEl = null;
 
     this.mountDom();
@@ -170,6 +233,7 @@ export class DialogueBox {
           <span class="js-dlg-name">SYSTEM</span>
         </div>
         <div class="dlg-body js-dlg-body"></div>
+        <div class="dlg-choices js-dlg-choices" role="group"></div>
         <div class="dlg-foot">
           <span class="dlg-page js-dlg-page"></span>
           <span class="dlg-next js-dlg-next">v</span>
@@ -181,12 +245,14 @@ export class DialogueBox {
     this.frameEl = this.rootEl.querySelector('.js-dlg-frame');
     this.speakerNameEl = this.rootEl.querySelector('.js-dlg-name');
     this.bodyEl = this.rootEl.querySelector('.js-dlg-body');
+    this.choicesEl = this.rootEl.querySelector('.js-dlg-choices');
     this.pageEl = this.rootEl.querySelector('.js-dlg-page');
     this.nextEl = this.rootEl.querySelector('.js-dlg-next');
 
     this.frameEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.dlg-choice-btn')) return;
       e.stopPropagation();
-      if (this.isOpen) this.advance();
+      if (this.isOpen && !this.isShowingChoices()) this.advance();
     });
   }
 
@@ -196,17 +262,84 @@ export class DialogueBox {
     this.rootEl.classList.toggle('has-touch-pad', touchPadVisible);
   }
 
-  open(pages, onComplete = null) {
+  open(pages, onComplete = null, choices = null) {
     if (!Array.isArray(pages) || pages.length === 0) return;
 
     this.layout();
     this.pages = pages;
     this.pageIndex = 0;
     this.onComplete = onComplete;
+    this.choices = Array.isArray(choices) && choices.length > 0 ? choices : null;
+    this.choiceIndex = 0;
+    this.showingChoices = false;
+    this.hideChoices();
     this.isOpen = true;
 
     this.rootEl?.classList.add('is-open');
     this.showPage(0);
+  }
+
+  hideChoices() {
+    if (!this.choicesEl) return;
+    this.choicesEl.classList.remove('is-visible');
+    this.choicesEl.innerHTML = '';
+  }
+
+  renderChoices() {
+    if (!this.choicesEl || !this.choices || this.choices.length === 0) return;
+    this.choicesEl.innerHTML = '';
+    this.choices.forEach((choice, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const variantCls = choice.cls ? ` ${choice.cls}` : '';
+      const selCls = idx === this.choiceIndex ? ' is-selected' : '';
+      btn.className = `dlg-choice-btn${variantCls}${selCls}`;
+      btn.textContent = idx === this.choiceIndex ? `> ${choice.label}` : choice.label;
+      btn.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        soundManager.playSfx('tap');
+        this.selectChoice(idx);
+      });
+      this.choicesEl.appendChild(btn);
+    });
+    this.choicesEl.classList.add('is-visible');
+  }
+
+  isShowingChoices() {
+    return Boolean(this.isOpen && this.showingChoices && this.choices && this.choices.length > 0);
+  }
+
+  moveChoice(delta) {
+    if (!this.isShowingChoices()) return;
+    const len = this.choices.length;
+    this.choiceIndex = (this.choiceIndex + delta + len) % len;
+    soundManager.playSfx('blip');
+    const buttons = this.choicesEl?.querySelectorAll('.dlg-choice-btn') || [];
+    buttons.forEach((btn, idx) => {
+      const isSel = idx === this.choiceIndex;
+      btn.classList.toggle('is-selected', isSel);
+      btn.textContent = isSel ? `> ${this.choices[idx].label}` : this.choices[idx].label;
+    });
+  }
+
+  confirmChoice() {
+    if (!this.isShowingChoices()) return;
+    soundManager.playSfx('tap');
+    this.selectChoice(this.choiceIndex);
+  }
+
+  cancelChoice() {
+    if (!this.isShowingChoices()) return;
+    soundManager.playSfx('tap');
+    const declineIdx = this.choices.findIndex((c) => c.value === 'decline');
+    this.selectChoice(declineIdx >= 0 ? declineIdx : this.choices.length - 1);
+  }
+
+  selectChoice(idx) {
+    if (!this.isOpen) return;
+    const picked = this.choices?.[idx]?.value ?? null;
+    this.close(picked);
   }
 
   showPage(index) {
@@ -223,6 +356,8 @@ export class DialogueBox {
     this.fullText = page.text || '';
     this.visibleChars = 0;
     this.isTyping = true;
+    this.showingChoices = false;
+    this.hideChoices();
     if (this.bodyEl) this.bodyEl.textContent = '';
     this.nextEl?.classList.remove('is-visible');
 
@@ -263,6 +398,12 @@ export class DialogueBox {
     if (this.bodyEl) this.bodyEl.textContent = this.fullText;
 
     const isLast = this.pageIndex >= this.pages.length - 1;
+    if (isLast && this.choices && this.choices.length > 0) {
+      this.showingChoices = true;
+      this.nextEl?.classList.remove('is-visible');
+      this.renderChoices();
+      return;
+    }
     if (this.nextEl) {
       this.nextEl.textContent = isLast ? 'OK' : 'v';
       this.nextEl.classList.add('is-visible');
@@ -271,6 +412,7 @@ export class DialogueBox {
 
   advance() {
     if (!this.isOpen) return;
+    if (this.isShowingChoices()) return;
     soundManager.playSfx('tap');
 
     if (this.isTyping) {
@@ -284,22 +426,26 @@ export class DialogueBox {
       return;
     }
 
-    this.close();
+    this.close(null);
   }
 
-  close() {
+  close(choiceValue = null) {
     if (this.typeTimer) {
       this.typeTimer.remove(false);
       this.typeTimer = null;
     }
     this.isOpen = false;
     this.isTyping = false;
+    this.showingChoices = false;
+    this.choices = null;
+    this.choiceIndex = 0;
+    this.hideChoices();
     this.nextEl?.classList.remove('is-visible');
     this.rootEl?.classList.remove('is-open');
 
     const cb = this.onComplete;
     this.onComplete = null;
-    if (typeof cb === 'function') cb();
+    if (typeof cb === 'function') cb(choiceValue);
   }
 
   destroy() {

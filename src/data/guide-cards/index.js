@@ -18,6 +18,7 @@ import {
 } from '../chapters/act3_crucible.js';
 import { SQL_101_DATA, SQL_QUEST_POST_ROUTE, SQL_QUEST_FAIR } from '../chapters/sqlHelperQuests.js';
 import { HARBOR_LIGHTHOUSE_DATA } from '../chapters/harborSideQuests.js';
+import { ALL_CYBER_SIDE_GUIDE_CARDS } from '../chapters/cyberSideQuests.js';
 import { ALL_GYM_GUIDE_CARDS } from '../drills/gymTracks.js';
 
 const ALL_GUIDE_CARDS = [
@@ -38,6 +39,7 @@ const ALL_GUIDE_CARDS = [
   SQL_QUEST_POST_ROUTE.guideCard,
   SQL_QUEST_FAIR.guideCard,
   HARBOR_LIGHTHOUSE_DATA.guideCard,
+  ...ALL_CYBER_SIDE_GUIDE_CARDS,
   ...ALL_GYM_GUIDE_CARDS
 ];
 

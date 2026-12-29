@@ -25,6 +25,7 @@ import {
   ACT3_CRYPTO_DATA
 } from '../data/chapters/act3_crucible.js';
 import { ALL_SQL_QUESTS } from '../data/chapters/sqlHelperQuests.js';
+import { CYBER_SIDE_QUESTS } from '../data/chapters/cyberSideQuests.js';
 import { HARBOR_LIGHTHOUSE_DATA, HARBOR_SCAVENGER_SPOTS } from '../data/chapters/harborSideQuests.js';
 import { getGuideCardsByIds } from '../data/guide-cards/index.js';
 import { touchControls } from '../overlays/TouchControls.js';
@@ -1098,6 +1099,7 @@ export class WorldScene extends Phaser.Scene {
       },
       false
     );
+    this.keyEsc = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ESC, false);
   }
 
   createHud() {
@@ -1487,7 +1489,27 @@ export class WorldScene extends Phaser.Scene {
       if (this.player.anims.currentAnim?.key !== idleKey) {
         this.player.play(idleKey, true);
       }
-      if (actionPressed) {
+      if (this.dialogueBox.isShowingChoices()) {
+        const prevPressed =
+          Phaser.Input.Keyboard.JustDown(this.cursors.left) ||
+          Phaser.Input.Keyboard.JustDown(this.cursors.up) ||
+          Phaser.Input.Keyboard.JustDown(this.wasd.left) ||
+          Phaser.Input.Keyboard.JustDown(this.wasd.up);
+        const nextPressed =
+          Phaser.Input.Keyboard.JustDown(this.cursors.right) ||
+          Phaser.Input.Keyboard.JustDown(this.cursors.down) ||
+          Phaser.Input.Keyboard.JustDown(this.wasd.right) ||
+          Phaser.Input.Keyboard.JustDown(this.wasd.down);
+        if (prevPressed) {
+          this.dialogueBox.moveChoice(-1);
+        } else if (nextPressed) {
+          this.dialogueBox.moveChoice(1);
+        } else if (actionPressed) {
+          this.dialogueBox.confirmChoice();
+        } else if (this.keyEsc && Phaser.Input.Keyboard.JustDown(this.keyEsc)) {
+          this.dialogueBox.cancelChoice();
+        }
+      } else if (actionPressed) {
         this.dialogueBox.advance();
       }
       return;
@@ -2071,7 +2093,16 @@ export class WorldScene extends Phaser.Scene {
 
     console.log(`[WorldScene] Opening dialogue for "${this.activeTarget.name}"`);
     const personalizedPages = personalizeDialoguePages(dialogue.pages, playerName, playerGender);
-    this.dialogueBox.open(personalizedPages, () => {
+    this.dialogueBox.open(personalizedPages, (choiceValue) => {
+      if (dialogue.choices && choiceValue === 'decline') {
+        if (Array.isArray(dialogue.declineReply) && dialogue.declineReply.length > 0) {
+          this.dialogueBox.open(
+            personalizeDialoguePages(dialogue.declineReply, playerName, playerGender)
+          );
+        }
+        return;
+      }
+
       let shouldAutoSave = Boolean(dialogue.triggerSave);
       if (dialogue.setFlag && !flags[dialogue.setFlag]) {
         flags[dialogue.setFlag] = true;
@@ -2089,6 +2120,12 @@ export class WorldScene extends Phaser.Scene {
       this.refreshQuestHud();
       if (shouldAutoSave) {
         this.persistSave(true);
+      }
+      if (dialogue.clearNavId && this.registry.get('activeNav')?.id === dialogue.clearNavId) {
+        this.stopQuestNavigation(true);
+      }
+      if (dialogue.acceptNav) {
+        this.startQuestNavigation(dialogue.acceptNav);
       }
       if (dialogue.openPhotoCamera) {
         this.openHarborPhotoCamera(dialogue.openPhotoCamera, dialogue.openTerminal || null);
@@ -2118,7 +2155,7 @@ export class WorldScene extends Phaser.Scene {
       if (dialogue.openCeremony) {
         this.openBlueShieldCeremony();
       }
-    });
+    }, dialogue.choices || null);
   }
 
   // ======================================================
@@ -3288,6 +3325,80 @@ export class WorldScene extends Phaser.Scene {
               this.playCh6RevealCutscene();
             });
           }
+        }
+      });
+      return;
+    }
+
+    if (CYBER_SIDE_QUESTS[terminalId]) {
+      const sideQuest = CYBER_SIDE_QUESTS[terminalId];
+      terminalOverlay.open({
+        mode: terminalId,
+        getState: readState,
+        onCyberSideQuestSolved: (solvedId, stars = 3) => {
+          const q = CYBER_SIDE_QUESTS[solvedId] || sideQuest;
+          const flags = { ...(this.registry.get('storyFlags') || {}), [q.flagKey]: true };
+          this.registry.set('storyFlags', flags);
+          recordStars(q.starKey, stars);
+          const puzzles = this.registry.get('completedPuzzles') || [];
+          if (!puzzles.includes(q.id)) {
+            puzzles.push(q.id);
+            this.registry.set('completedPuzzles', puzzles);
+          }
+          if (q.guideCard?.id) {
+            const cardIds = this.registry.get('unlockedGuideCards') || [];
+            if (!cardIds.includes(q.guideCard.id)) {
+              cardIds.push(q.guideCard.id);
+              this.registry.set('unlockedGuideCards', cardIds);
+              this.registry.set('guideCards', getGuideCardsByIds(cardIds));
+            }
+          }
+          if (q.journalEntry) {
+            this.addJournalEntry(q.journalEntry);
+          }
+          // Auto-guide report-back errands to the quest-giver NPC once their terminal clears
+          const reportBackTargets = {
+            side_dorm_atbash: {
+              startedFlag: 'startedErrandDormAtbash',
+              reportedFlag: 'reportedErrandDormAtbash',
+              destMap: 'dorm_hallway',
+              destTarget: 'npc_dorm_toby',
+              title: 'Report Back to Toby',
+              desc: "Tell Toby in Dorm 1F that you decoded his mirrored fridge note!"
+            },
+            side_west_quishing: {
+              startedFlag: 'startedErrandWestQuishing',
+              reportedFlag: 'reportedErrandWestQuishing',
+              destMap: 'west_street',
+              destTarget: 'npc_west_commuter',
+              title: 'Report Back to Jules',
+              desc: 'Report back to Jules at the Route 44 Bus Stop after sweeping West Street!'
+            },
+            side_harbor_fido2_check: {
+              startedFlag: 'startedErrandHarborFido2',
+              reportedFlag: 'reportedErrandHarborFido2',
+              destMap: 'harbor_police_station',
+              destTarget: 'npc_officer_lin',
+              title: 'Report Back to Officer Lin',
+              desc: 'Share the FIDO2 portal test results with Officer Lin inside Harbor Police Precinct!'
+            }
+          };
+          const rb = reportBackTargets[q.id];
+          if (rb && flags[rb.startedFlag] && !flags[rb.reportedFlag]) {
+            this.startQuestNavigation({
+              kind: 'side',
+              id: `side_${q.id}`,
+              title: rb.title,
+              desc: rb.desc,
+              destMap: rb.destMap,
+              destTarget: rb.destTarget
+            });
+          } else if (this.registry.get('activeNav')?.id === `side_${q.id}`) {
+            this.stopQuestNavigation(true);
+          }
+          this.syncStoryNpcs();
+          this.refreshQuestHud();
+          this.persistSave(true);
         }
       });
       return;

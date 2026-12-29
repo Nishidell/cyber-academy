@@ -3,6 +3,19 @@
 import { WEST_SPEAKER_COLORS, getWestStreetDialogue } from './westStreet.js';
 import { HARBOR_SPEAKER_COLORS, getHarborSideDialogue } from './harborSide.js';
 
+const SIDE_OFFER_CHOICES = [
+  { label: 'ACCEPT QUEST', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT RIGHT NOW', value: 'decline', cls: 'is-decline' }
+];
+const SIDE_ERRAND_CHOICES = [
+  { label: 'ACCEPT ERRAND', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT RIGHT NOW', value: 'decline', cls: 'is-decline' }
+];
+const SIDE_REPLAY_CHOICES = [
+  { label: 'REPLAY (DRILL MODE)', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT NOW', value: 'decline', cls: 'is-decline' }
+];
+
 export const SPEAKER_COLORS = {
   ...WEST_SPEAKER_COLORS,
   ...HARBOR_SPEAKER_COLORS,
@@ -299,26 +312,96 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'npc_dorm_toby') {
     const sealCount = earnedSeals.length;
-    if (sealCount >= 6) {
+    const bootcampReady = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        sealCount > 0
+    );
+    if (bootcampReady) {
+      if (flags.clearedSideDormAtbash && flags.startedErrandDormAtbash && !flags.reportedErrandDormAtbash) {
+        return {
+          setFlag: 'reportedErrandDormAtbash',
+          playSfx: 'success',
+          clearNavId: 'side_side_dorm_atbash',
+          journalEntry:
+            "Completed Toby's Dorm Fridge Errand (#85): decoded the Atbash mirror note on the kitchenette fridge.",
+          pages: [
+            {
+              speaker: 'TOBY',
+              text: 'You decoded every single mirrored word on the fridge, {PLAYER}! Haha, "CYBER", "MATE", and "SECRET" flipped back cleanly!'
+            },
+            {
+              speaker: 'TOBY',
+              text: 'Thanks for running that little dorm errand. Next time I will leave a real study reminder instead of cipher sticky notes!'
+            }
+          ]
+        };
+      }
+      if (flags.clearedSideDormAtbash) {
+        return {
+          openTerminal: 'side_dorm_atbash',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'TOBY',
+              text: 'Anytime, {PLAYER}! Swing by whenever you want another Atbash Mirror Drill.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'TOBY',
+              text: 'No more mirrored sticky notes for real passwords, {PLAYER}! Want to replay the Atbash Mirror note check (#85) anytime?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandDormAtbash) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_dorm_atbash',
+            title: "Toby's Fridge Mirror Note",
+            desc: "Inspect the Shared Kitchenette Snack Fridge in Dorm 1F to decode Toby's mirrored note.",
+            destMap: 'dorm_hallway',
+            destTarget: 'snack_fridge'
+          },
+          pages: [
+            {
+              speaker: 'TOBY',
+              text: 'My mirrored sticky note is taped right on the Shared Kitchenette Snack Fridge in the east nook!'
+            },
+            {
+              speaker: 'TOBY',
+              text: 'Inspect the fridge to decode it with Cipher Lab (#85), then come back and tell me how it went!'
+            }
+          ]
+        };
+      }
       return {
-        pages: [
+        setFlag: 'startedErrandDormAtbash',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_dorm_atbash',
+          title: "Toby's Fridge Mirror Note",
+          desc: "Inspect the Shared Kitchenette Snack Fridge in Dorm 1F to decode Toby's mirrored note.",
+          destMap: 'dorm_hallway',
+          destTarget: 'snack_fridge'
+        },
+        declineReply: [
           {
             speaker: 'TOBY',
-            text: 'No way! A real Blue Shield Licensee right here in our 1F Kitchenette! Can I get your autograph on my cheat sheet?'
+            text: 'No worries! Come grab me here in the dorm whenever you want a quick cipher errand.'
           }
-        ]
-      };
-    }
-    if (sealCount >= 1) {
-      return {
+        ],
         pages: [
           {
             speaker: 'TOBY',
-            text: `Nice work snagging ${sealCount} Department Seal${sealCount === 1 ? '' : 's'}, {PLAYER}! Help yourself to the shared fridge anytime.`
+            text: 'Hey {PLAYER}! Since you passed Act 1, I taped a playful mirrored study reminder on the Shared Kitchenette Snack Fridge using Atbash (A<->Z)!'
           },
           {
             speaker: 'TOBY',
-            text: 'Just watch out for Kai\'s pudding on the top shelf. He actually put a tamper-evident tape seal on the lid.'
+            text: 'Mind walking over to the fridge, decoding the note in Cipher Lab (#85), and reporting back to me?'
           }
         ]
       };
@@ -980,12 +1063,27 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   if (targetName === 'npc_dr_solis') {
     if (hasGuardrailSeal) {
       return {
-        pages: [
+        openTerminal: 'side_drone_dual_use',
+        choices: flags.clearedSideDroneDualUse ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
           {
             speaker: 'DR. SOLIS',
-            text: 'A.D.A. is running smoother than ever thanks to your AI Guardrails! Feel free to visit the 2F Robotics Loft anytime.'
+            text: 'Take your time, Cadet! The Plaza Drone stays parked right here whenever you are ready.'
           }
-        ]
+        ],
+        pages: flags.clearedSideDroneDualUse
+          ? [
+              {
+                speaker: 'DR. SOLIS',
+                text: 'A.D.A. and our Plaza Drone are running safely thanks to you! Reopen the Dual-Use AI Prompt Lab (#98) anytime for Drill Mode.'
+              }
+            ]
+          : [
+              {
+                speaker: 'DR. SOLIS',
+                text: 'A.D.A. is running smoother than ever! Ready for a quick bonus round evaluating Dual-Use AI prompts (#98) with our South Plaza Drone?'
+              }
+            ]
       };
     }
     return {
@@ -1381,6 +1479,36 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_saki') {
+    const bootcampReady = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (bootcampReady) {
+      return {
+        openTerminal: 'side_iam_triage',
+        choices: flags.clearedSideIamTriage ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'SAKI',
+            text: 'No problem! I will be right here in Academic 2F whenever you feel like practicing IAM triage.'
+          }
+        ],
+        pages: flags.clearedSideIamTriage
+          ? [
+              {
+                speaker: 'SAKI',
+                text: 'Password vs. MFA vs. RBAC mastered! Want to replay the IAM Failure Triage desk (#112) anytime?'
+              }
+            ]
+          : [
+              {
+                speaker: 'SAKI',
+                text: 'Awesome job clearing Act 1, {PLAYER}! Want extra IAM practice separating Password, MFA/OTP, and RBAC 403 failures (#112)?'
+              }
+            ]
+      };
+    }
     return {
       pages: [
         {
@@ -2042,6 +2170,31 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   // --- DEPT 5 2F: SIGNALS OBSERVATORY ---
   if (targetName === 'npc_for_2f_mara') {
+    if (hasForensicsSeal) {
+      return {
+        openTerminal: 'side_ctf_crypto_lab',
+        choices: flags.clearedSideCtfCryptoLab ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'MARA',
+            text: 'Fair enough! The 2F Signals Observatory benches are open anytime you want to decode CTF flags.'
+          }
+        ],
+        pages: flags.clearedSideCtfCryptoLab
+          ? [
+              {
+                speaker: 'MARA',
+                text: 'Sharp CTF decoding, {PLAYER}! Reopen the Base32, XOR 0x51 & Vigenere Lab (#86/#88) anytime!'
+              }
+            ]
+          : [
+              {
+                speaker: 'MARA',
+                text: 'Congrats on the Forensics Seal! Ready for our optional 2F CTF Crypto Recipe Lab (Base32, XOR 0x51 & Vigenere)?'
+              }
+            ]
+      };
+    }
     return {
       pages: [
         {
@@ -2203,6 +2356,101 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'npc_cafe_2f_ben') {
+    if (flags.clearedSideExtensionLens) {
+      return {
+        openTerminal: 'side_cafe_extension_lens',
+        choices: SIDE_REPLAY_CHOICES,
+        declineReply: [
+          {
+            speaker: 'BEN',
+            text: 'All good, {PLAYER}! Drop by upstairs anytime if you want to keep your manifest-auditing instincts sharp.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'BEN',
+            text: 'You saved my study laptop, {PLAYER}! After removing those over-privileged extensions, my browser runs cleanly and zero weird pop-ups returned.'
+          },
+          {
+            speaker: 'BEN',
+            text: 'Want to replay Extension Lens (#55) in Drill Mode to keep your manifest-auditing instincts sharp?'
+          }
+        ]
+      };
+    }
+    if (hasShellSeal && flags.foundBenExtChecklist) {
+      return {
+        openTerminal: 'side_cafe_extension_lens',
+        choices: [
+          { label: 'START AUDIT (#55)', value: 'accept', cls: 'is-accept' },
+          { label: 'NOT YET', value: 'decline', cls: 'is-decline' }
+        ],
+        declineReply: [
+          {
+            speaker: 'BEN',
+            text: 'No rush! I have the manifest checklist ready right here whenever you want to scan my laptop.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'BEN',
+            text: 'Awesome, you grabbed my printed extension list from the Study Notes table!'
+          },
+          {
+            speaker: 'BEN',
+            text: 'Ready to run Extension Lens (#55) on my laptop and remove any cookie-stealers or keyloggers?'
+          }
+        ]
+      };
+    }
+    if (hasShellSeal && flags.startedErrandCafeExt) {
+      return {
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_cafe_extension_lens',
+          title: "Ben's Extension Checklist",
+          desc: "Grab Ben's printed extension list from the Study Notes table in Cafe 2F.",
+          destMap: 'cafe_2f',
+          destTarget: 'cafe_2f_study_notes'
+        },
+        pages: [
+          {
+            speaker: 'BEN',
+            text: 'My printed backup list is sitting on the Study Notes table across the 2F loft. Grab it and bring it right back so we can audit my laptop!'
+          }
+        ]
+      };
+    }
+    if (hasShellSeal) {
+      return {
+        setFlag: 'startedErrandCafeExt',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_cafe_extension_lens',
+          title: "Ben's Extension Checklist",
+          desc: "Grab Ben's printed extension list from the Study Notes table in Cafe 2F.",
+          destMap: 'cafe_2f',
+          destTarget: 'cafe_2f_study_notes'
+        },
+        declineReply: [
+          {
+            speaker: 'BEN',
+            text: 'Totally fine! I will be studying right here in Cafe 2F whenever you have a spare minute.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'BEN',
+            text: 'Hey {PLAYER}! Heard you crushed Dept 2! I installed 5 "free study helper" browser extensions earlier and now my laptop feels super sketchy.'
+          },
+          {
+            speaker: 'BEN',
+            text: 'Could you grab my printed extension backup list from the Study Notes table across the 2F loft first, then help me audit them in Extension Lens (#55)?'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -2240,6 +2488,30 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'cafe_2f_study_notes') {
+    if (flags.startedErrandCafeExt && !flags.foundBenExtChecklist && !flags.clearedSideExtensionLens) {
+      return {
+        setFlag: 'foundBenExtChecklist',
+        playSfx: 'success',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_cafe_extension_lens',
+          title: 'Return to Ben (Cafe 2F)',
+          desc: "Bring the printed extension list back to Ben's desk in Cafe 2F to run Extension Lens (#55).",
+          destMap: 'cafe_2f',
+          destTarget: 'npc_cafe_2f_ben'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[STUDY NOTES TABLE] You spotted Ben\'s printed "5 INSTALLED EXTENSIONS" manifest checklist tucked beside the Linux flashcards!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got it! Better bring this back to Ben\'s laptop across the 2F loft and check those permissions.'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -2643,16 +2915,27 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   if (targetName === 'npc_soc_2f_chloe') {
     if (earnedSeals.includes('soc_seal')) {
       return {
-        pages: [
+        openTerminal: 'side_soc_ransomware',
+        choices: flags.clearedSideSocRansomware ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
           {
             speaker: 'CHLOE',
-            text: 'CONGRATULATIONS, Blue Shield Defender!! That Red-String Board unmasking is going straight into Academy history!'
-          },
-          {
-            speaker: 'CHLOE',
-            text: 'Touch the Honor Trophy Case anytime to view your official License Certificate, or hit the Dept 3 Arcade Pods and BitBot Trivia to sharpen your streak!'
+            text: 'No rush at all! Enjoy the ceremony floor and tap me whenever you want to run the tabletop drill.'
           }
-        ]
+        ],
+        pages: flags.clearedSideSocRansomware
+          ? [
+              {
+                speaker: 'CHLOE',
+                text: 'Calmest ransomware IR lead on campus! Reopen the 60s Ransomware Containment Tabletop (#78) anytime for Drill Mode!'
+              }
+            ]
+          : [
+              {
+                speaker: 'CHLOE',
+                text: 'CONGRATULATIONS, Blue Shield Defender!! Ready to run our bonus 2F 60s Ransomware Containment Tabletop (#78)?'
+              }
+            ]
       };
     }
     return {
@@ -2660,6 +2943,105 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         {
           speaker: 'CHLOE',
           text: 'Setting up the 2F Ceremony Hall for today\'s Blue Shield graduates! Head downstairs to 1F and crack the SOC Command SIEM Finale with Dean Vera!'
+        }
+      ]
+    };
+  }
+
+  // --- PHASE 3 ADDITIONAL INTERACTABLE SIDE QUESTS ---
+  if (targetName === 'cadet_pc') {
+    if (hasIdentitySeal) {
+      return {
+        openTerminal: 'side_auth_burst',
+        choices: flags.clearedSideAuthBurst ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'SYSTEM',
+            text: '[SECURITY DESK PC] Auth Brute-Force Drill (#11) kept on standby.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: flags.clearedSideAuthBurst
+              ? '[SECURITY DESK PC] Auth Brute-Force Drill (#11) cleared! Reopen in Drill Mode?'
+              : '[SECURITY DESK PC] Optional Auth Brute-Force vs. Normal Typo Drill (#11) available. Start now?'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[ORIENTATION CADET PC] Earn the Dept 1 Identity Seal to unlock the optional Auth Brute-Force Drill (#11)!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'merch_display') {
+    if (hasWebSeal) {
+      return {
+        openTerminal: 'side_vending_glitch',
+        choices: flags.clearedSideVendingGlitch ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'SYSTEM',
+            text: '[MERCH DISPLAY] Business Logic Glitch Lab (#99) paused until you are ready.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: flags.clearedSideVendingGlitch
+              ? '[MERCH DISPLAY] Business Logic Glitch Lab (#99) cleared! Reopen in Drill Mode?'
+              : '[MERCH DISPLAY] Bonus case detected! Patch -1 qty, $0.01 client prices, and duplicate vouchers (#99). Start now?'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[MERCH DISPLAY] Limited Cyber Academy hoodies & stickers. Earn the Dept 3 Web Seal to unlock the optional Business Logic Glitch Lab (#99)!'
+        }
+      ]
+    };
+  }
+
+  if (targetName === 'snack_fridge') {
+    if (flags.startedErrandDormAtbash && !flags.clearedSideDormAtbash) {
+      return {
+        openTerminal: 'side_dorm_atbash',
+        choices: [
+          { label: 'DECODE NOTES (#85)', value: 'accept', cls: 'is-accept' },
+          { label: 'STEP BACK', value: 'decline', cls: 'is-decline' }
+        ],
+        declineReply: [
+          {
+            speaker: 'CADET',
+            text: 'I can come back and flip Toby\'s mirrored notes after grabbing a snack.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[SHARED SNACK FRIDGE] Three sticky notes from Toby sit taped beside the cold brew: "XBYVI", "NZTR", and "HVXFIX"!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Aha! Classic Atbash mirror cipher (A<->Z). Ready to pop open Cipher Lab (#85) and decode them?'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: fallbackText || '[SHARED SNACK FRIDGE] Chilled cold brew, oat milk, and labeled cadet lunch boxes.'
         }
       ]
     };

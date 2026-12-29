@@ -2,6 +2,19 @@
 // Harbor Post Office 1F (SQL_QUEST_POST & SQL_QUEST_POST_ROUTE), and Harbor Police Precinct 1F
 import { countHarborStamps } from '../chapters/harborSideQuests.js';
 
+const SIDE_OFFER_CHOICES = [
+  { label: 'ACCEPT QUEST', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT RIGHT NOW', value: 'decline', cls: 'is-decline' }
+];
+const SIDE_ERRAND_CHOICES = [
+  { label: 'ACCEPT ERRAND', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT RIGHT NOW', value: 'decline', cls: 'is-decline' }
+];
+const SIDE_REPLAY_CHOICES = [
+  { label: 'REPLAY (DRILL MODE)', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT NOW', value: 'decline', cls: 'is-decline' }
+];
+
 export const HARBOR_SPEAKER_COLORS = {
   'CARRIER BEN': '#60a5fa',
   'CLERK MAYA': '#38bdf8',
@@ -38,7 +51,7 @@ const PRECINCT_COFFEES = [
   'Dispensed [MIDNIGHT DISPATCH LATTE]! Keeps coastal patrol officers sharp during late-night shifts.'
 ];
 
-export function getHarborSideDialogue(targetName, flags = {}) {
+export function getHarborSideDialogue(targetName, flags = {}, earnedSeals = []) {
   // ======================================================
   // 1. HARBOR SIDE EXTERIOR NPCS & LANDMARKS
   // ======================================================
@@ -428,6 +441,33 @@ export function getHarborSideDialogue(targetName, flags = {}) {
 
   if (targetName === 'harbor_beach_bar') {
     const needPhoto = !flags.stampedHarborBar;
+    if (flags.startedErrandHarborFido2 && !flags.capturedBeachPortalSample && !flags.clearedSideFido2Check) {
+      return {
+        playSfx: 'success',
+        setFlag: 'capturedBeachPortalSample',
+        ...(needPhoto ? { openPhotoCamera: 'bar' } : {}),
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_harbor_fido2_check',
+          title: 'Test Sample at Police Kiosk',
+          desc: 'Bring the captured portal sample to the Coastal Safety Kiosk inside Harbor Police Precinct.',
+          destMap: 'harbor_police_station',
+          destTarget: 'police_kiosk_interact'
+        },
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: needPhoto
+              ? 'SHARK COVE BEACH BAR: Spot-on coastal angle! Raising Ren\'s Retro Harbor Camera first...'
+              : 'SHARK COVE BEACH BAR: Staff confirm "Free_Beach_Bar_WiFi" is NOT their hotspot! You captured a safe sample of the spoofed login page.'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the Evil Twin portal sample for Officer Lin! Time to head back inside Harbor Police Precinct and test it at the Coastal Safety Kiosk.'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'coffee',
       ...(needPhoto ? { openPhotoCamera: 'bar' } : {}),
@@ -484,6 +524,26 @@ export function getHarborSideDialogue(targetName, flags = {}) {
           {
             speaker: 'SYSTEM',
             text: 'What a view of the moored coastal skiff! Raising Ren\'s Retro Harbor Camera...'
+          }
+        ]
+      };
+    }
+    if (flags.solvedHarborPierPuzzle && !needPhoto) {
+      return {
+        openTerminal: 'side_pier_fiber_meter',
+        choices: flags.clearedSidePierFiberMeter ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'HARBOR RELAY CACHE: Optical relay trunk stays sealed until you want to run the scan.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: flags.clearedSidePierFiberMeter
+              ? 'HARBOR RELAY CACHE: Pier Fiber Light Meter (#104) cleared! Reopen in Drill Mode?'
+              : 'HARBOR RELAY CACHE: Optical relay trunk detected beneath the pier! Start Pier Fiber Cable Inspection (#104)?'
           }
         ]
       };
@@ -689,6 +749,106 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'npc_officer_lin') {
+    const bootcampDone = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (bootcampDone) {
+      if (flags.clearedSideFido2Check && flags.startedErrandHarborFido2 && !flags.reportedErrandHarborFido2) {
+        return {
+          setFlag: 'reportedErrandHarborFido2',
+          playSfx: 'success',
+          clearNavId: 'side_side_harbor_fido2_check',
+          journalEntry:
+            "Completed Officer Lin's Coastal Evil Twin Patrol (#100): captured the spoofed Beach Bar hotspot and verified FIDO2 origin binding.",
+          pages: [
+            {
+              speaker: 'OFFICER LIN',
+              text: 'Outstanding coastal patrol, Cadet {PLAYER}! Your Beach Bar sample and FIDO2 kiosk report just helped us shut down a real tourist phishing trap.'
+            },
+            {
+              speaker: 'OFFICER LIN',
+              text: 'Stop by the north-wall kiosk anytime if you want to replay FIDO2 Key Check (#100) in Drill Mode!'
+            }
+          ]
+        };
+      }
+      if (flags.clearedSideFido2Check) {
+        return {
+          pages: [
+            {
+              speaker: 'OFFICER LIN',
+              text: 'Thanks again for securing the boardwalk, {PLAYER}! You can replay the FIDO2 Key Check (#100) on the Coastal Safety Kiosk along the north wall anytime.'
+            }
+          ]
+        };
+      }
+      if (flags.capturedBeachPortalSample) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_harbor_fido2_check',
+            title: 'Test Sample at Police Kiosk',
+            desc: 'Bring the captured portal sample to the Coastal Safety Kiosk inside Harbor Police Precinct.',
+            destMap: 'harbor_police_station',
+            destTarget: 'police_kiosk_interact'
+          },
+          pages: [
+            {
+              speaker: 'OFFICER LIN',
+              text: 'You captured the spoofed Beach Bar portal! Head right over to the Coastal Safety Kiosk on our north wall to test it with a FIDO2 hardware key!'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandHarborFido2) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_harbor_fido2_check',
+            title: 'Shark Cove Hotspot Sample',
+            desc: 'Walk to Shark Cove Beach Bar on Harbor Side and capture the spoofed Wi-Fi portal sample.',
+            destMap: 'harbor_side',
+            destTarget: 'harbor_beach_bar'
+          },
+          pages: [
+            {
+              speaker: 'OFFICER LIN',
+              text: 'Walk down the stairs to Shark Cove Beach Bar on Harbor Side to capture a sample of the fake "Free_Beach_Bar_WiFi" portal, then bring it to our north-wall kiosk!'
+            }
+          ]
+        };
+      }
+      return {
+        setFlag: 'startedErrandHarborFido2',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_harbor_fido2_check',
+          title: 'Shark Cove Hotspot Sample',
+          desc: 'Walk to Shark Cove Beach Bar on Harbor Side and capture the spoofed Wi-Fi portal sample.',
+          destMap: 'harbor_side',
+          destTarget: 'harbor_beach_bar'
+        },
+        declineReply: [
+          {
+            speaker: 'OFFICER LIN',
+            text: 'No problem, Cadet! Check back in with me anytime you are ready for coastal patrol duty.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'OFFICER LIN',
+            text: 'Hey Cadet {PLAYER}! Tourists at Shark Cove Beach Bar keep hitting a fake "Free_Beach_Bar_WiFi" login portal (classic Evil Twin attack).'
+          },
+          {
+            speaker: 'OFFICER LIN',
+            text: 'Can you walk out to the Beach Bar, capture a safe sample of the spoofed portal, test it on our Precinct Kiosk (#100), and report back?'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -702,6 +862,10 @@ export function getHarborSideDialogue(targetName, flags = {}) {
         {
           speaker: 'OFFICER LIN',
           text: 'Three coastal rules: (1) Confirm exact official SSIDs with staff, (2) Never enter bank or campus credentials on open Wi-Fi without HTTPS + VPN, and (3) Turn off auto-join for public networks!'
+        },
+        {
+          speaker: 'OFFICER LIN',
+          text: 'Oh, and if you finished Act 1, stop by my desk to volunteer for our Evil Twin Beach Patrol & FIDO2 Key Check (#100)!'
         }
       ]
     };
@@ -720,6 +884,31 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'police_evidence_locker') {
+    const bootcampDone = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (bootcampDone) {
+      return {
+        openTerminal: 'side_precinct_antifraud',
+        choices: flags.clearedSidePrecinctAntifraud ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'EVIDENCE & ANTI-FRAUD DESK: Case inbox closed for now.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: flags.clearedSidePrecinctAntifraud
+              ? 'EVIDENCE & ANTI-FRAUD DESK: Case sort (#56/#116) cleared! Reopen in Drill Mode?'
+              : 'EVIDENCE & ANTI-FRAUD DESK: Sort Harbor Precinct\'s community scam & whaling inbox (#56/#116)?'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -731,12 +920,82 @@ export function getHarborSideDialogue(targetName, flags = {}) {
   }
 
   if (targetName === 'police_kiosk_interact') {
+    const bootcampDone = Boolean(
+      flags.skippedBootcamp ||
+        (flags.cleared101A && flags.cleared101B && flags.cleared101C && flags.cleared101D) ||
+        earnedSeals.length > 0
+    );
+    if (flags.clearedSideFido2Check) {
+      return {
+        openTerminal: 'side_harbor_fido2_check',
+        choices: SIDE_REPLAY_CHOICES,
+        declineReply: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'COASTAL CYBER SAFETY KIOSK: Ready whenever you want another FIDO2 drill.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'COASTAL CYBER SAFETY KIOSK: FIDO2 Key Check (#100) PASSED! Reopen in Drill Mode to practice spotting Evil Twin & AiTM proxy domains?'
+          }
+        ]
+      };
+    }
+    if (bootcampDone && flags.capturedBeachPortalSample) {
+      return {
+        openTerminal: 'side_harbor_fido2_check',
+        choices: [
+          { label: 'RUN FIDO2 CHECK (#100)', value: 'accept', cls: 'is-accept' },
+          { label: 'NOT YET', value: 'decline', cls: 'is-decline' }
+        ],
+        declineReply: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'COASTAL CYBER SAFETY KIOSK: Captured sample saved safely in the Precinct test sandbox.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'COASTAL CYBER SAFETY KIOSK: Spoofed Beach Bar portal sample loaded! Ready to run Officer Lin\'s FIDO2 Key Check (#100)?'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Let\'s test how a hardware passkey verifies exact HTTPS origin binding against cloned Evil Twin logins and AiTM proxy traps!'
+          }
+        ]
+      };
+    }
+    if (bootcampDone) {
+      return {
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_harbor_fido2_check',
+          title: 'Talk to Officer Lin',
+          desc: 'Speak with Officer Lin at the Precinct front desk to start the Beach Bar Evil Twin patrol.',
+          destMap: 'harbor_police_station',
+          destTarget: 'npc_officer_lin'
+        },
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: 'COASTAL CYBER SAFETY KIOSK: No active portal sample loaded yet. Talk to Officer Lin at the front desk to volunteer for the Beach Bar Evil Twin patrol!'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'tap',
       pages: [
         {
           speaker: 'HARBOR SIGN',
           text: 'COASTAL CYBER SAFETY KIOSK: "Found a stray USB drive on the boardwalk? Turn it in to the Precinct instead of plugging it into your laptop! Rubber Ducky payloads run in seconds."'
+        },
+        {
+          speaker: 'SYSTEM',
+          text: '(Complete Act 1: Cyber 101 in Academic Hall 2F to unlock Officer Lin\'s interactive FIDO2 Key Check #100 on this kiosk!)'
         }
       ]
     };

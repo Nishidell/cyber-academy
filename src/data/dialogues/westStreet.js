@@ -1,6 +1,19 @@
 // Dialogue scripts for Box 4: University West Street, Gymnasium & Cyber Expo,
 // Metro Archives & Library (SQL Detective Wing), and Prof. Vance's Security Defense Annex
 
+const SIDE_OFFER_CHOICES = [
+  { label: 'ACCEPT QUEST', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT RIGHT NOW', value: 'decline', cls: 'is-decline' }
+];
+const SIDE_ERRAND_CHOICES = [
+  { label: 'ACCEPT ERRAND', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT RIGHT NOW', value: 'decline', cls: 'is-decline' }
+];
+const SIDE_REPLAY_CHOICES = [
+  { label: 'REPLAY (DRILL MODE)', value: 'accept', cls: 'is-accept' },
+  { label: 'NOT NOW', value: 'decline', cls: 'is-decline' }
+];
+
 export const WEST_SPEAKER_COLORS = {
   'PROF. VANCE': '#f87171',
   'TA MARCUS': '#fb923c',
@@ -244,6 +257,26 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'npc_expo_visitor_1') {
+    if (flags.completedBlueShieldCeremony) {
+      return {
+        openTerminal: 'side_expo_cloud_resp',
+        choices: flags.clearedSideExpoCloudResp ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'DEVON',
+            text: 'No worries! Booth #118 will be open whenever you want to practice cloud shared responsibility.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'DEVON',
+            text: flags.clearedSideExpoCloudResp
+              ? 'AZ-900 Cloud Shared Responsibility mastered! Reopen Booth #118 anytime for Drill Mode?'
+              : 'Congrats on the Blue Shield License, {PLAYER}! Want to test our Cloud Shared Responsibility booth (#118)?'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -259,6 +292,26 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'npc_expo_visitor_2') {
+    if (flags.completedBlueShieldCeremony) {
+      return {
+        openTerminal: 'side_expo_ethics_law',
+        choices: flags.clearedSideExpoEthicsLaw ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'MINA',
+            text: 'Sounds good! Drop by Booth #114/#115 anytime you want to debate cyber ethics and law.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'MINA',
+            text: flags.clearedSideExpoEthicsLaw
+              ? 'Great legal & ethical instincts! Reopen Booth #114/#115 anytime for Drill Mode?'
+              : 'Hey Blue Shield Defender! Ready for our Ethics, Fair Use, Cross-Border Privacy & Scareware booth (#114/#115)?'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -270,6 +323,26 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'npc_expo_visitor_3') {
+    if (flags.completedBlueShieldCeremony) {
+      return {
+        openTerminal: 'side_expo_deterrence',
+        choices: flags.clearedSideExpoDeterrence ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'TOBY',
+            text: 'Anytime! Swing by the Deterrence Policy Tuner whenever you are ready.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'TOBY',
+            text: flags.clearedSideExpoDeterrence
+              ? 'Fair policies build strong culture! Reopen the Deterrence Balance Tuner (#113) anytime?'
+              : 'Blue Shield Licensee! Try balancing Certainty, Swiftness, and Proportionality in our Deterrence Policy Tuner (#113)?'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -361,6 +434,72 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'west_vending') {
+    if (flags.startedErrandWestQuishing && !flags.clearedSideWestQuishing) {
+      if (!flags.checkedWestQrVending) {
+        const bothDone = Boolean(flags.checkedWestQrPhone);
+        return {
+          setFlag: 'checkedWestQrVending',
+          playSfx: 'success',
+          ...(bothDone
+            ? {
+                openTerminal: 'side_west_quishing',
+                choices: [
+                  { label: 'RUN QUISHING CHECK (#96)', value: 'accept', cls: 'is-accept' },
+                  { label: 'LATER', value: 'decline', cls: 'is-decline' }
+                ],
+                declineReply: [
+                  {
+                    speaker: 'CADET',
+                    text: 'Both stickers are logged. I can audit them whenever I am ready or chat with Jules at the Bus Stop.'
+                  }
+                ]
+              }
+            : {
+                acceptNav: {
+                  kind: 'side',
+                  id: 'side_side_west_quishing',
+                  title: 'Check Red Payphone QR',
+                  desc: 'Inspect the Classic Red Payphone along West Street for the second tampered QR sticker.',
+                  destMap: 'west_street',
+                  destTarget: 'west_phone_booth'
+                }
+              }),
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[STREET VENDING MACHINE] You peeled off a shady sticker reading "SCAN FOR 50% OFF SODA" pasted right over the payment slot!'
+            },
+            {
+              speaker: 'CADET',
+              text: bothDone
+                ? 'That is both West Street stickers logged (Payphone + Vending Machine)! Ready to inspect the URLs in Quishing Check (#96)?'
+                : 'Got the Vending Machine sticker! Next, check the Classic Red Payphone along West Street.'
+            }
+          ]
+        };
+      }
+      if (flags.checkedWestQrPhone) {
+        return {
+          openTerminal: 'side_west_quishing',
+          choices: [
+            { label: 'RUN QUISHING CHECK (#96)', value: 'accept', cls: 'is-accept' },
+            { label: 'LATER', value: 'decline', cls: 'is-decline' }
+          ],
+          declineReply: [
+            {
+              speaker: 'CADET',
+              text: 'I will run the Quishing Check (#96) in a minute.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[STREET VENDING MACHINE] Both tampered QR stickers logged! Ready to launch Quishing Check (#96)?'
+            }
+          ]
+        };
+      }
+    }
     const drink = WEST_DRINKS[westVendIdx % WEST_DRINKS.length];
     westVendIdx += 1;
     return {
@@ -415,6 +554,88 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'west_phone_booth') {
+    if (flags.startedErrandWestQuishing && !flags.clearedSideWestQuishing) {
+      if (!flags.checkedWestQrPhone) {
+        const bothDone = Boolean(flags.checkedWestQrVending);
+        return {
+          setFlag: 'checkedWestQrPhone',
+          playSfx: 'success',
+          ...(bothDone
+            ? {
+                openTerminal: 'side_west_quishing',
+                choices: [
+                  { label: 'RUN QUISHING CHECK (#96)', value: 'accept', cls: 'is-accept' },
+                  { label: 'LATER', value: 'decline', cls: 'is-decline' }
+                ],
+                declineReply: [
+                  {
+                    speaker: 'CADET',
+                    text: 'Both stickers are logged. I can audit them anytime or head back to Jules.'
+                  }
+                ]
+              }
+            : {
+                acceptNav: {
+                  kind: 'side',
+                  id: 'side_side_west_quishing',
+                  title: 'Check Vending Machine QR',
+                  desc: 'Inspect the Street Vending Machine along West Street for the second tampered QR sticker.',
+                  destMap: 'west_street',
+                  destTarget: 'west_vending'
+                }
+              }),
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[CLASSIC RED PAYPHONE] You spotted and peeled a crooked "FREE CAMPUS WIFI" QR sticker slapped over the coin return!'
+            },
+            {
+              speaker: 'CADET',
+              text: bothDone
+                ? 'Both West Street stickers logged (Payphone + Vending Machine)! Ready to launch Quishing Check (#96)?'
+                : 'Got the Payphone sticker! Next, inspect the Street Vending Machine down the sidewalk.'
+            }
+          ]
+        };
+      }
+      if (flags.checkedWestQrVending) {
+        return {
+          openTerminal: 'side_west_quishing',
+          choices: [
+            { label: 'RUN QUISHING CHECK (#96)', value: 'accept', cls: 'is-accept' },
+            { label: 'LATER', value: 'decline', cls: 'is-decline' }
+          ],
+          declineReply: [
+            {
+              speaker: 'CADET',
+              text: 'I will audit the stickers shortly.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[CLASSIC RED PAYPHONE] Both tampered QR stickers logged! Ready to launch Quishing Check (#96)?'
+            }
+          ]
+        };
+      }
+      return {
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_west_quishing',
+          title: 'Check Vending Machine QR',
+          desc: 'Inspect the Street Vending Machine along West Street for the second tampered QR sticker.',
+          destMap: 'west_street',
+          destTarget: 'west_vending'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[CLASSIC RED PAYPHONE] Already logged this sticker! Head over to the Street Vending Machine next.'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -426,6 +647,114 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'npc_west_commuter') {
+    if (hasBootcamp) {
+      if (flags.clearedSideWestQuishing && flags.startedErrandWestQuishing && !flags.reportedErrandWestQuishing) {
+        return {
+          setFlag: 'reportedErrandWestQuishing',
+          playSfx: 'success',
+          clearNavId: 'side_side_west_quishing',
+          journalEntry:
+            "Completed Jules' West Street QR Sweep (#96): peeled tampered stickers off the Payphone & Vending Machine.",
+          pages: [
+            {
+              speaker: 'JULES',
+              text: 'You really swept the whole block and checked every QR URL, {PLAYER}! Route 44 commuters owe you big time.'
+            },
+            {
+              speaker: 'JULES',
+              text: 'I will let campus transit know to keep an eye on the shelter boards. Awesome patrol work!'
+            }
+          ]
+        };
+      }
+      if (flags.clearedSideWestQuishing) {
+        return {
+          openTerminal: 'side_west_quishing',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'JULES',
+              text: 'All good, {PLAYER}! Come back anytime if you want a Quishing Drill.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'JULES',
+              text: 'Route 44 bus shelter is safe from tampered QR stickers! Reopen the Quishing Check (#96) anytime?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedWestQrPhone && flags.checkedWestQrVending) {
+        return {
+          openTerminal: 'side_west_quishing',
+          choices: [
+            { label: 'RUN QUISHING CHECK (#96)', value: 'accept', cls: 'is-accept' },
+            { label: 'NOT YET', value: 'decline', cls: 'is-decline' }
+          ],
+          declineReply: [
+            {
+              speaker: 'JULES',
+              text: 'No hurry! Check the URLs with me whenever you are ready.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'JULES',
+              text: 'Nice sweep! You collected tampered QR stickers from both the Payphone and the Vending Machine. Ready to audit them in Quishing Check (#96)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandWestQuishing) {
+        const nextTarget = !flags.checkedWestQrPhone ? 'west_phone_booth' : 'west_vending';
+        const nextLabel = !flags.checkedWestQrPhone ? 'Classic Red Payphone' : 'Street Vending Machine';
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_west_quishing',
+            title: `Check ${nextLabel}`,
+            desc: `Inspect the ${nextLabel} on West Street for tampered QR stickers.`,
+            destMap: 'west_street',
+            destTarget: nextTarget
+          },
+          pages: [
+            {
+              speaker: 'JULES',
+              text: `Still need to check the ${nextLabel} along West Street! Peel the sticker and inspect both samples before reporting back.`
+            }
+          ]
+        };
+      }
+      return {
+        setFlag: 'startedErrandWestQuishing',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_west_quishing',
+          title: 'West Street QR Sweep',
+          desc: 'Inspect the Classic Red Payphone on West Street for tampered QR stickers.',
+          destMap: 'west_street',
+          destTarget: 'west_phone_booth'
+        },
+        declineReply: [
+          {
+            speaker: 'JULES',
+            text: 'No stress! Catch me by the Route 44 shelter whenever you want to sweep those stickers.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'JULES',
+            text: 'Whoa {PLAYER}! Someone pasted shady QR stickers around West Street near the Route 44 bus shelter!'
+          },
+          {
+            speaker: 'JULES',
+            text: 'Mind running a quick sweep? Check the Classic Red Payphone and the Street Vending Machine, audit the URLs in Quishing Check (#96), and report back to me!'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -682,6 +1011,27 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'archives_2f_rare_shelf') {
+    if (hasBootcamp) {
+      return {
+        playSfx: 'page',
+        openTerminal: 'side_archives_token_hash',
+        choices: flags.clearedSideArchivesTokenHash ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'SYSTEM',
+            text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Shelf sealed safely for later study.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: flags.clearedSideArchivesTokenHash
+              ? '[METRO ARCHIVES 2F // RARE CYBER STACKS] Reset Token & Salted Hash Audit (#89) cleared! Reopen in Drill Mode?'
+              : '[METRO ARCHIVES 2F // RARE CYBER STACKS] Optional Reset Token Entropy & Salted Hash Audit (#89) ready. Start now?'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'page',
       pages: [
@@ -726,18 +1076,20 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   if (targetName === 'npc_annex_ta' || targetName === 'npc_prof_vance') {
     if (hasBlueShield) {
       return {
+        openTerminal: 'side_annex_nat_pat',
+        choices: flags.clearedSideAnnexNatPat ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'TA MARCUS',
+            text: 'No problem! I will keep the NAT vs. PAT router rack warmed up for you.'
+          }
+        ],
         pages: [
           {
             speaker: 'TA MARCUS',
-            text: 'Hey {PLAYER}, congrats on your Blue Shield License! Looking for Prof. Vance?'
-          },
-          {
-            speaker: 'TA MARCUS',
-            text: 'He relocated his Act 3 Crucible HQ back onto Main Campus inside Academic Hall 3F! He said real network defense drills belong right on live campus infrastructure.'
-          },
-          {
-            speaker: 'TA MARCUS',
-            text: 'We turned this West Street Annex into our Student CTF & Practice Lounge. Take the Campus Quad elevator or stairs up to Academic Hall 3F whenever you are ready for his drills!'
+            text: flags.clearedSideAnnexNatPat
+              ? 'Congrats again, Blue Shield Defender! Reopen the NAT vs. PAT Router Lab (#101) anytime?'
+              : 'Congrats on your Blue Shield License! Prof. Vance runs Act 3 on Academic Hall 3F, and I unlocked our NAT vs. PAT Router Lab (#101) right here. Want to try it?'
           }
         ]
       };
@@ -792,6 +1144,26 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'annex_crucible_terminal') {
+    if (hasBlueShield) {
+      return {
+        openTerminal: 'side_annex_ipsec',
+        choices: flags.clearedSideAnnexIpsec ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        declineReply: [
+          {
+            speaker: 'SYSTEM',
+            text: '[ANNEX TERMINAL] IPsec & Patch Priority Lab (#21/#103) standing by.'
+          }
+        ],
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: flags.clearedSideAnnexIpsec
+              ? '[ANNEX TERMINAL] IPsec Modes & CVE Patch Priority (#21/#103) cleared! Reopen in Drill Mode?'
+              : '[ANNEX TERMINAL] Blue Shield verified! Optional IPsec Modes & CVE Patch Priority Lab (#21/#103) available. Start now?'
+          }
+        ]
+      };
+    }
     const reqBlue = hasBlueShield ? '[X]' : '[ ]';
     return {
       pages: [

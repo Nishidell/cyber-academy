@@ -25,6 +25,7 @@ import {
   SQL_QUEST_FAIR
 } from '../data/chapters/sqlHelperQuests.js';
 import { HARBOR_LIGHTHOUSE_DATA } from '../data/chapters/harborSideQuests.js';
+import { CYBER_SIDE_QUESTS } from '../data/chapters/cyberSideQuests.js';
 import { PRE_LESSONS } from '../data/lessons/index.js';
 import { soundManager } from '../systems/SoundManager.js';
 import { personalizeText } from '../systems/PlayerProfile.js';
@@ -44,6 +45,9 @@ import { Act3FirewallMinigame } from './minigames/act3FirewallMinigame.js';
 import { Act3CryptoMinigame } from './minigames/act3CryptoMinigame.js';
 import { SqlHelperMinigame } from './minigames/sqlHelperMinigame.js';
 import { HarborLighthouseMinigame } from './minigames/harborLighthouseMinigame.js';
+import { InspectorCardMinigame } from './minigames/inspectorCardMinigame.js';
+import { CipherLabMinigame } from './minigames/cipherLabMinigame.js';
+import { MeterTunerMinigame } from './minigames/meterTunerMinigame.js';
 import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
 
@@ -221,6 +225,18 @@ const MODE_META = {
       'Library Club Fair & Safe Search Complete! Robotics Club got extra chairs, Retro Arcade\'s search box is protected with Parameterized Queries (?), and the SQL Helper Pro Field Guide Card is unlocked!'
   }
 };
+
+for (const [id, spec] of Object.entries(CYBER_SIDE_QUESTS)) {
+  MODE_META[id] = {
+    title: spec.terminalTitle,
+    chin: spec.terminalChin,
+    sealId: null,
+    flagKey: spec.flagKey,
+    starKey: spec.starKey,
+    isCyberSideQuest: true,
+    victoryMsg: spec.victoryMsg
+  };
+}
 
 const STAGE_GUIDES = {
   c101_pwd: {
@@ -1003,6 +1019,9 @@ const STAGE_HINTS = {
   harbor_beacon_parity: 'CONCEPT HINT (1♥): Count all 1s across all 5 boxes (Data + P). Even (2 or 4) = VALID; Odd (3) = CORRUPTED! Flip P to 1 on the repair frame!',
   sql_quest_fair_group: 'CONCEPT HINT (1♥): Tally each club with SELECT club, COUNT(*) FROM club_signups GROUP BY club ORDER BY COUNT(*) DESC!',
   sql_quest_fair_safe: 'CONCEPT HINT (1♥): Inspect search_logs with WHERE query_text LIKE \'%OR%\', and pick Parameterized Queries (?) so user input never becomes SQL code!',
+  ...Object.fromEntries(
+    Object.values(CYBER_SIDE_QUESTS).map((q) => [q.hintKey, q.hintText])
+  ),
   act3_osi_encap: 'CONCEPT HINT (1♥): Bottom-to-top mnemonic: "Please Do Not Throw Sausage Pizza Away" (1 Physical, 2 Data Link, 3 Network, 4 Transport, 5 Session, 6 Presentation, 7 Application)!',
   act3_osi_fiber: 'CONCEPT HINT (1♥): Sweep the optical probe slowly from left to right until the blue wave crashes below the red -10 dBm line and turns RED, then hit LOCK!',
   act3_osi_fault: 'CONCEPT HINT (1♥): Cable/Light = L1 Physical | Switch/MAC = L2 Data Link | IP/Gateway = L3 Network | TCP Port 443 = L4 Transport | TLS Encryption = L6 Presentation!',
@@ -4192,6 +4211,7 @@ class TerminalOverlay {
     this.onAct3FirewallSolved = null;
     this.onAct3CryptoSolved = null;
     this.onSqlQuestSolved = null;
+    this.onCyberSideQuestSolved = null;
 
     this.games = {
       cyber101_access: new Cyber101AccessMinigame(),
@@ -4213,7 +4233,14 @@ class TerminalOverlay {
       sql_quest_post: new SqlHelperMinigame('sql_quest_post'),
       sql_quest_post_route: new SqlHelperMinigame('sql_quest_post_route'),
       sql_quest_fair: new SqlHelperMinigame('sql_quest_fair'),
-      harbor_lighthouse_beacon: new HarborLighthouseMinigame()
+      harbor_lighthouse_beacon: new HarborLighthouseMinigame(),
+      ...Object.fromEntries(
+        Object.entries(CYBER_SIDE_QUESTS).map(([id, spec]) => {
+          if (spec.engine === 'cipher_lab') return [id, new CipherLabMinigame(spec)];
+          if (spec.engine === 'meter_tuner') return [id, new MeterTunerMinigame(spec)];
+          return [id, new InspectorCardMinigame(spec)];
+        })
+      )
     };
   }
 
@@ -4373,6 +4400,7 @@ class TerminalOverlay {
     onAct3FirewallSolved,
     onAct3CryptoSolved,
     onSqlQuestSolved,
+    onCyberSideQuestSolved,
     onHarborLighthouseSolved,
     onClose
   }) {
@@ -4397,6 +4425,7 @@ class TerminalOverlay {
     this.onAct3FirewallSolved = onAct3FirewallSolved || null;
     this.onAct3CryptoSolved = onAct3CryptoSolved || null;
     this.onSqlQuestSolved = onSqlQuestSolved || null;
+    this.onCyberSideQuestSolved = onCyberSideQuestSolved || null;
     this.onHarborLighthouseSolved = onHarborLighthouseSolved || null;
     this.onClose = onClose || null;
 
@@ -4762,6 +4791,8 @@ class TerminalOverlay {
           this.onAct3CryptoSolved(this.earnedStars);
         } else if (meta?.isSqlQuest && typeof this.onSqlQuestSolved === 'function') {
           this.onSqlQuestSolved(this.mode, this.earnedStars);
+        } else if (meta?.isCyberSideQuest && typeof this.onCyberSideQuestSolved === 'function') {
+          this.onCyberSideQuestSolved(this.mode, this.earnedStars);
         } else if (
           this.mode === 'harbor_lighthouse_beacon' &&
           typeof this.onHarborLighthouseSolved === 'function'

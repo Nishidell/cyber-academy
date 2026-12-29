@@ -890,5 +890,107 @@ export const STAGE_TOURS = {
       title: 'OR TAP TOOL BUTTONS',
       text: 'You can also pick Salted Hash, Symmetric AES, Asymmetric Pub, or Digital Sign down here!'
     }
+  ],
+
+  // --- PHASE 2 PILOT: REUSABLE CYBERSECURITY SIDE QUESTS ---
+  side_cafe_extension_lens: [
+    {
+      selector: '.js-ic-cv',
+      prefer: 'right',
+      title: 'EXTENSION MANIFEST PREVIEW',
+      text: 'Check the add-on badge, requested permissions, host scope, and outbound network telemetry right here.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'AUDIT PERMISSION SCOPE',
+      text: 'Compare what the extension claims to do against what it asks for (cookies, <all_urls>, clipboardRead, or scripting).'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'KEEP OR REMOVE ADD-ON',
+      text: 'Tap SAFE / KEEP or MALICIOUS / REMOVE (or press 1 / 2) to audit all 5 extensions!'
+    }
+  ],
+  side_harbor_fido2_check: [
+    {
+      selector: '.js-ic-cv',
+      prefer: 'right',
+      title: 'FIDO2 KEY & ORIGIN VERIFIER',
+      text: 'Inspect the HTTPS scheme, exact domain, and RP ID binding check between the portal and your hardware passkey.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'CHECK FOR PHISH OR DOWNGRADE',
+      text: 'Watch for HTTP, "rn" typosquats, AiTM proxy domains, or urgent prompts asking to skip your key for an SMS code.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'ALLOW OR BLOCK SIGN-IN',
+      text: 'Tap TAP KEY (ALLOW) or BLOCK (or press 1 / 2) to clear all 5 coastal kiosk checks!'
+    }
+  ],
+  side_inspector_card: [
+    {
+      selector: '.js-ic-cv',
+      prefer: 'right',
+      title: 'CASE EVIDENCE MONITOR',
+      text: 'Inspect the structured artifact readout here alongside the ticket details.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'READ THE SECURITY DETAILS',
+      text: 'Compare headers, roles, risk signals, or policy rules carefully before deciding.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'PICK YOUR VERDICT',
+      text: 'Tap the matching verdict button (or press 1 / 2 / 3) to clear every case!'
+    }
+  ],
+  side_cipher_lab: [
+    {
+      selector: '.js-cl-cv',
+      prefer: 'right',
+      title: 'LIVE CIPHER & LOGIC BENCH',
+      text: 'Watch Atbash mirrors, recipe previews, token comparisons, or cart payloads update live right here.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'PREVIEW OR ANALYZE',
+      text: 'Use free preview toggles/chips inside the ticket when available, then confirm the best answer.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'LOCK YOUR ANSWER',
+      text: 'Tap the matching button down here (or press 1 / 2 / 3 / Enter) to finish each round!'
+    }
+  ],
+  side_meter_tuner: [
+    {
+      selector: '.js-mt-cv',
+      prefer: 'right',
+      title: 'LIVE METER & GATEWAY SCOPE',
+      text: 'Watch optical dBm power, NAT/PAT routes, or policy deterrence target zones update live.'
+    },
+    {
+      selector: '.mg-ticket',
+      prefer: 'left',
+      title: 'TUNE SLIDERS OR READ FLOW',
+      text: 'Slide controls to hit red dips or green target zones cleanly before locking.'
+    },
+    {
+      selector: '.term-footer-slot',
+      prefer: 'top',
+      title: 'VERIFY & LOCK',
+      text: 'Tap LOCK / VERIFY (or press 1 / 2 / 3 on NAT/PAT rounds) to complete every check!'
+    }
   ]
 };

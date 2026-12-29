@@ -1,7 +1,9 @@
 // Pre-Mission Visual Learning Briefings (analogies + micro-diagrams + optional Skip)
 // Shown in Tab "0. LEARN" before each workstation challenge for personal review & casual friends
+import { CYBER_SIDE_LESSONS } from '../chapters/cyberSideQuests.js';
 
 export const PRE_LESSONS = {
+  ...CYBER_SIDE_LESSONS,
   cyber101_access: {
     heading: 'CYBER 101-2 // 4 IAM PILLARS, PASSWORDS, MFA & RBAC',
     slides: [
@@ -1006,6 +1008,66 @@ export const PRE_LESSONS = {
           '  ACCOUNTABILITY:  IAM Logs, SIEM Correlation & Non-Repudiation!'
         ],
         takeaway: 'Master Caesar, XOR, Padlocks/TLS Certs & Bench to earn the Commendation!'
+      }
+    ]
+  },
+
+  side_cafe_extension_lens: {
+    heading: 'CYBER CASE #55 // BROWSER EXTENSION HYGIENE',
+    slides: [
+      {
+        badge: 'EXTENSION LENS 1 OF 2 - PERMISSIONS',
+        title: 'Treat Browser Extensions Like Mini Apps With Least Privilege',
+        analogy:
+          'Every browser extension lists its requested permissions in a manifest. Safe tools ask only for what they truly need (like activeTab on click or alarms for a timer), never full access to every website!',
+        visual: [
+          '  SAFE:   activeTab (only when clicked) | alarms | notifications',
+          '  DANGER: <all_urls> + cookies + webRequest + clipboardRead',
+          '  RULE:   More permissions than the feature needs = major red flag!'
+        ],
+        takeaway: 'Only install extensions that request the minimum permissions for their job!'
+      },
+      {
+        badge: 'EXTENSION LENS 2 OF 2 - SESSION THEFT',
+        title: 'Why Over-Privileged Add-Ons Steal Active Sessions',
+        analogy:
+          'A rogue coupon or font extension with <all_urls> + cookies access does not need to guess your password or break MFA - it can steal your active login cookie or log every keystroke right inside the browser!',
+        visual: [
+          '  1. Check PERMS (cookies / webRequest / scripting / clipboardRead)',
+          '  2. Check HOSTS (<all_urls> or */login* / */bank* = high risk!)',
+          '  3. Check NETWORK (hidden POST beacons to unknown hosts)'
+        ],
+        takeaway: 'Audit manifests, remove unused add-ons, and avoid sideloaded coupon tools!'
+      }
+    ]
+  },
+
+  side_harbor_fido2_check: {
+    heading: 'CYBER CASE #100 // FIDO2 KEYS & ORIGIN BINDING',
+    slides: [
+      {
+        badge: 'FIDO2 CHECK 1 OF 2 - ORIGIN BINDING',
+        title: 'Hardware Passkeys Stop Cloned Evil Twin & Lookalike Logins',
+        analogy:
+          'Typed passwords and 6-digit SMS codes can be tricked into a fake page by urgency. A FIDO2 hardware key checks the browser\'s exact HTTPS origin (RP ID) cryptographically before signing!',
+        visual: [
+          '  REAL:  https://portal.cyber-academy.local   -> RP ID MATCH (ALLOW!)',
+          '  FAKE:  http://portal-cyber-acaderny.local   -> MISMATCH (BLOCKED!)',
+          '  AITM:  https://free-beach-wifi.net/proxy    -> WRONG HOST (BLOCKED!)'
+        ],
+        takeaway: 'FIDO2 verifies the exact HTTPS domain automatically - even when spies copy the UI!'
+      },
+      {
+        badge: 'FIDO2 CHECK 2 OF 2 - DOWNGRADE TRAPS',
+        title: 'Never Fall for "Skip Your Key & Enter an SMS Code" Traps',
+        analogy:
+          'When attackers hit a phishing-resistant FIDO2 wall, they try social engineering: claiming your key is "temporarily broken" so you fall back to a phishable 6-digit SMS OTP code on a fake domain.',
+        visual: [
+          '  1. Require HTTPS + trusted CA certificate',
+          '  2. Match the EXACT root domain & RP ID',
+          '  3. Reject urgent MFA downgrade prompts to SMS OTP!'
+        ],
+        takeaway: 'Origin-bound passkeys defeat Evil Twin portals, AiTM proxies, and downgrade lures!'
       }
     ]
   }

@@ -6,6 +6,7 @@ import { resolveMainQuestDestination } from '../systems/QuestNavigator.js';
 import { GYM_TRACK_ORDER, GYM_TRACKS } from '../data/drills/gymTracks.js';
 import { ALL_SQL_QUESTS, LIBRARY_SQL_QUESTS, WORLD_SQL_SIDE_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 import { countHarborStamps } from '../data/chapters/harborSideQuests.js';
+import { CYBER_SIDE_QUESTS, CYBER_SIDE_QUEST_ORDER } from '../data/chapters/cyberSideQuests.js';
 
 const UI_DIR = 'assets/ui_folder/rpg_ui';
 
@@ -491,6 +492,56 @@ const QUEST_BOOK_CSS = `
 .qb-foot-btn:active {
   transform: translateY(1px);
 }
+.qb-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+.qb-cat-pill {
+  font-family: var(--font-pixel-head);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #4a2810;
+  background: #e6d1ae;
+  border: 1.5px solid #8c5a32;
+  border-radius: 99px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.qb-cat-pill:hover {
+  filter: brightness(1.04);
+}
+.qb-cat-pill.is-active {
+  color: #fef3c7;
+  background: #5c3317;
+  border-color: #2b1405;
+}
+.qb-cat-tag {
+  display: inline-block;
+  font-family: var(--font-pixel-head);
+  font-size: 7.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+.qb-cat-tag.is-cyber {
+  color: #e0f2fe;
+  background: #0f4c5c;
+  border: 1px solid #082f49;
+}
+.qb-cat-tag.is-sql {
+  color: #ede9fe;
+  background: #4338ca;
+  border: 1px solid #312e81;
+}
+.qb-cat-tag.is-fun {
+  color: #fef3c7;
+  background: #b45309;
+  border: 1px solid #78350f;
+}
 @media (max-height: 540px) {
   .qb-backdrop { padding: 4px 6px; }
   .qb-tome {
@@ -531,6 +582,7 @@ class QuestBookOverlay {
     this.isOpen = false;
     this.initialized = false;
     this.activeTab = 'main'; // 'main' | 'side' | 'completed'
+    this.sideCategoryFilter = 'all'; // 'all' | 'cyber_case' | 'sql_lab' | 'coastal_fun'
     this.getState = null;
     this.onNavigate = null;
     this.onStopNavigate = null;
@@ -605,6 +657,15 @@ class QuestBookOverlay {
       this.backdropDown = e.target === this.backdrop;
     });
     this.bodyEl.addEventListener('click', (e) => {
+      const catBtn = e.target.closest?.('.js-qb-cat');
+      if (catBtn) {
+        e.stopPropagation();
+        soundManager.playSfx('tap');
+        this.sideCategoryFilter = catBtn.dataset.cat || 'all';
+        this.bodyEl.scrollTop = 0;
+        this.render();
+        return;
+      }
       const sideJumpBtn = e.target.closest?.('.js-qb-goto-side');
       if (sideJumpBtn) {
         e.stopPropagation();
@@ -817,6 +878,136 @@ class QuestBookOverlay {
     ];
 
     const sideQuests = [];
+    for (const id of CYBER_SIDE_QUEST_ORDER) {
+      const q = CYBER_SIDE_QUESTS[id];
+      if (!q) continue;
+      let done = Boolean(flags[q.flagKey]);
+      const unlocked =
+        q.prereqType === 'seal'
+          ? seals.includes(q.prereqValue)
+          : q.prereqType === 'flag'
+            ? Boolean(flags[q.prereqValue])
+            : q.prereqType === 'bootcamp'
+              ? bootcampDone
+              : true;
+      let statusLabel = unlocked ? 'AVAILABLE' : 'LOCKED';
+      let desc = q.subtitle;
+      let destMap = q.destMap;
+      let destTarget = q.destTarget;
+
+      // Dynamic multi-step RPG errand tracking (backward compatible with pre-errand saves)
+      if (id === 'side_dorm_atbash') {
+        done = Boolean(
+          flags.clearedSideDormAtbash &&
+            (!flags.startedErrandDormAtbash || flags.reportedErrandDormAtbash)
+        );
+        if (!done && unlocked) {
+          if (flags.clearedSideDormAtbash) {
+            statusLabel = 'REPORT TO TOBY';
+            desc = "Note decoded! Report back to Toby in Dorm 1F to wrap up his fridge errand.";
+            destMap = 'dorm_hallway';
+            destTarget = 'npc_dorm_toby';
+          } else if (flags.startedErrandDormAtbash) {
+            statusLabel = 'IN PROGRESS';
+            desc = "Inspect the Shared Kitchenette Snack Fridge in Dorm 1F to decode Toby's mirrored note (#85).";
+            destMap = 'dorm_hallway';
+            destTarget = 'snack_fridge';
+          }
+        }
+      } else if (id === 'side_cafe_extension_lens') {
+        done = Boolean(flags.clearedSideExtensionLens);
+        if (!done && unlocked) {
+          if (flags.foundBenExtChecklist) {
+            statusLabel = 'RETURN TO BEN';
+            desc = "Checklist grabbed! Return to Ben's desk in Cafe 2F to run Extension Lens (#55).";
+            destMap = 'cafe_2f';
+            destTarget = 'npc_cafe_2f_ben';
+          } else if (flags.startedErrandCafeExt) {
+            statusLabel = 'IN PROGRESS';
+            desc = "Grab Ben's printed extension list from the Study Notes table across Cafe 2F.";
+            destMap = 'cafe_2f';
+            destTarget = 'cafe_2f_study_notes';
+          }
+        }
+      } else if (id === 'side_west_quishing') {
+        done = Boolean(
+          flags.clearedSideWestQuishing &&
+            (!flags.startedErrandWestQuishing || flags.reportedErrandWestQuishing)
+        );
+        if (!done && unlocked) {
+          if (flags.clearedSideWestQuishing) {
+            statusLabel = 'REPORT TO JULES';
+            desc = 'QR sweep cleared! Report back to Jules at the Route 44 Bus Stop.';
+            destMap = 'west_street';
+            destTarget = 'npc_west_commuter';
+          } else if (flags.checkedWestQrPhone && flags.checkedWestQrVending) {
+            statusLabel = 'READY TO AUDIT';
+            desc = 'Both stickers logged! Audit them in Quishing Check (#96) with Jules.';
+            destMap = 'west_street';
+            destTarget = 'npc_west_commuter';
+          } else if (flags.startedErrandWestQuishing) {
+            statusLabel = 'IN PROGRESS';
+            if (!flags.checkedWestQrPhone) {
+              desc = 'Inspect the Classic Red Payphone along West Street for a tampered QR sticker.';
+              destMap = 'west_street';
+              destTarget = 'west_phone_booth';
+            } else {
+              desc = 'Inspect the Street Vending Machine along West Street for the second QR sticker.';
+              destMap = 'west_street';
+              destTarget = 'west_vending';
+            }
+          }
+        }
+      } else if (id === 'side_harbor_fido2_check') {
+        done = Boolean(
+          flags.clearedSideFido2Check &&
+            (!flags.startedErrandHarborFido2 || flags.reportedErrandHarborFido2)
+        );
+        if (!done && unlocked) {
+          if (flags.clearedSideFido2Check) {
+            statusLabel = 'REPORT TO LIN';
+            desc = 'FIDO2 check passed! Report back to Officer Lin inside Harbor Police Precinct.';
+            destMap = 'harbor_police_station';
+            destTarget = 'npc_officer_lin';
+          } else if (flags.capturedBeachPortalSample) {
+            statusLabel = 'TEST AT KIOSK';
+            desc = 'Sample captured! Test it at the Coastal Safety Kiosk inside Harbor Police Precinct.';
+            destMap = 'harbor_police_station';
+            destTarget = 'police_kiosk_interact';
+          } else if (flags.startedErrandHarborFido2) {
+            statusLabel = 'IN PROGRESS';
+            desc = 'Walk to Shark Cove Beach Bar on Harbor Side and capture the spoofed Wi-Fi portal sample.';
+            destMap = 'harbor_side';
+            destTarget = 'harbor_beach_bar';
+          }
+        }
+      }
+
+      sideQuests.push({
+        navId: `side_${id}`,
+        category: q.category || 'cyber_case',
+        group: 'CYBERSECURITY SIDE CASES & ERRANDS',
+        title: q.shortTitle,
+        loc: `${q.locationLabel} | ${q.prereqLabel}`,
+        desc,
+        done,
+        available: unlocked && !done,
+        statusLabel,
+        stars: done ? stars[q.starKey] || 3 : 0,
+        navSpec:
+          unlocked && !done
+            ? {
+                kind: 'side',
+                id: `side_${id}`,
+                title: q.shortTitle,
+                desc,
+                destMap,
+                destTarget
+              }
+            : null
+      });
+    }
+
     const sqlIds = [...LIBRARY_SQL_QUESTS, ...WORLD_SQL_SIDE_QUESTS];
     for (const id of sqlIds) {
       const q = ALL_SQL_QUESTS[id];
@@ -829,6 +1020,7 @@ class QuestBookOverlay {
       const isHarborSql = isPost || isPostRoute;
       sideQuests.push({
         navId: `side_${id}`,
+        category: 'sql_lab',
         group: isHarborSql ? 'HARBOR SIDE COASTAL QUESTS' : 'WEST STREET COZY SQL SIDE QUESTS',
         title: q.shortTitle,
         loc: `${q.locationLabel} | ${q.prereqLabel}`,
@@ -866,6 +1058,7 @@ class QuestBookOverlay {
     const pierDone = Boolean(flags.solvedHarborPierPuzzle);
     sideQuests.push({
       navId: 'side_harbor_pier_puzzle',
+      category: 'coastal_fun',
       group: 'HARBOR SIDE COASTAL QUESTS',
       title: 'Harbor Pier Cargo Shift (Overworld Puzzle)',
       loc: 'Harbor Side -> West Freight Pier (Route 44 Bus)',
@@ -888,6 +1081,7 @@ class QuestBookOverlay {
     const lighthouseDone = Boolean(flags.clearedLighthouseBeacon);
     sideQuests.push({
       navId: 'side_harbor_lighthouse',
+      category: 'cyber_case',
       group: 'HARBOR SIDE COASTAL QUESTS',
       title: 'Harbor Point Lighthouse Signal Decoder',
       loc: 'Harbor Side -> South-East Grassy Headland',
@@ -924,6 +1118,7 @@ class QuestBookOverlay {
                 : 'npc_harbor_fisherman';
     sideQuests.push({
       navId: 'side_harbor_scavenger',
+      category: 'coastal_fun',
       group: 'HARBOR SIDE COASTAL QUESTS',
       title: 'Harbor Sunset Photo Album (Photographer Ren)',
       loc: 'Harbor Side -> 4 Coastal Postcard Spots',
@@ -959,6 +1154,7 @@ class QuestBookOverlay {
     const volleyDone = Boolean(flags.clearedBeachVolleyball) || volleyBest >= 10;
     sideQuests.push({
       navId: 'side_harbor_volleyball',
+      category: 'coastal_fun',
       group: 'HARBOR SIDE COASTAL QUESTS',
       title: 'Beach Volleyball Packet Rally (10+ Pts)',
       loc: 'Harbor Side -> Swimming Beach Cove',
@@ -984,6 +1180,7 @@ class QuestBookOverlay {
       const done = clearedTiers >= tr.tiers.length;
       sideQuests.push({
         navId: `side_gym_${tid}`,
+        category: 'cyber_case',
         group: 'CYBER EXPO SPECIALIST TRACKS (GYMNASIUM)',
         title: tr.title,
         loc: `West Street Gymnasium (${tr.courtSpot})`,
@@ -1012,6 +1209,7 @@ class QuestBookOverlay {
         : 'office_server_rack';
     sideQuests.push({
       navId: 'side_milo_2f',
+      category: 'cyber_case',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
       title: 'Milo\'s 2F Lab Server Sticky-Note Fix',
       loc: 'Academic Hall 2F (East Desk & Server)',
@@ -1035,6 +1233,7 @@ class QuestBookOverlay {
     const arcadePlayed = arcadeKeys.filter((k) => Number(scores[k] || 0) > 0).length;
     sideQuests.push({
       navId: 'side_arcade',
+      category: 'coastal_fun',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
       title: 'Retro Cyber Arcade (6 Cabinets)',
       loc: 'Dept 3: Arcade & Merch Wing',
@@ -1058,6 +1257,7 @@ class QuestBookOverlay {
     const triviaBest = state.triviaBestScore || 0;
     sideQuests.push({
       navId: 'side_bitbot',
+      category: 'coastal_fun',
       group: 'CAMPUS ERRANDS & ARCADE ACTIVITIES',
       title: 'BitBot Quick-Fire Cyber Trivia',
       loc: 'South Campus Plaza (Center Robot)',
@@ -1082,10 +1282,23 @@ class QuestBookOverlay {
   }
 
   renderQuestCard(item, activeNav = null) {
+    const catMeta =
+      item.category === 'cyber_case'
+        ? { cls: 'is-cyber', label: 'CYBER CASE' }
+        : item.category === 'sql_lab'
+          ? { cls: 'is-sql', label: 'SQL LAB' }
+          : item.category === 'coastal_fun'
+            ? { cls: 'is-fun', label: 'COASTAL & FUN' }
+            : null;
+    const catTagHtml = catMeta
+      ? `<span class="qb-cat-tag ${catMeta.cls}">${catMeta.label}</span>`
+      : '';
+
     if (item.done) {
       return `
         <div class="qb-card is-done">
           <div class="qb-card-main">
+            ${catTagHtml}
             <div class="qb-card-title">${item.title}</div>
             <div class="qb-card-loc">${item.loc}</div>
             <div class="qb-card-desc">${item.desc}</div>
@@ -1117,6 +1330,7 @@ class QuestBookOverlay {
     return `
       <div class="qb-card ${stateCls}">
         <div class="qb-card-main">
+          ${catTagHtml}
           <div class="qb-card-title">${item.title}</div>
           <div class="qb-card-loc">${item.loc}</div>
           <div class="qb-card-desc">${item.desc}</div>
@@ -1266,15 +1480,54 @@ class QuestBookOverlay {
       const remainingSide = sideQuests
         .filter((q) => !q.done)
         .sort((a, b) => (b.available ? 1 : 0) - (a.available ? 1 : 0));
-      const availableSide = remainingSide.filter((q) => q.available);
-      const lockedSide = remainingSide.filter((q) => !q.available);
 
       if (!remainingSide.length) {
         this.bodyEl.innerHTML = `<div class="qb-empty">Every Side Quest is complete! Check the COMPLETED tab to see your full archive.</div>`;
         return;
       }
 
+      const catDefs = [
+        { id: 'all', label: `ALL (${remainingSide.length})` },
+        {
+          id: 'cyber_case',
+          label: `CYBER CASES (${remainingSide.filter((q) => q.category === 'cyber_case').length})`
+        },
+        {
+          id: 'sql_lab',
+          label: `SQL LABS (${remainingSide.filter((q) => q.category === 'sql_lab').length})`
+        },
+        {
+          id: 'coastal_fun',
+          label: `COASTAL & FUN (${remainingSide.filter((q) => q.category === 'coastal_fun').length})`
+        }
+      ];
+      const catBarHtml = `
+        <div class="qb-cat-bar">
+          ${catDefs
+            .map(
+              (c) =>
+                `<button type="button" class="qb-cat-pill js-qb-cat ${
+                  this.sideCategoryFilter === c.id ? 'is-active' : ''
+                }" data-cat="${c.id}">${c.label}</button>`
+            )
+            .join('')}
+        </div>
+      `;
+
+      const filteredSide =
+        this.sideCategoryFilter === 'all'
+          ? remainingSide
+          : remainingSide.filter((q) => q.category === this.sideCategoryFilter);
+      const availableSide = filteredSide.filter((q) => q.available);
+      const lockedSide = filteredSide.filter((q) => !q.available);
+
       this.bodyEl.innerHTML = `
+        ${catBarHtml}
+        ${
+          !filteredSide.length
+            ? `<div class="qb-empty">All quests in this category are completed! Check the COMPLETED tab.</div>`
+            : ''
+        }
         ${
           availableSide.length
             ? `<div class="qb-sec-label">AVAILABLE SIDE QUESTS</div>
