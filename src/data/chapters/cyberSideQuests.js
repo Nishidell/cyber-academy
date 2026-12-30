@@ -6,10 +6,20 @@ import {
   CYBER_SIDE_LESSONS_PHASE3
 } from './cyberSideQuestsPhase3.js';
 
+export const CYBER_DOMAINS = {
+  iam: { id: 'iam', label: 'IDENTITY & ACCESS', short: 'IAM', cls: 'is-dom-iam' },
+  forensics: { id: 'forensics', label: 'CRYPTO & FORENSICS', short: 'CRYPTO & FORENSICS', cls: 'is-dom-forensics' },
+  network: { id: 'network', label: 'NETWORK & DEFENSE', short: 'NETWORK', cls: 'is-dom-network' },
+  web_ai: { id: 'web_ai', label: 'WEB & AI SECURITY', short: 'WEB & AI', cls: 'is-dom-web' },
+  soc_gov: { id: 'soc_gov', label: 'SOC & GOVERNANCE', short: 'SOC & GOV', cls: 'is-dom-soc' }
+};
+
 const CYBER_SIDE_QUESTS_PILOT = {
   side_cafe_extension_lens: {
     id: 'side_cafe_extension_lens',
     category: 'cyber_case',
+    cyberDomain: 'web_ai',
+    cyberDomainLabel: 'WEB & AI SECURITY',
     engine: 'inspector_card',
     flagKey: 'clearedSideExtensionLens',
     starKey: 'side_cafe_extension_lens',
@@ -156,6 +166,8 @@ const CYBER_SIDE_QUESTS_PILOT = {
   side_harbor_fido2_check: {
     id: 'side_harbor_fido2_check',
     category: 'cyber_case',
+    cyberDomain: 'iam',
+    cyberDomainLabel: 'IDENTITY & ACCESS',
     engine: 'inspector_card',
     flagKey: 'clearedSideFido2Check',
     starKey: 'side_harbor_fido2_check',

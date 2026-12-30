@@ -691,6 +691,29 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         ]
       };
     }
+    if (flags.startedErrandAuthBurst && !flags.checkedAuthBadgeLog && !flags.clearedSideAuthBurst) {
+      return {
+        setFlag: 'checkedAuthBadgeLog',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_auth_burst',
+          title: 'Run Brute-Force Whack (#11)',
+          desc: 'Bring the flagged bot IPs back to the Cadet PC in Orientation Hall 1F.',
+          destMap: 'orientation_hall',
+          destTarget: 'cadet_pc'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[ORIENTATION OSINT BOARD] Pinned security memo lists two flagged external ranges (203.0.113.88 & 198.51.100.44) hammering campus SSH and portal login forms!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the bot IP list! Back to the Cadet PC to run the Live Brute-Force Whack (#11).'
+          }
+        ]
+      };
+    }
     return {
       setFlag: 'inspectedOsintBoard',
       pages: [
@@ -996,6 +1019,29 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'arcade_leaderboard') {
+    if (flags.startedErrandVendingGlitch && !flags.checkedArcadeVoucherLog && !flags.clearedSideVendingGlitch) {
+      return {
+        setFlag: 'checkedArcadeVoucherLog',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_vending_glitch',
+          title: 'Audit Merch Display (#57)',
+          desc: 'Return to the Merch Display in Arcade Wing to freeze the voucher race payloads.',
+          destMap: 'arcade_merch_wing',
+          destTarget: 'merch_display'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[PRIZE RULES LEADERBOARD] Handwritten warning pinned below the score sheet: "FREE10 got redeemed 4 times in 5 milliseconds last night, and someone sent qty: -1 for free hoodies!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Found the exact glitch pattern! Heading back to the Merch Display to launch the Voucher Race Interceptor (#57).'
+          }
+        ]
+      };
+    }
     return {
       setFlag: 'inspectedMerchBoard',
       pages: [
@@ -1062,28 +1108,84 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'npc_dr_solis') {
     if (hasGuardrailSeal) {
+      if (flags.clearedSideDroneDualUse) {
+        return {
+          openTerminal: 'side_drone_dual_use',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'DR. SOLIS',
+              text: 'Take your time, Cadet! The Plaza Drone stays parked right here whenever you are ready.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'DR. SOLIS',
+              text: 'A.D.A. and our Plaza Drone are running safely thanks to you! Reopen the Dual-Use AI Prompt Lab (#98) anytime for Drill Mode.'
+            }
+          ]
+        };
+      }
+      if (flags.checkedDroneFlightBench) {
+        return {
+          openTerminal: 'side_drone_dual_use',
+          clearNavId: 'side_side_drone_dual_use',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'DR. SOLIS',
+              text: 'No rush! Bring those flight-bench prompt logs back whenever you want to audit them.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'DR. SOLIS',
+              text: 'You grabbed the flight-bench prompt deck from AI Studio 2F! Ready to evaluate those 4 Dual-Use AI prompts (#98)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandDroneDualUse) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_drone_dual_use',
+            title: 'Inspect Drone Flight Bench',
+            desc: 'Head inside AI Studio 2F and inspect the Drone Flight Bench for Dr. Solis.',
+            destMap: 'ai_studio_2f',
+            destTarget: 'ai_2f_drone_bench'
+          },
+          pages: [
+            {
+              speaker: 'DR. SOLIS',
+              text: 'Head up to AI Studio 2F and check the Drone Flight Bench for the prompt test sheet, then bring it right back here!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_drone_dual_use',
-        choices: flags.clearedSideDroneDualUse ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandDroneDualUse',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_drone_dual_use',
+          title: 'Inspect Drone Flight Bench',
+          desc: 'Head inside AI Studio 2F and inspect the Drone Flight Bench for Dr. Solis.',
+          destMap: 'ai_studio_2f',
+          destTarget: 'ai_2f_drone_bench'
+        },
         declineReply: [
           {
             speaker: 'DR. SOLIS',
             text: 'Take your time, Cadet! The Plaza Drone stays parked right here whenever you are ready.'
           }
         ],
-        pages: flags.clearedSideDroneDualUse
-          ? [
-              {
-                speaker: 'DR. SOLIS',
-                text: 'A.D.A. and our Plaza Drone are running safely thanks to you! Reopen the Dual-Use AI Prompt Lab (#98) anytime for Drill Mode.'
-              }
-            ]
-          : [
-              {
-                speaker: 'DR. SOLIS',
-                text: 'A.D.A. is running smoother than ever! Ready for a quick bonus round evaluating Dual-Use AI prompts (#98) with our South Plaza Drone?'
-              }
-            ]
+        pages: [
+          {
+            speaker: 'DR. SOLIS',
+            text: 'A.D.A. is running smoother than ever! Could you run upstairs to AI Studio 2F, grab the prompt test sheet from the Drone Flight Bench, and audit it with me (#98)?'
+          }
+        ]
       };
     }
     return {
@@ -1485,28 +1587,84 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
         earnedSeals.length > 0
     );
     if (bootcampReady) {
+      if (flags.clearedSideIamTriage) {
+        return {
+          openTerminal: 'side_iam_triage',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SAKI',
+              text: 'No problem! I will be right here in Academic 2F whenever you feel like practicing IAM triage.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SAKI',
+              text: 'Password vs. MFA vs. RBAC mastered! Want to replay the IAM Role-Access & Failure Matrix (#112) anytime?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedIamTicketDesk) {
+        return {
+          openTerminal: 'side_iam_triage',
+          clearNavId: 'side_side_iam_triage',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SAKI',
+              text: 'No worries! Come right back with the ticket stack whenever you want to solve the matrix.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SAKI',
+              text: 'Awesome, you found the 2F ticket printout! Ready to solve the IAM Role-Access & Failure Matrix (#112)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandIamTriage) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_iam_triage',
+            title: 'Grab IAM Ticket Printout',
+            desc: 'Inspect the 2F Study Desk in Academic Hall 2F to grab Saki\'s failed-login ticket printout.',
+            destMap: 'academic_2f',
+            destTarget: 'study_desk_2f'
+          },
+          pages: [
+            {
+              speaker: 'SAKI',
+              text: 'Check the Study Desk right over on the right side of Academic 2F to pick up the 3 failed login tickets, then bring them back to me!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_iam_triage',
-        choices: flags.clearedSideIamTriage ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandIamTriage',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_iam_triage',
+          title: 'Grab IAM Ticket Printout',
+          desc: 'Inspect the 2F Study Desk in Academic Hall 2F to grab Saki\'s failed-login ticket printout.',
+          destMap: 'academic_2f',
+          destTarget: 'study_desk_2f'
+        },
         declineReply: [
           {
             speaker: 'SAKI',
             text: 'No problem! I will be right here in Academic 2F whenever you feel like practicing IAM triage.'
           }
         ],
-        pages: flags.clearedSideIamTriage
-          ? [
-              {
-                speaker: 'SAKI',
-                text: 'Password vs. MFA vs. RBAC mastered! Want to replay the IAM Failure Triage desk (#112) anytime?'
-              }
-            ]
-          : [
-              {
-                speaker: 'SAKI',
-                text: 'Awesome job clearing Act 1, {PLAYER}! Want extra IAM practice separating Password, MFA/OTP, and RBAC 403 failures (#112)?'
-              }
-            ]
+        pages: [
+          {
+            speaker: 'SAKI',
+            text: 'Awesome job clearing Act 1, {PLAYER}! Helpdesk left a stack of RBAC and failed-login tickets on the 2F Study Desk. Grab them and let us sort them on my Matrix (#112)?'
+          }
+        ]
       };
     }
     return {
@@ -1536,6 +1694,29 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'study_desk_2f') {
+    if (flags.startedErrandIamTriage && !flags.checkedIamTicketDesk && !flags.clearedSideIamTriage) {
+      return {
+        setFlag: 'checkedIamTicketDesk',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_iam_triage',
+          title: 'Return Tickets to Saki',
+          desc: 'Bring the RBAC and failed-login ticket printout back to Saki in Academic Hall 2F.',
+          destMap: 'academic_2f',
+          destTarget: 'npc_saki'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[2F STUDY DESK] You pick up Helpdesk Tickets #201 (403 on /admin), #202 (expired OTP), and #203 (hash mismatch) plus the campus role sheet!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the printout! Time to bring these back to Saki and solve the IAM Role-Access & Failure Matrix (#112).'
+          }
+        ]
+      };
+    }
     return {
       openTerminal: 'cyber101_access',
       pages: [
@@ -2000,6 +2181,40 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
     };
   }
 
+  if (targetName === 'ai_2f_drone_bench') {
+    if (flags.startedErrandDroneDualUse && !flags.checkedDroneFlightBench && !flags.clearedSideDroneDualUse) {
+      return {
+        setFlag: 'checkedDroneFlightBench',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_drone_dual_use',
+          title: 'Return Logs to Dr. Solis',
+          desc: 'Bring the dual-use prompt test sheet back to Dr. Solis in South Campus Plaza.',
+          destMap: 'south_campus',
+          destTarget: 'npc_dr_solis'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[DRONE FLIGHT BENCH] You collect the 4 logged drone AI prompt cards: two defensive study requests, one secret-key leak, and one fake SMS lure!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the prompt deck! Let us head downstairs to South Campus Plaza and review them with Dr. Solis.'
+          }
+        ]
+      };
+    }
+    return {
+      pages: [
+        {
+          speaker: 'SYSTEM',
+          text: '[DRONE FLIGHT BENCH] Compact campus survey drone charging on its H-pad. Always strip API keys and student PII before sending logs to any cloud AI model.'
+        }
+      ]
+    };
+  }
+
   if (targetName === 'ai_2f_dataset_rack') {
     return {
       pages: [
@@ -2171,28 +2386,84 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   // --- DEPT 5 2F: SIGNALS OBSERVATORY ---
   if (targetName === 'npc_for_2f_mara') {
     if (hasForensicsSeal) {
+      if (flags.clearedSideCtfCryptoLab) {
+        return {
+          openTerminal: 'side_ctf_crypto_lab',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'MARA',
+              text: 'Fair enough! The 2F Signals Observatory benches are open anytime you want to decode CTF flags.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'MARA',
+              text: 'Sharp forensics sequencing, {PLAYER}! Reopen the DNS Chunk & Custody Board (#90) anytime!'
+            }
+          ]
+        };
+      }
+      if (flags.checkedForensicsSpectrum) {
+        return {
+          openTerminal: 'side_ctf_crypto_lab',
+          clearNavId: 'side_side_ctf_crypto_lab',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'MARA',
+              text: 'Take your time! Let me know when you want to reassemble those DNS chunks.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'MARA',
+              text: 'You pulled the sequence tags from the Spectrum Bench! Ready to solve the DNS Chunk & Custody Board (#90)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandCtfCrypto) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_ctf_crypto_lab',
+            title: 'Scan Spectrum Bench',
+            desc: 'Check the 2F Spectrum Bench in Forensics Tower to capture the scrambled DNS sequence tags.',
+            destMap: 'forensics_2f',
+            destTarget: 'for_2f_spectrum'
+          },
+          pages: [
+            {
+              speaker: 'MARA',
+              text: 'Check the RF Spectrum Bench across the 2F floor to pull the scrambled DNS chunk tags, then bring them back to me!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_ctf_crypto_lab',
-        choices: flags.clearedSideCtfCryptoLab ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandCtfCrypto',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_ctf_crypto_lab',
+          title: 'Scan Spectrum Bench',
+          desc: 'Check the 2F Spectrum Bench in Forensics Tower to capture the scrambled DNS sequence tags.',
+          destMap: 'forensics_2f',
+          destTarget: 'for_2f_spectrum'
+        },
         declineReply: [
           {
             speaker: 'MARA',
             text: 'Fair enough! The 2F Signals Observatory benches are open anytime you want to decode CTF flags.'
           }
         ],
-        pages: flags.clearedSideCtfCryptoLab
-          ? [
-              {
-                speaker: 'MARA',
-                text: 'Sharp CTF decoding, {PLAYER}! Reopen the Base32, XOR 0x51 & Vigenere Lab (#86/#88) anytime!'
-              }
-            ]
-          : [
-              {
-                speaker: 'MARA',
-                text: 'Congrats on the Forensics Seal! Ready for our optional 2F CTF Crypto Recipe Lab (Base32, XOR 0x51 & Vigenere)?'
-              }
-            ]
+        pages: [
+          {
+            speaker: 'MARA',
+            text: 'Congrats on the Forensics Seal! Someone sliced a flag into 4 scrambled DNS chunks on our 2F Spectrum Bench. Pull the tags there and help me reassemble them (#90)?'
+          }
+        ]
       };
     }
     return {
@@ -2762,6 +3033,34 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'soc_case_wall') {
+    if (
+      flags.inspectedSocCaseWall &&
+      flags.startedErrandSocRansom &&
+      !flags.checkedSocTabletopWall &&
+      !flags.clearedSideSocRansomware
+    ) {
+      return {
+        setFlag: 'checkedSocTabletopWall',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_soc_ransomware',
+          title: 'Return Timeline to Chloe',
+          desc: 'Bring the ransomware IR timeline back up to Chloe in SOC Command 2F.',
+          destMap: 'soc_2f',
+          destTarget: 'npc_soc_2f_chloe'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[SOC 1F CASE WALL] Pinned tabletop packet notes confirm: Isolate VLAN first, check verified air-gapped backups, never pay extortion quietly!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the exact IR checklist! Heading back up to Chloe in SOC 2F to run the Ransomware Containment Board (#62).'
+          }
+        ]
+      };
+    }
     return {
       setFlag: 'inspectedSocCaseWall',
       triggerSave: true,
@@ -2885,6 +3184,44 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   }
 
   if (targetName === 'for_2f_spectrum') {
+    if (flags.reportedAct3Firewall && !flags.clearedAct3Crypto) {
+      return {
+        openTerminal: 'act3_crypto_vault',
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[FORENSICS 2F SPECTRUM CONSOLE // PROF. VANCE CRUCIBLE NODE-03] Act 3 Trial 3: Caesar, XOR, Hybrid TLS Certificates & Digital Signatures.'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Final Trial of The Crucible! Let\'s spin the Caesar wheel, crack the XOR key, and outsmart the Wi-Fi spy with Public Padlocks!'
+          }
+        ]
+      };
+    }
+    if (flags.startedErrandCtfCrypto && !flags.checkedForensicsSpectrum && !flags.clearedSideCtfCryptoLab) {
+      return {
+        setFlag: 'checkedForensicsSpectrum',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_ctf_crypto_lab',
+          title: 'Return Chunks to Mara',
+          desc: 'Bring the captured DNS sequence tags back to Mara in Forensics Tower 2F.',
+          destMap: 'forensics_2f',
+          destTarget: 'npc_for_2f_mara'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[SPECTRUM BENCH] Captured 4 scrambled DNS subdomain labels: seq=1 through seq=4 (one ends in Base64 == padding)!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Awesome! Bringing these sequence fragments back to Mara to run the DNS Chunk & Custody Board (#90).'
+          }
+        ]
+      };
+    }
     if (flags.reportedAct3Firewall) {
       return {
         openTerminal: 'act3_crypto_vault',
@@ -2914,28 +3251,84 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'npc_soc_2f_chloe') {
     if (earnedSeals.includes('soc_seal')) {
+      if (flags.clearedSideSocRansomware) {
+        return {
+          openTerminal: 'side_soc_ransomware',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'CHLOE',
+              text: 'No rush at all! Enjoy the ceremony floor and tap me whenever you want to run the board.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'CHLOE',
+              text: 'Calmest ransomware IR lead on campus! Reopen the Ransomware Containment Board (#62) anytime for Drill Mode!'
+            }
+          ]
+        };
+      }
+      if (flags.checkedSocTabletopWall) {
+        return {
+          openTerminal: 'side_soc_ransomware',
+          clearNavId: 'side_side_soc_ransomware',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'CHLOE',
+              text: 'No worries! Come back whenever you want to run the tabletop board.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'CHLOE',
+              text: 'Nice, you checked the 1F Case Wall timeline! Ready to solve our Ransomware Containment Board (#62)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandSocRansom) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_soc_ransomware',
+            title: 'Check SOC 1F Case Wall',
+            desc: 'Go downstairs to SOC Command 1F and inspect the Case Wall timeline for Chloe.',
+            destMap: 'soc_command',
+            destTarget: 'soc_case_wall'
+          },
+          pages: [
+            {
+              speaker: 'CHLOE',
+              text: 'Head downstairs to SOC Command 1F and check the Case Wall for our updated ransomware IR checklist, then come back up!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_soc_ransomware',
-        choices: flags.clearedSideSocRansomware ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandSocRansom',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_soc_ransomware',
+          title: 'Check SOC 1F Case Wall',
+          desc: 'Go downstairs to SOC Command 1F and inspect the Case Wall timeline for Chloe.',
+          destMap: 'soc_command',
+          destTarget: 'soc_case_wall'
+        },
         declineReply: [
           {
             speaker: 'CHLOE',
             text: 'No rush at all! Enjoy the ceremony floor and tap me whenever you want to run the tabletop drill.'
           }
         ],
-        pages: flags.clearedSideSocRansomware
-          ? [
-              {
-                speaker: 'CHLOE',
-                text: 'Calmest ransomware IR lead on campus! Reopen the 60s Ransomware Containment Tabletop (#78) anytime for Drill Mode!'
-              }
-            ]
-          : [
-              {
-                speaker: 'CHLOE',
-                text: 'CONGRATULATIONS, Blue Shield Defender!! Ready to run our bonus 2F 60s Ransomware Containment Tabletop (#78)?'
-              }
-            ]
+        pages: [
+          {
+            speaker: 'CHLOE',
+            text: 'CONGRATULATIONS, Blue Shield Defender! Mind checking the 1F Case Wall for our fresh ransomware drill timeline before running my Containment Board (#62)?'
+          }
+        ]
       };
     }
     return {
@@ -2951,21 +3344,82 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
   // --- PHASE 3 ADDITIONAL INTERACTABLE SIDE QUESTS ---
   if (targetName === 'cadet_pc') {
     if (hasIdentitySeal) {
+      if (flags.clearedSideAuthBurst) {
+        return {
+          openTerminal: 'side_auth_burst',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[SECURITY DESK PC] Live Brute-Force Whack (#11) kept on standby.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[SECURITY DESK PC] Live Brute-Force Whack (#11) cleared! Reopen in Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedAuthBadgeLog) {
+        return {
+          openTerminal: 'side_auth_burst',
+          clearNavId: 'side_side_auth_burst',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[SECURITY DESK PC] Ready whenever you return to block those live login bursts.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[SECURITY DESK PC] Flagged bot IPs loaded! Launch the Live Brute-Force Whack (#11)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandAuthBurst) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_auth_burst',
+            title: 'Check Orientation Board',
+            desc: 'Inspect the OSINT Notice Board in Orientation Hall 1F for flagged bot IP ranges.',
+            destMap: 'orientation_hall',
+            destTarget: 'osint_board'
+          },
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[SECURITY DESK PC] First check the OSINT Notice Board across the lobby to pull the latest flagged bot IP ranges!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_auth_burst',
-        choices: flags.clearedSideAuthBurst ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandAuthBurst',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_auth_burst',
+          title: 'Check Orientation Board',
+          desc: 'Inspect the OSINT Notice Board in Orientation Hall 1F for flagged bot IP ranges.',
+          destMap: 'orientation_hall',
+          destTarget: 'osint_board'
+        },
         declineReply: [
           {
             speaker: 'SYSTEM',
-            text: '[SECURITY DESK PC] Auth Brute-Force Drill (#11) kept on standby.'
+            text: '[SECURITY DESK PC] Live Brute-Force Whack (#11) kept on standby.'
           }
         ],
         pages: [
           {
             speaker: 'SYSTEM',
-            text: flags.clearedSideAuthBurst
-              ? '[SECURITY DESK PC] Auth Brute-Force Drill (#11) cleared! Reopen in Drill Mode?'
-              : '[SECURITY DESK PC] Optional Auth Brute-Force vs. Normal Typo Drill (#11) available. Start now?'
+            text: '[SECURITY DESK PC] Alert! Automated login bots are probing campus. Check the OSINT Notice Board for their IP memo, then stop them here in Brute-Force Whack (#11)?'
           }
         ]
       };
@@ -2982,21 +3436,82 @@ export function getDialogueForTarget(targetName, flags = {}, fallbackText = '', 
 
   if (targetName === 'merch_display') {
     if (hasWebSeal) {
+      if (flags.clearedSideVendingGlitch) {
+        return {
+          openTerminal: 'side_vending_glitch',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[MERCH DISPLAY] Voucher Race Interceptor (#57) paused until you are ready.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[MERCH DISPLAY] Voucher Race Interceptor (#57) cleared! Reopen in Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedArcadeVoucherLog) {
+        return {
+          openTerminal: 'side_vending_glitch',
+          clearNavId: 'side_side_vending_glitch',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[MERCH DISPLAY] Come right back when you are ready to freeze those race payloads.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[MERCH DISPLAY] Glitch report loaded! Launch the Voucher Race Interceptor (#57)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandVendingGlitch) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_vending_glitch',
+            title: 'Check Prize Leaderboard',
+            desc: 'Inspect the Prize Rules Leaderboard in Arcade Wing for the duplicate voucher note.',
+            destMap: 'arcade_merch_wing',
+            destTarget: 'arcade_leaderboard'
+          },
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[MERCH DISPLAY] Check the Prize Rules Leaderboard wall first to log the exact duplicate coupon glitch!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_vending_glitch',
-        choices: flags.clearedSideVendingGlitch ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandVendingGlitch',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_vending_glitch',
+          title: 'Check Prize Leaderboard',
+          desc: 'Inspect the Prize Rules Leaderboard in Arcade Wing for the duplicate voucher note.',
+          destMap: 'arcade_merch_wing',
+          destTarget: 'arcade_leaderboard'
+        },
         declineReply: [
           {
             speaker: 'SYSTEM',
-            text: '[MERCH DISPLAY] Business Logic Glitch Lab (#99) paused until you are ready.'
+            text: '[MERCH DISPLAY] Voucher Race Interceptor (#57) paused until you are ready.'
           }
         ],
         pages: [
           {
             speaker: 'SYSTEM',
-            text: flags.clearedSideVendingGlitch
-              ? '[MERCH DISPLAY] Business Logic Glitch Lab (#99) cleared! Reopen in Drill Mode?'
-              : '[MERCH DISPLAY] Bonus case detected! Patch -1 qty, $0.01 client prices, and duplicate vouchers (#99). Start now?'
+            text: '[MERCH DISPLAY] Bonus case detected! Someone left a glitch report by the Prize Rules Leaderboard. Inspect it first, then intercept live voucher races here (#57)?'
           }
         ]
       };

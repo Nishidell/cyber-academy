@@ -6,7 +6,7 @@ import { resolveMainQuestDestination } from '../systems/QuestNavigator.js';
 import { GYM_TRACK_ORDER, GYM_TRACKS } from '../data/drills/gymTracks.js';
 import { ALL_SQL_QUESTS, LIBRARY_SQL_QUESTS, WORLD_SQL_SIDE_QUESTS } from '../data/chapters/sqlHelperQuests.js';
 import { countHarborStamps } from '../data/chapters/harborSideQuests.js';
-import { CYBER_SIDE_QUESTS, CYBER_SIDE_QUEST_ORDER } from '../data/chapters/cyberSideQuests.js';
+import { CYBER_SIDE_QUESTS, CYBER_SIDE_QUEST_ORDER, CYBER_DOMAINS } from '../data/chapters/cyberSideQuests.js';
 
 const UI_DIR = 'assets/ui_folder/rpg_ui';
 
@@ -542,6 +542,60 @@ const QUEST_BOOK_CSS = `
   background: #b45309;
   border: 1px solid #78350f;
 }
+.qb-cat-tag.is-dom-iam {
+  color: #e0f2fe;
+  background: #0369a1;
+  border: 1px solid #0c4a6e;
+}
+.qb-cat-tag.is-dom-forensics {
+  color: #f3e8ff;
+  background: #6d28d9;
+  border: 1px solid #4c1d95;
+}
+.qb-cat-tag.is-dom-network {
+  color: #d1fae5;
+  background: #047857;
+  border: 1px solid #064e3b;
+}
+.qb-cat-tag.is-dom-web {
+  color: #ffedd5;
+  background: #c2410c;
+  border: 1px solid #7c2d12;
+}
+.qb-cat-tag.is-dom-soc {
+  color: #ffe4e6;
+  background: #be123c;
+  border: 1px solid #881337;
+}
+.qb-subcat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 4px 6px;
+  background: rgba(92, 51, 23, 0.08);
+  border: 1px solid rgba(140, 90, 50, 0.45);
+  border-radius: 6px;
+}
+.qb-subcat-pill {
+  font-family: var(--font-pixel-head);
+  font-size: 7.5px;
+  font-weight: 700;
+  color: #4a2810;
+  background: #f5e6cc;
+  border: 1px solid #8c5a32;
+  border-radius: 99px;
+  padding: 2px 7px;
+  cursor: pointer;
+}
+.qb-subcat-pill:hover {
+  filter: brightness(1.04);
+}
+.qb-subcat-pill.is-active {
+  color: #f0f9ff;
+  background: #0f4c5c;
+  border-color: #082f49;
+}
 @media (max-height: 540px) {
   .qb-backdrop { padding: 4px 6px; }
   .qb-tome {
@@ -583,6 +637,7 @@ class QuestBookOverlay {
     this.initialized = false;
     this.activeTab = 'main'; // 'main' | 'side' | 'completed'
     this.sideCategoryFilter = 'all'; // 'all' | 'cyber_case' | 'sql_lab' | 'coastal_fun'
+    this.cyberDomainFilter = 'all'; // 'all' | 'iam' | 'forensics' | 'network' | 'web_ai' | 'soc_gov'
     this.getState = null;
     this.onNavigate = null;
     this.onStopNavigate = null;
@@ -661,7 +716,18 @@ class QuestBookOverlay {
       if (catBtn) {
         e.stopPropagation();
         soundManager.playSfx('tap');
-        this.sideCategoryFilter = catBtn.dataset.cat || 'all';
+        const nextCat = catBtn.dataset.cat || 'all';
+        this.sideCategoryFilter = nextCat;
+        if (nextCat !== 'cyber_case') this.cyberDomainFilter = 'all';
+        this.bodyEl.scrollTop = 0;
+        this.render();
+        return;
+      }
+      const domBtn = e.target.closest?.('.js-qb-dom');
+      if (domBtn) {
+        e.stopPropagation();
+        soundManager.playSfx('tap');
+        this.cyberDomainFilter = domBtn.dataset.dom || 'all';
         this.bodyEl.scrollTop = 0;
         this.render();
         return;
@@ -981,11 +1047,142 @@ class QuestBookOverlay {
             destTarget = 'harbor_beach_bar';
           }
         }
+      } else {
+        const ERRAND_TRACKERS = {
+          side_iam_triage: {
+            started: 'startedErrandIamTriage',
+            checked: 'checkedIamTicketDesk',
+            clueMap: 'academic_2f',
+            clueTarget: 'study_desk_2f',
+            clueDesc: "Grab Saki's failed-login ticket printout from the Study Desk on Academic Hall 2F.",
+            readyDesc: "Ticket printout grabbed! Return to Saki in Academic Hall 2F to solve the IAM Matrix (#112)."
+          },
+          side_auth_burst: {
+            started: 'startedErrandAuthBurst',
+            checked: 'checkedAuthBadgeLog',
+            clueMap: 'orientation_hall',
+            clueTarget: 'osint_board',
+            clueDesc: 'Inspect the OSINT Notice Board in Orientation Hall 1F for flagged bot IP ranges.',
+            readyDesc: 'Bot IPs loaded! Return to the Cadet PC in Orientation Hall 1F to run Brute-Force Whack (#11).'
+          },
+          side_drone_dual_use: {
+            started: 'startedErrandDroneDualUse',
+            checked: 'checkedDroneFlightBench',
+            clueMap: 'ai_studio_2f',
+            clueTarget: 'ai_2f_drone_bench',
+            clueDesc: 'Head into AI Studio 2F and inspect the Drone Flight Bench for Dr. Solis.',
+            readyDesc: 'Prompt deck collected! Return to Dr. Solis in South Campus Plaza (#98).'
+          },
+          side_vending_glitch: {
+            started: 'startedErrandVendingGlitch',
+            checked: 'checkedArcadeVoucherLog',
+            clueMap: 'arcade_merch_wing',
+            clueTarget: 'arcade_leaderboard',
+            clueDesc: 'Inspect the Prize Rules Leaderboard in Arcade Wing for the duplicate voucher note.',
+            readyDesc: 'Glitch note logged! Return to the Merch Display in Arcade Wing (#57).'
+          },
+          side_ctf_crypto_lab: {
+            started: 'startedErrandCtfCrypto',
+            checked: 'checkedForensicsSpectrum',
+            clueMap: 'forensics_2f',
+            clueTarget: 'for_2f_spectrum',
+            clueDesc: 'Scan the 2F Spectrum Bench in Forensics Tower to capture DNS sequence tags.',
+            readyDesc: 'Sequence tags captured! Return to Mara in Forensics Tower 2F (#90).'
+          },
+          side_soc_ransomware: {
+            started: 'startedErrandSocRansom',
+            checked: 'checkedSocTabletopWall',
+            clueMap: 'soc_command',
+            clueTarget: 'soc_case_wall',
+            clueDesc: 'Go downstairs to SOC Command 1F and inspect the Case Wall timeline for Chloe.',
+            readyDesc: 'IR timeline checked! Return to Chloe in SOC Command 2F (#62).'
+          },
+          side_precinct_antifraud: {
+            started: 'startedErrandPrecinctFraud',
+            checked: 'checkedHarborFraudBooth',
+            clueMap: 'harbor_side',
+            clueTarget: 'harbor_phone_booth',
+            clueDesc: 'Inspect Coastal Payphone #44 outside on Harbor Side for the fake fine sticker.',
+            readyDesc: 'Scam flyer logged! Return to the Evidence Locker in Harbor Police Precinct (#115).'
+          },
+          side_pier_fiber_meter: {
+            started: 'startedErrandPierFiber',
+            checked: 'checkedHarborCableSpec',
+            clueMap: 'harbor_side',
+            clueTarget: 'harbor_notice_board',
+            clueDesc: 'Read the optical baseline spec on the Harbor Side Community Notice Board.',
+            readyDesc: 'Baseline spec logged! Return to the West Freight Pier Relay Cache (#104).'
+          },
+          side_archives_token_hash: {
+            started: 'startedErrandArchivesHash',
+            checked: 'checkedArchivesKeyIndex',
+            clueMap: 'west_archives',
+            clueTarget: 'archives_stacks',
+            clueDesc: 'Check the 1F Archives Stacks for the legacy reset-token index slip.',
+            readyDesc: 'Token index found! Return to the 2F Rare Cyber Stacks (#89).'
+          },
+          side_annex_nat_pat: {
+            started: 'startedErrandAnnexNat',
+            checked: 'checkedAnnexNatBoard',
+            clueMap: 'west_annex',
+            clueTarget: 'annex_rules_board',
+            clueDesc: 'Inspect the Annex Rules Board subnet diagram for TA Marcus.',
+            readyDesc: 'Subnet notes ready! Return to TA Marcus in West Street Defense Annex (#101).'
+          },
+          side_annex_ipsec: {
+            started: 'startedErrandAnnexIpsec',
+            checked: 'checkedAnnexIpsecNote',
+            clueMap: 'west_annex',
+            clueTarget: 'annex_coffee_station',
+            clueDesc: 'Grab the misplaced CVE patch memo at the Annex Coffee Station.',
+            readyDesc: 'CVE memo grabbed! Return to the Annex Crucible Terminal (#21/#103).'
+          },
+          side_expo_cloud_resp: {
+            started: 'startedErrandExpoCloud',
+            checked: 'checkedExpoCloudBoard',
+            clueMap: 'west_gymnasium',
+            clueTarget: 'gym_expo_board',
+            clueDesc: 'Check the Gym Expo Board diagram for the Cloud Shared Responsibility split.',
+            readyDesc: 'Cloud chart noted! Return to Devon in the Cyber Expo Hall (#118).'
+          },
+          side_expo_ethics_law: {
+            started: 'startedErrandExpoEthics',
+            checked: 'checkedExpoEthicsPodium',
+            clueMap: 'west_gymnasium',
+            clueTarget: 'expo_checkin_podium',
+            clueDesc: "Grab Mina's consent binder from the Expo Check-In Podium.",
+            readyDesc: 'Binder collected! Return to Mina in the Cyber Expo Hall (#117).'
+          },
+          side_expo_deterrence: {
+            started: 'startedErrandExpoDeterrence',
+            checked: 'checkedExpoBlindSpot',
+            clueMap: 'west_gymnasium',
+            clueTarget: 'expo_vending',
+            clueDesc: 'Inspect the unmonitored Expo Vending corner note for Toby.',
+            readyDesc: 'Corner note logged! Return to Toby in the Cyber Expo Hall (#113).'
+          }
+        };
+        const tr = ERRAND_TRACKERS[id];
+        if (tr && !done && unlocked) {
+          if (flags[tr.checked]) {
+            statusLabel = 'READY TO SOLVE';
+            desc = tr.readyDesc;
+            destMap = q.destMap;
+            destTarget = q.destTarget;
+          } else if (flags[tr.started]) {
+            statusLabel = 'IN PROGRESS';
+            desc = tr.clueDesc;
+            destMap = tr.clueMap;
+            destTarget = tr.clueTarget;
+          }
+        }
       }
 
       sideQuests.push({
         navId: `side_${id}`,
         category: q.category || 'cyber_case',
+        cyberDomain: q.cyberDomain || '',
+        cyberDomainLabel: q.cyberDomainLabel || '',
         group: 'CYBERSECURITY SIDE CASES & ERRANDS',
         title: q.shortTitle,
         loc: `${q.locationLabel} | ${q.prereqLabel}`,
@@ -1082,6 +1279,8 @@ class QuestBookOverlay {
     sideQuests.push({
       navId: 'side_harbor_lighthouse',
       category: 'cyber_case',
+      cyberDomain: 'forensics',
+      cyberDomainLabel: 'CRYPTO & FORENSICS',
       group: 'HARBOR SIDE COASTAL QUESTS',
       title: 'Harbor Point Lighthouse Signal Decoder',
       loc: 'Harbor Side -> South-East Grassy Headland',
@@ -1282,9 +1481,12 @@ class QuestBookOverlay {
   }
 
   renderQuestCard(item, activeNav = null) {
+    const domMeta = item.cyberDomain ? CYBER_DOMAINS[item.cyberDomain] : null;
     const catMeta =
       item.category === 'cyber_case'
-        ? { cls: 'is-cyber', label: 'CYBER CASE' }
+        ? domMeta
+          ? { cls: domMeta.cls, label: item.cyberDomainLabel || domMeta.label }
+          : { cls: 'is-cyber', label: 'CYBER CASE' }
         : item.category === 'sql_lab'
           ? { cls: 'is-sql', label: 'SQL LAB' }
           : item.category === 'coastal_fun'
@@ -1514,15 +1716,36 @@ class QuestBookOverlay {
         </div>
       `;
 
+      const cyberRemaining = remainingSide.filter((q) => q.category === 'cyber_case');
+      const domBarHtml =
+        this.sideCategoryFilter === 'cyber_case' && cyberRemaining.length
+          ? `<div class="qb-subcat-bar">
+              <button type="button" class="qb-subcat-pill js-qb-dom ${
+                this.cyberDomainFilter === 'all' ? 'is-active' : ''
+              }" data-dom="all">ALL DOMAINS (${cyberRemaining.length})</button>
+              ${Object.values(CYBER_DOMAINS)
+                .map((d) => {
+                  const cnt = cyberRemaining.filter((q) => q.cyberDomain === d.id).length;
+                  return `<button type="button" class="qb-subcat-pill js-qb-dom ${
+                    this.cyberDomainFilter === d.id ? 'is-active' : ''
+                  }" data-dom="${d.id}">${d.short} (${cnt})</button>`;
+                })
+                .join('')}
+            </div>`
+          : '';
+
       const filteredSide =
         this.sideCategoryFilter === 'all'
           ? remainingSide
-          : remainingSide.filter((q) => q.category === this.sideCategoryFilter);
+          : this.sideCategoryFilter === 'cyber_case' && this.cyberDomainFilter !== 'all'
+            ? cyberRemaining.filter((q) => q.cyberDomain === this.cyberDomainFilter)
+            : remainingSide.filter((q) => q.category === this.sideCategoryFilter);
       const availableSide = filteredSide.filter((q) => q.available);
       const lockedSide = filteredSide.filter((q) => !q.available);
 
       this.bodyEl.innerHTML = `
         ${catBarHtml}
+        ${domBarHtml}
         ${
           !filteredSide.length
             ? `<div class="qb-empty">All quests in this category are completed! Check the COMPLETED tab.</div>`

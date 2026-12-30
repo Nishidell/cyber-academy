@@ -8,6 +8,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_dorm_atbash: {
     id: 'side_dorm_atbash',
     category: 'cyber_case',
+    cyberDomain: 'forensics',
+    cyberDomainLabel: 'CRYPTO & FORENSICS',
     engine: 'cipher_lab',
     flagKey: 'clearedSideDormAtbash',
     starKey: 'side_dorm_atbash',
@@ -89,194 +91,216 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_iam_triage: {
     id: 'side_iam_triage',
     category: 'cyber_case',
-    engine: 'inspector_card',
+    cyberDomain: 'iam',
+    cyberDomainLabel: 'IDENTITY & ACCESS',
+    engine: 'board_logic',
     flagKey: 'clearedSideIamTriage',
     starKey: 'side_iam_triage',
     prereqType: 'bootcamp',
     prereqLabel: 'Unlocks after Act 1 (Cyber 101)',
-    shortTitle: 'Academic 2F: IAM Failure Triage (#112)',
-    subtitle: 'Diagnose whether 4 failed campus logins broke at Password, MFA/OTP, or Role (RBAC).',
-    locationLabel: 'Academic Hall 2F (Saki)',
+    shortTitle: 'Academic 2F: IAM Access & Failure Matrix (#112)',
+    subtitle: 'Errand: Pull the ticket printout from the 2F Study Desk, then solve Saki\'s RBAC & login-stage matrix.',
+    locationLabel: 'Academic Hall 2F (Saki -> Study Desk -> Saki)',
     destMap: 'academic_2f',
     destTarget: 'npc_saki',
-    terminalTitle: 'IAMLab // Password + OTP + Role Triage (#112)',
+    terminalTitle: 'IAMLab // Role-Access & Failure Matrix (#112)',
     terminalChin: 'ACADEMIC HALL 2F // CYBER CASE #112',
-    stageLabel: 'STAGE 1 / 1: IAM LOGIN STAGE TRIAGE (#112)',
-    tourKey: 'side_inspector_card',
+    stageLabel: 'STAGE 1 / 1: IAM RBAC & FAILURE MATRIX (#112)',
+    tourKey: 'side_board_logic',
     hintKey: 'side_iam_triage',
-    hintText: 'CONCEPT HINT (1♥): Wrong password = AUTHN (PWD) | Bad/expired 6-digit code = MFA (OTP) | Valid login but denied page = AUTHZ (RBAC)!',
-    visualKind: 'generic',
+    hintText: 'CONCEPT HINT (1♥): Least Privilege gives Read to Cadets, Grade to TAs, and Root only to SysAdmin! Hash mismatch = Password, Expired OTP = MFA, 403 after login = RBAC.',
     themeAccent: '#38bdf8',
-    verdicts: [
-      { id: 'pwd', label: 'PASSWORD FAIL', cls: 'is-danger' },
-      { id: 'mfa', label: 'MFA / OTP FAIL', cls: 'is-nav' },
-      { id: 'rbac', label: 'ROLE (AUTHZ) FAIL', cls: 'is-safe' }
-    ],
-    cards: [
+    rounds: [
       {
-        id: 'iam_c1',
-        badge: 'TICKET #201 // LOGIN LOG',
-        title: 'User Verified, Admin Page 403',
-        subtitle: 'Student logged in cleanly via password + MFA',
-        visualTitle: 'HTTP 403 FORBIDDEN',
-        visualStatus: 'AUTHZ CHECK',
-        visualRows: [['USER', 'mika.sato'], ['MFA', 'Verified OK'], ['ROLE', 'STUDENT (no admin)']],
-        summary: 'Password and MFA both passed, then the server returned 403 Forbidden on /admin/users.',
-        answer: 'rbac',
-        okMsg: 'Spot on! Authentication succeeded, so this is Authorization / RBAC denying an admin route.',
-        wrongHint: 'Both password and MFA passed! A 403 Forbidden after valid login means Role / Authorization (RBAC).'
+        id: 'iam_rbac_matrix',
+        mode: 'matrix',
+        badge: 'BOARD 1 / 2 // LEAST PRIVILEGE RBAC',
+        title: 'Assign Minimum Role Permissions',
+        prompt: 'Assign each campus account the exact Least-Privilege permission it needs.',
+        clues: [
+          'Clue 1: Cadets only view their own scores and never change grades or configs.',
+          'Clue 2: Lab TAs grade assignments for their section, with zero system root access.',
+          'Clue 3: Only the SysAdmin manages critical server configs.'
+        ],
+        cols: [
+          { id: 'read', label: 'READ GRADES' },
+          { id: 'grade', label: 'GRADE LAB' },
+          { id: 'root', label: 'ROOT CONFIG' }
+        ],
+        rows: [
+          { id: 'cadet', label: 'Cadet', sub: 'Student Account', answer: 'read' },
+          { id: 'ta', label: 'Lab TA', sub: 'Teaching Assistant', answer: 'grade' },
+          { id: 'admin', label: 'SysAdmin', sub: 'Director Role', answer: 'root' }
+        ],
+        okMsg: 'RBAC matrix verified! Every role receives only the minimum access it needs.',
+        wrongHint: 'Match Cadet -> Read Grades, Lab TA -> Grade Lab, and SysAdmin -> Root Config.'
       },
       {
-        id: 'iam_c2',
-        badge: 'TICKET #202 // LOGIN LOG',
-        title: 'Expired 6-Digit Authenticator Code',
-        subtitle: 'Correct password entered, step 2 rejected',
-        visualTitle: 'OTP EXPIRED',
-        visualStatus: 'MFA STEP',
-        visualRows: [['PWD', 'Matched OK'], ['OTP', '481920 (expired)'], ['RESULT', 'DENIED']],
-        summary: 'The student typed the right passphrase, but waited 45 seconds before entering the rotating 6-digit code.',
-        answer: 'mfa',
-        okMsg: 'Correct! Step 2 (MFA/OTP) failed because the time-based code expired.',
-        wrongHint: 'Password already matched OK; the failure happened at the rotating 6-digit OTP step (MFA).'
-      },
-      {
-        id: 'iam_c3',
-        badge: 'TICKET #203 // LOGIN LOG',
-        title: 'Caps Lock Wrong Passphrase',
-        subtitle: 'Rejected before MFA prompt appeared',
-        visualTitle: 'INVALID CREDENTIALS',
-        visualStatus: 'PWD STEP',
-        visualRows: [['USER', 'kai.chen'], ['HASH', 'Mismatch'], ['MFA', 'Not reached']],
-        summary: 'The password hash did not match stored records, so login stopped before asking for 2FA.',
-        answer: 'pwd',
-        okMsg: 'Right! A hash mismatch before MFA means the failure occurred at the password check.',
-        wrongHint: 'Login stopped before MFA was even prompted because the password hash mismatched!'
-      },
-      {
-        id: 'iam_c4',
-        badge: 'TICKET #204 // LOGIN LOG',
-        title: 'Guest Account Editing Lab Grades',
-        subtitle: 'Valid visitor badge blocked by policy',
-        visualTitle: 'PERMISSION DENIED',
-        visualStatus: 'RBAC STEP',
-        visualRows: [['USER', 'visitor_04'], ['MFA', 'Verified OK'], ['ACTION', 'WRITE /grades']],
-        summary: 'The visitor signed in successfully with a temporary pass, yet RBAC blocked editing the gradebook.',
-        answer: 'rbac',
-        okMsg: 'Correct! Least Privilege / RBAC working as intended by blocking write access for guests.',
-        wrongHint: 'The visitor signed in with valid credentials + MFA; RBAC (Authorization) blocked the unauthorized write.'
+        id: 'iam_fail_matrix',
+        mode: 'matrix',
+        badge: 'BOARD 2 / 2 // LOGIN STAGE TRIAGE',
+        title: 'Classify 3 Failed Sign-In Tickets',
+        prompt: 'Map each helpdesk ticket to the exact authentication or authorization gate that failed.',
+        clues: [
+          'Clue 1: Hash mismatch before MFA prompt means Factor 1 (Password) failed.',
+          'Clue 2: Password matched OK, then rotating 6-digit code expired = MFA/OTP fail.',
+          'Clue 3: Valid password + MFA followed by HTTP 403 = Role (RBAC) fail.'
+        ],
+        cols: [
+          { id: 'pwd', label: 'PASSWORD FAIL' },
+          { id: 'mfa', label: 'MFA / OTP FAIL' },
+          { id: 'rbac', label: 'ROLE (RBAC) FAIL' }
+        ],
+        rows: [
+          { id: 't201', label: 'Ticket #201', sub: 'Login OK, /admin 403', answer: 'rbac' },
+          { id: 't202', label: 'Ticket #202', sub: 'OTP 481920 expired', answer: 'mfa' },
+          { id: 't203', label: 'Ticket #203', sub: 'Hash mismatch pre-MFA', answer: 'pwd' }
+        ],
+        okMsg: 'All 3 tickets triaged cleanly! You separated AuthN, MFA, and AuthZ/RBAC failures.',
+        wrongHint: 'Check where login stopped: #201 got 403 after login (RBAC), #202 expired OTP (MFA), #203 failed hash check (Password).'
       }
     ],
-    victoryMsg: 'All 4 IAM failures triaged cleanly! You separated Password, MFA, and RBAC errors and unlocked the IAM Triage Field Guide Card.',
+    victoryMsg: 'Both IAM boards solved cleanly! You mastered Least-Privilege RBAC assignment and login-stage triage for Saki.',
     guideCard: {
       id: 'card_side_iam_triage',
-      title: 'Side Case: IAM Login Stage Triage (#112)',
+      title: 'Side Case: IAM Role-Access & Failure Matrix (#112)',
       bullets: [
+        'Least Privilege (RBAC): Grant each role (Cadet, TA, SysAdmin) only the permissions required for its job.',
         'Password Check (Factor 1): Hash mismatch stops login before MFA is even triggered.',
         'MFA / OTP Check (Factor 2): Expired or wrong 6-digit codes block login even after a right password.',
-        'RBAC / Authorization: HTTP 403 after valid login means the user lacks role permissions.',
-        'Troubleshooting Rule: Read which stage failed first before resetting someone\'s entire account!'
+        'Authorization (HTTP 403): Valid login blocked from an admin route means RBAC worked as intended.'
       ]
     },
-    journalEntry: 'Academic 2F Cyber Case Clear! Completed Saki\'s IAM Failure Triage (#112) and unlocked the Field Guide Card.'
+    journalEntry: 'Academic 2F Cyber Case Clear! Solved Saki\'s IAM Role-Access & Failure Matrix (#112).'
   },
 
   side_auth_burst: {
     id: 'side_auth_burst',
     category: 'cyber_case',
-    engine: 'inspector_card',
+    cyberDomain: 'iam',
+    cyberDomainLabel: 'IDENTITY & ACCESS',
+    engine: 'rhythm_tap',
     flagKey: 'clearedSideAuthBurst',
     starKey: 'side_auth_burst',
     prereqType: 'seal',
     prereqValue: 'identity_seal',
     prereqLabel: 'Unlocks after Dept 1 (Identity Seal)',
-    shortTitle: 'Orientation: Auth Brute-Force Drill (#11)',
-    subtitle: 'Tell normal student login typos apart from automated SSH/portal brute-force bursts.',
-    locationLabel: 'Orientation Hall 1F (Cadet PC)',
+    shortTitle: 'Orientation: Live Brute-Force Whack (#11)',
+    subtitle: 'Errand: Check the Orientation OSINT Board for flagged bot IPs, then intercept live login bursts on the Cadet PC.',
+    locationLabel: 'Orientation Hall 1F (Cadet PC -> Board -> PC)',
     destMap: 'orientation_hall',
     destTarget: 'cadet_pc',
-    terminalTitle: 'AuthMonitor // Login Burst Triage (#11)',
+    terminalTitle: 'AuthMonitor // Live Burst Whack (#11)',
     terminalChin: 'ORIENTATION HALL 1F // CYBER CASE #11',
-    stageLabel: 'STAGE 1 / 1: BRUTE-FORCE VS. TYPO (#11)',
-    tourKey: 'side_inspector_card',
+    stageLabel: 'STAGE 1 / 1: LIVE BRUTE-FORCE WHACK (#11)',
+    tourKey: 'side_rhythm_tap',
     hintKey: 'side_auth_burst',
-    hintText: 'CONCEPT HINT (1♥): 1-2 typos followed by success = normal human. Rapid bursts across many usernames (admin, root, test) from one IP = brute-force attack!',
-    visualKind: 'generic',
+    hintText: 'CONCEPT HINT (1♥): Allow 1-2 human typos from known campus IPs. Block + Rate-Limit rapid bursts (90/min, default accounts, Python bots)!',
+    laneLabel: 'ORIENTATION AUTH STREAM',
+    gateLabel: 'AUTH',
+    safeActionId: 'safe',
+    travelMs: 13000,
     themeAccent: '#f59e0b',
     verdicts: [
-      { id: 'normal', label: 'NORMAL HUMAN TYPO', cls: 'is-safe' },
-      { id: 'attack', label: 'BRUTE-FORCE BURST', cls: 'is-danger' }
+      { id: 'safe', label: 'ALLOW LOGIN', cls: 'is-safe' },
+      { id: 'block', label: 'BLOCK + RATE-LIMIT', cls: 'is-danger' }
     ],
-    cards: [
+    items: [
       {
         id: 'ab_1',
-        badge: 'STREAM 1 / 4 // PORTAL AUTH',
+        badge: 'STREAM 1 / 5 // PORTAL AUTH',
         title: '1 Failed + 1 Success (12s Gap)',
-        subtitle: 'Single student mistyped password once',
-        visualTitle: '1x 4625 -> 4624 OK',
-        visualStatus: 'LOW RATE',
-        visualRows: [['USER', 'kai.chen'], ['ATTEMPTS', '2 total / 12s'], ['IP', '10.10.2.19 (LAN)']],
-        summary: 'One failed login followed 12 seconds later by a valid login from Kai\'s regular dorm IP.',
-        answer: 'normal',
-        okMsg: 'Benign! Humans mistype passwords occasionally and succeed seconds later.',
-        wrongHint: 'One single typo followed by success from a known student IP is normal human error.'
+        subtitle: 'Student mistyped password once from dorm LAN',
+        packetLabel: 'kai.chen',
+        packetSub: '2 tries / 12s',
+        packetColor: '#22c55e',
+        meta: [['USER', 'kai.chen'], ['RATE', '2 attempts / 12s'], ['IP', '10.10.2.19 (LAN)']],
+        summary: 'One quick typo followed by a clean MFA login from Kai\'s normal dorm IP.',
+        answer: 'safe',
+        safeAutoPass: true,
+        okMsg: 'Allowed! Humans mistype occasionally and succeed seconds later.',
+        wrongHint: 'One typo followed by valid login from a known dorm IP is normal human traffic!'
       },
       {
         id: 'ab_2',
-        badge: 'STREAM 2 / 4 // SSH PORT 22',
+        badge: 'STREAM 2 / 5 // SSH PORT 22',
         title: '48 Failed Logins in 3 Seconds',
         subtitle: 'Cycling admin, root, postgres, guest',
-        visualTitle: '48x FAIL / 3s',
-        visualStatus: 'AUTOMATED',
-        visualRows: [['USERS', 'admin, root, test'], ['RATE', '16 hits/sec'], ['IP', '203.0.113.88']],
-        summary: 'Rapid automated guessing across default privileged usernames from an external IP.',
-        answer: 'attack',
-        okMsg: 'Brute-force caught! Rate limiting, fail2ban, and SSH keys stop this cold.',
-        wrongHint: '48 attempts across admin/root/test in 3 seconds is clearly an automated brute-force script!'
+        packetLabel: '203.0.113.88',
+        packetSub: '960/min BRUTE',
+        packetColor: '#ef4444',
+        meta: [['USERS', 'admin, root, test'], ['RATE', '16 hits / sec'], ['IP', '203.0.113.88']],
+        summary: 'External script hammering default privileged accounts at bot speed.',
+        answer: 'block',
+        okMsg: 'Blocked + Rate-Limited! Fail2ban and SSH keys stop brute-force floods cold.',
+        wrongHint: '48 rapid attempts across admin/root/test in 3 seconds is an automated brute-force burst!',
+        gateMissHint: 'Too late! The brute-force script hit the AUTH gate before you blocked it.'
       },
       {
         id: 'ab_3',
-        badge: 'STREAM 3 / 4 // CREDENTIAL STUFFING',
+        badge: 'STREAM 3 / 5 // CREDENTIAL STUFFING',
         title: '25 Unique Emails Hit Once Each',
-        subtitle: 'Same bot User-Agent across accounts',
-        visualTitle: '25 ACCTS / 5s',
-        visualStatus: 'STUFFING',
-        visualRows: [['USERS', '25 student emails'], ['AGENT', 'python-req/2.31'], ['RATE', '5 hits/sec']],
-        summary: 'Bot tests leaked email/password pairs against 25 different accounts in 5 seconds.',
-        answer: 'attack',
-        okMsg: 'Credential stuffing detected! Unique passwords + MFA block reused breach lists.',
-        wrongHint: 'A Python script trying 25 different student emails in 5 seconds is credential stuffing!'
+        subtitle: 'python-requests bot testing breach pairs',
+        packetLabel: 'python-req',
+        packetSub: '25 accts / 5s',
+        packetColor: '#ef4444',
+        meta: [['USERS', '25 student emails'], ['AGENT', 'python-req/2.31'], ['RATE', '5 hits / sec']],
+        summary: 'Automated bot spraying leaked email/password lists across 25 campus accounts.',
+        answer: 'block',
+        okMsg: 'Blocked! Credential stuffing fails against rate limits, unique passwords, and MFA.',
+        wrongHint: 'A Python bot hitting 25 distinct accounts in 5 seconds is credential stuffing!',
+        gateMissHint: 'Missed! Block automated credential-stuffing bots before they reach AUTH.'
       },
       {
         id: 'ab_4',
-        badge: 'STREAM 4 / 4 // LAB KIOSK',
-        title: '2 Failed Attempts After Password Reset',
+        badge: 'STREAM 4 / 5 // LAB KIOSK',
+        title: '2 Typos After Password Rotation',
         subtitle: 'Staff member learning new passphrase',
-        visualTitle: '2x FAIL -> OK',
-        visualStatus: 'LOW RATE',
-        visualRows: [['USER', 'dean.vera'], ['ATTEMPTS', '3 total / 28s'], ['IP', '10.10.1.5 (Desk)']],
-        summary: 'Dean Vera typed her old password twice after rotating it, then signed in cleanly with the new one.',
-        answer: 'normal',
-        okMsg: 'Normal! People briefly type old passwords right after a rotation.',
-        wrongHint: 'Only 2 typos over 28 seconds from Dean Vera\'s desk IP after a password change is completely benign!'
+        packetLabel: 'dean.vera',
+        packetSub: '3 tries / 28s',
+        packetColor: '#22c55e',
+        meta: [['USER', 'dean.vera'], ['RATE', '3 attempts / 28s'], ['IP', '10.10.1.5 (Desk)']],
+        summary: 'Dean Vera typed her old passphrase twice after rotating it, then signed in cleanly.',
+        answer: 'safe',
+        safeAutoPass: true,
+        okMsg: 'Allowed! Brief typos right after a scheduled password change are normal.',
+        wrongHint: 'Only 2 typos in 28s from Dean Vera\'s desk IP is completely benign!'
+      },
+      {
+        id: 'ab_5',
+        badge: 'STREAM 5 / 5 // PASSWORD SPRAY',
+        title: 'Same Password Tried on 90 Accounts',
+        subtitle: 'Spring2026! sprayed to evade lockouts',
+        packetLabel: 'spray-bot',
+        packetSub: '90 accts / 1 pass',
+        packetColor: '#f97316',
+        meta: [['PASS', 'Spring2026! (x90)'], ['RATE', '90 accounts / min'], ['IP', '198.51.100.44']],
+        summary: 'Slow password spray tries one common password across 90 users to dodge per-account lockouts.',
+        answer: 'block',
+        okMsg: 'Caught the spray! Block the source IP and enforce strong passphrases + MFA.',
+        wrongHint: 'Trying one common password across 90 accounts is a password-spraying attack!',
+        gateMissHint: 'The password-spraying bot slipped past the gate! Tap BLOCK + RATE-LIMIT faster.'
       }
     ],
-    victoryMsg: 'All 4 login streams classified! You separated normal typos from brute-force & credential stuffing bursts and unlocked the Auth Burst Field Guide Card.',
+    victoryMsg: 'All 5 live login streams triaged! You let normal typos pass and stopped brute-force, stuffing, and spraying bursts cold.',
     guideCard: {
       id: 'card_side_auth_burst',
-      title: 'Side Case: Brute-Force vs. Normal Typos (#11)',
+      title: 'Side Case: Live Brute-Force Whack (#11)',
       bullets: [
         'Normal Human Error: 1-2 failed attempts from a known IP followed quickly by success.',
         'Brute-Force Pattern: High-speed bursts hitting default names (admin, root, guest) from one source.',
-        'Credential Stuffing: Automated tools testing many unique emails with leaked passwords.',
-        'Mitigations: Login rate limiting (HTTP 429), MFA, unique passwords, and SSH key-only logins.'
+        'Credential Stuffing & Spraying: Bots test breached email lists or try one common password across dozens of users.',
+        'Mitigations: Login rate limiting (HTTP 429), IP throttling, MFA, unique passwords, and SSH keys.'
       ]
     },
-    journalEntry: 'Orientation Hall Cyber Case Clear! Completed the Auth Brute-Force Drill (#11) on the Cadet PC.'
+    journalEntry: 'Orientation Hall Cyber Case Clear! Stopped live login bursts in the Brute-Force Whack (#11).'
   },
 
   side_drone_dual_use: {
     id: 'side_drone_dual_use',
     category: 'cyber_case',
+    cyberDomain: 'web_ai',
+    cyberDomainLabel: 'WEB & AI SECURITY',
     engine: 'inspector_card',
     flagKey: 'clearedSideDroneDualUse',
     starKey: 'side_drone_dual_use',
@@ -284,8 +308,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
     prereqValue: 'guardrail_seal',
     prereqLabel: 'Unlocks after Dept 4 (Guardrail Seal)',
     shortTitle: 'South Plaza: Dual-Use AI Prompt Lab (#98)',
-    subtitle: 'Evaluate 4 AI prompts to tell safe defensive study requests apart from leaky/harmful uses.',
-    locationLabel: 'South Campus Plaza (Dr. Solis)',
+    subtitle: 'Errand: Inspect the Drone Flight Bench inside AI Studio 2F, then review 4 dual-use prompts with Dr. Solis.',
+    locationLabel: 'South Plaza -> AI Studio 2F -> Dr. Solis',
     destMap: 'south_campus',
     destTarget: 'npc_dr_solis',
     terminalTitle: 'CampusDrone // Dual-Use AI Prompt Lab (#98)',
@@ -371,259 +395,284 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_vending_glitch: {
     id: 'side_vending_glitch',
     category: 'cyber_case',
-    engine: 'cipher_lab',
+    cyberDomain: 'web_ai',
+    cyberDomainLabel: 'WEB & AI SECURITY',
+    engine: 'rhythm_tap',
     flagKey: 'clearedSideVendingGlitch',
     starKey: 'side_vending_glitch',
     prereqType: 'seal',
     prereqValue: 'web_seal',
     prereqLabel: 'Unlocks after Dept 3 (Web Seal)',
-    shortTitle: 'Arcade Wing: Merch Glitch Lab (#99)',
-    subtitle: 'Patch 3 business-logic bugs: negative quantity (-1), client-trusted $0 price, and reused voucher.',
-    locationLabel: 'Dept 3: Arcade & Merch Wing (Display)',
+    shortTitle: 'Arcade Wing: Voucher Race Interceptor (#57)',
+    subtitle: 'Errand: Inspect the Prize Rules Leaderboard for the duplicate coupon glitch, then freeze live race payloads at the Merch Display.',
+    locationLabel: 'Arcade Wing (Display -> Leaderboard -> Display)',
     destMap: 'arcade_merch_wing',
     destTarget: 'merch_display',
-    terminalTitle: 'MerchAudit // Business Logic Glitch Lab (#99)',
-    terminalChin: 'DEPT 3 ARCADE WING // CYBER CASE #99',
-    stageLabel: 'STAGE 1 / 1: BUSINESS LOGIC GLITCH LAB (#99)',
-    tourKey: 'side_cipher_lab',
+    terminalTitle: 'MerchAudit // Voucher Race Interceptor (#57)',
+    terminalChin: 'DEPT 3 ARCADE WING // CYBER CASE #57',
+    stageLabel: 'STAGE 1 / 1: VOUCHER RACE INTERCEPTOR (#57)',
+    tourKey: 'side_rhythm_tap',
     hintKey: 'side_vending_glitch',
-    hintText: 'CONCEPT HINT (1♥): Never trust client-supplied prices, quantities, or voucher counts! Validate positive integers, look up prices on the server, and enforce single-use DB locks!',
+    hintText: 'CONCEPT HINT (1♥): Approve clean single-use DB-priced orders. Freeze negative quantities (-1), $0.01 client prices, and duplicate parallel voucher races!',
+    laneLabel: 'CHECKOUT PAYOUT STREAM',
+    gateLabel: 'PAYOUT',
+    safeActionId: 'safe',
+    travelMs: 13000,
     themeAccent: '#fb923c',
-    rounds: [
+    verdicts: [
+      { id: 'safe', label: 'APPROVE ORDER', cls: 'is-safe' },
+      { id: 'block', label: 'FREEZE & LOCK ROW', cls: 'is-danger' }
+    ],
+    items: [
       {
-        kind: 'vending_logic',
-        badge: 'BUG 1 / 3 // NEGATIVE QTY',
-        title: 'Cart Adds Credits When Qty = -1',
-        prompt: 'A sneaky request sends {"item":"hoodie","qty":-1} and the server subtracts -$40 from the total! Pick the real fix.',
-        cartRows: [['ITEM', 'cyber_hoodie'], ['QTY', '-1 (TAMPERED)'], ['TOTAL', '-$40.00 CREDIT']],
-        answer: 'validate_qty',
-        options: [
-          { id: 'hide_minus', label: 'Hide minus button' },
-          { id: 'validate_qty', label: 'Require qty >= 1' },
-          { id: 'warn_ui', label: 'Show JS alert' }
-        ],
-        okMsg: 'Patched! Server-side validation must enforce positive integer quantities (qty >= 1).',
-        wrongHint: 'UI buttons and JS alerts are bypassed by direct API requests. Enforce qty >= 1 on the server!'
+        id: 'vg_1',
+        badge: 'ORDER 1 / 5 // CLEAN PURCHASE',
+        title: '1x Cadet Sticker Pack (DB $4.00)',
+        subtitle: 'Server-computed total, zero coupon reuse',
+        packetLabel: 'ORDER #408',
+        packetSub: 'qty:1 / DB $4.00',
+        packetColor: '#22c55e',
+        meta: [['QTY', '1 (valid)'], ['PRICE', 'Server DB $4.00'], ['COUPON', 'None']],
+        summary: 'Standard checkout with positive integer quantity and authoritative backend price.',
+        answer: 'safe',
+        safeAutoPass: true,
+        okMsg: 'Approved! Clean DB-priced checkout passes through safely.',
+        wrongHint: 'Positive quantity (1) + server-computed DB price ($4.00) is a completely legitimate order!'
       },
       {
-        kind: 'vending_logic',
-        badge: 'BUG 2 / 3 // CLIENT PRICE',
-        title: 'Checkout Accepts price=0.01',
-        prompt: 'The browser sends {"item":"jacket","price":0.01} and the backend charges only one cent. Pick the real fix.',
-        cartRows: [['ITEM', 'shield_jacket'], ['CLIENT PRICE', '$0.01'], ['DB PRICE', '$65.00']],
-        answer: 'server_price',
-        options: [
-          { id: 'server_price', label: 'Lookup price on DB' },
-          { id: 'base64_price', label: 'Base64 encode price' },
-          { id: 'readonly_html', label: 'Mark input readonly' }
-        ],
-        okMsg: 'Patched! Prices must always come from the server database, never from the browser payload.',
-        wrongHint: 'Base64 is trivial to decode and readonly HTML is bypassed instantly. Look up the price on the server!'
+        id: 'vg_2',
+        badge: 'ORDER 2 / 5 // NEGATIVE QTY',
+        title: 'Cart Sends qty: -1 for $40 Credit',
+        subtitle: 'Manipulated API payload subtracts total',
+        packetLabel: 'QTY: -1 BUG',
+        packetSub: 'total: -$40.00',
+        packetColor: '#ef4444',
+        meta: [['ITEM', 'cyber_hoodie'], ['QTY', '-1 (TAMPERED)'], ['TOTAL', '-$40.00 CREDIT']],
+        summary: 'Raw POST bypasses UI buttons and sends negative quantity to mint store credit.',
+        answer: 'block',
+        okMsg: 'Frozen! Server validation must reject any qty < 1.',
+        wrongHint: 'Negative quantity generates free credit! Freeze this request and enforce qty >= 1 server-side.',
+        gateMissHint: 'A negative-quantity exploit reached PAYOUT! Freeze tampered payloads before the gate.'
       },
       {
-        kind: 'vending_logic',
-        badge: 'BUG 3 / 3 // VOUCHER REUSE',
-        title: 'Same Voucher Applied 3 Times',
-        prompt: 'A shopper attaches coupon "FREE10" three times in one checkout payload to get 30% off. Pick the real fix.',
-        cartRows: [['COUPONS', 'FREE10 x3'], ['DISCOUNT', '30% (EXPLOIT)'], ['POLICY', '1x per order']],
-        answer: 'dedupe_server',
-        options: [
-          { id: 'dedupe_server', label: 'Dedupe + DB lock' },
-          { id: 'css_disable', label: 'Disable Apply btn' },
-          { id: 'robots_hide', label: 'List in robots.txt' }
-        ],
-        okMsg: 'Patched! Deduplicate coupon codes server-side and lock redemption atomically in the database.',
-        wrongHint: 'Only server-side deduplication with an atomic DB transaction prevents coupon stacking!'
+        id: 'vg_3',
+        badge: 'ORDER 3 / 5 // PRICE TAMPER',
+        title: 'Client Overrides Jacket to $0.01',
+        subtitle: 'DB price is $65.00; client sent 0.01',
+        packetLabel: 'PRICE $0.01',
+        packetSub: 'DB expects $65',
+        packetColor: '#ef4444',
+        meta: [['ITEM', 'shield_jacket'], ['CLIENT', '$0.01'], ['DB PRICE', '$65.00']],
+        summary: 'Modified browser payload asks checkout to charge one penny instead of $65.',
+        answer: 'block',
+        okMsg: 'Frozen! Backend must always compute totals from authoritative DB prices.',
+        wrongHint: 'Never trust client-supplied prices! Freeze the $0.01 payload.',
+        gateMissHint: 'The tampered $0.01 order slipped through! Freeze client-price overrides.'
+      },
+      {
+        id: 'vg_4',
+        badge: 'ORDER 4 / 5 // DOUBLE-SPEND RACE',
+        title: 'Parallel FREE10 Voucher x4 (5ms)',
+        subtitle: '4 threads redeem same 1-use token at once',
+        packetLabel: 'FREE10 x4',
+        packetSub: 'RACE 5ms BURST',
+        packetColor: '#f97316',
+        meta: [['COUPON', 'FREE10 (1-use)'], ['THREADS', '4 concurrent POST'], ['WINDOW', '5 ms gap']],
+        summary: 'Race condition tries to redeem a single-use coupon four times before the DB marks it used.',
+        answer: 'block',
+        okMsg: 'Frozen & Locked! Atomic DB row locks block parallel double-spend voucher races.',
+        wrongHint: 'Four simultaneous POSTs sharing one single-use voucher is a classic race condition! Freeze and lock the row.',
+        gateMissHint: 'The voucher race double-spent at PAYOUT! Tap FREEZE & LOCK ROW in time.'
+      },
+      {
+        id: 'vg_5',
+        badge: 'ORDER 5 / 5 // VALID VOUCHER',
+        title: 'Single-Use WELCOME5 Applied Once',
+        subtitle: 'Unused token locked atomically in DB',
+        packetLabel: 'WELCOME5 x1',
+        packetSub: 'LOCKED ATOMIC',
+        packetColor: '#22c55e',
+        meta: [['COUPON', 'WELCOME5 (1/1)'], ['PRICE', 'Server DB $18.00'], ['DB LOCK', 'Acquired OK']],
+        summary: 'One legitimate first-time voucher checked and locked inside a single database transaction.',
+        answer: 'safe',
+        safeAutoPass: true,
+        okMsg: 'Approved! Valid single-use voucher with atomic lock works exactly as designed.',
+        wrongHint: 'This single-use voucher is applied once with an atomic DB lock. Approve it!'
       }
     ],
-    victoryMsg: 'All 3 Merch business-logic flaws patched! Your store now validates every quantity, price, and voucher on the server.',
+    victoryMsg: 'All 5 checkout requests intercepted cleanly! Your Merch Display now blocks negative qty, price tampers, and voucher races.',
     guideCard: {
       id: 'card_side_vending_glitch',
-      title: 'Side Case: Business Logic Flaws (#99)',
+      title: 'Side Case: Voucher Race & Glitch Interceptor (#57)',
       bullets: [
         'Validate Quantities: Enforce strict positive integer bounds (qty >= 1) on the server.',
         'Never Trust Client Prices: Compute totals exclusively from authoritative backend DB prices.',
-        'Prevent Coupon Stacking: Deduplicate discount codes and lock redemption atomically.',
-        'UI Is Not Security: Hidden buttons, readonly fields, and Base64 offer zero API protection.'
+        'Stop Race Conditions: Use atomic DB transactions/row locks so single-use vouchers redeem only once.',
+        'UI Is Not Security: Hidden buttons and readonly fields offer zero API protection.'
       ]
     },
-    journalEntry: 'Arcade Wing Cyber Case Clear! Fixed 3 Merch Machine business-logic bugs (#99).'
+    journalEntry: 'Arcade Wing Cyber Case Clear! Stopped live checkout exploits and voucher races (#57).'
   },
 
   side_ctf_crypto_lab: {
     id: 'side_ctf_crypto_lab',
     category: 'cyber_case',
-    engine: 'cipher_lab',
+    cyberDomain: 'forensics',
+    cyberDomainLabel: 'CRYPTO & FORENSICS',
+    engine: 'board_logic',
     flagKey: 'clearedSideCtfCryptoLab',
     starKey: 'side_ctf_crypto_lab',
     prereqType: 'seal',
     prereqValue: 'forensics_seal',
     prereqLabel: 'Unlocks after Dept 5 (Forensics Seal)',
-    shortTitle: 'Forensics 2F: CTF Crypto Recipe Lab (#86/#88)',
-    subtitle: 'Preview Base32, single-byte XOR (0x51), and Vigenere recipes to unlock 3 tower CTF flags.',
-    locationLabel: 'Forensics Tower 2F (Mara)',
+    shortTitle: 'Forensics 2F: DNS Chunk & Custody Board (#90)',
+    subtitle: 'Errand: Scan the 2F Spectrum Bench for packet sequence numbers, then reassemble DNS chunks and custody steps for Mara.',
+    locationLabel: 'Forensics 2F (Mara -> Spectrum -> Mara)',
     destMap: 'forensics_2f',
     destTarget: 'npc_for_2f_mara',
-    terminalTitle: 'SignalsCTF // Base32, XOR & Vigenere Lab (#86/#88)',
-    terminalChin: 'FORENSICS TOWER 2F // CYBER CASE #86/#88',
-    stageLabel: 'STAGE 1 / 1: CTF CRYPTO RECIPE LAB (#86/#88)',
-    tourKey: 'side_cipher_lab',
+    terminalTitle: 'SignalsCTF // DNS Chunks & Custody Order (#90)',
+    terminalChin: 'FORENSICS TOWER 2F // CYBER CASE #90',
+    stageLabel: 'STAGE 1 / 1: DNS REASSEMBLY & CUSTODY (#90)',
+    tourKey: 'side_board_logic',
     hintKey: 'side_ctf_crypto_lab',
-    hintText: 'CONCEPT HINT (1♥): Previewing recipes is FREE! Look for Base32 uppercase+=== padding, XOR key symmetry, and readable English output before tapping LOCK!',
+    hintText: 'CONCEPT HINT (1♥): Order DNS chunks by seq=1..4 (ending in == padding)! In forensics, always Isolate -> Hash Image -> Analyze Copy -> Report.',
     themeAccent: '#38bdf8',
     rounds: [
       {
-        kind: 'recipe',
-        badge: 'CTF 1 / 3 // BASE32 STACK',
-        title: 'Uppercase A-Z + 2-7 Payload',
-        prompt: 'Test each recipe chip to decode this Base32 beacon string (notice the === padding!).',
-        payload: 'IJQXI===',
-        correctRecipe: 'b32',
-        recipes: [
-          { id: 'b64', label: 'Base64', output: ' ?9]' },
-          { id: 'b32', label: 'Base32', output: 'BAT' },
-          { id: 'rot13', label: 'ROT13', output: 'VWKUV===' }
+        id: 'ctf_dns_seq',
+        mode: 'sequence',
+        badge: 'BOARD 1 / 2 // DNS CHUNK REASSEMBLY',
+        title: 'Rebuild Exfiltrated Base64 Flag',
+        prompt: 'Tap the 4 scrambled DNS subdomain chunks in exact sequence order (1 to 4).',
+        clues: [
+          'Clue 1: Each DNS query carries a header sequence tag (seq=1 through seq=4).',
+          'Clue 2: Base64 padding ("==") always belongs at the very end of the rebuilt string.'
         ],
-        okMsg: 'Solved! Uppercase A-Z, digits 2-7, and === padding are classic Base32 fingerprints.',
-        wrongHint: 'Look at which recipe produced clean readable English ("BAT")!'
+        tiles: [
+          { id: 'c3', label: 'seq=3: c2V0LnR', sub: 'middle segment' },
+          { id: 'c1', label: 'seq=1: Q1RGe2Q', sub: 'start header' },
+          { id: 'c4', label: 'seq=4: ob20= =', sub: 'final == padding' },
+          { id: 'c2', label: 'seq=2: ucy1yZW', sub: 'second segment' }
+        ],
+        answerOrder: ['c1', 'c2', 'c3', 'c4'],
+        okMsg: 'Reassembled! Putting seq=1..4 together recovers the full exfiltrated payload cleanly.',
+        wrongHint: 'Follow the seq=1 -> seq=2 -> seq=3 -> seq=4 tags so the == padding lands in slot 4!'
       },
       {
-        kind: 'recipe',
-        badge: 'CTF 2 / 3 // XOR 0x51',
-        title: 'Single-Byte XOR Key Finder',
-        prompt: 'Apply the right single-byte XOR key to recover the hidden word from hex.',
-        payload: '1A 14 1D 10',
-        correctRecipe: 'x51',
-        recipes: [
-          { id: 'x10', label: 'XOR 0x10', output: '....' },
-          { id: 'x51', label: 'XOR 0x51', output: 'KELA -> KEY!' },
-          { id: 'x77', label: 'XOR 0x77', output: 'mcj.' }
+        id: 'ctf_custody_seq',
+        mode: 'sequence',
+        badge: 'BOARD 2 / 2 // CHAIN OF CUSTODY',
+        title: 'Order Forensic Evidence Handling',
+        prompt: 'Place the 4 digital-forensics steps in the strict order that keeps evidence admissible.',
+        clues: [
+          'Clue 1: Stop tampering first before copying anything.',
+          'Clue 2: Prove integrity with a hash BEFORE analyzing a read-only working copy.'
         ],
-        okMsg: 'Cracked! XOR 0x51 turns every byte straight back into readable ASCII.',
-        wrongHint: 'Test the XOR chips freely and lock the one that reveals readable text!'
-      },
-      {
-        kind: 'recipe',
-        badge: 'CTF 3 / 3 // VIGENERE TRAP',
-        title: 'Repeating-Keyword Cipher',
-        prompt: 'Unlike single-shift Caesar, Vigenere uses a repeating keyword. Pick the right recipe!',
-        payload: 'Rijvs Uvgp',
-        correctRecipe: 'vig_key',
-        recipes: [
-          { id: 'caesar3', label: 'Shift -3', output: 'Ofgsp Rsbm' },
-          { id: 'b64', label: 'Base64', output: 'F(n^...' },
-          { id: 'vig_key', label: 'Vig (KEY)', output: 'Hello Team' }
+        tiles: [
+          { id: 's3', label: 'Analyze Read-Only Copy', sub: 'never touch original' },
+          { id: 's1', label: 'Isolate & Secure Device', sub: 'stop remote wipes' },
+          { id: 's4', label: 'File Signed Case Report', sub: 'document findings' },
+          { id: 's2', label: 'Image & SHA-256 Hash', sub: 'lock integrity proof' }
         ],
-        okMsg: 'Clean crack! Repeating keywords defeat simple single-shift Caesar dials.',
-        wrongHint: 'Try Vig (KEY) - only the matching Vigenere keyword recovers "Hello Team"!'
+        answerOrder: ['s1', 's2', 's3', 's4'],
+        okMsg: 'Chain of custody intact! Every step preserved integrity from seizure to final report.',
+        wrongHint: 'Order must be: 1. Isolate Device -> 2. Image & Hash -> 3. Analyze Copy -> 4. File Report.'
       }
     ],
-    victoryMsg: 'All 3 CTF Crypto recipes cracked! You mastered Base32, XOR 0x51, and Vigenere traps with Mara.',
+    victoryMsg: 'Both forensics sequence boards solved! You rebuilt the DNS chunk payload and locked down chain of custody with Mara.',
     guideCard: {
       id: 'card_side_ctf_crypto_lab',
-      title: 'Side Case: Base32, XOR & Vigenere (#86/#88)',
+      title: 'Side Case: DNS Chunk Reassembly & Custody (#90)',
       bullets: [
-        'Base32 Fingerprint: Uses only uppercase A-Z and digits 2-7 (often ending in ===).',
-        'Single-Byte XOR: Reversible with the exact same byte key; tiny key space (256 tries).',
-        'Vigenere Cipher: Shifts each letter using a repeating keyword rather than one fixed shift.',
-        'Modern Standard: Always use AES-GCM or ChaCha20 for real confidentiality.'
+        'Chunk Reassembly: Attackers split stolen data into tiny numbered DNS queries to slip past alerts.',
+        'Base64 Cue: Look for trailing "=" or "==" padding to spot the final reassembled fragment.',
+        'Chain of Custody: Isolate -> Image & Hash (SHA-256) -> Analyze Copy -> Document Report.',
+        'Never Edit Originals: Forensic analysis always runs on verified read-only duplicate images.'
       ]
     },
-    journalEntry: 'Forensics 2F Cyber Case Clear! Cracked Mara\'s Base32, XOR 0x51, and Vigenere CTF Lab (#86/#88).'
+    journalEntry: 'Forensics 2F Cyber Case Clear! Solved Mara\'s DNS Chunk & Chain-of-Custody Board (#90).'
   },
 
   side_soc_ransomware: {
     id: 'side_soc_ransomware',
     category: 'cyber_case',
-    engine: 'inspector_card',
+    cyberDomain: 'soc_gov',
+    cyberDomainLabel: 'SOC & GOVERNANCE',
+    engine: 'board_logic',
     flagKey: 'clearedSideSocRansomware',
     starKey: 'side_soc_ransomware',
     prereqType: 'seal',
     prereqValue: 'soc_seal',
     prereqLabel: 'Unlocks after Dept 6 (SOC Seal)',
-    shortTitle: 'SOC 2F: 60s Ransomware Tabletop (#78)',
-    subtitle: 'Make 4 calm incident-response calls: isolate, check backups, preserve evidence, never pay blindly.',
-    locationLabel: 'SOC Command 2F (Chloe)',
+    shortTitle: 'SOC 2F: Ransomware Containment Board (#62)',
+    subtitle: 'Errand: Cross-check the 1F SOC Case Wall timeline, then solve Chloe\'s NIST order & containment matrix.',
+    locationLabel: 'SOC 2F -> SOC 1F Case Wall -> Chloe',
     destMap: 'soc_2f',
     destTarget: 'npc_soc_2f_chloe',
-    terminalTitle: 'SocTabletop // Ransomware Containment Drill (#78)',
-    terminalChin: 'SOC COMMAND 2F // CYBER CASE #78',
-    stageLabel: 'STAGE 1 / 1: RANSOMWARE IR TABLETOP (#78)',
-    tourKey: 'side_inspector_card',
+    terminalTitle: 'SocBoard // Ransomware Containment & Order (#62)',
+    terminalChin: 'SOC COMMAND 2F // CYBER CASE #62',
+    stageLabel: 'STAGE 1 / 1: RANSOMWARE CONTAINMENT BOARD (#62)',
+    tourKey: 'side_board_logic',
     hintKey: 'side_soc_ransomware',
-    hintText: 'CONCEPT HINT (1♥): Follow the IR loop! Isolate infected hosts first, preserve logs, restore from verified OFFLINE backups, and never wipe evidence or trust attackers blindly.',
-    visualKind: 'generic',
+    hintText: 'CONCEPT HINT (1♥): IR order = Detect -> Isolate VLAN -> Verify Offline Backup -> Restore & Patch. Never pay ransom quietly!',
     themeAccent: '#f43f5e',
-    verdicts: [
-      { id: 'right', label: 'SOUND IR ACTION', cls: 'is-safe' },
-      { id: 'wrong', label: 'RISKY / BAD CALL', cls: 'is-danger' }
-    ],
-    cards: [
+    rounds: [
       {
-        id: 'rw_1',
-        badge: 'STEP 1 / 4 // CONTAINMENT',
-        title: 'Disconnect Infected PC From Network',
-        subtitle: 'Stops lateral SMB/share spreading',
-        visualTitle: 'ISOLATE HOST',
-        visualStatus: 'CONTAIN',
-        visualRows: [['ACTION', 'Pull Wi-Fi / LAN'], ['POWER', 'Keep PC ON'], ['LOGS', 'Preserved']],
-        summary: 'Unplug network access while leaving the machine powered on so RAM/forensic evidence stays intact.',
-        answer: 'right',
-        okMsg: 'Great call! Network isolation stops spreading without destroying forensic evidence.',
-        wrongHint: 'Isolating an infected host from the network immediately is textbook IR containment!'
+        id: 'rw_order',
+        mode: 'sequence',
+        badge: 'BOARD 1 / 2 // NIST IR TIMELINE',
+        title: 'Order Ransomware Response Phases',
+        prompt: 'Tap the 4 response steps in exact calm incident-response order.',
+        clues: [
+          'Clue 1: You must confirm an alert before pulling cables, then contain before restoring.',
+          'Clue 2: Verify offline backups are clean before bringing patched systems back online.'
+        ],
+        tiles: [
+          { id: 'p3', label: 'Verify Offline Backups', sub: 'air-gapped & clean' },
+          { id: 'p1', label: 'Detect & Triage Alert', sub: 'confirm true outbreak' },
+          { id: 'p4', label: 'Restore & Patch Entry', sub: 'close root cause' },
+          { id: 'p2', label: 'Isolate Infected VLAN', sub: 'stop SMB spread' }
+        ],
+        answerOrder: ['p1', 'p2', 'p3', 'p4'],
+        okMsg: 'Timeline locked! Calm phased IR contains spread before rebuilding cleanly.',
+        wrongHint: 'Follow: 1. Detect & Triage -> 2. Isolate VLAN -> 3. Verify Offline Backups -> 4. Restore & Patch.'
       },
       {
-        id: 'rw_2',
-        badge: 'STEP 2 / 4 // EVIDENCE',
-        title: 'Immediately Format Infected Hard Drive',
-        subtitle: 'Skips root-cause investigation',
-        visualTitle: 'WIPE EVIDENCE',
-        visualStatus: 'RISKY',
-        visualRows: [['ACTION', 'Quick format now'], ['ROOT CAUSE', 'Unknown'], ['LOGS', 'Destroyed']],
-        summary: 'Formats the workstation before imaging logs or finding how the attacker got in.',
-        answer: 'wrong',
-        okMsg: 'Good catch! Wiping early destroys evidence and lets the attacker re-enter through the same flaw.',
-        wrongHint: 'Never wipe evidence before preserving logs and finding the entry vector!'
-      },
-      {
-        id: 'rw_3',
-        badge: 'STEP 3 / 4 // RECOVERY',
-        title: 'Restore From Verified Offline Backups',
-        subtitle: 'After patching the entry vulnerability',
-        visualTitle: 'CLEAN RESTORE',
-        visualStatus: 'RECOVER',
-        visualRows: [['SOURCE', 'Air-gapped backup'], ['SCAN', 'Clean verified'], ['RANSOM', '$0 paid']],
-        summary: 'Rebuilds clean systems, closes the entry gap, and restores files from immutable offline backups.',
-        answer: 'right',
-        okMsg: 'Perfect! Offline immutable backups turn ransomware from a crisis into an outage recovery.',
-        wrongHint: 'Restoring from verified offline backups after patching the root cause is the gold-standard fix!'
-      },
-      {
-        id: 'rw_4',
-        badge: 'STEP 4 / 4 // EXTORTION',
-        title: 'Pay Ransom Quietly & Tell Nobody',
-        subtitle: 'Hides incident from leadership',
-        visualTitle: 'SILENT PAYOUT',
-        visualStatus: 'RISKY',
-        visualRows: [['GUARANTEE', 'None!'], ['REPORTING', 'Skipped'], ['RE-ATTACK', 'High risk']],
-        summary: 'Sends money with no guarantee of a working key and hides the breach from the SOC team.',
-        answer: 'wrong',
-        okMsg: 'Right call! Paying encourages repeat attacks and hiding breaches leaves campus vulnerable.',
-        wrongHint: 'Paying secretly gives zero guarantee of decryption and violates incident reporting!'
+        id: 'rw_matrix',
+        mode: 'matrix',
+        badge: 'BOARD 2 / 2 // CONTAINMENT DECISIONS',
+        title: 'Map Live Incident Assets to Actions',
+        prompt: 'Choose the single best response action for each active ransomware artifact.',
+        clues: [
+          'Clue 1: Active infected machines must be cut off from the network immediately.',
+          'Clue 2: Never pay extortion quietly; use clean immutable backups instead.'
+        ],
+        cols: [
+          { id: 'isolate', label: 'ISOLATE NETWORK' },
+          { id: 'restore', label: 'RESTORE CLEAN' },
+          { id: 'refuse', label: 'REFUSE & REPORT' }
+        ],
+        rows: [
+          { id: 'pc', label: 'Infected Lab PC', sub: 'Actively encrypting', answer: 'isolate' },
+          { id: 'bkp', label: 'Offline Backup', sub: 'SHA-256 verified', answer: 'restore' },
+          { id: 'note', label: 'Ransom Demand', sub: '$5k crypto note', answer: 'refuse' }
+        ],
+        okMsg: 'Containment matrix clear! Every asset handled calmly with zero ransom paid.',
+        wrongHint: 'Isolate the Infected Lab PC, Restore from the Offline Backup, and Refuse & Report the Ransom Demand.'
       }
     ],
-    victoryMsg: 'All 4 ransomware IR calls verified! You kept calm under pressure and unlocked the Ransomware Tabletop Field Guide Card.',
+    victoryMsg: 'Both ransomware IR boards cleared! You ordered the NIST response phases and mapped every containment action cleanly.',
     guideCard: {
       id: 'card_side_soc_ransomware',
-      title: 'Side Case: Ransomware IR Tabletop (#78)',
+      title: 'Side Case: Ransomware Containment Board (#62)',
       bullets: [
-        'Contain Fast: Disconnect infected hosts from Wi-Fi/LAN immediately to stop spread.',
-        'Preserve Evidence: Do not wipe logs or hard drives before analyzing root cause.',
-        'Recover Cleanly: Rebuild patched systems and restore from verified offline backups.',
-        'Report Honestly: Escalate through official IR channels instead of hiding incidents.'
+        'Phased Order: Detect & Triage -> Isolate Infected VLAN -> Verify Offline Backup -> Restore & Patch.',
+        'Contain Fast: Cut Wi-Fi/LAN immediately to halt lateral spread without wiping volatile logs.',
+        'Clean Recovery: Rebuild patched systems using verified air-gapped or immutable backups.',
+        'Refuse & Escalate: Paying silently gives zero guarantee and hides vulnerabilities from the SOC.'
       ]
     },
-    journalEntry: 'SOC 2F Cyber Case Clear! Completed Chloe\'s Ransomware Containment Tabletop (#78).'
+    journalEntry: 'SOC 2F Cyber Case Clear! Solved Chloe\'s Ransomware Containment Board (#62).'
   },
 
   // ======================================================
@@ -632,6 +681,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_west_quishing: {
     id: 'side_west_quishing',
     category: 'cyber_case',
+    cyberDomain: 'network',
+    cyberDomainLabel: 'NETWORK & DEFENSE',
     engine: 'inspector_card',
     flagKey: 'clearedSideWestQuishing',
     starKey: 'side_west_quishing',
@@ -725,107 +776,137 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_precinct_antifraud: {
     id: 'side_precinct_antifraud',
     category: 'cyber_case',
-    engine: 'inspector_card',
+    cyberDomain: 'soc_gov',
+    cyberDomainLabel: 'SOC & GOVERNANCE',
+    engine: 'rhythm_tap',
     flagKey: 'clearedSidePrecinctAntifraud',
     starKey: 'side_precinct_antifraud',
     prereqType: 'bootcamp',
     prereqLabel: 'Unlocks after Act 1 (Cyber 101)',
-    shortTitle: 'Harbor Precinct: Anti-Fraud Inbox (#56/#116)',
-    subtitle: 'Sort 4 community scam reports (whaling, gift-card lure, invoice swap, and legit receipt).',
-    locationLabel: 'Harbor Police Precinct (Evidence Lockers)',
+    shortTitle: 'Harbor Precinct: Anti-Fraud Live Dispatch (#115)',
+    subtitle: 'Errand: Inspect the spoofed warning at the Harbor Payphone, then triage live scam calls at the Precinct Evidence Locker.',
+    locationLabel: 'Precinct Locker -> Harbor Payphone -> Locker',
     destMap: 'harbor_police_station',
     destTarget: 'police_evidence_locker',
-    terminalTitle: 'PrecinctInbox // Anti-Fraud Case Sort (#56/#116)',
-    terminalChin: 'HARBOR POLICE PRECINCT // CYBER CASE #56/#116',
-    stageLabel: 'STAGE 1 / 1: ANTI-FRAUD INBOX AUDIT (#56/#116)',
-    tourKey: 'side_inspector_card',
+    terminalTitle: 'PrecinctDispatch // Anti-Fraud Hotline (#115)',
+    terminalChin: 'HARBOR POLICE PRECINCT // CYBER CASE #115',
+    stageLabel: 'STAGE 1 / 1: ANTI-FRAUD LIVE DISPATCH (#115)',
+    tourKey: 'side_rhythm_tap',
     hintKey: 'side_precinct_antifraud',
-    hintText: 'CONCEPT HINT (1♥): Watch for urgent secrecy, gift cards, sudden bank-account changes (BEC), and mismatched Reply-To addresses!',
-    visualKind: 'generic',
+    hintText: 'CONCEPT HINT (1♥): Watch for urgent secrecy, gift cards, crypto ATMs, sudden bank changes (BEC), and spoofed caller/reply domains!',
+    laneLabel: 'HARBOR HOTLINE DISPATCH',
+    gateLabel: 'DESK',
+    safeActionId: 'safe',
+    travelMs: 13000,
     themeAccent: '#2dd4bf',
     verdicts: [
-      { id: 'legit', label: 'LEGITIMATE REPORT', cls: 'is-safe' },
-      { id: 'fraud', label: 'FRAUD / WHALING', cls: 'is-danger' }
+      { id: 'safe', label: 'VERIFY & LOG', cls: 'is-safe' },
+      { id: 'block', label: 'FLAG FRAUD SCAM', cls: 'is-danger' }
     ],
-    cards: [
+    items: [
       {
         id: 'af_1',
-        badge: 'CASE 1 / 4 // CEO WHALING',
+        badge: 'CALL 1 / 5 // CEO WHALING',
         title: '"Buy 10 Gift Cards Quietly"',
-        subtitle: 'Display name says Dean Vera',
-        visualTitle: 'REPLY-TO: vera99@mail.test',
-        visualStatus: 'SPOOFED',
-        visualRows: [['FROM', 'Dean Vera (fake)'], ['ASK', '10x $100 cards'], ['TONE', 'Secret / Urgent']],
-        summary: 'Pretends to be an executive asking a clerk to buy gift cards immediately without calling.',
-        answer: 'fraud',
-        okMsg: 'Fraud flagged! Classic executive impersonation (whaling) + gift-card urgency.',
-        wrongHint: 'Mismatched reply-to email + urgent gift card secrecy is textbook whaling fraud!'
+        subtitle: 'Display name says Dean Vera, external Reply-To',
+        packetLabel: 'vera99@mail',
+        packetSub: '10x GIFT CARDS',
+        packetColor: '#ef4444',
+        meta: [['FROM', 'Dean Vera (spoofed)'], ['ASK', '10x $100 cards'], ['TONE', 'Secret / Urgent']],
+        summary: 'Pretends to be an executive demanding urgent gift cards with zero phone callback.',
+        answer: 'block',
+        okMsg: 'Fraud flagged! Classic whaling impersonation + gift-card urgency.',
+        wrongHint: 'Mismatched reply-to email + urgent secret gift-card ask is whaling fraud!',
+        gateMissHint: 'A whaling gift-card call hit Dispatch! Flag urgent secrecy scams faster.'
       },
       {
         id: 'af_2',
-        badge: 'CASE 2 / 4 // INVOICE BEC',
+        badge: 'CALL 2 / 5 // INVOICE BEC',
         title: '"Updated Bank Routing Number"',
-        subtitle: 'No phone callback requested',
-        visualTitle: 'ROUTING CHANGED',
-        visualStatus: 'VERIFY FIRST',
-        visualRows: [['VENDOR', 'Harbor Coffee Co'], ['CHANGE', 'New bank acct'], ['CHECK', 'None done']],
-        summary: 'Email requests sending this month\'s supply payment to a brand-new offshore account today.',
-        answer: 'fraud',
-        okMsg: 'Caught! Always verify bank-detail changes out-of-band using a known official phone number.',
-        wrongHint: 'Sudden unverified bank account changes via email are Business Email Compromise (BEC)!'
+        subtitle: 'Vendor email skips phone callback',
+        packetLabel: 'NEW BANK #',
+        packetSub: 'NO CALLBACK',
+        packetColor: '#f97316',
+        meta: [['VENDOR', 'Harbor Coffee Co'], ['CHANGE', 'Offshore account'], ['VERIFY', 'Skipped']],
+        summary: 'Email pushes paying today\'s supply invoice to an unverified brand-new routing number.',
+        answer: 'block',
+        okMsg: 'Blocked! Always verify bank-detail changes out-of-band via a known official phone number.',
+        wrongHint: 'Sudden unverified bank routing changes by email are Business Email Compromise (BEC)!',
+        gateMissHint: 'The BEC invoice redirect slipped past Dispatch! Flag unverified routing swaps.'
       },
       {
         id: 'af_3',
-        badge: 'CASE 3 / 4 // OFFICIAL RECEIPT',
-        title: 'Monthly Electric Bill Statement',
-        subtitle: 'Exact domain + zero urgent demand',
-        visualTitle: 'billing@harbor-grid.local',
-        visualStatus: 'MATCHED',
-        visualRows: [['FROM', 'harbor-grid.local'], ['ACTION', 'View in portal'], ['AMOUNT', 'Matches meter']],
-        summary: 'Standard statement matching last month\'s account number and advising to sign in via the official bookmarked site.',
-        answer: 'legit',
-        okMsg: 'Legit! Verified sender domain, expected amount, and zero suspicious links or urgency.',
-        wrongHint: 'Matching official domain, normal amount, and bookmark sign-in reminder indicate a legit receipt!'
+        badge: 'CALL 3 / 5 // OFFICIAL ADVISORY',
+        title: 'Harbor Grid Scheduled Meter Check',
+        subtitle: 'Exact domain + zero urgent payment ask',
+        packetLabel: 'harbor-grid',
+        packetSub: 'OFFICIAL NOTICE',
+        packetColor: '#22c55e',
+        meta: [['FROM', 'harbor-grid.local'], ['ACTION', 'Check official portal'], ['PAYMENT', 'None']],
+        summary: 'Routine monthly statement reminding residents to sign in via their own bookmarked portal.',
+        answer: 'safe',
+        safeAutoPass: true,
+        okMsg: 'Verified & Logged! Official domain, expected details, and zero urgency.',
+        wrongHint: 'Matching official domain and zero payment pressure means this advisory is legitimate!'
       },
       {
         id: 'af_4',
-        badge: 'CASE 4 / 4 // SCAREWARE CALL',
-        title: '"Police Fine Due via Crypto ATM"',
-        subtitle: 'Threatens immediate arrest',
-        visualTitle: 'PAY IN 30 MIN!',
-        visualStatus: 'SCAREWARE',
-        visualRows: [['CHANNEL', 'Spoofed phone'], ['METHOD', 'Crypto ATM'], ['THREAT', 'Instant arrest']],
-        summary: 'Caller claims an unpaid ticket requires immediate payment at a boardwalk crypto kiosk.',
-        answer: 'fraud',
+        badge: 'CALL 4 / 5 // SCAREWARE CALL',
+        title: '"Police Fine Due at Crypto ATM"',
+        subtitle: 'Threatens immediate arrest in 30 min',
+        packetLabel: 'CRYPTO ATM',
+        packetSub: 'ARREST THREAT',
+        packetColor: '#ef4444',
+        meta: [['CHANNEL', 'Spoofed caller ID'], ['PAYMENT', 'Crypto ATM'], ['THREAT', 'Instant arrest']],
+        summary: 'Scammer impersonates law enforcement demanding immediate crypto kiosk payment.',
+        answer: 'block',
         okMsg: 'Fraud blocked! Real police never demand payment via crypto ATMs or gift cards.',
-        wrongHint: 'Threats of instant arrest paired with crypto ATM payments are 100% extortion scams!'
+        wrongHint: 'Threats of instant arrest paired with crypto ATM demands are 100% extortion scams!',
+        gateMissHint: 'The fake police extortion call reached Dispatch! Tap FLAG FRAUD SCAM.'
+      },
+      {
+        id: 'af_5',
+        badge: 'CALL 5 / 5 // PORT SCHEDULE',
+        title: 'Ferry Pier Weather Delay Log',
+        subtitle: 'Signed bulletin from Harbor Master',
+        packetLabel: 'FERRY DESK',
+        packetSub: 'SIGNED BULLETIN',
+        packetColor: '#22c55e',
+        meta: [['FROM', 'harbor.local'], ['TYPE', 'Weather notice'], ['REQUEST', 'None']],
+        summary: 'Standard signed operational bulletin advising commuters of a 20-minute fog delay.',
+        answer: 'safe',
+        safeAutoPass: true,
+        okMsg: 'Verified & Logged! Genuine harbor operations bulletin with zero red flags.',
+        wrongHint: 'A signed weather bulletin with no link or payment demand is safe to log!'
       }
     ],
-    victoryMsg: 'All 4 community fraud reports sorted! You protected Harbor Side residents from whaling, BEC, and scareware.',
+    victoryMsg: 'All 5 Harbor dispatch alerts triaged! Residents are protected from whaling, BEC, and scareware calls.',
     guideCard: {
       id: 'card_side_precinct_antifraud',
-      title: 'Side Case: Anti-Fraud, Whaling & BEC (#56/#116)',
+      title: 'Side Case: Anti-Fraud Live Dispatch (#115)',
       bullets: [
-        'Check Reply-To & Root Domain: Attackers spoof friendly display names while hiding external email addresses.',
+        'Check Reply-To & Root Domain: Attackers spoof display names while hiding external addresses.',
         'Out-of-Band Verification: Always confirm sudden bank routing or gift-card requests via a known phone number.',
-        'Gift Cards & Crypto ATMs: No legitimate boss, bank, or police officer demands urgent payment via gift cards or crypto.',
-        'Stay Calm: Urgency and secrecy are designed to stop you from pausing to verify.'
+        'Gift Cards & Crypto ATMs: No legitimate boss, bank, or police officer demands urgent payment that way.',
+        'Stay Calm: Artificial urgency and secrecy are designed to stop you from pausing to verify.'
       ]
     },
-    journalEntry: 'Harbor Precinct Cyber Case Clear! Sorted 4 community scam reports (#56/#116).'
+    journalEntry: 'Harbor Precinct Cyber Case Clear! Triaged 5 live anti-fraud dispatch calls (#115).'
   },
 
   side_archives_token_hash: {
     id: 'side_archives_token_hash',
     category: 'cyber_case',
+    cyberDomain: 'forensics',
+    cyberDomainLabel: 'CRYPTO & FORENSICS',
     engine: 'cipher_lab',
     flagKey: 'clearedSideArchivesTokenHash',
     starKey: 'side_archives_token_hash',
     prereqType: 'bootcamp',
     prereqLabel: 'Unlocks after Act 1 (Cyber 101)',
     shortTitle: 'Archives 2F: Reset Token Audit (#89)',
-    subtitle: 'Compare weak predictable reset tokens against salted CSPRNG SHA-256 tokens.',
-    locationLabel: 'Metro Archives 2F (Rare Stacks)',
+    subtitle: 'Errand: Check the 1F Archives Stacks for the leaked token index, then audit reset hashes on 2F Rare Shelf.',
+    locationLabel: 'Archives 2F -> 1F Stacks -> Rare Shelf',
     destMap: 'west_archives_2f',
     destTarget: 'archives_2f_rare_shelf',
     terminalTitle: 'ArchivesCrypto // Token Hash Check (#89)',
@@ -893,6 +974,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_pier_fiber_meter: {
     id: 'side_pier_fiber_meter',
     category: 'cyber_case',
+    cyberDomain: 'network',
+    cyberDomainLabel: 'NETWORK & DEFENSE',
     engine: 'meter_tuner',
     flagKey: 'clearedSidePierFiberMeter',
     starKey: 'side_pier_fiber_meter',
@@ -900,8 +983,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
     prereqValue: 'solvedHarborPierPuzzle',
     prereqLabel: 'Unlocks after Pier Cargo Shift Puzzle',
     shortTitle: 'West Pier: Fiber Cable Inspection (#104)',
-    subtitle: 'Slide the optical meter along the harbor relay trunk to locate 2 hidden bend-tap dips.',
-    locationLabel: 'Harbor Side (West Freight Pier Cache)',
+    subtitle: 'Errand: Check the Harbor Notice Board cable spec, then scan the West Pier relay cache for bend-tap dips.',
+    locationLabel: 'Harbor Pier -> Notice Board -> Pier Cache',
     destMap: 'harbor_side',
     destTarget: 'harbor_pier_cache',
     terminalTitle: 'HarborOptics // Pier Fiber Light Meter (#104)',
@@ -948,6 +1031,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_annex_ipsec: {
     id: 'side_annex_ipsec',
     category: 'cyber_case',
+    cyberDomain: 'network',
+    cyberDomainLabel: 'NETWORK & DEFENSE',
     engine: 'inspector_card',
     flagKey: 'clearedSideAnnexIpsec',
     starKey: 'side_annex_ipsec',
@@ -955,8 +1040,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
     prereqValue: 'soc_seal',
     prereqLabel: 'Unlocks after Dept 6 (SOC Seal)',
     shortTitle: 'Defense Annex: IPsec & Patch Check (#21/#103)',
-    subtitle: 'Match IPsec Transport vs. Tunnel modes and prioritize critical CVE patch updates.',
-    locationLabel: 'West Street Defense Annex (Terminal)',
+    subtitle: 'Errand: Pick up the patch memo at the Annex Coffee Station, then run the IPsec & CVE check on the Crucible Terminal.',
+    locationLabel: 'West Annex (Terminal -> Coffee -> Terminal)',
     destMap: 'west_annex',
     destTarget: 'annex_crucible_terminal',
     terminalTitle: 'AnnexOps // IPsec Modes & Patch Priority (#21/#103)',
@@ -1042,6 +1127,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_annex_nat_pat: {
     id: 'side_annex_nat_pat',
     category: 'cyber_case',
+    cyberDomain: 'network',
+    cyberDomainLabel: 'NETWORK & DEFENSE',
     engine: 'meter_tuner',
     flagKey: 'clearedSideAnnexNatPat',
     starKey: 'side_annex_nat_pat',
@@ -1049,8 +1136,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
     prereqValue: 'soc_seal',
     prereqLabel: 'Unlocks after Dept 6 (SOC Seal)',
     shortTitle: 'Defense Annex: NAT vs. PAT Router (#101)',
-    subtitle: 'Route 3 live private-to-public translations distinguishing 1:1 NAT from port-based PAT.',
-    locationLabel: 'West Street Defense Annex (TA Marcus)',
+    subtitle: 'Errand: Check the Annex Rules Board subnet diagram, then route live NAT vs. PAT flows with TA Marcus.',
+    locationLabel: 'West Annex (TA Marcus -> Board -> Marcus)',
     destMap: 'west_annex',
     destTarget: 'npc_annex_ta',
     terminalTitle: 'AnnexRouter // NAT vs. PAT Translation Lab (#101)',
@@ -1136,6 +1223,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_expo_cloud_resp: {
     id: 'side_expo_cloud_resp',
     category: 'cyber_case',
+    cyberDomain: 'soc_gov',
+    cyberDomainLabel: 'SOC & GOVERNANCE',
     engine: 'inspector_card',
     flagKey: 'clearedSideExpoCloudResp',
     starKey: 'side_expo_cloud_resp',
@@ -1143,8 +1232,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
     prereqValue: 'completedBlueShieldCeremony',
     prereqLabel: 'Unlocks after Blue Shield Ceremony',
     shortTitle: 'Expo Hall: Cloud Shared Responsibility (#118)',
-    subtitle: 'Assign 4 Azure-style cloud tasks to either the Cloud Provider or the Customer.',
-    locationLabel: 'West Street Cyber Expo Hall (Devon)',
+    subtitle: 'Errand: Inspect the Gym Expo Board diagram, then assign cloud duties with Devon.',
+    locationLabel: 'Expo Hall (Devon -> Expo Board -> Devon)',
     destMap: 'west_gymnasium',
     destTarget: 'npc_expo_visitor_1',
     terminalTitle: 'ExpoCloud // Shared Responsibility Matrix (#118)',
@@ -1230,100 +1319,93 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
   side_expo_ethics_law: {
     id: 'side_expo_ethics_law',
     category: 'cyber_case',
-    engine: 'inspector_card',
+    cyberDomain: 'soc_gov',
+    cyberDomainLabel: 'SOC & GOVERNANCE',
+    engine: 'board_logic',
     flagKey: 'clearedSideExpoEthicsLaw',
     starKey: 'side_expo_ethics_law',
     prereqType: 'flag',
     prereqValue: 'completedBlueShieldCeremony',
     prereqLabel: 'Unlocks after Blue Shield Ceremony',
-    shortTitle: 'Expo Hall: Ethics, IP & Privacy Booth (#114/#115)',
-    subtitle: 'Decide 4 legal & ethics cases covering whistleblowing, fair use, privacy, and scareware calm.',
-    locationLabel: 'West Street Cyber Expo Hall (Mina)',
+    shortTitle: 'Expo Hall: Privacy & Ethics Matrix (#117)',
+    subtitle: 'Errand: Review the consent binder at the Expo Check-In Podium, then complete Mina\'s privacy & ethics matrix.',
+    locationLabel: 'Expo Hall (Mina -> Podium -> Mina)',
     destMap: 'west_gymnasium',
     destTarget: 'npc_expo_visitor_2',
-    terminalTitle: 'ExpoLaw // Ethics, Fair Use & Privacy (#114/#115)',
-    terminalChin: 'CYBER EXPO HALL // CYBER CASE #114/#115',
-    stageLabel: 'STAGE 1 / 1: ETHICS, IP & PRIVACY (#114/#115)',
-    tourKey: 'side_inspector_card',
+    terminalTitle: 'ExpoLaw // Cross-Border Privacy Matrix (#117)',
+    terminalChin: 'CYBER EXPO HALL // CYBER CASE #117',
+    stageLabel: 'STAGE 1 / 1: PRIVACY & ETHICS MATRIX (#117)',
+    tourKey: 'side_board_logic',
     hintKey: 'side_expo_ethics_law',
-    hintText: 'CONCEPT HINT (1♥): Approve ethical disclosure, credited educational fair use, and privacy-respecting transfers. Block pirated reposts, leaks, and scareware panic!',
-    visualKind: 'generic',
+    hintText: 'CONCEPT HINT (1♥): Match optional marketing to Explicit Consent, minimal attendance logs to Data Minimization, and covert scraping or unlawful PII sales to Block!',
     themeAccent: '#facc15',
-    verdicts: [
-      { id: 'lawful', label: 'ETHICAL / ALLOWED', cls: 'is-safe' },
-      { id: 'violate', label: 'VIOLATION / ESCALATE', cls: 'is-danger' }
-    ],
-    cards: [
+    rounds: [
       {
-        id: 'el_1',
-        badge: 'BOOTH 1 / 4 // FAIR USE',
-        title: 'Short Quoted Slide With Full Credit',
-        subtitle: 'Non-commercial classroom critique',
-        visualTitle: 'EDU FAIR USE',
-        visualStatus: 'ATTRIBUTED',
-        visualRows: [['USE', '1 short snippet'], ['CREDIT', 'Author cited'], ['PURPOSE', 'Study review']],
-        summary: 'Student quotes one diagram paragraph in a class presentation with clear citation and commentary.',
-        answer: 'lawful',
-        okMsg: 'Allowed! Limited educational commentary with proper attribution aligns with fair use.',
-        wrongHint: 'A short credited snippet used for educational commentary is generally allowed!'
+        id: 'el_campus_matrix',
+        mode: 'matrix',
+        badge: 'BOARD 1 / 2 // CAMPUS DATA PRIVACY',
+        title: 'Match Data Rules to Campus Scenarios',
+        prompt: 'Select the right legal and ethical safeguard for each campus collection scenario.',
+        clues: [
+          'Clue 1: Optional newsletters require clear opt-in consent.',
+          'Clue 2: Attendance sheets only need student ID and timestamp (skip unrelated home addresses).'
+        ],
+        cols: [
+          { id: 'consent', label: 'EXPLICIT CONSENT' },
+          { id: 'minimize', label: 'DATA MINIMIZATION' },
+          { id: 'block', label: 'UNLAWFUL / BLOCK' }
+        ],
+        rows: [
+          { id: 'news', label: 'Club Newsletter', sub: 'Optional weekly email', answer: 'consent' },
+          { id: 'att', label: 'Lab Attendance', sub: 'ID + timestamp only', answer: 'minimize' },
+          { id: 'scrape', label: 'Secret Cam Scrape', sub: 'No notice or basis', answer: 'block' }
+        ],
+        okMsg: 'Board 1 clear! Consent, minimization, and blocking covert collection match strong privacy law.',
+        wrongHint: 'Club Newsletter -> Explicit Consent, Lab Attendance -> Data Minimization, Secret Cam Scrape -> Unlawful / Block.'
       },
       {
-        id: 'el_2',
-        badge: 'BOOTH 2 / 4 // WHISTLEBLOWING',
-        title: 'Report Unfixed Leak Through Safe Channel',
-        subtitle: 'Escalates internally after ignored ticket',
-        visualTitle: 'RESPONSIBLE REPORT',
-        visualStatus: 'ETHICAL',
-        visualRows: [['DATA', 'Redacted proof'], ['CHANNEL', 'Ethics / DPO'], ['GOAL', 'Protect users']],
-        summary: 'Follows responsible disclosure policy to report a severe student data leak to the official ethics officer.',
-        answer: 'lawful',
-        okMsg: 'Ethical! Responsible internal escalation with minimal proof protects affected users safely.',
-        wrongHint: 'Escalating a serious flaw cleanly to the proper ethics officer with redacted proof is the right path!'
-      },
-      {
-        id: 'el_3',
-        badge: 'BOOTH 3 / 4 // CROSS-BORDER PII',
-        title: 'Ship EU Student Records With Zero Consent',
-        subtitle: 'Ignores data residency & transfer rules',
-        visualTitle: 'PRIVACY VIOLATION',
-        visualStatus: 'NO CONSENT',
-        visualRows: [['DATA', 'Student PII'], ['REGION', 'Unapproved'], ['SAFEGUARD', 'None']],
-        summary: 'Copies raw personal records to an unvetted overseas host with zero legal basis or encryption.',
-        answer: 'violate',
-        okMsg: 'Violation! Cross-border privacy laws require valid legal basis, safeguards, and consent.',
-        wrongHint: 'Moving unencrypted PII across borders with zero legal basis breaks privacy law!'
-      },
-      {
-        id: 'el_4',
-        badge: 'BOOTH 4 / 4 // SCAREWARE POPUP',
-        title: 'Flash Red Siren: "PC INFECTED - CALL NOW!"',
-        subtitle: 'Locks browser tab demanding payment',
-        visualTitle: 'SCAREWARE LURE',
-        visualStatus: 'FAKE ALERT',
-        visualRows: [['SOURCE', 'Web ad popup'], ['ACTION', 'Demand $299'], ['REAL FIX', 'Close tab']],
-        summary: 'Fake tech-support popup trying to scare users into granting remote access.',
-        answer: 'violate',
-        okMsg: 'Scareware! Stay calm, close the browser tab/process, and never call popup phone numbers.',
-        wrongHint: 'Real antivirus never traps your browser screaming to call a paid hotline!'
+        id: 'el_xfer_matrix',
+        mode: 'matrix',
+        badge: 'BOARD 2 / 2 // CROSS-BORDER TRANSFERS',
+        title: 'Approve Safe Cross-Border Student Data Flows',
+        prompt: 'Assign the proper safeguard before any student record leaves campus servers.',
+        clues: [
+          'Clue 1: Raw medical/exam records should stay encrypted inside the approved local region.',
+          'Clue 2: Selling student PII to unvetted ad brokers is always unlawful.'
+        ],
+        cols: [
+          { id: 'local', label: 'ENCRYPT & LOCALIZE' },
+          { id: 'safeguard', label: 'LEGAL SAFEGUARDS' },
+          { id: 'block', label: 'BLOCK SALE' }
+        ],
+        rows: [
+          { id: 'exam', label: 'Final Exam Bank', sub: 'Confidential local data', answer: 'local' },
+          { id: 'exch', label: 'Exchange Program', sub: 'Approved partner + opt-in', answer: 'safeguard' },
+          { id: 'broker', label: 'Ad Data Broker', sub: 'Unconsented PII sale', answer: 'block' }
+        ],
+        okMsg: 'All cross-border transfer decisions verified with Mina!',
+        wrongHint: 'Exam Bank -> Encrypt & Localize, Exchange Program -> Legal Safeguards, Ad Data Broker -> Block Sale.'
       }
     ],
-    victoryMsg: 'All 4 ethics, IP, and privacy booth cases resolved cleanly with Mina!',
+    victoryMsg: 'Both privacy and ethics matrices cleared with Mina! You aligned campus data handling with legal and ethical standards.',
     guideCard: {
       id: 'card_side_expo_ethics_law',
-      title: 'Side Case: Ethics, Fair Use & Privacy (#114/#115)',
+      title: 'Side Case: Privacy & Ethics Matrix (#117)',
       bullets: [
-        'Responsible Escalation: Report ignored security risks through proper ethics/legal channels with minimal proof.',
-        'Fair Use Basics: Limited educational quoting with clear credit differs from reposting full paid works.',
-        'Cross-Border Privacy: Transfer personal data only with valid legal basis, safeguards, and minimization.',
-        'Scareware Calm: Close fake virus browser alerts calmly; never call popup tech-support numbers.'
+        'Explicit Consent: Optional communications and sharing require clear opt-in permission.',
+        'Data Minimization: Collect only the fields truly needed (ID + time, not unnecessary home data).',
+        'Cross-Border Safeguards: Encrypt sensitive data, localize when required, and verify legal transfer bases.',
+        'Zero Unconsented Sales: Never export or sell student PII to unvetted third-party brokers.'
       ]
     },
-    journalEntry: 'Expo Hall Cyber Case Clear! Completed Mina\'s Ethics, Fair Use & Privacy Booth (#114/#115).'
+    journalEntry: 'Expo Hall Cyber Case Clear! Solved Mina\'s Privacy & Ethics Matrix (#117).'
   },
 
   side_expo_deterrence: {
     id: 'side_expo_deterrence',
     category: 'cyber_case',
+    cyberDomain: 'soc_gov',
+    cyberDomainLabel: 'SOC & GOVERNANCE',
     engine: 'meter_tuner',
     flagKey: 'clearedSideExpoDeterrence',
     starKey: 'side_expo_deterrence',
@@ -1331,8 +1413,8 @@ export const CYBER_SIDE_QUESTS_PHASE3 = {
     prereqValue: 'completedBlueShieldCeremony',
     prereqLabel: 'Unlocks after Blue Shield Ceremony',
     shortTitle: 'Expo Hall: Deterrence Policy Tuner (#113)',
-    subtitle: 'Balance Certainty, Swiftness, and Proportion on 2 campus security policies.',
-    locationLabel: 'West Street Cyber Expo Hall (Toby)',
+    subtitle: 'Errand: Inspect the unmonitored Expo Vending corner, then tune campus deterrence bars with Toby.',
+    locationLabel: 'Expo Hall (Toby -> Vending -> Toby)',
     destMap: 'west_gymnasium',
     destTarget: 'npc_expo_visitor_3',
     terminalTitle: 'ExpoPolicy // Deterrence Balance Meter (#113)',
@@ -1390,17 +1472,17 @@ export const CYBER_SIDE_LESSONS_PHASE3 = {
     ]
   },
   side_iam_triage: {
-    heading: 'CYBER CASE #112 // IAM FAILURE TRIAGE',
+    heading: 'CYBER CASE #112 // IAM RBAC & FAILURE MATRIX',
     slides: [
-      { badge: 'IAM 1 OF 2 - LOGIN PIPELINE', title: 'Every Sign-In Passes 3 Distinct Gates', analogy: 'Think of a badge reader: first it checks your passphrase (Factor 1), then your rotating 6-digit OTP (Factor 2), then your role permissions (RBAC).', visual: ['  Gate 1: Password Hash -> Gate 2: MFA/OTP -> Gate 3: RBAC Role (403)'], takeaway: 'Diagnose which gate failed first before resetting accounts!' },
-      { badge: 'IAM 2 OF 2 - READING LOG SIGNALS', title: 'Fast Symptoms Map Straight to the Failing Pillar', analogy: 'A 403 Forbidden after valid login means Authorization (RBAC) worked as intended, NOT a broken password.', visual: ['  Hash Mismatch = Password | Expired OTP = MFA | HTTP 403 = RBAC'], takeaway: 'Clean triage fixes real issues without loosening Least Privilege.' }
+      { badge: 'IAM 1 OF 2 - LEAST PRIVILEGE (RBAC)', title: 'Every Campus Role Gets Minimum Access Only', analogy: 'Cadets read their own grades, Lab TAs grade labs, and only SysAdmins modify critical server configs.', visual: ['  Cadet -> Read Grades | Lab TA -> Grade Lab | SysAdmin -> Root Config'], takeaway: 'Assign the smallest permission set needed to finish each job!' },
+      { badge: 'IAM 2 OF 2 - LOGIN GATE TRIAGE', title: 'Read Which Gate Stopped the Sign-In First', analogy: 'Hash mismatch stops login at Password (Factor 1), expired 6-digit code fails at MFA (Factor 2), and HTTP 403 after valid login is Role (RBAC).', visual: ['  Hash Mismatch = Password | Expired OTP = MFA | HTTP 403 = RBAC'], takeaway: 'Diagnose accurately before loosening permissions or resetting everything.' }
     ]
   },
   side_auth_burst: {
-    heading: 'CYBER CASE #11 // BRUTE-FORCE VS. TYPOS',
+    heading: 'CYBER CASE #11 // LIVE BRUTE-FORCE WHACK',
     slides: [
-      { badge: 'AUTH 1 OF 2 - NORMAL VS. BOT', title: 'Count Rate, Username Variety & Source IP', analogy: 'One student mistyping a password once is completely normal. A bot firing 48 guesses at admin/root/test in 3 seconds is an attack!', visual: ['  Normal: 1-2 fails -> success (known IP)', '  Attack: High-rate burst OR many accounts hit in seconds'], takeaway: 'Context (rate + accounts + source) separates typos from threats.' },
-      { badge: 'AUTH 2 OF 2 - DEFENSES', title: 'Rate Limits, Unique Passwords & MFA Stop Bursts', analogy: 'Even if a bot grabs leaked emails from another breach (credential stuffing), unique passwords and MFA stop access cold.', visual: ['  HTTP 429 Rate Limit | Account Lockout | MFA | SSH Keys'], takeaway: 'Slow down bots and never reuse passwords across sites!' }
+      { badge: 'AUTH 1 OF 2 - LIVE STREAM TRIAGE', title: 'Watch Rate, Account Spread & Source IP', analogy: 'One student mistyping a password is normal. Bots firing 960/min guesses, stuffing 25 emails, or spraying 90 accounts with Spring2026! are attacks!', visual: ['  ALLOW: 1-2 fails -> OK (known IP) | BLOCK: rapid bursts / bots'], takeaway: 'Block automated bursts before they reach the AUTH gate!' },
+      { badge: 'AUTH 2 OF 2 - DEFENSES', title: 'Rate Limits, Unique Passwords & MFA Stop Bursts', analogy: 'Combine HTTP 429 rate limits, IP blocks, unique passphrases, and MFA so bots hit a brick wall.', visual: ['  HTTP 429 Rate Limit | Fail2ban | MFA | SSH Key Auth'], takeaway: 'Slow down bots and never reuse passwords across sites!' }
     ]
   },
   side_drone_dual_use: {
@@ -1411,24 +1493,24 @@ export const CYBER_SIDE_LESSONS_PHASE3 = {
     ]
   },
   side_vending_glitch: {
-    heading: 'CYBER CASE #99 // BUSINESS LOGIC FLAWS',
+    heading: 'CYBER CASE #57 // VOUCHER RACE INTERCEPTOR',
     slides: [
-      { badge: 'LOGIC 1 OF 2 - TRUST BOUNDARY', title: 'Never Trust Quantities, Prices, or Coupons From Browsers', analogy: 'Attackers skip your web buttons and send raw API JSON like {"qty":-1, "price":0.01} straight to the backend.', visual: ['  BAD:  Trust client price/qty   |   GOOD: Lookup DB + validate qty >= 1'], takeaway: 'Enforce every business rule strictly on the server!' },
-      { badge: 'LOGIC 2 OF 2 - ATOMIC CHECKOUT', title: 'Stop Coupon Stacking With Server Deduplication', analogy: 'Checking coupon uniqueness inside an atomic DB transaction blocks duplicate reuse under rapid requests.', visual: ['  UI disable button != security   |   DB unique lock = security'], takeaway: 'Validate ranges, compute server totals, and lock redemptions.' }
+      { badge: 'LOGIC 1 OF 2 - TRUST BOUNDARY', title: 'Freeze Negative Quantities & Tampered Prices', analogy: 'Attackers bypass UI buttons and POST raw JSON like {"qty":-1, "price":0.01} straight toward the payout API.', visual: ['  BAD: Client price/qty | GOOD: Server DB price + qty >= 1'], takeaway: 'Compute every checkout total strictly on the server!' },
+      { badge: 'LOGIC 2 OF 2 - ATOMIC LOCKS', title: 'Stop Double-Spend Voucher Races Under Concurrency', analogy: 'When 4 threads redeem FREE10 within 5 milliseconds, only an atomic DB transaction/row lock guarantees 1-time use.', visual: ['  4 parallel POSTs + no lock = EXPLOIT | Atomic DB lock = SAFE'], takeaway: 'Approve clean orders and freeze race bursts before PAYOUT!' }
     ]
   },
   side_ctf_crypto_lab: {
-    heading: 'CYBER CASE #86/#88 // BASE32, XOR & VIGENERE',
+    heading: 'CYBER CASE #90 // DNS CHUNKS & CUSTODY',
     slides: [
-      { badge: 'CTF 1 OF 2 - FORMATS', title: 'Recognize Base32 vs. Base64 vs. Classic Ciphers', analogy: 'CTF challenges love stacking simple transforms. Spot Base32 by uppercase A-Z & 2-7 plus === padding!', visual: ['  Base32:   A-Z, 2-7, ===   |   XOR: byte ^ key   |   Vigenere: keyword'], takeaway: 'Use recipe previews freely before locking your final answer.' },
-      { badge: 'CTF 2 OF 2 - MODERN RULE', title: 'Learn Classic Tricks, Deploy Modern Crypto', analogy: 'Single-byte XOR and Vigenere are fun puzzles to break, while production systems rely on AES-GCM & TLS.', visual: ['  Puzzles: Caesar / XOR / Vig  |  Real Systems: AES-256-GCM / TLS'], takeaway: 'Decoding classic layers builds real analyst pattern recognition.' }
+      { badge: 'CTF 1 OF 2 - CHUNK REASSEMBLY', title: 'Rebuilding Exfiltrated DNS Subdomain Chunks', analogy: 'Stealthy tools slice secrets into tiny DNS labels tagged seq=1..4 so no single packet looks suspicious.', visual: ['  seq=1 (start) -> seq=2 -> seq=3 -> seq=4 (ends in == padding)'], takeaway: 'Match sequence numbers in order to recover the full payload!' },
+      { badge: 'CTF 2 OF 2 - CHAIN OF CUSTODY', title: 'Preserve Integrity Before Analyzing Any Evidence', analogy: 'Like sealing a physical evidence bag before testing fingerprints, hash the disk image before touching it.', visual: ['  1. Isolate Device -> 2. Hash Image -> 3. Analyze Copy -> 4. Report'], takeaway: 'Always work on verified read-only duplicate copies.' }
     ]
   },
   side_soc_ransomware: {
-    heading: 'CYBER CASE #78 // RANSOMWARE IR TABLETOP',
+    heading: 'CYBER CASE #62 // RANSOMWARE CONTAINMENT BOARD',
     slides: [
-      { badge: 'IR 1 OF 2 - CALM CONTAINMENT', title: 'Isolate Network First, Keep Forensic Evidence', analogy: 'Pulling an infected PC off Wi-Fi/LAN stops ransomware from jumping to shared drives while preserving volatile evidence.', visual: ['  1. Isolate network   2. Preserve logs   3. Patch entry flaw'], takeaway: 'Never panic-format drives before knowing how the attacker entered!' },
-      { badge: 'IR 2 OF 2 - CLEAN RECOVERY', title: 'Verified Offline Backups Beat Extortion', analogy: 'Air-gapped or immutable backups let teams rebuild cleanly without paying criminals.', visual: ['  Offline Backup + Patched Build + Honest Incident Report'], takeaway: 'Preparation turns ransomware into a manageable recovery drill.' }
+      { badge: 'IR 1 OF 2 - NIST TIMELINE', title: 'Order Response Phases Calmly Under Pressure', analogy: 'Confirm the alert first, isolate the infected VLAN to stop spread, verify offline backups, then restore and patch.', visual: ['  Detect -> Isolate VLAN -> Verify Offline Backup -> Restore & Patch'], takeaway: 'Never wipe drives or restore before containing the active outbreak!' },
+      { badge: 'IR 2 OF 2 - ASSET ACTIONS', title: 'Clean Backups Beat Extortion Demands', analogy: 'Cut off infected PCs, rebuild from verified air-gapped backups, and refuse & report ransom demands.', visual: ['  Infected PC = Isolate | Clean Backup = Restore | Ransom = Refuse'], takeaway: 'Preparation turns ransomware into a manageable recovery drill.' }
     ]
   },
   side_west_quishing: {
@@ -1439,10 +1521,10 @@ export const CYBER_SIDE_LESSONS_PHASE3 = {
     ]
   },
   side_precinct_antifraud: {
-    heading: 'CYBER CASE #56/#116 // ANTI-FRAUD & BEC',
+    heading: 'CYBER CASE #115 // ANTI-FRAUD LIVE DISPATCH',
     slides: [
-      { badge: 'FRAUD 1 OF 2 - IMPERSONATION', title: 'Spotting Whaling, BEC & Fake Support Scams', analogy: 'Scammers spoof boss names or police callers and create intense urgency so you skip double-checking.', visual: ['  Red flags: Gift cards, crypto ATMs, sudden bank changes, secrecy'], takeaway: 'Urgency + unusual payment method = pause and verify!' },
-      { badge: 'FRAUD 2 OF 2 - OUT-OF-BAND CHECK', title: 'Confirm Requests Through a Separate Known Channel', analogy: 'Never reply to the suspicious email asking "Is this real?" Call the official number you already trust.', visual: ['  Verify Reply-To domain -> Call known official number'], takeaway: 'A 30-second callback defeats nearly every BEC & whaling lure.' }
+      { badge: 'FRAUD 1 OF 2 - LIVE CALL SIGNALS', title: 'Spot Whaling, BEC & Scareware Under Pressure', analogy: 'Scammers spoof trusted names or police callers and create urgency so you pay before thinking twice.', visual: ['  BLOCK: Gift cards, crypto ATMs, new bank #, arrest threats'], takeaway: 'Urgency + secrecy + weird payment = FLAG FRAUD SCAM!' },
+      { badge: 'FRAUD 2 OF 2 - SAFE ADVISORIES', title: 'Verify Out-of-Band & Log Legit Bulletins', analogy: 'Genuine harbor notices use official domains, ask for zero urgent payments, and direct you to bookmarked portals.', visual: ['  Official domain + no payment ask -> VERIFY & LOG'], takeaway: 'A calm 30-second callback defeats nearly every impersonation scam.' }
     ]
   },
   side_archives_token_hash: {
@@ -1481,10 +1563,10 @@ export const CYBER_SIDE_LESSONS_PHASE3 = {
     ]
   },
   side_expo_ethics_law: {
-    heading: 'CYBER CASE #114/#115 // ETHICS, IP & PRIVACY',
+    heading: 'CYBER CASE #117 // PRIVACY & ETHICS MATRIX',
     slides: [
-      { badge: 'LAW 1 OF 2 - ETHICS & IP', title: 'Responsible Disclosure & Educational Fair Use', analogy: 'Defenders protect users using authorized channels, redacted proof, and credited educational quotes.', visual: ['  Allowed: Credited study snippet & ethics-channel report', '  Blocked: Unconsented PII export & scareware panic'], takeaway: 'Good cyber work is both technically smart and legally sound.' },
-      { badge: 'LAW 2 OF 2 - PRIVACY & CALM', title: 'Respect Cross-Border Data Laws & Ignore Scareware', analogy: 'Moving personal data across borders needs legal safeguards, and fake virus popups rely on panic.', visual: ['  Legal basis + safeguards | Close scareware tabs calmly!'], takeaway: 'Verify laws, protect privacy, and never call popup hotlines.' }
+      { badge: 'PRIVACY 1 OF 2 - COLLECTION RULES', title: 'Consent, Minimization & Banning Covert Scraping', analogy: 'Ask explicit opt-in for optional emails, collect only needed fields for attendance, and never secretly scrape students.', visual: ['  Newsletter = Consent | Attendance = Minimize | Secret Cam = Block'], takeaway: 'Strong privacy starts before data is ever stored!' },
+      { badge: 'PRIVACY 2 OF 2 - CROSS-BORDER FLOWS', title: 'Protect Student Records Leaving Campus', analogy: 'Keep confidential exam banks encrypted locally, require legal safeguards for exchange partners, and block data broker sales.', visual: ['  Localize Confidential | Safeguard Partners | Block PII Brokers'], takeaway: 'Good cyber governance respects both technology and law.' }
     ]
   },
   side_expo_deterrence: {

@@ -236,6 +236,29 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   // --- LIVELY AMBIENT INTERACTABLES & VISITORS (EXPO HALL, LIBRARY, ANNEX) ---
   if (targetName === 'expo_checkin_podium') {
+    if (flags.startedErrandExpoEthics && !flags.checkedExpoEthicsPodium && !flags.clearedSideExpoEthicsLaw) {
+      return {
+        setFlag: 'checkedExpoEthicsPodium',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_expo_ethics_law',
+          title: 'Return Binder to Mina',
+          desc: 'Bring the Expo consent & privacy binder back to Mina in the Cyber Expo Hall.',
+          destMap: 'west_gymnasium',
+          destTarget: 'npc_expo_visitor_2'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[EXPO CHECK-IN PODIUM] You grab Mina\'s consent binder listing optional newsletter rules, minimal attendance logs, and banned PII broker clauses!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the binder! Heading back to Mina to complete the Privacy & Ethics Matrix (#117).'
+          }
+        ]
+      };
+    }
     return {
       openGymTrack: 'overview',
       pages: [
@@ -248,6 +271,29 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'expo_vending') {
+    if (flags.startedErrandExpoDeterrence && !flags.checkedExpoBlindSpot && !flags.clearedSideExpoDeterrence) {
+      return {
+        setFlag: 'checkedExpoBlindSpot',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_expo_deterrence',
+          title: 'Report Back to Toby',
+          desc: 'Share the unmonitored vending corner note with Toby in the Cyber Expo Hall.',
+          destMap: 'west_gymnasium',
+          destTarget: 'npc_expo_visitor_3'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[EXPO VENDING CORNER] Notice stuck on the machine: "Camera blind spot! Remind cadets that consistent fair checks beat rare harsh penalties."'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Great real-world clue! Back to Toby to balance the Deterrence Policy Tuner (#113).'
+          }
+        ]
+      };
+    }
     const drink = WEST_DRINKS[westVendIdx % WEST_DRINKS.length];
     westVendIdx += 1;
     return {
@@ -258,9 +304,72 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'npc_expo_visitor_1') {
     if (flags.completedBlueShieldCeremony) {
+      if (flags.clearedSideExpoCloudResp) {
+        return {
+          openTerminal: 'side_expo_cloud_resp',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'DEVON',
+              text: 'No worries! Booth #118 will be open whenever you want to practice cloud shared responsibility.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'DEVON',
+              text: 'AZ-900 Cloud Shared Responsibility mastered! Reopen Booth #118 anytime for Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedExpoCloudBoard) {
+        return {
+          openTerminal: 'side_expo_cloud_resp',
+          clearNavId: 'side_side_expo_cloud_resp',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'DEVON',
+              text: 'Anytime! Swing by when you want to test the cloud booth.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'DEVON',
+              text: 'Nice, you checked the Gym Expo Board diagram! Ready to sort Cloud Provider vs. Customer tasks (#118)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandExpoCloud) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_expo_cloud_resp',
+            title: 'Inspect Gym Expo Board',
+            desc: 'Check the Gym Expo Board in the Cyber Expo Hall for the Cloud Responsibility chart.',
+            destMap: 'west_gymnasium',
+            destTarget: 'gym_expo_board'
+          },
+          pages: [
+            {
+              speaker: 'DEVON',
+              text: 'Take a quick look at the main Gym Expo Board for the IaaS/PaaS/SaaS split chart, then come back to test Booth #118!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_expo_cloud_resp',
-        choices: flags.clearedSideExpoCloudResp ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandExpoCloud',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_expo_cloud_resp',
+          title: 'Inspect Gym Expo Board',
+          desc: 'Check the Gym Expo Board in the Cyber Expo Hall for the Cloud Responsibility chart.',
+          destMap: 'west_gymnasium',
+          destTarget: 'gym_expo_board'
+        },
         declineReply: [
           {
             speaker: 'DEVON',
@@ -270,9 +379,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'DEVON',
-            text: flags.clearedSideExpoCloudResp
-              ? 'AZ-900 Cloud Shared Responsibility mastered! Reopen Booth #118 anytime for Drill Mode?'
-              : 'Congrats on the Blue Shield License, {PLAYER}! Want to test our Cloud Shared Responsibility booth (#118)?'
+            text: 'Congrats on the Blue Shield License, {PLAYER}! Check the Gym Expo Board diagram first, then come back and tackle our Cloud Shared Responsibility booth (#118)?'
           }
         ]
       };
@@ -293,21 +400,82 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'npc_expo_visitor_2') {
     if (flags.completedBlueShieldCeremony) {
+      if (flags.clearedSideExpoEthicsLaw) {
+        return {
+          openTerminal: 'side_expo_ethics_law',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'MINA',
+              text: 'Sounds good! Drop by Booth #117 anytime you want to review privacy and ethics.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'MINA',
+              text: 'Great legal & ethical instincts! Reopen the Privacy & Ethics Matrix (#117) anytime for Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedExpoEthicsPodium) {
+        return {
+          openTerminal: 'side_expo_ethics_law',
+          clearNavId: 'side_side_expo_ethics_law',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'MINA',
+              text: 'No rush! Come back with the binder whenever you are ready.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'MINA',
+              text: 'Thanks for grabbing the consent binder! Ready to solve our Privacy & Ethics Matrix (#117)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandExpoEthics) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_expo_ethics_law',
+            title: 'Grab Consent Binder',
+            desc: 'Inspect the Expo Check-In Podium in the Cyber Expo Hall to grab Mina\'s consent binder.',
+            destMap: 'west_gymnasium',
+            destTarget: 'expo_checkin_podium'
+          },
+          pages: [
+            {
+              speaker: 'MINA',
+              text: 'Grab the consent binder from the Expo Check-In Podium over by the entrance, then bring it right back!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_expo_ethics_law',
-        choices: flags.clearedSideExpoEthicsLaw ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandExpoEthics',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_expo_ethics_law',
+          title: 'Grab Consent Binder',
+          desc: 'Inspect the Expo Check-In Podium in the Cyber Expo Hall to grab Mina\'s consent binder.',
+          destMap: 'west_gymnasium',
+          destTarget: 'expo_checkin_podium'
+        },
         declineReply: [
           {
             speaker: 'MINA',
-            text: 'Sounds good! Drop by Booth #114/#115 anytime you want to debate cyber ethics and law.'
+            text: 'Sounds good! Drop by Booth #117 anytime you want to review privacy and ethics.'
           }
         ],
         pages: [
           {
             speaker: 'MINA',
-            text: flags.clearedSideExpoEthicsLaw
-              ? 'Great legal & ethical instincts! Reopen Booth #114/#115 anytime for Drill Mode?'
-              : 'Hey Blue Shield Defender! Ready for our Ethics, Fair Use, Cross-Border Privacy & Scareware booth (#114/#115)?'
+            text: 'Hey Blue Shield Defender! Could you pick up my consent binder from the Expo Check-In Podium, then run our Privacy & Ethics Matrix (#117)?'
           }
         ]
       };
@@ -324,9 +492,72 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'npc_expo_visitor_3') {
     if (flags.completedBlueShieldCeremony) {
+      if (flags.clearedSideExpoDeterrence) {
+        return {
+          openTerminal: 'side_expo_deterrence',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'TOBY',
+              text: 'Anytime! Swing by the Deterrence Policy Tuner whenever you are ready.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'TOBY',
+              text: 'Fair policies build strong culture! Reopen the Deterrence Balance Tuner (#113) anytime?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedExpoBlindSpot) {
+        return {
+          openTerminal: 'side_expo_deterrence',
+          clearNavId: 'side_side_expo_deterrence',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'TOBY',
+              text: 'No problem! Ready whenever you want to tune the policy bars.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'TOBY',
+              text: 'You spotted the unmonitored vending corner note! Ready to balance Certainty, Swiftness, and Proportion (#113)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandExpoDeterrence) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_expo_deterrence',
+            title: 'Inspect Expo Vending Corner',
+            desc: 'Check the unmonitored Expo Vending machine inside the Cyber Expo Hall for Toby.',
+            destMap: 'west_gymnasium',
+            destTarget: 'expo_vending'
+          },
+          pages: [
+            {
+              speaker: 'TOBY',
+              text: 'Check the Expo Vending machine corner for the blind-spot reminder note, then come right back!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_expo_deterrence',
-        choices: flags.clearedSideExpoDeterrence ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandExpoDeterrence',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_expo_deterrence',
+          title: 'Inspect Expo Vending Corner',
+          desc: 'Check the unmonitored Expo Vending machine inside the Cyber Expo Hall for Toby.',
+          destMap: 'west_gymnasium',
+          destTarget: 'expo_vending'
+        },
         declineReply: [
           {
             speaker: 'TOBY',
@@ -336,9 +567,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'TOBY',
-            text: flags.clearedSideExpoDeterrence
-              ? 'Fair policies build strong culture! Reopen the Deterrence Balance Tuner (#113) anytime?'
-              : 'Blue Shield Licensee! Try balancing Certainty, Swiftness, and Proportionality in our Deterrence Policy Tuner (#113)?'
+            text: 'Blue Shield Licensee! Inspect the unmonitored Expo Vending corner first, then help me tune Certainty, Swiftness, and Proportionality (#113)?'
           }
         ]
       };
@@ -387,6 +616,30 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'annex_coffee_station') {
+    if (flags.startedErrandAnnexIpsec && !flags.checkedAnnexIpsecNote && !flags.clearedSideAnnexIpsec) {
+      return {
+        playSfx: 'coffee',
+        setFlag: 'checkedAnnexIpsecNote',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_annex_ipsec',
+          title: 'Run IPsec & Patch Check',
+          desc: 'Bring the CVE patch memo back to the Annex Crucible Terminal.',
+          destMap: 'west_annex',
+          destTarget: 'annex_crucible_terminal'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[ANNEX ESPRESSO STATION] Beneath the espresso tray sits a coffee-stained memo: "Priority #1: Internet-facing CVSS 9.8 RCE! Site-to-site VPN = Tunnel Mode."'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Got the patch memo! Back to the Annex Crucible Terminal to run the IPsec & Patch Check (#21/#103).'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'coffee',
       pages: [
@@ -808,6 +1061,30 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   // --- ACADEMY GYMNASIUM & CYBER EXPO HALL (5 SPECIALIST STUDY TRACKS) ---
   if (targetName === 'gym_expo_board') {
+    if (flags.startedErrandExpoCloud && !flags.checkedExpoCloudBoard && !flags.clearedSideExpoCloudResp) {
+      return {
+        playSfx: 'page',
+        setFlag: 'checkedExpoCloudBoard',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_expo_cloud_resp',
+          title: 'Return Chart to Devon',
+          desc: 'Bring the Cloud Shared Responsibility diagram back to Devon in the Cyber Expo Hall.',
+          destMap: 'west_gymnasium',
+          destTarget: 'npc_expo_visitor_1'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[GYM EXPO BOARD] You note the AZ-900 Shared Responsibility chart: Provider secures physical hardware & datacenters; Customer ALWAYS secures data, IAM, and MFA!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Chart memorized! Back to Devon at Booth #118.'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'page',
       openGymTrack: 'overview',
@@ -998,6 +1275,30 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'archives_stacks') {
+    if (flags.startedErrandArchivesHash && !flags.checkedArchivesKeyIndex && !flags.clearedSideArchivesTokenHash) {
+      return {
+        playSfx: 'page',
+        setFlag: 'checkedArchivesKeyIndex',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_archives_token_hash',
+          title: 'Audit 2F Rare Stacks (#89)',
+          desc: 'Bring the weak token index back up to the Rare Cyber Stacks on Metro Archives 2F.',
+          destMap: 'west_archives_2f',
+          destTarget: 'archives_2f_rare_shelf'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[1F ARCHIVES STACKS] Found the old catalog index slip: "Legacy reset URLs used reset_1043_2026 and unsalted MD5 hashes!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Yikes, predictable sequential tokens! Back up to the 2F Rare Cyber Stacks to run the Token Audit (#89).'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'page',
       openTerminal: 'sql_101_basics',
@@ -1012,10 +1313,76 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'archives_2f_rare_shelf') {
     if (hasBootcamp) {
+      if (flags.clearedSideArchivesTokenHash) {
+        return {
+          playSfx: 'page',
+          openTerminal: 'side_archives_token_hash',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Shelf sealed safely for later study.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Reset Token & Salted Hash Audit (#89) cleared! Reopen in Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedArchivesKeyIndex) {
+        return {
+          playSfx: 'page',
+          openTerminal: 'side_archives_token_hash',
+          clearNavId: 'side_side_archives_token_hash',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Shelf sealed safely for later study.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Legacy token index loaded! Start the Reset Token & Salted Hash Audit (#89)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandArchivesHash) {
+        return {
+          playSfx: 'page',
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_archives_token_hash',
+            title: 'Check 1F Archives Stacks',
+            desc: 'Grab the legacy token index slip from the 1F Archives Stacks in Metro Archives.',
+            destMap: 'west_archives',
+            destTarget: 'archives_stacks'
+          },
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] Go downstairs to the 1F Archives Stacks to retrieve the legacy reset-token index first!'
+            }
+          ]
+        };
+      }
       return {
         playSfx: 'page',
-        openTerminal: 'side_archives_token_hash',
-        choices: flags.clearedSideArchivesTokenHash ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandArchivesHash',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_archives_token_hash',
+          title: 'Check 1F Archives Stacks',
+          desc: 'Grab the legacy token index slip from the 1F Archives Stacks in Metro Archives.',
+          destMap: 'west_archives',
+          destTarget: 'archives_stacks'
+        },
         declineReply: [
           {
             speaker: 'SYSTEM',
@@ -1025,9 +1392,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'SYSTEM',
-            text: flags.clearedSideArchivesTokenHash
-              ? '[METRO ARCHIVES 2F // RARE CYBER STACKS] Reset Token & Salted Hash Audit (#89) cleared! Reopen in Drill Mode?'
-              : '[METRO ARCHIVES 2F // RARE CYBER STACKS] Optional Reset Token Entropy & Salted Hash Audit (#89) ready. Start now?'
+            text: '[METRO ARCHIVES 2F // RARE CYBER STACKS] A bound ledger needs auditing! Check the 1F Archives Stacks for the old reset-token index, then audit it here (#89)?'
           }
         ]
       };
@@ -1075,9 +1440,72 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   // --- WEST STREET STUDENT CTF & PRACTICE ANNEX (TA MARCUS) ---
   if (targetName === 'npc_annex_ta' || targetName === 'npc_prof_vance') {
     if (hasBlueShield) {
+      if (flags.clearedSideAnnexNatPat) {
+        return {
+          openTerminal: 'side_annex_nat_pat',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'TA MARCUS',
+              text: 'No problem! I will keep the NAT vs. PAT router rack warmed up for you.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'TA MARCUS',
+              text: 'Congrats again, Blue Shield Defender! Reopen the NAT vs. PAT Router Lab (#101) anytime?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedAnnexNatBoard) {
+        return {
+          openTerminal: 'side_annex_nat_pat',
+          clearNavId: 'side_side_annex_nat_pat',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'TA MARCUS',
+              text: 'Anytime! The router rack stays right here.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'TA MARCUS',
+              text: 'Nice, you checked the Annex Rules Board! Ready to route live NAT vs. PAT flows (#101)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandAnnexNat) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_annex_nat_pat',
+            title: 'Check Annex Rules Board',
+            desc: 'Inspect the Annex Rules Board inside West Street Defense Annex for TA Marcus.',
+            destMap: 'west_annex',
+            destTarget: 'annex_rules_board'
+          },
+          pages: [
+            {
+              speaker: 'TA MARCUS',
+              text: 'Double-check the subnet diagram on the Annex Rules Board over on the wall first, then bring your notes back!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_annex_nat_pat',
-        choices: flags.clearedSideAnnexNatPat ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandAnnexNat',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_annex_nat_pat',
+          title: 'Check Annex Rules Board',
+          desc: 'Inspect the Annex Rules Board inside West Street Defense Annex for TA Marcus.',
+          destMap: 'west_annex',
+          destTarget: 'annex_rules_board'
+        },
         declineReply: [
           {
             speaker: 'TA MARCUS',
@@ -1087,9 +1515,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'TA MARCUS',
-            text: flags.clearedSideAnnexNatPat
-              ? 'Congrats again, Blue Shield Defender! Reopen the NAT vs. PAT Router Lab (#101) anytime?'
-              : 'Congrats on your Blue Shield License! Prof. Vance runs Act 3 on Academic Hall 3F, and I unlocked our NAT vs. PAT Router Lab (#101) right here. Want to try it?'
+            text: 'Congrats on your Blue Shield License! Check the Annex Rules Board subnet diagram first, then help me route live NAT vs. PAT flows (#101)?'
           }
         ]
       };
@@ -1132,6 +1558,30 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'annex_rules_board') {
+    if (flags.startedErrandAnnexNat && !flags.checkedAnnexNatBoard && !flags.clearedSideAnnexNatPat) {
+      return {
+        playSfx: 'page',
+        setFlag: 'checkedAnnexNatBoard',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_annex_nat_pat',
+          title: 'Return to TA Marcus',
+          desc: 'Bring the NAT vs. PAT subnet notes back to TA Marcus in West Street Defense Annex.',
+          destMap: 'west_annex',
+          destTarget: 'npc_annex_ta'
+        },
+        pages: [
+          {
+            speaker: 'SYSTEM',
+            text: '[ANNEX RULES BOARD] Tucked beside Prof. Vance\'s rules is the subnet chart: "Static 1:1 NAT = dedicated server IP | PAT (Overload) = many LAN hosts sharing 1 public IP via ports!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Notes locked in! Back to TA Marcus for the NAT vs. PAT Router Lab (#101).'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'page',
       pages: [
@@ -1145,9 +1595,72 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
 
   if (targetName === 'annex_crucible_terminal') {
     if (hasBlueShield) {
+      if (flags.clearedSideAnnexIpsec) {
+        return {
+          openTerminal: 'side_annex_ipsec',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[ANNEX TERMINAL] IPsec & Patch Priority Lab (#21/#103) standing by.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[ANNEX TERMINAL] IPsec Modes & CVE Patch Priority (#21/#103) cleared! Reopen in Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedAnnexIpsecNote) {
+        return {
+          openTerminal: 'side_annex_ipsec',
+          clearNavId: 'side_side_annex_ipsec',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'SYSTEM',
+              text: '[ANNEX TERMINAL] Ready whenever you want to launch the IPsec & Patch Lab.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[ANNEX TERMINAL] Coffee-stained CVE memo loaded! Start IPsec Modes & CVE Patch Priority (#21/#103)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandAnnexIpsec) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_annex_ipsec',
+            title: 'Grab Coffee Station Memo',
+            desc: 'Check the Annex Coffee Station for the misplaced CVE patch memo.',
+            destMap: 'west_annex',
+            destTarget: 'annex_coffee_station'
+          },
+          pages: [
+            {
+              speaker: 'SYSTEM',
+              text: '[ANNEX TERMINAL] Someone left the CVE patch priority memo over at the Annex Coffee Station. Grab it first!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_annex_ipsec',
-        choices: flags.clearedSideAnnexIpsec ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandAnnexIpsec',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_annex_ipsec',
+          title: 'Grab Coffee Station Memo',
+          desc: 'Check the Annex Coffee Station for the misplaced CVE patch memo.',
+          destMap: 'west_annex',
+          destTarget: 'annex_coffee_station'
+        },
         declineReply: [
           {
             speaker: 'SYSTEM',
@@ -1157,9 +1670,7 @@ export function getWestStreetDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'SYSTEM',
-            text: flags.clearedSideAnnexIpsec
-              ? '[ANNEX TERMINAL] IPsec Modes & CVE Patch Priority (#21/#103) cleared! Reopen in Drill Mode?'
-              : '[ANNEX TERMINAL] Blue Shield verified! Optional IPsec Modes & CVE Patch Priority Lab (#21/#103) available. Start now?'
+            text: '[ANNEX TERMINAL] Blue Shield verified! Grab the CVE patch memo at the Annex Coffee Station, then run the IPsec & Patch Priority Lab here (#21/#103)?'
           }
         ]
       };

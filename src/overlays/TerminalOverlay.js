@@ -48,6 +48,8 @@ import { HarborLighthouseMinigame } from './minigames/harborLighthouseMinigame.j
 import { InspectorCardMinigame } from './minigames/inspectorCardMinigame.js';
 import { CipherLabMinigame } from './minigames/cipherLabMinigame.js';
 import { MeterTunerMinigame } from './minigames/meterTunerMinigame.js';
+import { RhythmTapMinigame } from './minigames/rhythmTapMinigame.js';
+import { BoardLogicMinigame } from './minigames/boardLogicMinigame.js';
 import { spotlightTour } from './SpotlightTour.js';
 import { STAGE_TOURS } from '../data/stageTours.js';
 
@@ -974,6 +976,42 @@ const STAGE_GUIDES = {
         badge: 'FLIP [P] TO REPAIR',
         badgeCls: 'is-safe',
         text: 'On the final frame, tap the [P] button so the total 1-bits become EVEN (4), then transmit!'
+      }
+    ]
+  },
+  side_rhythm_tap: {
+    title: 'HOW TO PLAY // LIVE STREAM INTERCEPTOR',
+    goal: 'Inspect each moving event card before it reaches the right-side GATE and tap the right verdict!',
+    steps: [
+      {
+        num: '1',
+        badge: 'READ RATE & DETAILS',
+        badgeCls: 'is-warn',
+        text: 'Scan the request ticket below the live track for burst speed, tampered values, or scam pressure.'
+      },
+      {
+        num: '2',
+        badge: 'TAP BEFORE GATE',
+        badgeCls: 'is-safe',
+        text: 'Tap [1] or [2] before the moving packet reaches the gate! Safe traffic passes cleanly; threats must be blocked.'
+      }
+    ]
+  },
+  side_board_logic: {
+    title: 'HOW TO PLAY // LOGIC BOARD & SEQUENCE',
+    goal: 'Solve interactive security assignment matrices or tap pieces into their exact step-by-step order!',
+    steps: [
+      {
+        num: '1',
+        badge: 'MATRIX / SLOTS',
+        badgeCls: 'is-warn',
+        text: 'In Matrix rounds, pick one column per row. In Sequence rounds, tap pieces to fill slots 1 to 4 (tap a slot to undo).'
+      },
+      {
+        num: '2',
+        badge: 'VERIFY BOARD',
+        badgeCls: 'is-safe',
+        text: 'When every row or slot is filled, tap VERIFY to check your deduction and advance to the next board!'
       }
     ]
   }
@@ -4238,6 +4276,8 @@ class TerminalOverlay {
         Object.entries(CYBER_SIDE_QUESTS).map(([id, spec]) => {
           if (spec.engine === 'cipher_lab') return [id, new CipherLabMinigame(spec)];
           if (spec.engine === 'meter_tuner') return [id, new MeterTunerMinigame(spec)];
+          if (spec.engine === 'rhythm_tap') return [id, new RhythmTapMinigame(spec)];
+          if (spec.engine === 'board_logic') return [id, new BoardLogicMinigame(spec)];
           return [id, new InspectorCardMinigame(spec)];
         })
       )
@@ -4983,9 +5023,14 @@ class TerminalOverlay {
     const pName = st.playerName || 'Cadet';
     const pGender = st.playerGender || 'male';
 
+    const sideSpec = CYBER_SIDE_QUESTS[this.mode];
+    const domainTagHtml = sideSpec?.cyberDomainLabel
+      ? `<span style="background:#0f2942;border:1px solid #38bdf8;color:#7dd3fc;padding:1px 6px;border-radius:3px;font-size:9px;margin-left:6px;white-space:nowrap;">${sideSpec.cyberDomainLabel}</span>`
+      : '';
+
     this.bodyEl.innerHTML = `
       <div class="mg-stage-bar">
-        <span>${lesson.heading}</span>
+        <span style="display:inline-flex;align-items:center;flex-wrap:wrap;gap:2px;">${lesson.heading}${domainTagHtml}</span>
         <span>SLIDE ${this.lessonSlide + 1} / ${lesson.slides.length}</span>
       </div>
       <div class="les-card">

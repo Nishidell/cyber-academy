@@ -402,6 +402,30 @@ export function getHarborSideDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'harbor_phone_booth') {
+    if (flags.startedErrandPrecinctFraud && !flags.checkedHarborFraudBooth && !flags.clearedSidePrecinctAntifraud) {
+      return {
+        playSfx: 'tap',
+        setFlag: 'checkedHarborFraudBooth',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_precinct_antifraud',
+          title: 'Return to Evidence Locker',
+          desc: 'Bring the spoofed scammer flyer back to the Evidence Locker in Harbor Police Precinct.',
+          destMap: 'harbor_police_station',
+          destTarget: 'police_evidence_locker'
+        },
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: '[COASTAL PAYPHONE #44] Taped inside the booth is a fake "URGENT POLICE CRYPTO FINE" sticker matching the Precinct\'s spoofed caller complaints!'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Photographed the flyer cleanly! Back to the Harbor Police Precinct Evidence Locker to run Anti-Fraud Live Dispatch (#115).'
+          }
+        ]
+      };
+    }
     return {
       playSfx: 'tap',
       pages: [
@@ -414,6 +438,30 @@ export function getHarborSideDialogue(targetName, flags = {}, earnedSeals = []) 
   }
 
   if (targetName === 'harbor_notice_board') {
+    if (flags.startedErrandPierFiber && !flags.checkedHarborCableSpec && !flags.clearedSidePierFiberMeter) {
+      return {
+        playSfx: 'page',
+        setFlag: 'checkedHarborCableSpec',
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_pier_fiber_meter',
+          title: 'Scan West Pier Cache',
+          desc: 'Bring the optical cable spec back to the West Freight Pier Relay Cache.',
+          destMap: 'harbor_side',
+          destTarget: 'harbor_pier_cache'
+        },
+        pages: [
+          {
+            speaker: 'HARBOR SIGN',
+            text: '[HARBOR NOTICE BOARD] Posted maintenance card: "West Pier Fiber Healthy = -2.2 dBm. Any drop below -9.5 dBm means a pinched conduit or bend-tap!"'
+          },
+          {
+            speaker: 'CADET',
+            text: 'Baseline spec logged! Back to the West Freight Pier Relay Cache to scan both fiber trunks (#104).'
+          }
+        ]
+      };
+    }
     return {
       pages: [
         {
@@ -529,9 +577,72 @@ export function getHarborSideDialogue(targetName, flags = {}, earnedSeals = []) 
       };
     }
     if (flags.solvedHarborPierPuzzle && !needPhoto) {
+      if (flags.clearedSidePierFiberMeter) {
+        return {
+          openTerminal: 'side_pier_fiber_meter',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'HARBOR RELAY CACHE: Optical relay trunk stays sealed until you want to run the scan.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'HARBOR RELAY CACHE: Pier Fiber Light Meter (#104) cleared! Reopen in Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedHarborCableSpec) {
+        return {
+          openTerminal: 'side_pier_fiber_meter',
+          clearNavId: 'side_side_pier_fiber_meter',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'HARBOR RELAY CACHE: Come back anytime to scan the coastal fiber lines.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'HARBOR RELAY CACHE: Baseline optical spec loaded! Start Pier Fiber Cable Inspection (#104)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandPierFiber) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_pier_fiber_meter',
+            title: 'Check Harbor Notice Board',
+            desc: 'Read the fiber baseline spec on the Harbor Side Community Notice Board.',
+            destMap: 'harbor_side',
+            destTarget: 'harbor_notice_board'
+          },
+          pages: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'HARBOR RELAY CACHE: Check the Harbor Community Notice Board first to grab the healthy dBm baseline spec!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_pier_fiber_meter',
-        choices: flags.clearedSidePierFiberMeter ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandPierFiber',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_pier_fiber_meter',
+          title: 'Check Harbor Notice Board',
+          desc: 'Read the fiber baseline spec on the Harbor Side Community Notice Board.',
+          destMap: 'harbor_side',
+          destTarget: 'harbor_notice_board'
+        },
         declineReply: [
           {
             speaker: 'HARBOR SIGN',
@@ -541,9 +652,7 @@ export function getHarborSideDialogue(targetName, flags = {}, earnedSeals = []) 
         pages: [
           {
             speaker: 'HARBOR SIGN',
-            text: flags.clearedSidePierFiberMeter
-              ? 'HARBOR RELAY CACHE: Pier Fiber Light Meter (#104) cleared! Reopen in Drill Mode?'
-              : 'HARBOR RELAY CACHE: Optical relay trunk detected beneath the pier! Start Pier Fiber Cable Inspection (#104)?'
+            text: 'HARBOR RELAY CACHE: Optical relay trunk needs a bend-tap sweep! Check the Harbor Notice Board for the cable spec, then scan here (#104)?'
           }
         ]
       };
@@ -890,21 +999,82 @@ export function getHarborSideDialogue(targetName, flags = {}, earnedSeals = []) 
         earnedSeals.length > 0
     );
     if (bootcampDone) {
+      if (flags.clearedSidePrecinctAntifraud) {
+        return {
+          openTerminal: 'side_precinct_antifraud',
+          choices: SIDE_REPLAY_CHOICES,
+          declineReply: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'EVIDENCE & ANTI-FRAUD DESK: Dispatch console closed for now.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'EVIDENCE & ANTI-FRAUD DESK: Anti-Fraud Live Dispatch (#115) cleared! Reopen in Drill Mode?'
+            }
+          ]
+        };
+      }
+      if (flags.checkedHarborFraudBooth) {
+        return {
+          openTerminal: 'side_precinct_antifraud',
+          clearNavId: 'side_side_precinct_antifraud',
+          choices: SIDE_OFFER_CHOICES,
+          declineReply: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'EVIDENCE & ANTI-FRAUD DESK: Return anytime to triage the hotline queue.'
+            }
+          ],
+          pages: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'EVIDENCE & ANTI-FRAUD DESK: Payphone scam sticker logged! Launch Anti-Fraud Live Dispatch (#115)?'
+            }
+          ]
+        };
+      }
+      if (flags.startedErrandPrecinctFraud) {
+        return {
+          acceptNav: {
+            kind: 'side',
+            id: 'side_side_precinct_antifraud',
+            title: 'Inspect Harbor Payphone',
+            desc: 'Check Coastal Payphone #44 outside on Harbor Side for a spoofed police scam flyer.',
+            destMap: 'harbor_side',
+            destTarget: 'harbor_phone_booth'
+          },
+          pages: [
+            {
+              speaker: 'HARBOR SIGN',
+              text: 'EVIDENCE & ANTI-FRAUD DESK: Head outside to Coastal Payphone #44 to inspect the spoofed scam flyer first!'
+            }
+          ]
+        };
+      }
       return {
-        openTerminal: 'side_precinct_antifraud',
-        choices: flags.clearedSidePrecinctAntifraud ? SIDE_REPLAY_CHOICES : SIDE_OFFER_CHOICES,
+        setFlag: 'startedErrandPrecinctFraud',
+        choices: SIDE_ERRAND_CHOICES,
+        acceptNav: {
+          kind: 'side',
+          id: 'side_side_precinct_antifraud',
+          title: 'Inspect Harbor Payphone',
+          desc: 'Check Coastal Payphone #44 outside on Harbor Side for a spoofed police scam flyer.',
+          destMap: 'harbor_side',
+          destTarget: 'harbor_phone_booth'
+        },
         declineReply: [
           {
             speaker: 'HARBOR SIGN',
-            text: 'EVIDENCE & ANTI-FRAUD DESK: Case inbox closed for now.'
+            text: 'EVIDENCE & ANTI-FRAUD DESK: Dispatch console closed for now.'
           }
         ],
         pages: [
           {
             speaker: 'HARBOR SIGN',
-            text: flags.clearedSidePrecinctAntifraud
-              ? 'EVIDENCE & ANTI-FRAUD DESK: Case sort (#56/#116) cleared! Reopen in Drill Mode?'
-              : 'EVIDENCE & ANTI-FRAUD DESK: Sort Harbor Precinct\'s community scam & whaling inbox (#56/#116)?'
+            text: 'EVIDENCE & ANTI-FRAUD DESK: Residents reported a fake fine sticker at Coastal Payphone #44. Inspect it outside, then triage the Anti-Fraud Live Dispatch (#115)?'
           }
         ]
       };
