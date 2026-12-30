@@ -1388,14 +1388,13 @@
       "draworder": "topdown",
       "objects": [
         {
-          "id": 1,
+          "id": 1227,
           "name": "ai1_welcome_mat",
           "type": "nature",
           "x": 128,
           "y": 160,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "width": 32,
+          "height": 16,
           "visible": true,
           "properties": [
             {
@@ -1405,12 +1404,12 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
+              "type": "int",
               "value": 0
             },
             {
               "name": "anchorY",
-              "type": "float",
+              "type": "int",
               "value": 0
             },
             {
@@ -1426,254 +1425,13 @@
           ]
         },
         {
-          "id": 2,
-          "name": "ai1_window",
-          "type": "nature",
-          "x": 36,
-          "y": 48,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_ai_louver_window"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 14
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 32
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 3,
-          "name": "ai1_policy_board",
-          "type": "nature",
-          "x": 85,
-          "y": 43,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_ai_policy_board"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 21
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 24
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 4,
-          "name": "ai1_guardrail",
-          "type": "nature",
-          "x": 158,
-          "y": 64,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_ai_guardrail_console"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 26
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 34
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 48
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 18
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 5,
-          "name": "ai1_guardrail_chair",
-          "type": "nature",
-          "x": 158,
-          "y": 78,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_hc_swivel_chair"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 22
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 12
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 10
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 6,
-          "name": "ai1_3d_printer",
-          "type": "nature",
-          "x": 243,
-          "y": 60,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_3d_printer"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 15
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 38
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 26
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 7,
+          "id": 1228,
           "name": "ai1_arena_pad",
           "type": "nature",
           "x": 110,
           "y": 92,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "width": 68,
+          "height": 54,
           "visible": true,
           "properties": [
             {
@@ -1683,12 +1441,12 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
+              "type": "int",
               "value": 0
             },
             {
               "name": "anchorY",
-              "type": "float",
+              "type": "int",
               "value": 0
             },
             {
@@ -1704,14 +1462,265 @@
           ]
         },
         {
-          "id": 8,
+          "id": 1229,
+          "name": "prop_ai_stairs_up",
+          "type": "nature",
+          "x": 224,
+          "y": 140,
+          "width": 48,
+          "height": 36,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_stairs_2_up_e"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 0
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1230,
+          "name": "ai1_window",
+          "type": "nature",
+          "x": 36,
+          "y": 48,
+          "width": 23,
+          "height": 30,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_ai_louver_window"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1231,
+          "name": "ai1_policy_board",
+          "type": "nature",
+          "x": 86,
+          "y": 44,
+          "width": 32,
+          "height": 26,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_ai_policy_board"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 26
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1232,
+          "name": "ai1_guardrail",
+          "type": "nature",
+          "x": 156,
+          "y": 66,
+          "width": 53,
+          "height": 36,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_ai_guardrail_console"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 27
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 36
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 48
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": 1233,
+          "name": "ai1_guardrail_chair",
+          "type": "nature",
+          "x": 156,
+          "y": 80,
+          "width": 16,
+          "height": 22,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 22
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": 1234,
+          "name": "ai1_3d_printer",
+          "type": "nature",
+          "x": 246,
+          "y": 64,
+          "width": 34,
+          "height": 40,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_3d_printer"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 17
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 40
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": 1235,
           "name": "prop_ada_core",
           "type": "nature",
           "x": 144,
           "y": 126,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "width": 32,
+          "height": 32,
           "visible": true,
           "properties": [
             {
@@ -1721,12 +1730,12 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
+              "type": "int",
               "value": 16
             },
             {
               "name": "anchorY",
-              "type": "float",
+              "type": "int",
               "value": 32
             },
             {
@@ -1741,35 +1750,24 @@
             },
             {
               "name": "hitboxW",
-              "type": "float",
+              "type": "int",
               "value": 28
             },
             {
               "name": "hitboxH",
-              "type": "float",
-              "value": 18
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
+              "type": "int",
+              "value": 16
             }
           ]
         },
         {
-          "id": 9,
+          "id": 1236,
           "name": "ai1_tool_chest",
           "type": "nature",
-          "x": 111,
-          "y": 134,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "x": 106,
+          "y": 132,
+          "width": 24,
+          "height": 27,
           "visible": true,
           "properties": [
             {
@@ -1779,12 +1777,200 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
-              "value": 9
+              "type": "int",
+              "value": 12
             },
             {
               "name": "anchorY",
-              "type": "float",
+              "type": "int",
+              "value": 27
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 20
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 1237,
+          "name": "ai1_notes_desk",
+          "type": "nature",
+          "x": 34,
+          "y": 102,
+          "width": 31,
+          "height": 30,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_ai_notes_desk"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 30
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 29
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 1238,
+          "name": "ai1_notes_chair",
+          "type": "nature",
+          "x": 34,
+          "y": 114,
+          "width": 16,
+          "height": 22,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 22
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": 1239,
+          "name": "ai1_parts_locker",
+          "type": "nature",
+          "x": 28,
+          "y": 166,
+          "width": 22,
+          "height": 37,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_ai_parts_locker"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 11
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 37
+            },
+            {
+              "name": "noFade",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 18
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 1240,
+          "name": "ai1_minibot_dock",
+          "type": "nature",
+          "x": 68,
+          "y": 174,
+          "width": 39,
+          "height": 26,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_minibot_dock"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 20
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
               "value": 26
             },
             {
@@ -1799,267 +1985,24 @@
             },
             {
               "name": "hitboxW",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 14
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 10,
-          "name": "ai1_notes_desk",
-          "type": "nature",
-          "x": 28,
-          "y": 108,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_ai_notes_desk"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 12
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 44
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 20
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
+              "type": "int",
               "value": 36
             },
             {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 11,
-          "name": "ai1_notes_chair",
-          "type": "nature",
-          "x": 48,
-          "y": 96,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_swivel_chair_e"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 20
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
+              "name": "hitboxH",
+              "type": "int",
               "value": 12
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 10
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
             }
           ]
         },
         {
-          "id": 12,
-          "name": "ai1_parts_locker",
-          "type": "nature",
-          "x": 25,
-          "y": 168,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_ai_parts_locker"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 9
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 46
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 16
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 18
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 13,
-          "name": "ai1_minibot_dock",
-          "type": "nature",
-          "x": 60,
-          "y": 176,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_b5_minibot_dock"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 22
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 24
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "float",
-              "value": 40
-            },
-            {
-              "name": "hitboxH",
-              "type": "float",
-              "value": 14
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 14,
+          "id": 1241,
           "name": "ai1_robot_bench",
           "type": "nature",
-          "x": 259,
-          "y": 122,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "x": 244,
+          "y": 106,
+          "width": 36,
+          "height": 36,
           "visible": true,
           "properties": [
             {
@@ -2069,13 +2012,13 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
-              "value": 13
+              "type": "int",
+              "value": 18
             },
             {
               "name": "anchorY",
-              "type": "float",
-              "value": 52
+              "type": "int",
+              "value": 36
             },
             {
               "name": "noFade",
@@ -2089,35 +2032,24 @@
             },
             {
               "name": "hitboxW",
-              "type": "float",
-              "value": 22
+              "type": "int",
+              "value": 34
             },
             {
               "name": "hitboxH",
-              "type": "float",
-              "value": 44
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
+              "type": "int",
+              "value": 14
             }
           ]
         },
         {
-          "id": 15,
+          "id": 1242,
           "name": "ai1_stool_1",
           "type": "nature",
-          "x": 238,
-          "y": 94,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "x": 234,
+          "y": 118,
+          "width": 14,
+          "height": 16,
           "visible": true,
           "properties": [
             {
@@ -2127,12 +2059,12 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
+              "type": "int",
               "value": 7
             },
             {
               "name": "anchorY",
-              "type": "float",
+              "type": "int",
               "value": 16
             },
             {
@@ -2147,35 +2079,24 @@
             },
             {
               "name": "hitboxW",
-              "type": "float",
+              "type": "int",
               "value": 10
             },
             {
               "name": "hitboxH",
-              "type": "float",
-              "value": 9
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
+              "type": "int",
+              "value": 8
             }
           ]
         },
         {
-          "id": 16,
+          "id": 1243,
           "name": "ai1_stool_2",
           "type": "nature",
-          "x": 238,
+          "x": 256,
           "y": 118,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
+          "width": 14,
+          "height": 16,
           "visible": true,
           "properties": [
             {
@@ -2185,12 +2106,12 @@
             },
             {
               "name": "anchorX",
-              "type": "float",
+              "type": "int",
               "value": 7
             },
             {
               "name": "anchorY",
-              "type": "float",
+              "type": "int",
               "value": 16
             },
             {
@@ -2205,61 +2126,13 @@
             },
             {
               "name": "hitboxW",
-              "type": "float",
+              "type": "int",
               "value": 10
             },
             {
               "name": "hitboxH",
-              "type": "float",
-              "value": 9
-            },
-            {
-              "name": "hitboxOffsetX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "float",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 17,
-          "name": "prop_ai_stairs_up",
-          "type": "nature",
-          "x": 224,
-          "y": 140,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_hc_stairs_2_up_e"
-            },
-            {
-              "name": "anchorX",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "anchorY",
-              "type": "float",
-              "value": 0
-            },
-            {
-              "name": "noFade",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
+              "type": "int",
+              "value": 8
             }
           ]
         },
@@ -2446,10 +2319,10 @@
           "id": 26,
           "name": "project_notes_desk",
           "type": "interactable",
-          "x": 18,
+          "x": 20,
           "y": 74,
-          "width": 28,
-          "height": 36,
+          "width": 36,
+          "height": 30,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -2469,10 +2342,10 @@
           "id": 27,
           "name": "robotics_bench_1f",
           "type": "interactable",
-          "x": 234,
-          "y": 76,
-          "width": 36,
-          "height": 48,
+          "x": 224,
+          "y": 72,
+          "width": 40,
+          "height": 36,
           "rotation": 0,
           "visible": true,
           "properties": [
@@ -2492,7 +2365,7 @@
           "id": 28,
           "name": "npc_dr_solis_lab",
           "type": "npc",
-          "x": 74,
+          "x": 72,
           "y": 104,
           "width": 16,
           "height": 16,
