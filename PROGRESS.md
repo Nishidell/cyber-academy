@@ -8,8 +8,12 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 
 ## 1. Current Release & Tech Baseline
 
-- **Current Version:** `v1.7.0` (Box 2 & Box 5 Interiors Overhaul, Learning Curve Revamp & 18 Cybersecurity Side Quests)
-- **Shipped in `v1.7.0`:**
+- **Current Version:** `v1.7.1` (Box 4 Interiors & Byte Mart 3/4 Upgrade, Box 5 Dept 3 & 4 3/4 Sprite Upgrade, 18 Multi-Step Cyber Case Errands & 5 Mini-Game Engines)
+- **Shipped in `v1.7.1`:**
+  - **Box 4 (University West Street) Interiors & Byte Mart 3/4 North Wall Upgrade (5 Maps):** Extracted 36+ bespoke orthogonal 3/4 LimeZu sprites (`prop_b4_*`) + recessed dark-well Stair `#5` DOWN NORTH (`prop_hc_stairs_5_down_n.png`) with 2-pass interior-hole & floor-shadow transparency cleanup. Upgraded `west_gymnasium.json` (4 glass-partitioned corner breakout labs: `CRYPTO LAB`, `FORENSICS LAB`, `OSINT LAB`, `LINUX LAB`), `west_archives.json` & `west_archives_2f.json` (Grand Reading Table, Curved Circulation Desk, Rare-Book Display Case, extra 2F stacks, recessed `#5` stairs), `west_annex.json` (`ANNEX OPS` board, Bootcamp War Table, Triple-Monitor Crucible Rig, Lockpicking Workbench, Rolling Subnet Whiteboard), and `west_konbini.json` (full 3/4 north wall with Glass Drink Coolers, Double-Door Fridge, Staff Backroom Door, Back Prep & Microwave Counter, Konbini Window, Snack Gondola & Ramen/Bento Shelf).
+  - **Box 5 (South Campus Plaza) 3/4 LimeZu Sprite Upgrade - Part 1 (Dept 3 & Dept 4):** Sliced 34 orthogonal 3/4 LimeZu sprites from approved Box 5 Asset Sheets 1 & 2 into `arcade_merch_wing.json`, `ai_robotics_studio.json`, and `ai_studio_2f.json` with clean leg-gap transparency, snug solid base hitboxes, `noFade: true` on mid-room tables/desks, and parked-drone collider on the walkable 2F H-pad.
+  - **18/18 Multi-Step Explorative Cyber Side-Quest Errands, 5 Discipline Categories & 2 New Mini-Game Engines:** Upgraded all remaining single-step side quests into multi-step overworld case-story errands (`SaveManager.js` 39 errand flags + live `QuestBookOverlay.js` step trackers & `GO` navigation), tagged every cyber quest under 5 color-coded disciplines (`IAM & Access`, `Forensics & OSINT`, `Network & Wireless`, `Web, App & AI`, `SOC, Crypto & Law`) with Quest Book sub-filters, and shipped `RhythmTap` (`rhythmTapMinigame.js`) and `BoardLogic` (`boardLogicMinigame.js`) across 7 revamped missions.
+- **Previously Shipped in `v1.7.0`:**
   - **Box 2 (Campus Quad) Interiors Overhaul (7 Maps):** Rebuilt `dorm_room`, `dorm_hallway`, `orientation_hall`, `academic_2f`, `academic_3f`, `cafe_linux_lab`, and `cafe_2f` to locked LimeZu blueprints with white cutaway borders, flush staircases, enclosed 1F IT auth closet, and locked 2F Wi-Fi sandbox cabinet.
   - **Box 5 (South Campus Plaza) Interiors Overhaul (7 Maps):** Rebuilt `arcade_merch_wing` (22x14 octagon), `ai_robotics_studio` / `ai_studio_2f` (18x12), `forensics_tower` / `forensics_2f` (18x12), and `soc_command` / `soc_2f` (18x13) with dedicated `box5_interiors_16x16.png`, 86 bespoke LimeZu-matched props, Stair `#8` DOWN WEST, true 3/4 sofas/furniture, flush-to-wall stairs, and bottom-center solid hitboxes.
   - **Main Story Learning Curve Revamp (Act 1 to Act 3):** Reordered Act 1 into `academic_2f` (`cyber101_threats` -> `cyber101_access` -> `cyber101_network` -> `cyber101_malware_crypto`), added Act 2 Dept 1 to Dept 6 bridge decks/CLI/HTML/Concurrency warm-ups, upgraded Act 3 Crucible to mastery synthesis, and applied all 8 playthrough QA fixes.
@@ -61,18 +65,18 @@ Shared source of truth for **Cyber Academy** world-building, shipped features, m
 | `academic_3f.json` | 22x12 | 3F -> `academic_2f` | Crucible Executive Suite, dark charcoal-slate floor, walnut/slate-navy walls, NW elevator, trophy case, 2x2 telemetry grid, crimson-and-gold rug, 180-deg north-facing U-shaped Executive Desk (Prof. Vance), Stair `#6` DOWN East, solid south wall |
 | `cafe_linux_lab.json` | 20x12 | 1F -> `cafe_2f` | Cafe 70% (oak espresso bar, glass pastry case, coolers, 3 cozy tables) + private walled glass-windowed Linux Server Room (single south door, compute + patch racks, 1 admin desk, Tuxworth) + SE Stair `#2` UP East |
 | `cafe_2f.json` | 20x12 | 2F -> `cafe_linux_lab` | Study Loft (coffee vending, pastry counter, bookshelf, oak divider rail, beige sofa + study table, Tessa) + Wi-Fi Lab (chalkboard, analyzer desk, compute rack, NE router shelf, 2 center laptop desks, Ben) + SE Stair `#6` DOWN East |
-| `arcade_merch_wing.json` | 22x14 | 1F only | Dept 3 Web Seal + Retro Cyber Arcade (stepped octagon, 3 CRT cabinets, claw machine, BitBot standee, merch counter) |
-| `ai_robotics_studio.json` | 18x12 | 1F -> `ai_studio_2f` | Dept 4 Guardrail Seal, centered Bot A.D.A. hazard pad, Dr. Solis, 3D printer, robotic arm bench, flush SE `#2` UP EAST |
-| `ai_studio_2f.json` | 18x12 | 2F -> `ai_robotics_studio` | Centered glowing cyan Holographic Neural Pillar, drone bench, H helipad, 3/4 white lounge, flush SE `#6` DOWN EAST |
+| `arcade_merch_wing.json` | 22x14 | 1F only | Dept 3 Web Seal + Retro Cyber Arcade (stepped octagon, 3/4 LimeZu CRT cabinets, claw machine, BitBot standee, illuminated merch shelves & L-counter) |
+| `ai_robotics_studio.json` | 18x12 | 1F -> `ai_studio_2f` | Dept 4 Guardrail Seal, centered Bot A.D.A. hazard pad, Dr. Solis, 3/4 LimeZu 3D printer, dual-arm robotic bench, guardrail console, flush SE `#2` UP EAST |
+| `ai_studio_2f.json` | 18x12 | 2F -> `ai_robotics_studio` | Centered glowing cyan Holographic Neural Pillar, 3/4 LimeZu drone bench, H helipad + parked drone, white lounge, flush SE `#6` DOWN EAST |
 | `forensics_tower.json` | 18x12 | 1F -> `forensics_2f` | Dept 5 Forensics Seal, Prof. Kael, Banner Easel, Signal Scope, imaging/reel-to-reel bench, UV table, flush SW `#4` UP WEST |
 | `forensics_2f.json` | 18x12 | 2F -> `forensics_tower` | Observatory windows & telescope, RF spectrum bench, woven rug, Mara, Chesterfield nook, flush SW `#8` DOWN WEST |
 | `soc_command.json` | 18x13 | 1F -> `soc_2f` | Dept 6 SOC Seal, solid Holo Board dais, SIEM console, ONLY NE glass server vault, coffee bar, flush SE `#2` UP EAST |
 | `soc_2f.json` | 18x13 | 2F -> `soc_command` | Blue Shield Ceremony Hall, navy/gold honor rug, podium & flags, banquet & medal tables, VIP lounge, flush SE `#6` DOWN EAST |
-| `west_archives.json` | 20x15 | 1F -> `west_archives_2f` | Metro Archives Library 1F (divided into 2 rooms with doorway), SQL 101 + Library SQL quests |
-| `west_archives_2f.json` | 20x15 | 2F -> `west_archives` | Metro Archives Library 2F reading/archive floor |
-| `west_gymnasium.json` | 26x18 | 1F + blocked 2F stair cue | Cyber Expo Hall & Gymnasium (1F approved as-is, 8 NPCs) |
-| `west_annex.json` | 22x16 | 1F + closed future 2F stair cue | Security Defense Annex (tactical/cyber exhibits) |
-| `west_konbini.json` | 14x12 | 1F only (verified gold-standard cozy interior!) | Byte Mart 24H convenience store, SQL Store Snackers quest |
+| `west_archives.json` | 20x15 | 1F -> `west_archives_2f` | Metro Archives Library 1F (Grand Reading Table, Curved Circulation Desk, Tall Ladder Bookshelf, SQL 101 + Library SQL PC, flush NE `#1` UP NORTH) |
+| `west_archives_2f.json` | 20x15 | 2F -> `west_archives` | Metro Archives Library 2F (recessed NE `#5` DOWN NORTH dark-well stairs, Rare-Book Display Case, extra stacks, Double Study Carrel, Cafe Booth, SQL Catalog Kiosk) |
+| `west_gymnasium.json` | 26x18 | 1F + blocked 2F stair cue | Cyber Expo Hall & Gymnasium (4 glass-partitioned corner breakout rooms: Crypto, Forensics, OSINT, Linux + North Cloud Stage, flush `#1` UP NORTH + velvet rope, 8 NPCs) |
+| `west_annex.json` | 22x16 | 1F + closed future 2F stair cue | Security Defense Annex (`ANNEX OPS` board, Espresso alcove, Bootcamp War Table, Triple-Monitor Crucible Rig, Lockpicking Workbench, Rolling Whiteboard, flush `#1` UP NORTH) |
+| `west_konbini.json` | 14x12 | 1F only (verified gold-standard cozy interior!) | Byte Mart 24H convenience store (full 3/4 north wall Drink Coolers, Fridge, Backroom Door, Prep/Microwave Counter, Gondola & Bento Shelves, SQL Store Snackers) |
 | `harbor_post_office.json` | 16x12 | 1F + restricted 2F sorting stair cue | Harbor Post Office 1F, Clerk Maya, Cadet Sora Tan, live `SQL_QUEST_POST` Parcel Database PC, Fragile Hold table (`P-404`), P.O. Boxes |
 | `harbor_police_station.json` | 18x13 | 1F + restricted 2F dispatch stair cue | Harbor Police Precinct 1F, Desk Sgt. Reyes, Officer Lin (Evil Twin Wi-Fi tips), detective nook, evidence lockers, safety kiosk & waiting sofa |
 
@@ -167,9 +171,9 @@ Every blueprint from `cyber-academy-designer` MUST enforce these rules:
 
 ## 7. Active Roadmap (Priority Order)
 
-1. **[SHIPPED IN v1.6.0 / v1.7.0] Harbor Side, Box 2 & Box 5 Interiors, Learning Curve & 18 Side Quests:**
-   - Harbor Side coastal zone + gameplay suite shipped in `v1.6.0`; Harbor minigame mobile polish, Box 2 & Box 5 full interior overhauls, Act 1 to 3 learning curve revamp, 18 cybersecurity side quests (Accept/Decline + 4 multi-step RPG errands), and South Campus polish shipped in `v1.7.0`.
-2. **Box 4 Remaining Interior Audit (Optional):** Review `west_archives.json` / `west_archives_2f.json` and `west_annex.json` (`west_konbini.json` and `west_gymnasium.json` 1F are locked as approved).
+1. **[SHIPPED IN v1.6.0 / v1.7.0 / v1.7.1] Harbor Side, Box 2/4/5 Interiors, Learning Curve & 18 Multi-Step Cyber Case Errands:**
+   - Harbor Side coastal zone (`v1.6.0`), Box 2 & Box 5 layouts + Act 1 to 3 learning curve (`v1.7.0`), and Box 4 full 3/4 interior + Byte Mart north wall upgrade, Box 5 Part 1 (Dept 3 & Dept 4) 3/4 sprite upgrade, 5 side-quest mini-game engines, 5 discipline categories, and 18/18 multi-step errands (`v1.7.1`) are live.
+2. **Box 5 Part 2 3/4 LimeZu Sprite Upgrade (Next Up):** Swap programmer-drawn props in Dept 5 (`forensics_tower.json`, `forensics_2f.json`) and Dept 6 (`soc_command.json`, `soc_2f.json`) with orthogonal 3/4 LimeZu asset sheets once image generation quota resets.
 3. **Overworld Navigation Puzzles (Pokemon-Style):** Reusable interactive map puzzles (pushable crates/boulders, switch plates, path puzzles) designed for mobile touch D-pad + Action button.
-4. **Multi-Directional Building Orientations:** Roll out east/west-facing facades alongside south-facing buildings across Harbor Side and incrementally across existing exterior maps.
+4. **Multi-Directional Building Orientations & Box 1 Campus Reserve:** Roll out east/west-facing facades incrementally across existing exterior maps, and plan Box 1 (flagpole, basketball court, campus expansion).
 5. **[ARCHIVED - DO NOT BUILD YET] Newspaper Office (Git & GitHub Side Quest):** Major optional side quest teaching staging, commit, push, and revert via newspaper publishing.
