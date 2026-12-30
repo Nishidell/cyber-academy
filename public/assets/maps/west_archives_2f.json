@@ -1126,60 +1126,6 @@
         0,
         0,
         0,
-        1492,
-        1493,
-        1494,
-        1495,
-        0,
-        0,
-        1492,
-        1493,
-        1494,
-        1495,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1508,
-        1509,
-        1510,
-        1511,
-        0,
-        0,
-        1508,
-        1509,
-        1510,
-        1511,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1524,
-        1525,
-        1526,
-        1527,
-        0,
-        0,
-        1524,
-        1525,
-        1526,
-        1527,
-        0,
-        0,
-        973,
-        974,
         0,
         0,
         0,
@@ -1198,8 +1144,62 @@
         0,
         0,
         0,
-        989,
-        990,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         0,
         0,
@@ -1943,47 +1943,47 @@
       "y": 0,
       "objects": [
         {
-          "id": 1,
-          "name": "prop_archives_stairs_down",
-          "type": "nature",
-          "x": 256,
-          "y": 48,
-          "width": 32,
-          "height": 32,
-          "rotation": 0,
+          "id": 979,
+          "name": "player_spawn",
+          "type": "spawn",
+          "x": 272,
+          "y": 102,
+          "width": 0,
+          "height": 0,
           "visible": true,
           "properties": [
             {
-              "name": "key",
+              "name": "facing",
               "type": "string",
-              "value": "stairs_down"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 0
-            },
-            {
-              "name": "flat",
-              "type": "bool",
-              "value": true
+              "value": "down"
             }
           ]
         },
         {
-          "id": 2,
+          "id": 980,
+          "name": "from_1f_stairs",
+          "type": "spawn",
+          "x": 272,
+          "y": 102,
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "properties": [
+            {
+              "name": "facing",
+              "type": "string",
+              "value": "down"
+            }
+          ]
+        },
+        {
+          "id": 981,
           "name": "stairs_to_archives_1f",
           "type": "door",
           "x": 256,
-          "y": 64,
+          "y": 70,
           "width": 32,
-          "height": 16,
-          "rotation": 0,
+          "height": 18,
           "visible": true,
           "properties": [
             {
@@ -2004,86 +2004,509 @@
           ]
         },
         {
-          "id": 3,
+          "id": 982,
           "name": "col_shelf2_1_3",
           "type": "collider",
           "x": 17,
           "y": 66,
           "width": 30,
           "height": 28,
-          "rotation": 0,
           "visible": true
         },
         {
-          "id": 4,
+          "id": 983,
           "name": "col_shelf2_3_3",
           "type": "collider",
           "x": 49,
           "y": 66,
           "width": 30,
           "height": 28,
-          "rotation": 0,
           "visible": true
         },
         {
-          "id": 5,
+          "id": 984,
           "name": "col_2f_alc_l",
           "type": "collider",
           "x": 81,
           "y": 48,
           "width": 30,
           "height": 14,
-          "rotation": 0,
           "visible": true
         },
         {
-          "id": 6,
+          "id": 985,
           "name": "col_2f_alc_r",
           "type": "collider",
           "x": 209,
           "y": 48,
           "width": 30,
           "height": 14,
-          "rotation": 0,
           "visible": true
         },
         {
-          "id": 7,
-          "name": "col_shelf4_2_6",
+          "id": 986,
+          "name": "col_2f_p1",
           "type": "collider",
-          "x": 33,
-          "y": 114,
-          "width": 62,
-          "height": 28,
-          "rotation": 0,
+          "x": 19,
+          "y": 164,
+          "width": 10,
+          "height": 8,
           "visible": true
         },
         {
-          "id": 8,
-          "name": "col_shelf4_8_6",
+          "id": 987,
+          "name": "col_2f_p2",
           "type": "collider",
-          "x": 129,
-          "y": 114,
-          "width": 62,
-          "height": 28,
-          "rotation": 0,
+          "x": 115,
+          "y": 196,
+          "width": 10,
+          "height": 8,
           "visible": true
         },
         {
-          "id": 9,
-          "name": "arch2f_kiosk",
+          "id": 988,
+          "name": "col_2f_p3",
+          "type": "collider",
+          "x": 195,
+          "y": 196,
+          "width": 10,
+          "height": 8,
+          "visible": true
+        },
+        {
+          "id": 989,
+          "name": "col_2f_lamp",
+          "type": "collider",
+          "x": 292,
+          "y": 86,
+          "width": 8,
+          "height": 8,
+          "visible": true
+        },
+        {
+          "id": 990,
+          "name": "prop_archives_stairs_down",
           "type": "nature",
-          "x": 232,
-          "y": 96,
-          "width": 28,
-          "height": 34,
-          "rotation": 0,
+          "x": 272,
+          "y": 90,
+          "width": 32,
+          "height": 42,
           "visible": true,
           "properties": [
             {
               "name": "key",
               "type": "string",
-              "value": "prop_indoor_kiosk"
+              "value": "prop_hc_stairs_5_down_n"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 42
+            },
+            {
+              "name": "flat",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 991,
+          "name": "arch2f_shelf_west_ladder",
+          "type": "nature",
+          "x": 124,
+          "y": 88,
+          "width": 37,
+          "height": 46,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b4_arch_bookshelf_ladder"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 19
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 46
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 992,
+          "name": "arch2f_shelf_north_mid",
+          "type": "nature",
+          "x": 162,
+          "y": 82,
+          "width": 32,
+          "height": 40,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_wood_bookshelf"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 40
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 993,
+          "name": "arch2f_shelf_divider",
+          "type": "nature",
+          "x": 174,
+          "y": 126,
+          "width": 32,
+          "height": 42,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b5_for_bookshelf"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 42
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 28
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 994,
+          "name": "arch2f_rare_case",
+          "type": "nature",
+          "x": 112,
+          "y": 126,
+          "width": 45,
+          "height": 34,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b4_arch_rare_case"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 23
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 42
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 995,
+          "name": "arch2f_catalog_kiosk",
+          "type": "nature",
+          "x": 222,
+          "y": 102,
+          "width": 20,
+          "height": 34,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b4_arch_catalog_kiosk"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 10
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 34
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 16
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 12
+            }
+          ]
+        },
+        {
+          "id": 996,
+          "name": "arch2f_study_carrel",
+          "type": "nature",
+          "x": 236,
+          "y": 146,
+          "width": 50,
+          "height": 32,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b4_arch_study_carrel"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 25
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 32
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 46
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 14
+            }
+          ]
+        },
+        {
+          "id": 997,
+          "name": "arch2f_swivel_chair",
+          "type": "nature",
+          "x": 224,
+          "y": 160,
+          "width": 16,
+          "height": 22,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 22
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": 998,
+          "name": "arch2f_swivel_chair_r",
+          "type": "nature",
+          "x": 248,
+          "y": 160,
+          "width": 16,
+          "height": 22,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_hc_swivel_chair"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 8
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 22
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 12
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 8
+            }
+          ]
+        },
+        {
+          "id": 999,
+          "name": "arch2f_cafe_booth",
+          "type": "nature",
+          "x": 62,
+          "y": 152,
+          "width": 48,
+          "height": 31,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b4_arch_cafe_booth"
+            },
+            {
+              "name": "anchorX",
+              "type": "int",
+              "value": 24
+            },
+            {
+              "name": "anchorY",
+              "type": "int",
+              "value": 31
+            },
+            {
+              "name": "solid",
+              "type": "bool",
+              "value": true
+            },
+            {
+              "name": "hitboxW",
+              "type": "int",
+              "value": 44
+            },
+            {
+              "name": "hitboxH",
+              "type": "int",
+              "value": 16
+            }
+          ]
+        },
+        {
+          "id": 1000,
+          "name": "arch2f_mag_rack",
+          "type": "nature",
+          "x": 168,
+          "y": 170,
+          "width": 28,
+          "height": 30,
+          "visible": true,
+          "properties": [
+            {
+              "name": "key",
+              "type": "string",
+              "value": "prop_b4_arch_mag_rack"
             },
             {
               "name": "anchorX",
@@ -2093,7 +2516,7 @@
             {
               "name": "anchorY",
               "type": "int",
-              "value": 34
+              "value": 30
             },
             {
               "name": "solid",
@@ -2109,23 +2532,17 @@
               "name": "hitboxH",
               "type": "int",
               "value": 12
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
             }
           ]
         },
         {
-          "id": 10,
+          "id": 1001,
           "name": "arch2f_crates",
           "type": "nature",
-          "x": 280,
-          "y": 158,
+          "x": 284,
+          "y": 170,
           "width": 34,
           "height": 33,
-          "rotation": 0,
           "visible": true,
           "properties": [
             {
@@ -2157,212 +2574,17 @@
               "name": "hitboxH",
               "type": "int",
               "value": 14
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
             }
           ]
         },
         {
-          "id": 11,
-          "name": "col_desk_14_8",
-          "type": "collider",
-          "x": 226,
-          "y": 132,
-          "width": 28,
-          "height": 22,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 12,
-          "name": "arch2f_stool_1",
-          "type": "nature",
-          "x": 240,
-          "y": 170,
-          "width": 16,
-          "height": 16,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_stool"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 8
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 10
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 7
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 13,
-          "name": "arch2f_bench",
-          "type": "nature",
-          "x": 160,
-          "y": 202,
-          "width": 32,
-          "height": 15,
-          "rotation": 0,
-          "visible": true,
-          "properties": [
-            {
-              "name": "key",
-              "type": "string",
-              "value": "prop_expo_bench"
-            },
-            {
-              "name": "anchorX",
-              "type": "int",
-              "value": 16
-            },
-            {
-              "name": "anchorY",
-              "type": "int",
-              "value": 15
-            },
-            {
-              "name": "solid",
-              "type": "bool",
-              "value": true
-            },
-            {
-              "name": "hitboxW",
-              "type": "int",
-              "value": 28
-            },
-            {
-              "name": "hitboxH",
-              "type": "int",
-              "value": 9
-            },
-            {
-              "name": "hitboxOffsetY",
-              "type": "int",
-              "value": -2
-            }
-          ]
-        },
-        {
-          "id": 14,
-          "name": "col_2f_p1",
-          "type": "collider",
-          "x": 19,
-          "y": 164,
-          "width": 10,
-          "height": 8,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 15,
-          "name": "col_2f_p2",
-          "type": "collider",
-          "x": 115,
-          "y": 196,
-          "width": 10,
-          "height": 8,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 16,
-          "name": "col_2f_p3",
-          "type": "collider",
-          "x": 195,
-          "y": 196,
-          "width": 10,
-          "height": 8,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 17,
-          "name": "col_2f_lamp",
-          "type": "collider",
-          "x": 292,
-          "y": 86,
-          "width": 8,
-          "height": 8,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 18,
-          "name": "player_spawn",
-          "type": "spawn",
-          "x": 272,
-          "y": 92,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            }
-          ]
-        },
-        {
-          "id": 19,
-          "name": "from_1f_stairs",
-          "type": "spawn",
-          "x": 272,
-          "y": 92,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "facing",
-              "type": "string",
-              "value": "down"
-            }
-          ]
-        },
-        {
-          "id": 20,
+          "id": 1002,
           "name": "npc_lib_reader_2",
           "type": "npc",
           "x": 104,
-          "y": 120,
+          "y": 134,
           "width": 16,
           "height": 16,
-          "rotation": 0,
           "visible": true,
           "properties": [
             {
@@ -2383,14 +2605,13 @@
           ]
         },
         {
-          "id": 21,
+          "id": 1003,
           "name": "archives_2f_rare_shelf",
           "type": "interactable",
-          "x": 128,
-          "y": 128,
-          "width": 64,
-          "height": 16,
-          "rotation": 0,
+          "x": 88,
+          "y": 106,
+          "width": 48,
+          "height": 22,
           "visible": true,
           "properties": [
             {
@@ -2401,14 +2622,13 @@
           ]
         },
         {
-          "id": 22,
+          "id": 1004,
           "name": "archives_2f_catalog",
           "type": "interactable",
-          "x": 218,
-          "y": 80,
-          "width": 28,
-          "height": 18,
-          "rotation": 0,
+          "x": 210,
+          "y": 82,
+          "width": 24,
+          "height": 22,
           "visible": true,
           "properties": [
             {
@@ -2419,14 +2639,13 @@
           ]
         },
         {
-          "id": 23,
+          "id": 1005,
           "name": "archives_2f_study_desk",
           "type": "interactable",
-          "x": 224,
-          "y": 144,
-          "width": 32,
-          "height": 16,
-          "rotation": 0,
+          "x": 212,
+          "y": 128,
+          "width": 52,
+          "height": 20,
           "visible": true,
           "properties": [
             {
